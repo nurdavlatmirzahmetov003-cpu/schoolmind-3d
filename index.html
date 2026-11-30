@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SchoolMind — Мектептің ақылды миы · 3D прототип</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6fa6'/%3E%3Cpath d='M6 15l10-7 10 7v11h-6v-7h-8v7H6z' fill='%23fff'/%3E%3Ccircle cx='16' cy='14' r='2' fill='%23f3cf2f'/%3E%3C/svg%3E">
+  <meta name="description" content="SchoolMind — мектептің ақылды жүйелерін бір ортаға біріктіретін 3D жоба-прототип: кіреберіс, сынып, келуді тіркеу, асхана, аула және AYU роботы.">
+  <link rel="stylesheet" href="style.css?v=p9.2">
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#stage" aria-label="SchoolMind — басына">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        <circle cx="12" cy="10" r="1.5" fill="#f3cf2f" stroke="none"/>
+      </svg>
+    </span>
+    <span><b>SchoolMind</b><small>Мектептің ақылды миы</small></span>
+  </a>
+  <nav class="nav" aria-label="Бет бөлімдері">
+    <a href="#stage">3D макет</a>
+    <a href="#dashboard">Панель</a>
+    <a href="#about">Жоба</a>
+    <a href="#algo">Алгоритм</a>
+    <a href="#devices">Құрылғылар</a>
+    <a href="#wiring">Схема</a>
+    <a href="#code">Кодтар</a>
+    <a href="#faq">Сұрақ-жауап</a>
+  </nav>
+  <button id="theme-toggle" class="theme-btn" type="button" aria-label="Тақырыпты ауыстыру">🌙 Күңгірт</button>
+</header>
+
+<section class="stage" id="stage" aria-label="SchoolMind 3D интерактивті сахнасы">
+  <div class="viewport" id="viewport">
+    <canvas id="c" aria-label="SchoolMind мектебінің тірі қала ортасындағы 360 градустық 3D моделі"></canvas>
+    <div class="tags" id="tags" aria-hidden="true"></div>
+    <div class="status-pill" id="status-pill" data-state="ok">SchoolMind · 5 аймақ онлайн · БОС: 2</div>
+    <div class="bubble" id="bubble" hidden aria-live="polite">
+      <b id="bubble-who">AYU роботы</b>
+      <span id="bubble-text"></span>
+    </div>
+
+    <div class="hud-top">
+      <button class="chip enter-chip" id="t-enter-school" type="button" aria-pressed="false">🚪 Ішке кіру</button>
+      <button class="chip" id="t-night" type="button" aria-pressed="false">🌙 Түн</button>
+      <button class="chip" id="t-sound" type="button" aria-pressed="true">🔊 Дыбыс</button>
+      <button class="chip" id="t-labels" type="button" aria-pressed="false">🏷️ Белгілер</button>
+      <button class="chip quality-chip" id="t-quality" type="button" title="Ақылды сапа режимі: Авто / Жоғары / Орташа / Жеңіл">⚡ Авто · Жоғары</button>
+      <button class="chip" id="t-clean" type="button" aria-pressed="false">📷 Таза</button>
+      <a class="chip link-chip" href="#dashboard">📊 Панель</a>
+    </div>
+
+    <div class="indoor-bar" id="indoor-bar" hidden role="toolbar" aria-label="Мектеп ішіндегі навигация">
+      <button class="ibtn" type="button" data-room="corridor" aria-pressed="true">🏛️ Дәліз</button>
+      <button class="ibtn" type="button" data-room="robotics" aria-pressed="false">🤖 101 · Робот</button>
+      <button class="ibtn" type="button" data-room="computing" aria-pressed="false">💻 102 · Python</button>
+      <button class="ibtn" type="button" data-room="science" aria-pressed="false">🔬 103 · Био</button>
+      <button class="ibtn demo" type="button" id="ib-demo">⚡ Демо</button>
+      <button class="ibtn exit" type="button" id="ib-exit">↩ Аулаға шығу</button>
+    </div>
+
+    <div class="tour-card" id="tour-card">
+      <div class="tc-head">
+        <span id="tc-step">01 / 12</span>
+        <span class="tc-zone" id="tc-zone">Жалпы көрініс</span>
+      </div>
+      <h2 id="tc-title">Қала ортасындағы SchoolMind мектебі</h2>
+      <p id="tc-text">360° айналдырып қараңыз: тірі қала, көліктер, автобустар, ауладағы оқушылар мен 5 ақылды аймақ бір ортада жұмыс істейді.</p>
+      <div class="tc-progress"><i id="tc-bar"></i></div>
+      <div class="tc-nav">
+        <button id="tc-prev" class="btn" type="button" aria-label="Алдыңғы қадам">‹ Алдыңғы</button>
+        <button id="tc-play" class="btn primary" type="button" aria-pressed="false">▶ Авто-тур</button>
+        <button id="tc-next" class="btn" type="button" aria-label="Келесі қадам">Келесі ›</button>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">SchoolMind 3D сахнасы жүктелуде…</div>
+  </div>
+
+  <aside class="dock" id="dock" aria-label="5 аймақ симуляторы және Python консолі">
+    <div class="panel sim-panel">
+      <h3>Симуляция · 5 аймақ <span id="sim-zone-badge" style="color:#f3cf2f">1 КІРЕБЕРІС</span></h3>
+      <div class="zone-tabs" role="tablist" aria-label="Аймақтарды таңдау">
+        <button class="ztab" type="button" role="tab" data-ztab="entrance" aria-selected="true"><b>1</b>Кіру</button>
+        <button class="ztab" type="button" role="tab" data-ztab="class" aria-selected="false"><b>2</b>Сынып</button>
+        <button class="ztab" type="button" role="tab" data-ztab="attendance" aria-selected="false"><b>3</b>Келу</button>
+        <button class="ztab" type="button" role="tab" data-ztab="canteen" aria-selected="false"><b>4</b>Асхана</button>
+        <button class="ztab" type="button" role="tab" data-ztab="yard" aria-selected="false"><b>5</b>Аула</button>
+        <button class="ztab" type="button" role="tab" data-ztab="interior" aria-selected="false"><b>6</b>Ішкі</button>
+      </div>
+
+      <!-- Zone 1: Entrance & Parking -->
+      <div class="zpane" id="pane-entrance">
+        <div class="zone-stats">
+          <div class="zstat" id="zs-free" data-level="ok"><span>Көлікжай</span><b id="sim-free-count">БОС: 2</b></div>
+          <div class="zstat" id="zs-p1" data-level="ok"><span>P1 орны</span><b id="sim-p1">Бос</b></div>
+          <div class="zstat" id="zs-p2" data-level="ok"><span>P2 орны</span><b id="sim-p2">Бос</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="car-ok" style="--c:#22c55e"><i></i><span>Тіркелген көлік <small>CLIP: Toyota 91% → шлагбаум ашылады</small></span></button>
+          <button class="sb wide" type="button" data-sim="car-no" style="--c:#ef4444"><i></i><span>Тіркелмеген көлік <small>Базада жоқ → шлагбаум жабық</small></span></button>
+          <button class="sb" type="button" data-sim="bus" style="--c:#f3cf2f"><i></i><span>Автобус <small>Мектеп автобусы</small></span></button>
+          <button class="sb" type="button" data-sim="bicycle" style="--c:#38bdf8"><i></i><span>Велосипед <small>Оқушы кіреді</small></span></button>
+          <button class="sb wide" type="button" data-sim="gate-toggle" style="--c:#f4c6d2"><i></i><span>Қақпаны ашу / жабу <small>«Қош келдіңіз!» роллет-қақпасы және вестибюль</small></span></button>
+          <button class="sb wide" type="button" data-sim="parking-reset" style="--c:#94a3b8"><i></i><span>Көлікжайды босату <small>P1, P2 → БОС: 2</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 2: Smart Classroom -->
+      <div class="zpane" id="pane-class" hidden>
+        <div class="zone-stats">
+          <div class="zstat" id="zs-temp" data-level="ok"><span>Темп.</span><b id="sim-temp">24°C</b></div>
+          <div class="zstat" id="zs-co2" data-level="ok"><span>CO₂</span><b id="sim-co2">460 ppm</b></div>
+          <div class="zstat" id="zs-noise" data-level="ok"><span>Шу</span><b id="sim-noise">42 дБ</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="class-co2" style="--c:#f59e0b"><i></i><span>CO₂ &amp; Температура ↑ <small>1180 ppm → серво терезені ашады, желдеткіш</small></span></button>
+          <button class="sb wide" type="button" data-sim="class-noise" style="--c:#ef4444"><i></i><span>Шу көбейді (Светофор) <small>82 дБ → қызыл шам + AYU ескертуі</small></span></button>
+          <button class="sb" type="button" data-sim="class-empty" style="--c:#38bdf8"><i></i><span>Сынып бос <small>PIR=0 → LED өшеді</small></span></button>
+          <button class="sb" type="button" data-sim="class-normal" style="--c:#22c55e"><i></i><span>Қалыпты күй <small>24°C · жарық қосулы</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 3: Attendance -->
+      <div class="zpane" id="pane-attendance" hidden>
+        <div class="zone-stats">
+          <div class="zstat" data-level="ok"><span>Соңғы тіркелу</span><b id="sim-last-attend">Аружан · 08:02</b></div>
+          <div class="zstat" data-level="ok"><span>Келгендер</span><b id="sim-attend-cnt">24 / 25</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="attend-aruzhan" style="--c:#22c55e"><i></i><span>Аружан · RFID карта <small>RC522 → турникет + «08:02, келді»</small></span></button>
+          <button class="sb" type="button" data-sim="attend-nurik" style="--c:#38bdf8"><i></i><span>Нұрик <small>Face ID · оқушы</small></span></button>
+          <button class="sb" type="button" data-sim="attend-teacher" style="--c:#f3cf2f"><i></i><span>Гүлнар апай <small>Face ID · мұғалім</small></span></button>
+          <button class="sb wide" type="button" data-sim="attend-stranger" style="--c:#ef4444"><i></i><span>Бейтаныс адам <small>Базада жоқ → турникет жабық</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 4: Smart Canteen -->
+      <div class="zpane" id="pane-canteen" hidden>
+        <div class="zone-stats">
+          <div class="zstat" id="zs-canteen-ppl" data-level="ok"><span>Адам саны</span><b id="sim-canteen-ppl">8 адам</b></div>
+          <div class="zstat" id="zs-canteen-wait" data-level="ok"><span>Кезек уақыты</span><b id="sim-canteen-wait">~4 минут</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="canteen-rush" style="--c:#f59e0b"><i></i><span>Үзіліс: адамдар кірді (+6) <small>ИҚ-есептегіш → табло жаңарады</small></span></button>
+          <button class="sb" type="button" data-sim="canteen-pay" style="--c:#22c55e"><i></i><span>RFID төлем <small>Картамен есептесу</small></span></button>
+          <button class="sb" type="button" data-sim="canteen-clear" style="--c:#38bdf8"><i></i><span>Кезек азайды <small>Оқушылар шықты</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 5: Smart Yard -->
+      <div class="zpane" id="pane-yard" hidden>
+        <div class="zone-stats">
+          <div class="zstat" id="zs-soil" data-level="ok"><span>Топырақ</span><b id="sim-soil">45%</b></div>
+          <div class="zstat" id="zs-trash" data-level="ok"><span>Қоқыс</span><b id="sim-trash">25%</b></div>
+          <div class="zstat" id="zs-solar" data-level="ok"><span>Күн</span><b id="sim-solar">1.8 Вт</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="yard-dry" style="--c:#38bdf8"><i></i><span>Топырақ құрғады (&lt;30%) <small>Сорғы қосылып гүлзарды суарады</small></span></button>
+          <button class="sb wide" type="button" data-sim="yard-rain" style="--c:#60a5fa"><i></i><span>Жаңбыр жауды (YL-83) <small>Жауын датчигі → суару тоқтайды</small></span></button>
+          <button class="sb" type="button" data-sim="yard-trash" style="--c:#ef4444"><i></i><span>Қоқыс толды <small>HC-SR04 → қызыл шам</small></span></button>
+          <button class="sb" type="button" data-sim="yard-weather" style="--c:#f3cf2f"><i></i><span>Ауа райы <small>DHT22 + AYU есебі</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 6: Interior Corridor & 3 Classrooms (Phase 6) -->
+      <div class="zpane" id="pane-interior" hidden>
+        <div class="zone-stats">
+          <div class="zstat" id="zs-room" data-level="ok"><span>Орналасуы</span><b id="sim-room-name">Аула</b></div>
+          <div class="zstat" id="zs-robo" data-level="ok"><span>Робот-қол</span><b id="sim-robo-state">Дайын</b></div>
+          <div class="zstat" id="zs-phyto" data-level="ok"><span>Фитошам</span><b id="sim-phyto-state">Фито</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="indoor-enter" style="--c:#f4c6d2"><i></i><span>Қақпадан дәлізге кіру <small>Көз деңгейіндегі маршрут: вестибюль → дәліз</small></span></button>
+          <button class="sb" type="button" data-sim="room-robotics" style="--c:#3b82f6"><i></i><span>101 · Робототехника <small>Кабинетке кіру</small></span></button>
+          <button class="sb" type="button" data-sim="robo-demo" style="--c:#f97316"><i></i><span>Робот-қол демо <small>HC-SR04 → ұстағыш</small></span></button>
+          <button class="sb" type="button" data-sim="room-computing" style="--c:#38bdf8"><i></i><span>102 · Информатика <small>Кабинетке кіру</small></span></button>
+          <button class="sb" type="button" data-sim="comp-demo" style="--c:#22c55e"><i></i><span>Python демо <small>YOLOv8 + мониторлар</small></span></button>
+          <button class="sb" type="button" data-sim="room-science" style="--c:#10b981"><i></i><span>103 · Жаратылыстану <small>Кабинетке кіру</small></span></button>
+          <button class="sb" type="button" data-sim="sci-demo" style="--c:#e879f9"><i></i><span>Фитошам демо <small>Спектрді ауыстыру</small></span></button>
+          <button class="sb wide" type="button" data-sim="indoor-exit" style="--c:#f3cf2f"><i></i><span>↩ Аулаға оралу <small>Мектептен шығып, жалпы көрініске қайту</small></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel console">
+      <h3>Python консоль <button type="button" id="log-clear" class="log-clear">Тазалау</button></h3>
+      <div class="log" id="log" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <button id="exit-clean" class="exit-clean" type="button" hidden>✕ Интерфейсті қайтару</button>
+</section>
+
+<main>
+  <!-- Live SchoolMind Dashboard -->
+  <section class="doc dash-sec" id="dashboard">
+    <div class="wrap">
+      <span class="eyebrow">Нақты уақыт телеметриясы</span>
+      <h2>SchoolMind басқару панелі</h2>
+      <p class="lede">Барлық 5 аймақтың датчиктері мен 3D ноутбук экраны осы бірыңғай панельмен синхрондалған. Жоғарыдағы кез келген симуляцияны іске қосқанда көрсеткіштер, графиктер және оқиғалар журналы бірден жаңарады.</p>
+
+      <div class="perf-bar" id="perf-bar" role="region" aria-label="Компьютер мен ноутбукке ақылды бейімделу режимі">
+        <div class="perf-info">
+          <strong id="perf-mode-title">⚡ Ақылды бейімделу режимі: Авто</strong>
+          <span id="perf-hw-sub">Құрылғы сипаттамасы анықталуда…</span>
+        </div>
+        <div class="perf-modes" role="group" aria-label="Сапа режимдерін таңдау">
+          <button type="button" class="pm-btn" data-qmode="auto" aria-pressed="true">⚡ Авто</button>
+          <button type="button" class="pm-btn" data-qmode="high" aria-pressed="false">💎 Жоғары</button>
+          <button type="button" class="pm-btn" data-qmode="medium" aria-pressed="false">⚖️ Орташа</button>
+          <button type="button" class="pm-btn" data-qmode="low" aria-pressed="false">🚀 Жеңіл</button>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <article class="dash-card" style="--card-accent:#2f6fa6">
+          <div class="dc-top"><span class="dc-title">1 · Көлікжай</span><span class="dc-badge" id="db-park-badge">Бос орын бар</span></div>
+          <div class="dc-val" id="db-park-val">2 бос</div>
+          <div class="dc-sub" id="db-park-sub">P1: бос · P2: бос · Шлагбаум жабық</div>
+          <svg class="spark" id="sp-parking" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#f59e0b">
+          <div class="dc-top"><span class="dc-title">2 · Сынып климаты</span><span class="dc-badge" id="db-class-badge">Қалыпты</span></div>
+          <div class="dc-val" id="db-class-val">24°C · 460 ppm</div>
+          <div class="dc-sub" id="db-class-sub">Шу: 42 дБ · Терезе жабық · LED қосулы</div>
+          <svg class="spark" id="sp-class" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#16a34a">
+          <div class="dc-top"><span class="dc-title">3 · Келуді тіркеу</span><span class="dc-badge" id="db-attend-badge">96% келді</span></div>
+          <div class="dc-val" id="db-attend-val">24 / 25 оқушы</div>
+          <div class="dc-sub" id="db-attend-sub">Аружан — 08:02, келді (RFID RC522)</div>
+          <svg class="spark" id="sp-attend" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#d4899e">
+          <div class="dc-top"><span class="dc-title">4 · Асхана кезегі</span><span class="dc-badge" id="db-canteen-badge">Қалыпты</span></div>
+          <div class="dc-val" id="db-canteen-val">~4 минут</div>
+          <div class="dc-sub" id="db-canteen-sub">Ішінде: 8 адам · ИҚ-датчик + RFID</div>
+          <svg class="spark" id="sp-canteen" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#0ea5e9">
+          <div class="dc-top"><span class="dc-title">5 · Ақылды аула</span><span class="dc-badge" id="db-yard-badge">Ылғал жеткілікті</span></div>
+          <div class="dc-val" id="db-yard-val">45% ылғал</div>
+          <div class="dc-sub" id="db-yard-sub">Жаңбыр: жоқ · Қоқыс: 25% · 22°C</div>
+          <svg class="spark" id="sp-yard" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#16934c">
+          <div class="dc-top"><span class="dc-title">⚡ Энергия үнемдеу</span><span class="dc-badge" id="db-energy-badge">ҚОСУЛЫ</span></div>
+          <div class="dc-val" id="db-energy-val">-34% қуат</div>
+          <div class="dc-sub" id="db-energy-sub">Күн батареясы: 1.8 Вт · PIR &amp; BH1750 белсенді</div>
+          <svg class="spark" id="sp-energy" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+      </div>
+
+      <div class="journal-box">
+        <div class="journal-head">
+          <h3>Оқиғалар журналы</h3>
+          <div class="filter-row" id="journal-filters">
+            <button class="fbtn" type="button" data-jf="all" aria-pressed="true">Барлығы</button>
+            <button class="fbtn" type="button" data-jf="ENTRANCE" aria-pressed="false">1 Кіреберіс</button>
+            <button class="fbtn" type="button" data-jf="CLASS" aria-pressed="false">2 Сынып</button>
+            <button class="fbtn" type="button" data-jf="ATTEND" aria-pressed="false">3 Келу</button>
+            <button class="fbtn" type="button" data-jf="CANTEEN" aria-pressed="false">4 Асхана</button>
+            <button class="fbtn" type="button" data-jf="YARD" aria-pressed="false">5 Аула</button>
+          </div>
+        </div>
+        <ul class="journal-list" id="journal-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Project, 5 Services, Team & Photos -->
+  <section class="doc" id="about">
+    <div class="wrap">
+      <span class="eyebrow">Жоба туралы · Python тілінде роботты бағдарламалау</span>
+      <h2>SchoolMind — мектептің ақылды жүйелерін біріктіретін прототип</h2>
+      <p class="lede">Бұл сайт өз алдына бөлек өнім емес — біздің физикалық макетіміздің толық 360° 3D визуалды нұсқасы. SchoolMind көлік пен бет тану, сынып климаты мен тыныштығын бақылау, RFID келу тіркеуі, асхана кезегін санау және ауланы автоматты суару қызметтерін AYU қазақша роботы мен бір панель арқылы біріктіреді.</p>
+
+      <div class="services-grid">
+        <article class="svc-card">
+          <span class="svc-num">1</span>
+          <h3>Ақылды кіреберіс</h3>
+          <p>YOLOv8 + CLIP арқылы көлік маркасын, автобус пен велосипедті таниды, шлагбаумды ашып, бос P1/P2 орнын көрсетеді.</p>
+          <span class="svc-sensors">Камера · HC-SR04 · SG90 · LED</span>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">2</span>
+          <h3>Ақылды сынып</h3>
+          <p>CO₂ өссе терезені сервомен ашады, жарықты BH1750/PIR арқылы үнемдейді, шу көбейсе светофор қызарып AYU ескертеді.</p>
+          <span class="svc-sensors">DHT22 · MQ-135 · BH1750 · PIR · MIC</span>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">3</span>
+          <h3>Келуді тіркеу</h3>
+          <p>Оқушы RFID картасын тигізгенде немесе беті танылғанда турникет ашылып, уақыты электронды журналға түседі.</p>
+          <span class="svc-sensors">Камера · RFID RC522 · Турникет</span>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">4</span>
+          <h3>Ақылды асхана</h3>
+          <p>ИҚ-датчик кірген-шыққан адамдарды санап «Кезек ~4 минут» таблосын жаңартады; RFID картасымен жылдам төлем жасалады.</p>
+          <span class="svc-sensors">ИҚ-датчик · RFID · Табло</span>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">5</span>
+          <h3>Ақылды аула</h3>
+          <p>Топырақ ылғалы &lt;30% болса сорғы суарады, жаңбырда тоқтайды; қоқыс жәшігі толса HC-SR04 ескертеді; күн панелі қуат береді.</p>
+          <span class="svc-sensors">Ылғал · Жаңбыр · DHT22 · HC-SR04</span>
+        </article>
+      </div>
+
+      <h3 style="font-family:var(--f-display);font-size:18px;margin-bottom:6px">Жоба тобы</h3>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar">МН</div>
+          <div><b>Мирзахметов Нурдавлат</b><span>Жоба жетекшісі, бағдарламашы</span></div>
+        </div>
+        <div class="team-card">
+          <div class="avatar">АМ</div>
+          <div><b>Айтмырза Марал</b><span>Дизайнер</span></div>
+        </div>
+        <div class="team-card">
+          <div class="avatar">ММ</div>
+          <div><b>Мәжит Меруерт</b><span>Құрылым және мазмұн</span></div>
+        </div>
+        <div class="team-card">
+          <div class="avatar">ӘА</div>
+          <div><b>Әбдуәлі Аружан</b><span>Бағдарламашы, тестілеуші</span></div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--f-display);font-size:18px;margin-bottom:14px">Макет эволюциясы: бірінші нұсқадан SchoolMind-қа дейін</h3>
+      <div class="photos">
+        <figure class="big">
+          <img src="assets/img/schoolmind-prototype.jpg" alt="SchoolMind болашақ прототип макеті: 5 аймақ, AYU роботы, Arduino Uno және басқару панелі" loading="lazy">
+          <figcaption><b>SchoolMind — болашақ прототип.</b> Осы макет 3D сахнада тірі қаланың ортасында 1-ге 1 қайталанды.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/proto6.jpg" alt="Қазіргі мектеп көлікжайы макеті" loading="lazy">
+          <figcaption><b>Қазіргі дайын макет.</b> Ашық көк ғимарат, AYU роботы және Python көлік тану жүйесі.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/proto4.jpg" alt="Бірінші нұсқа — серво қақпаны ашты" loading="lazy">
+          <figcaption><b>Бірінші прототип.</b> SG90 сервосы қақпаны көтеру тесті.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/proto5.jpg" alt="Arduino Uno макет астында" loading="lazy">
+          <figcaption><b>Arduino Uno.</b> Макет астындағы контроллер мен сымдар.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/proto2.jpg" alt="Алғашқы қызыл кірпіш үй прототипі" loading="lazy">
+          <figcaption><b>Бастапқы нұсқа v1.0.</b> Жоба осы қарапайым ақылды гараждан басталды.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Algorithm Flowchart -->
+  <section class="doc" id="algo">
+    <div class="wrap">
+      <span class="eyebrow">Жүйенің алгоритмі</span>
+      <h2>Деректер ағыны және шешім қабылдау</h2>
+      <p class="lede">Барлық 5 аймақтың датчиктері деректерді контроллер арқылы компьютердегі Python бағдарламасына жібереді. Python нейрожелілер (YOLOv8, CLIP, Face ID) мен ережелер бойынша шешім қабылдап, орындаушы тетіктерді, AYU дауысын және панельді бір мезетте басқарады.</p>
+
+      <div class="algo-board">
+        <svg viewBox="0 0 1080 230" role="img" aria-label="Блок-схема: Датчиктер → Arduino → Python → Шешім → Серво/LED/AYU → Панель">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 1L10 5L0 9Z" fill="#2f6fa6"/>
+            </marker>
+          </defs>
+          <!-- Stage 1 -->
+          <rect x="12" y="34" width="150" height="142" rx="14" fill="#d3e5f6" stroke="#2f6fa6" stroke-width="2"/>
+          <text x="87" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#152230">1. Датчиктер</text>
+          <text x="87" y="90" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#324a62">Камера · HC-SR04</text>
+          <text x="87" y="110" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#324a62">DHT22 · MQ-135</text>
+          <text x="87" y="130" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#324a62">BH1750 · PIR · MIC</text>
+          <text x="87" y="150" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#324a62">RC522 · IR · Ылғал</text>
+
+          <line x1="162" y1="105" x2="194" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 2 -->
+          <rect x="196" y="34" width="150" height="142" rx="14" fill="#e0f2f1" stroke="#00838f" stroke-width="2"/>
+          <text x="271" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#152230">2. Arduino</text>
+          <text x="271" y="92" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#234f52">Mega 2560 / ESP32</text>
+          <text x="271" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#00695c">Serial 115200</text>
+          <text x="271" y="136" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#234f52">Өлшеу + сүзу</text>
+          <text x="271" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#00695c">JSON телеметрия</text>
+
+          <line x1="346" y1="105" x2="378" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 3 -->
+          <rect x="380" y="34" width="154" height="142" rx="14" fill="#fff8dc" stroke="#d48b0c" stroke-width="2"/>
+          <text x="457" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#152230">3. Python миы</text>
+          <text x="457" y="92" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5c4308">YOLOv8 + CLIP</text>
+          <text x="457" y="112" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5c4308">Face ID · RFID база</text>
+          <text x="457" y="132" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5c4308">Шектік талдау</text>
+          <text x="457" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9a6700">Piper KazakhTTS</text>
+
+          <line x1="534" y1="105" x2="566" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 4 -->
+          <rect x="568" y="34" width="144" height="142" rx="14" fill="#fce8ef" stroke="#d4899e" stroke-width="2"/>
+          <text x="640" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#152230">4. Шешім</text>
+          <text x="640" y="92" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5b2839">Тіркелген бе?</text>
+          <text x="640" y="112" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5b2839">CO₂ &gt; 1000 ppm?</text>
+          <text x="640" y="132" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5b2839">Ылғал &lt; 30%?</text>
+          <text x="640" y="152" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5b2839">Жаңбыр жоқ па?</text>
+
+          <line x1="712" y1="105" x2="744" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 5 -->
+          <rect x="746" y="34" width="154" height="142" rx="14" fill="#e6f7ed" stroke="#16934c" stroke-width="2"/>
+          <text x="823" y="62" text-anchor="middle" font-family="Unbounded, Arial" font-size="12.5" font-weight="700" fill="#152230">5. Әрекет</text>
+          <text x="823" y="88" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#14532d">Серво: шлагбаум,</text>
+          <text x="823" y="106" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#14532d">терезе, турникет</text>
+          <text x="823" y="128" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#14532d">LED · Сорғы · Фан</text>
+          <text x="823" y="150" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" font-weight="700" fill="#166534">AYU қазақша дауыс</text>
+
+          <line x1="900" y1="105" x2="932" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 6 -->
+          <rect x="934" y="34" width="134" height="142" rx="14" fill="#2f6fa6" stroke="#1f5380" stroke-width="2"/>
+          <text x="1001" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#ffffff">6. Панель</text>
+          <text x="1001" y="94" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#d3e5f6">SchoolMind UI</text>
+          <text x="1001" y="116" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#d3e5f6">Sparkline график</text>
+          <text x="1001" y="138" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#d3e5f6">Оқиға журналы</text>
+          <text x="1001" y="160" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#f3cf2f">Мұғалім экраны</text>
+
+          <!-- Feedback loop -->
+          <path d="M1001 176 V208 H87 V180" fill="none" stroke="#5f7c92" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+          <text x="540" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#5f7c92">Кері байланыс циклі: әр 300–500 мс сайын датчиктерді қайта оқу</text>
+        </svg>
+      </div>
+
+      <div class="algo-steps">
+        <div class="algo-mini">
+          <h3>Кіреберіс &amp; Келу логикасы</h3>
+          <p><code>YOLOv8</code> көлікті тауып, <code>CLIP</code> маркасын 5 кадр дауыс берумен растайды. Адамдар <code>RFID RC522</code> немесе <code>Face ID</code> арқылы тексеріледі.</p>
+        </div>
+        <div class="algo-mini">
+          <h3>Сынып &amp; Асхана логикасы</h3>
+          <p><code>CO₂ &gt; 1000 ppm</code> болса <code>servo.write(0)</code> терезені ашады. <code>PIR == 0</code> кезінде жарық өшеді. Асханада қос ИҚ-датчик кезек минутын есептейді.</p>
+        </div>
+        <div class="algo-mini">
+          <h3>Аула &amp; Экология логикасы</h3>
+          <p><code>soil &lt; 30%</code> және <code>rain == 0</code> орындалса реле су сорғысын қосады. <code>HC-SR04 &lt; 8 см</code> болса қоқыс жәшігінің қызыл шамы жанады.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 Hardware Devices Gallery -->
+  <section class="doc" id="devices">
+    <div class="wrap">
+      <span class="eyebrow">Аппараттық база · 24 құрылғы</span>
+      <h2>Құрылғылар галереясы</h2>
+      <p class="lede">SchoolMind прототипінде және 3D макеттің 5 сыртқы аймағы мен 3 ішкі зертханасында (101–103) нақты пішінімен, порттарымен және сым арналарымен модельденген 24 негізгі электрондық модуль. Аймақ бойынша сүзгілеп қарауға болады.</p>
+
+      <div class="filter-row" id="dev-filters">
+        <button class="fbtn" type="button" data-df="all" aria-pressed="true">Барлығы (24)</button>
+        <button class="fbtn" type="button" data-df="core" aria-pressed="false">Басқару</button>
+        <button class="fbtn" type="button" data-df="entrance" aria-pressed="false">1 Кіреберіс</button>
+        <button class="fbtn" type="button" data-df="class" aria-pressed="false">2 Сынып</button>
+        <button class="fbtn" type="button" data-df="attendance" aria-pressed="false">3 Келу · 4 Асхана</button>
+        <button class="fbtn" type="button" data-df="yard" aria-pressed="false">5 Аула</button>
+      </div>
+
+      <div class="devices-grid" id="devices-grid"></div>
+    </div>
+  </section>
+
+  <!-- Wiring & Pinout (Arduino Uno vs Mega 2560 & ESP32) -->
+  <section class="doc" id="wiring">
+    <div class="wrap">
+      <span class="eyebrow">Қосылу схемасы</span>
+      <h2>Arduino Mega 2560 және ESP32 пиндері</h2>
+      <p class="lede">5 аймақтың барлық датчигі мен орындаушы тетігін бір жүйеге біріктіру схемасы.</p>
+
+      <div class="callout">
+        <h3>⚠️ Неліктен Arduino Uno пиндері толық SchoolMind жүйесіне жетпейді?</h3>
+        <p><strong>Arduino Uno</strong> тақтасында небәрі <strong>14 цифрлық</strong> (оның D0/D1 Serial-ға бос емес, тек 12-сі еркін) және <strong>6 аналогтық</strong> пин бар. Бұл тек 1-аймақтағы қазіргі прототипке (веб-камера + 1–2 серво) жеткілікті. Ал 5 аймақты бірге қосқанда <strong>32-ден астам I/O сымы</strong> (SPI-мен RC522, I2C-мен BH1750/LCD, 4 PWM серво, 4 HC-SR04, 2 DHT22, MQ-135, PIR, MIC, ИҚ-датчиктер, топырақ/жаңбыр, реле, светофор LED) қажет. Сондықтан болашақ толық макетте <strong>Arduino Mega 2560 (54 цифрлық, 16 аналогтық пин)</strong> немесе <strong>Wi-Fi бар ESP32 түйіндері</strong> қолданылады!</p>
+      </div>
+
+      <div class="wiring-box">
+        <svg viewBox="0 0 880 430" role="img" aria-label="Arduino Mega 2560 және ESP32-ге 5 аймақтың датчиктерін қосу схемасы">
+          <rect x="20" y="28" width="230" height="372" rx="14" fill="#00796b"/>
+          <text x="42" y="64" font-family="Unbounded, Arial" font-size="16" font-weight="700" fill="#fff">ARDUINO MEGA</text>
+          <text x="42" y="85" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#b2dfdb">54 Digital · 16 Analog · USB</text>
+          <g font-family="JetBrains Mono, monospace" font-size="12" fill="#fff" text-anchor="end">
+            <text x="236" y="120">D2, D3, D4 (PWM)</text>
+            <text x="236" y="156">D22–D29 (Ultrasonic)</text>
+            <text x="236" y="192">D30–D35 (DHT, PIR, IR)</text>
+            <text x="236" y="228">D36–D41 (LED, Relay)</text>
+            <text x="236" y="264">D50–D53 (SPI RC522)</text>
+            <text x="236" y="300">D20 SDA · D21 SCL</text>
+            <text x="236" y="336">A0–A3 (MQ, MIC, Soil)</text>
+            <text x="236" y="372">5V 3A · GND ортақ</text>
+          </g>
+          <g fill="none" stroke-width="3" stroke-linecap="round">
+            <path d="M250 116 H460" stroke="#f59e0b"/>
+            <path d="M250 152 H460" stroke="#3b82f6"/>
+            <path d="M250 188 H460" stroke="#06b6d4"/>
+            <path d="M250 224 H460" stroke="#22c55e"/>
+            <path d="M250 260 H460" stroke="#8b5cf6"/>
+            <path d="M250 296 H460" stroke="#eab308"/>
+            <path d="M250 332 H460" stroke="#f97316"/>
+            <path d="M250 368 H460" stroke="#ef4444"/>
+          </g>
+          <g font-family="Golos Text, Arial" font-size="13.5" fill="#152230">
+            <rect x="460" y="98" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="120">SG90 Серволар ×3: шлагбаум (D2), терезе (D3), турникет (D4)</text>
+            <rect x="460" y="135" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="157">HC-SR04 ×4: кіреберіс, P1, P2 және қоқыс жәшігі</text>
+            <rect x="460" y="172" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="194">DHT22 ×2 (сынып/аула), PIR HC-SR501, ИҚ-датчик ×2 (асхана)</text>
+            <rect x="460" y="209" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="231">Тыныштық светофоры, WS2812B LED, желдеткіш, 5V сорғы релесі</text>
+            <rect x="460" y="246" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="268">RFID RC522 ×2 (3-аймақ келу және 4-аймақ асхана төлемі)</text>
+            <rect x="460" y="283" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="305">I2C шинасы: BH1750 жарық датчигі + «БОС: 2» / «Кезек» таблосы</text>
+            <rect x="460" y="320" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="342">Аналог: MQ-135 (A0), KY-037 MIC (A1), Топырақ (A2), Жаңбыр (A3)</text>
+            <rect x="460" y="357" width="396" height="34" rx="8" fill="#fee2e2" stroke="#fca5a5"/><text x="476" y="379">Сыртқы 5V 3A қуат блогы (серво + сорғы + LED; GND ортақ)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tablebox">
+        <table>
+          <thead>
+            <tr><th>Аймақ</th><th>Модуль / Датчик</th><th>Arduino Mega 2560</th><th>ESP32 (балама)</th><th>Қызметі</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 Кіреберіс</td><td>SG90 Шлагбаум</td><td class="pin">D2 (PWM)</td><td class="pin">GPIO 13</td><td>0° ашық / 90° жабық</td></tr>
+            <tr><td>1 Кіреберіс</td><td>HC-SR04 ×3 (Кіру, P1, P2)</td><td class="pin">D22–D27</td><td class="pin">GPIO 14, 27, 26, 25</td><td>Көлік және бос орынды анықтау</td></tr>
+            <tr><td>1 Кіреберіс</td><td>WS2812B LED + «БОС: 2»</td><td class="pin">D36 · I2C (D20/D21)</td><td class="pin">GPIO 12 · I2C 21/22</td><td>Жасыл/қызыл орын LED және табло</td></tr>
+            <tr><td>2 Сынып</td><td>DHT22 + MQ-135 + BH1750</td><td class="pin">D30 · A0 · I2C</td><td class="pin">GPIO 4 · GPIO 34 · I2C</td><td>Температура, CO₂ және жарықтық</td></tr>
+            <tr><td>2 Сынып</td><td>PIR + KY-037 MIC</td><td class="pin">D31 · A1</td><td class="pin">GPIO 16 · GPIO 35</td><td>Қатысуды және шу деңгейін өлшеу</td></tr>
+            <tr><td>2 Сынып</td><td>Терезе серво + Фан + Светофор</td><td class="pin">D3 · D37 · D38–D40</td><td class="pin">GPIO 15 · 17 · 2, 5, 18</td><td>Желдету, жарық үнемдеу, тыныштық</td></tr>
+            <tr><td>3 Келу</td><td>RFID RC522 + Турникет SG90</td><td class="pin">SPI D50–D53 · D4</td><td class="pin">VSPI 18–23 · GPIO 19</td><td>Оқушы картасын оқу және өткізу</td></tr>
+            <tr><td>4 Асхана</td><td>ИҚ-есептегіш ×2 + RFID + Табло</td><td class="pin">D32, D33 · D49 · I2C</td><td class="pin">GPIO 32, 33 · CS 5 · I2C</td><td>Кезек минутын есептеу және төлем</td></tr>
+            <tr><td>5 Аула</td><td>Топырақ + Жаңбыр + DHT22</td><td class="pin">A2 · A3 · D34</td><td class="pin">GPIO 36 · 39 · GPIO 27</td><td>Автоматты суару және ауа райы</td></tr>
+            <tr><td>5 Аула</td><td>5V Сорғы релесі + Қоқыс HC-SR04</td><td class="pin">D41 · D28, D29</td><td class="pin">GPIO 23 · GPIO 25, 26</td><td>Суару сорғысы және жәшік толғаны</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source Codes -->
+  <section class="doc" id="code">
+    <div class="wrap">
+      <span class="eyebrow">Бағдарламалық код</span>
+      <h2>Python және Arduino кодтары</h2>
+      <p class="lede">Төменде бірыңғай SchoolMind Python бағдарламасы, Arduino Mega 2560 скетчі, нақты жұмыс істеп тұрған <code>smart_garage.py</code> коды және қазақша дауыс конфигурациясы берілген.</p>
+
+      <div class="tabs" role="tablist" aria-label="Код файлдары" id="code-tabs"></div>
+      <div class="code-wrap">
+        <div class="note" id="code-note"></div>
+        <div class="codebox">
+          <button class="copy-btn" type="button" id="copy-code">Көшіру</button>
+          <pre id="code-pre" tabindex="0"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="doc" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">Сұрақ-жауап</span>
+      <h2>Қорғау кезінде сұралуы мүмкін сұрақтар</h2>
+      <div class="faq">
+        <details open>
+          <summary>Бұл жоба не үшін керек және қандай мәселені шешеді?</summary>
+          <p>SchoolMind мектептің күнделікті жұмысын автоматтандырады: кіреберістегі кезекті азайтады, сыныптағы ауа сапасын (CO₂) бақылап терезені өзі ашады, бос бөлмелерде электр қуатын үнемдейді, мұғалімді келу журналын қолмен толтырудан босатады, асханадағы кезекті алдын ала көрсетеді және ауладағы суды үнемдейді.</p>
+        </details>
+        <details>
+          <summary>Қазіргі физикалық макет не істей алады, ал болашақта не қосылады?</summary>
+          <p>Қазіргі макет (Arduino Uno + Python <code>smart_garage.py</code>) веб-камера арқылы көлік маркасын (CLIP), 10 түрлі көлікті (YOLOv8), адамның бетін, жасы мен жынысын таниды, серво қақпаны ашады және AYU роботы қазақша сөйлейді. Келесі кезеңде сынып, келуді тіркеу, асхана және аула модульдері Arduino Mega/ESP32 арқылы бір SchoolMind панеліне қосылады.</p>
+        </details>
+        <details>
+          <summary>Неліктен Arduino Uno пиндері жеткіліксіз болды?</summary>
+          <p>Uno-да тек 14 цифрлық және 6 аналогтық пин бар. 5 аймақтың барлық датчигін (4× HC-SR04, 3× SG90, 2× DHT22, 2× RC522, MQ-135, BH1750, PIR, MIC, ИҚ, топырақ, жаңбыр, реле, LED) бір уақытта қосу үшін 30-дан астам пин керек. Сондықтан толық нұсқа Arduino Mega 2560 немесе сымсыз ESP32 негізінде құрылады.</p>
+        </details>
+        <details>
+          <summary>AYU роботы қалай таза қазақша сөйлейді?</summary>
+          <p>Стандартты браузер дауыстары қазақ әріптерін бұзып оқиды. Сондықтан біз дайын нейрондық қазақша MP3 файлдарын (<code>assets/voice/</code> + <code>phrases.json</code>) қолданамыз. Егер жаңа фразаның дыбыс файлы табылмаса, жүйе автоматты түрде браузердің Web Speech API синтезаторына өтеді.</p>
+        </details>
+        <details>
+          <summary>Скриншот режимін (#tour-1, #zone-class, #hardware, #clean) қалай қолданамыз?</summary>
+          <p>Сайт адресінің соңына <code>#tour-1</code>…<code>#tour-12</code>, <code>#zone-entrance</code>, <code>#zone-class</code>, <code>#zone-attendance</code>, <code>#zone-canteen</code>, <code>#zone-yard</code>, <code>#corridor</code>, <code>#robotics</code>, <code>#computing</code>, <code>#science</code>, <code>#hardware</code>, <code>#dashboard</code>, <code>#night</code> немесе <code>#clean</code> жалғасаңыз, 3D камера бірден сол ракурсқа ауысып, презентацияға таза скриншот түсіруге дайын болады.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>SchoolMind — Мектептің ақылды миы</strong> · Пән: «Python тілінде роботты бағдарламалау»</div>
+    <div>Three.js r128 · 100% процедуралық 3D қала және макет · <a href="#stage">Жоғарыға ↑</a></div>
+  </div>
+</footer>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/OrbitControls.js"></script>
+<script src="render-core.js?v=p9.2"></script>
+<script src="hardware.js?v=p9.2"></script>
+<script src="architecture.js?v=p9.2"></script>
+<script src="landscape.js?v=p9.2"></script>
+<script src="characters.js?v=p9.2"></script>
+<script src="vehicles.js?v=p9.2"></script>
+<script src="interior.js?v=p9.2"></script>
+<script src="app.js?v=p9.2"></script>
+</body>
+</html>
