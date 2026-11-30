@@ -440,7 +440,7 @@ window.createSchoolLandscape = function createSchoolLandscape(ctx) {
       bollardBulbs.push(bMat);
       cyl(0.082, 0.082, 0.18, bMat, 0, 0.76, 0, bg, 18, false);
       cyl(0.108, 0.096, 0.07, M.darkMetal, 0, 0.88, 0, bg, 18);
-      if (bi < 3) {
+      if (bi < 3 && RC.hardwareProfile && RC.hardwareProfile.gpuClass === 'discrete') {
         const pl = new THREE.PointLight(0xffcf75, 0, 8.5, 1.8);
         pl.position.set(bx, by + 0.85, bz);
         scene.add(pl);

@@ -470,9 +470,10 @@ window.createSchoolArchitecture = function createSchoolArchitecture(ctx) {
   /* ---------------- 6. Facade Dimensional Signage ("SchoolMind · Мектептің ақылды миы") ---------------- */
   const signWashBulbMat = std(0xfffbe8, { emissive: 0xffe29a, emissiveIntensity: 0.12, roughness: 0.20, unique: true });
   const signCrestPlateMat = std(0xf2f7fc, { roughness: 0.54, envMap: RC.envTex, envMapIntensity: 0.28, emissive: 0xffebc2, emissiveIntensity: 0.0, unique: true });
+  const isDiscreteGPU = RC.hardwareProfile && RC.hardwareProfile.gpuClass === 'discrete';
   const signWashLight = new THREE.PointLight(0xffe4a8, 0, 9.5, 1.7);
   signWashLight.position.set(bX, GY + 8.35, BLD.z1 + 0.85);
-  campus.add(signWashLight);
+  if (isDiscreteGPU) campus.add(signWashLight);
   {
     // Subtle raised architectural backing plaque + ultra-crisp independent Kazakh typography + top architectural sign-wash bar!
     bvBox(5.95, 2.05, 0.07, signCrestPlateMat, bX, 7.52, BLD.z1 + 0.025, bldgGroup, 0.022, 2);
@@ -507,7 +508,7 @@ window.createSchoolArchitecture = function createSchoolArchitecture(ctx) {
   /* ---------------- 7. Recessed Entry Vestibule + Roll-Up Pink Shutter ("Қош келдіңіз!") ---------------- */
   const foyerLight = new THREE.PointLight(0xfff1d0, 0.45, 9, 1.6);
   foyerLight.position.set(bX, GY + 3.25, BLD.z1 - 1.45);
-  campus.add(foyerLight);
+  if (isDiscreteGPU) campus.add(foyerLight);
 
   const shutterCtrl = (() => {
     const portalG = new THREE.Group();

@@ -213,16 +213,22 @@ const fillLight = new THREE.DirectionalLight(0xb8d6f8, DAY.fill);
 fillLight.position.set(-38, 28, -26);
 scene.add(fillLight);
 
-// Night/ambient warm lights around the campus, front crosswalk & 3D hardware stand!
-const warmLights = [
-  [-0.55, 4.2, -2.4, 0xffd27a, 16],  // left entry lantern
-  [4.95, 4.2, -2.4, 0xffd27a, 16],   // right entry lantern
-  [-5.45, 4.1, 4.5, 0xffe8b8, 14],   // Zone 3 attendance canopy
-  [-12.2, 8.2, -5.5, 0xfff0c8, 15],  // Zone 4 canteen interior
-  [14.5, 4.6, 5.0, 0xa8dcff, 14],    // Zone 5 smart yard
-  [22.4, 5.4, 3.2, 0xbcdfff, 18],    // Laptop & 3D Hardware Stand plaza
-  [0.2, 6.2, 21.6, 0xffd68a, 24],    // Front avenue crosswalk & arrival bay streetlamp pool!
-].map(([x, y, z, col, dist]) => {
+// Night/ambient warm lights: full 7-light array on discrete GPUs; single central campus night fill on laptop GPUs (cuts D3D11 HLSL compile 5x!)
+const isDiscreteGPU = RC.hardwareProfile && RC.hardwareProfile.gpuClass === 'discrete';
+const warmLights = (isDiscreteGPU
+  ? [
+      [-0.55, 4.2, -2.4, 0xffd27a, 16],  // left entry lantern
+      [4.95, 4.2, -2.4, 0xffd27a, 16],   // right entry lantern
+      [-5.45, 4.1, 4.5, 0xffe8b8, 14],   // Zone 3 attendance canopy
+      [-12.2, 8.2, -5.5, 0xfff0c8, 15],  // Zone 4 canteen interior
+      [14.5, 4.6, 5.0, 0xa8dcff, 14],    // Zone 5 smart yard
+      [22.4, 5.4, 3.2, 0xbcdfff, 18],    // Laptop & 3D Hardware Stand plaza
+      [0.2, 6.2, 21.6, 0xffd68a, 24],    // Front avenue crosswalk & arrival bay streetlamp pool!
+    ]
+  : [
+      [1.8, 7.5, 6.5, 0xffdfa0, 34],     // Unified warm campus night light for integrated laptop GPUs!
+    ]
+).map(([x, y, z, col, dist]) => {
   const l = new THREE.PointLight(col, 0, dist, 1.65);
   l.position.set(x, y, z);
   scene.add(l);
@@ -3920,16 +3926,23 @@ function updateContextCulling() {
       athletes.forEach(a => { a.p.visible = false; });
       traffic.forEach(c => { c.car.visible = Math.abs(c.lane) <= 38; });
       walkers.forEach(w => { w.p.visible = Math.abs(w.lane) <= 26; });
+      if (INT && INT.ig) INT.ig.visible = true;
       if (INT && INT.scienceFX) INT.scienceFX.sg.visible = true;
     } else {
       applyTierScenery(tierCfg);
     }
   }
-  // When outdoors and far in front of the school (Z > 6, dist > 26m), cull rear-only Room 103 interior props!
-  if (!insideMode && INT && INT.scienceFX) {
+  if (!insideMode && INT && INT.ig) {
     const dx = camera.position.x - 2.2, dz = camera.position.z + 4.0;
-    const farFront = dz > 8.0 && (dx * dx + dz * dz) > 676;
-    INT.scienceFX.sg.visible = !farFront;
+    const distSq = dx * dx + dz * dz;
+    // On laptop tiers when shutter is closed and camera is >18m away, cull enclosed interior rooms (-400 draw calls!), restoring automatically on zoom-in or gate open!
+    if (tierCfg.cityDetail < 0.85 && shutterK < 0.05 && distSq > 324) {
+      INT.ig.visible = false;
+    } else {
+      INT.ig.visible = true;
+      const farFront = dz > 8.0 && distSq > 676;
+      INT.scienceFX.sg.visible = !farFront;
+    }
   }
 }
 

@@ -589,7 +589,7 @@ window.createSchoolInterior = function createSchoolInterior(ctx) {
     // Measured warm local interior fill light (leaves directional sunlight from the 4 windows crisp & readable!)
     const roboLight = new THREE.PointLight(0xfff6e5, 0.42, 9.5, 1.6);
     roboLight.position.set(-0.2, 3.35, 0);
-    rg.add(roboLight);
+    if (RC.hardwareProfile && RC.hardwareProfile.gpuClass === 'discrete') rg.add(roboLight);
 
     return {
       rg, mainBench, armBase, payloadCube, gripHoldPoint, setArmPose, megaLed, hcsrLed,
@@ -787,7 +787,7 @@ window.createSchoolInterior = function createSchoolInterior(ctx) {
 
     const compLight = new THREE.PointLight(0xf5f9ff, 0.38, 8.5, 1.6);
     compLight.position.set(0.2, 3.35, 0);
-    cg.add(compLight);
+    if (RC.hardwareProfile && RC.hardwareProfile.gpuClass === 'discrete') cg.add(compLight);
 
     return { cg, drawComputingScreens, compTeacher, students: compStudents, compLight, mode: 0 };
   })();
@@ -1015,7 +1015,7 @@ window.createSchoolInterior = function createSchoolInterior(ctx) {
 
     const sciLight = new THREE.PointLight(0xfff8ec, 0.38, 8.5, 1.6);
     sciLight.position.set(0.2, 3.35, 0);
-    sg.add(sciLight);
+    if (RC.hardwareProfile && RC.hardwareProfile.gpuClass === 'discrete') sg.add(sciLight);
 
     return {
       sg, setGrowLightState, seedlingGroups, growLight, sciLight,
