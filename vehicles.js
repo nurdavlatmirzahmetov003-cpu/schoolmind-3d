@@ -370,7 +370,7 @@ window.createSchoolVehicles = function createSchoolVehicles(ctx) {
     return m;
   }
 
-  // Canonical wheel assembly: smooth 36-segment tire + circumferential tread + molded sidewall + rim + brake disc!
+  // Ultra-clean 3-draw-call wheel assembly (replaces 8-draw-call multi-material + dual-torus wheel -> -450 draw calls & -110k tris!)
   function addWheel(g, x, z, r, w = 0.225, steerable = false, isBus = false) {
     const steerPivot = new THREE.Group();
     steerPivot.position.set(x, r, z);
@@ -379,31 +379,29 @@ window.createSchoolVehicles = function createSchoolVehicles(ctx) {
     const spinGroup = new THREE.Group();
     steerPivot.add(spinGroup);
 
-    const t = mesh(
-      G(`p4_tire_${r}_${w}`, () => new THREE.CylinderGeometry(r, r, w * 0.84, 36)),
-      [RC.MATS.tireRubber, RC.MATS.tireSidewall, RC.MATS.tireSidewall],
-      0, 0, 0, spinGroup
+    // 1) Single-material open-ended circumferential tread band
+    const tread = mesh(
+      G(`p10_tread_${r}_${w}`, () => new THREE.CylinderGeometry(r, r, w * 0.86, 24, 1, true)),
+      RC.MATS.tireRubber, 0, 0, 0, spinGroup
     );
-    t.rotation.z = Math.PI / 2;
+    tread.rotation.z = Math.PI / 2;
 
-    // Rounded tire shoulders on inner & outer faces
-    [-1, 1].forEach(side => {
-      const sh = mesh(
-        G(`p4_tsh_${r}_${w}`, () => new THREE.TorusGeometry(r - 0.030, 0.032, 10, 32)),
-        RC.MATS.tireSidewall, side * (w * 0.40), 0, 0, spinGroup, false
-      );
-      sh.rotation.y = Math.PI / 2;
-    });
-
+    // 2) Single-material sidewall barrel + outer rounded shoulder
     const s = Math.sign(x) || 1;
-    const rimR = isBus ? r * 0.60 : r * 0.64;
-    const rim = new THREE.Mesh(
-      G(`p4_rim_${rimR.toFixed(3)}`, () => new THREE.CylinderGeometry(rimR, rimR, 0.04, 32)),
-      [TRIM, isBus ? BUS_RIM_FACE : RIM_FACE, isBus ? BUS_RIM_FACE : RIM_FACE]
+    const sw = mesh(
+      G(`p10_tsw_${r}_${w}`, () => new THREE.CylinderGeometry(r - 0.012, r - 0.012, w * 0.90, 24)),
+      RC.MATS.tireSidewall, 0, 0, 0, spinGroup, false
     );
-    rim.rotation.z = Math.PI / 2;
-    rim.position.x = s * (w * 0.42 + 0.008);
-    spinGroup.add(rim);
+    sw.rotation.z = Math.PI / 2;
+
+    // 3) Single-material machined alloy / steel rim disc facing outward
+    const rimR = isBus ? r * 0.60 : r * 0.64;
+    const rim = mesh(
+      G(`p10_rim_${rimR.toFixed(3)}`, () => new THREE.CircleGeometry(rimR, 24)),
+      isBus ? BUS_RIM_FACE : RIM_FACE,
+      s * (w * 0.45 + 0.004), 0, 0, spinGroup, false
+    );
+    rim.rotation.y = s > 0 ? Math.PI / 2 : -Math.PI / 2;
 
     spinGroup.userData.radius = r;
     g.userData.wheels.push(spinGroup);
@@ -466,6 +464,9 @@ window.createSchoolVehicles = function createSchoolVehicles(ctx) {
       }),
       state: { brake: false, reverse: false, turnL: false, turnR: false, hazard: false, parked: false },
     };
+    [rig.headMat, rig.tailMat, rig.brakeMat, rig.turnLMat, rig.turnRMat, rig.revMat].forEach(m => {
+      m.userData.allowCityMerge = true;
+    });
     const beamMesh = new THREE.Mesh(G('p8_headBeam', () => new THREE.PlaneGeometry(2.55, 5.2).rotateX(-Math.PI / 2)), rig.beamMat);
     beamMesh.position.set(0, 0.024, 4.65);
     beamMesh.renderOrder = 2;

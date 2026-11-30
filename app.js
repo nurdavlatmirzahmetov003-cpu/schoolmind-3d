@@ -252,10 +252,14 @@ function bvBox(w, h, d, mat, x, y, z, parent, bevel = 0.025, segs = 2, shadow = 
   return mesh(RC.bevelBoxGeo(w, h, d, bevel, segs), mat, x, y, z, parent, shadow);
 }
 function cyl(rt, rb, h, mat, x, y, z, parent, seg = 18, shadow = true) {
-  return mesh(G(`c${rt.toFixed(3)},${rb.toFixed(3)},${h.toFixed(3)},${seg}`, () => new THREE.CylinderGeometry(rt, rb, h, seg)), mat, x, y, z, parent, shadow);
+  const maxR = Math.max(rt, rb);
+  const effSeg = maxR < 0.08 ? Math.min(seg, 8) : (maxR < 0.25 ? Math.min(seg, 12) : seg);
+  return mesh(G(`c${rt.toFixed(3)},${rb.toFixed(3)},${h.toFixed(3)},${effSeg}`, () => new THREE.CylinderGeometry(rt, rb, h, effSeg)), mat, x, y, z, parent, shadow);
 }
 function sph(r, mat, x, y, z, parent, seg = 16, shadow = true) {
-  return mesh(G(`s${r.toFixed(3)},${seg}`, () => new THREE.SphereGeometry(r, seg, Math.max(10, (seg * 0.65) | 0))), mat, x, y, z, parent, shadow);
+  const effSeg = r < 0.08 ? Math.min(seg, 8) : (r < 0.22 ? Math.min(seg, 12) : seg);
+  const rings = Math.max(6, (effSeg * 0.65) | 0);
+  return mesh(G(`s${r.toFixed(3)},${effSeg}`, () => new THREE.SphereGeometry(r, effSeg, rings)), mat, x, y, z, parent, shadow);
 }
 function canvasTex(w, h, draw, repeat, isData = false) {
   return RC.makeTexture(w, h, draw, { repeat, isData });
@@ -390,6 +394,7 @@ const clouds = [];
       sp.scale.set(1.25, 0.55, 0.9);
       cg.add(sp);
     }
+    if (RC.mergeStaticContainer) RC.mergeStaticContainer(cg, new Set());
     cg.position.set(rr(-170, 170), rr(58, 92), rr(-150, 90));
     scene.add(cg);
     clouds.push({ g: cg, speed: rr(0.7, 1.8) });
@@ -2062,6 +2067,7 @@ function setBarrier(k) {
   entranceFX.barrierPivot.rotation.z = k * 1.42;
   if (entranceFX.barrierServo) entranceFX.barrierServo.userData.hornPivot.rotation.y = k * 1.42;
   STATE.parking.barrierOpen = k > 0.1;
+  if (RC.requestShadowRefresh) RC.requestShadowRefresh();
 }
 const barrierTo = open => {
   const a = barrierK, b = open ? 1 : 0;
@@ -2071,6 +2077,7 @@ function setShutter(k) {
   shutterK = clamp(k, 0, 1);
   ARCH.shutter.setOpen(shutterK);
   STATE.parking.shutterOpen = shutterK > 0.5;
+  if (RC.requestShadowRefresh) RC.requestShadowRefresh();
 }
 const shutterTo = (open, persist = true) => {
   const a = shutterK, b = typeof open === 'number' ? clamp(open, 0, 1) : (open ? 1 : 0);
@@ -2097,6 +2104,7 @@ function setClassWindow(k) {
   windowK = k;
   classFX.updateWindowLinkage(k);
   STATE.classroom.windowOpen = k > 0.1;
+  if (RC.requestShadowRefresh) RC.requestShadowRefresh();
 }
 const windowTo = open => {
   const a = windowK, b = open ? 1 : 0;
@@ -3385,6 +3393,7 @@ function applyNight(k) {
   warmLights.forEach((l, idx) => { l.intensity = k * (idx === 6 ? 1.65 : 1.45); });
   starMat.opacity = k * 0.92;
   STATE.yard.solarW = +(1.8 * (1 - k)).toFixed(1);
+  if (RC.requestShadowRefresh) RC.requestShadowRefresh();
 }
 
 function setNight(on, instant = false) {
@@ -3410,17 +3419,17 @@ function setLabels(on) {
 }
 $('#t-labels').addEventListener('click', () => setLabels(!labelsOn));
 
-// Smart 4-Mode Quality & PC/Laptop Hardware Auto-Adaptation Switcher (Авто / Жоғары / Орташа / Жеңіл)
-const MODE_ORDER = ['auto', 'high', 'medium', 'low'];
+// Smart 6-Mode GPU-Benchmarked Auto-Adaptation Switcher (Авто / Ультра / Жоғары / Орташа / Жеңіл / Эко)
+const MODE_ORDER = ['auto', 'ultra', 'high', 'medium', 'low', 'eco'];
 const qualityBtn = $('#t-quality');
 const perfModeTitle = $('#perf-mode-title');
 const perfHwSub = $('#perf-hw-sub');
 const perfModeBtns = $$('.pm-btn');
 
 const GPU_CLASS_KK = {
-  discrete: 'Күшті GPU',
+  discrete: 'Дискретті күшті GPU',
   integrated: 'Кіріктірілген ноутбук GPU',
-  constrained: 'Жеңілдетілген / Энергия үнемдеу',
+  constrained: 'Энергия үнемдеу / Жеңіл GPU',
 };
 
 function syncQualityUI() {
@@ -3434,28 +3443,36 @@ function syncQualityUI() {
   });
   if (perfModeTitle) {
     perfModeTitle.textContent = qs.mode === 'auto'
-      ? `⚡ Ақылды бейімделу режимі: Авто (${qs.effectiveLabel} сапа)`
+      ? `⚡ Ақылды авто-бейімделу: ${qs.effectiveLabel} режим (${qs.shadowDynamic ? 'динамикалық' : 'статикалық жылдам'} көлеңке)`
       : `⚙️ Қолмен бекітілген сапа: ${qs.modeLabel}`;
   }
   if (perfHwSub) {
     const calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
-    perfHwSub.textContent = `${GPU_CLASS_KK[qs.gpuClass] || 'WebGL'} · ~${qs.liveFps} FPS · DPR ${qs.effectiveDPR} · Көлеңке ${qs.shadowSize}px · ${calls} draw calls`;
+    const gpuStr = qs.bootGpuMs ? ` · Тест ${qs.bootGpuMs}ms` : '';
+    perfHwSub.textContent = `${GPU_CLASS_KK[qs.gpuClass] || 'WebGL'}${gpuStr} · ~${qs.liveFps} FPS · DPR ${qs.effectiveDPR} · Көлеңке ${qs.shadowSize}px · ${calls} draw calls`;
   }
 }
 
 function applyTierScenery(cfg) {
   if (!insideMode) {
-    clouds.forEach((c, i) => { c.g.visible = cfg.cityDetail >= 0.8 || i % 2 === 0; });
-    traffic.forEach(c => {
-      const isOuter = Math.abs(c.lane) > 60;
-      c.car.visible = !isOuter || cfg.cityDetail >= 0.8;
+    const d = cfg.cityDetail;
+    clouds.forEach((c, i) => {
+      c.g.visible = d >= 0.85 ? true : (d >= 0.65 ? i % 2 === 0 : (d >= 0.30 ? i % 4 === 0 : false));
     });
-    walkers.forEach(w => {
-      const isFar = Math.abs(w.lane) > 32;
-      w.p.visible = !isFar || cfg.cityDetail >= 0.7;
+    traffic.forEach((c, i) => {
+      if (d >= 0.85) c.car.visible = true;
+      else if (d >= 0.65) c.car.visible = Math.abs(c.lane) <= 50;
+      else if (d >= 0.30) c.car.visible = Math.abs(c.lane) <= 30;
+      else c.car.visible = Math.abs(c.lane) <= 30 && i % 2 === 0;
+    });
+    walkers.forEach((w, i) => {
+      if (d >= 0.85) w.p.visible = true;
+      else if (d >= 0.65) w.p.visible = Math.abs(w.lane) <= 32;
+      else if (d >= 0.30) w.p.visible = Math.abs(w.lane) <= 22 && i < 4;
+      else w.p.visible = i < 2;
     });
     athletes.forEach((a, i) => {
-      a.p.visible = cfg.cityDetail >= 0.7 || i < 2;
+      a.p.visible = d >= 0.85 ? true : (d >= 0.65 ? i < 2 : false);
     });
   }
   syncQualityUI();
@@ -4109,10 +4126,11 @@ function frame() {
   fx.forEach(f => f.helper.update());
   if (reduceMotion) controls.autoRotate = false;
   controls.update();
+  RC.stepShadowCadence();
   renderer.render(scene, camera);
 
   uiPerfTimer += rawDt;
-  if (uiPerfTimer > 1.0) {
+  if (uiPerfTimer > 0.6) {
     uiPerfTimer = 0;
     syncQualityUI();
   }
@@ -4153,6 +4171,8 @@ const sceneOptStats = RC.optimizeSceneGraph(scene, {
     INT.roboticsFX.rg,
     INT.computingFX.cg,
     INT.scienceFX.sg,
+    campus,
+    scene,
   ],
   dynamicRoots: [
     ARCH.shutter.portalG,
@@ -4223,11 +4243,7 @@ const sceneOptStats = RC.optimizeSceneGraph(scene, {
 renderJournal();
 syncAllUI();
 applyNight(0);
-applyTierScenery(RC.getTier());
 setLabels(false);
-pyLog('[SYSTEM] SchoolMind 3D прототипі іске қосылды · 5 аймақ онлайн', 'ok');
-pyLog(`[SMART-FPS] ${RC.getQualityState().hudChipText} · Біріктірілді: ${sceneOptStats.mergedSourceMeshes}→${sceneOptStats.mergedBatchesCreated} меш`, 'dim');
-loadingEl.hidden = true;
 
 if (location.hash) {
   handleHash(true);
@@ -4235,16 +4251,12 @@ if (location.hash) {
   goStep(0, { instant: true, skipAction: true });
 }
 
-// Schedule background indoor shader pre-warm after initial overview frame paints so rooms open without stall!
-{
-  const prewarm = () => {
-    try {
-      if (INT && INT.ig && !insideMode) renderer.compile(INT.ig, camera);
-    } catch (_) {}
-  };
-  if (window.requestIdleCallback) window.requestIdleCallback(prewarm, { timeout: 1200 });
-  else setTimeout(prewarm, 180);
-}
+// Pre-compile all shaders & run real 3-frame GPU speed benchmark BEFORE hiding #loading -> ZERO runtime freeze!
+const bootHw = RC.runBootGpuBenchmark(scene, camera, sun);
+applyTierScenery(RC.getTier());
+pyLog('[SYSTEM] SchoolMind 3D прототипі іске қосылды · 5 аймақ онлайн', 'ok');
+pyLog(`[SMART-FPS] ${RC.getQualityState().hudChipText} (GPU тест: ${bootHw.bootGpuMs}ms) · Біріктірілді: ${sceneOptStats.mergedSourceMeshes}→${sceneOptStats.mergedBatchesCreated} меш`, 'dim');
+loadingEl.hidden = true;
 
 // Direct 3D click on the central pink roll-up shutter toggles it open/closed!
 {

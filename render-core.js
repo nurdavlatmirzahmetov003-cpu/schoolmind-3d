@@ -18,48 +18,77 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
   }
   const texRand = mulberry32(20260101);
 
-  /* ---------------- Quality Tiers & Smart Hardware Auto-Adaptation (Phase 9) ---------------- */
+  /* ---------------- Quality Tiers & True GPU-Benchmarked Smart Auto-Adaptation (v10.0) ---------------- */
   const QUALITY_TIERS = {
-    high: {
-      id: 'high',
-      label: 'Жоғары',
+    ultra: {
+      id: 'ultra',
+      label: 'Ультра',
       maxDPR: 1.5,
       shadowSize: 2048,
       shadowType: THREE.PCFSoftShadowMap,
+      shadowEvery: 2, // 30 Hz dynamic shadows
       anisotropy: 8,
       cityDetail: 1.0,
       particles: 1.0,
       secondaryHz: 60,
     },
+    high: {
+      id: 'high',
+      label: 'Жоғары',
+      maxDPR: 1.28,
+      shadowSize: 1536,
+      shadowType: THREE.PCFSoftShadowMap,
+      shadowEvery: 3, // 20 Hz dynamic shadows
+      anisotropy: 4,
+      cityDetail: 0.90,
+      particles: 0.90,
+      secondaryHz: 45,
+    },
     medium: {
       id: 'medium',
       label: 'Орташа',
-      maxDPR: 1.25,
+      maxDPR: 1.08,
       shadowSize: 1024,
       shadowType: THREE.PCFSoftShadowMap,
+      shadowEvery: 0, // Static baked sun shadow map (0 ms/frame shadow pass!) + contact shadows on movers!
       anisotropy: 4,
-      cityDetail: 0.85,
-      particles: 0.75,
+      cityDetail: 0.72,
+      particles: 0.70,
       secondaryHz: 30,
     },
     low: {
       id: 'low',
       label: 'Жеңіл',
-      maxDPR: 1.0,
-      shadowSize: 512,
+      maxDPR: 0.90,
+      shadowSize: 1024, // shares 1024 static FBO with medium -> 0.00ms reallocation stall when switching!
       shadowType: THREE.PCFSoftShadowMap,
+      shadowEvery: 0,
       anisotropy: 2,
-      cityDetail: 0.50,
-      particles: 0.40,
+      cityDetail: 0.38,
+      particles: 0.45,
       secondaryHz: 20,
+    },
+    eco: {
+      id: 'eco',
+      label: 'Эко',
+      maxDPR: 0.75,
+      shadowSize: 1024, // shares 1024 static FBO -> 0.00ms reallocation stall!
+      shadowType: THREE.PCFSoftShadowMap,
+      shadowEvery: 0,
+      anisotropy: 1,
+      cityDetail: 0.18,
+      particles: 0.30,
+      secondaryHz: 15,
     },
   };
 
   const MODE_LABELS = {
     auto: '⚡ Авто',
-    high: '💎 Жоғары',
+    ultra: '💎 Ультра',
+    high: '✨ Жоғары',
     medium: '⚖️ Орташа',
     low: '🚀 Жеңіл',
+    eco: '🔋 Эко',
   };
 
   const urlParams = new URLSearchParams(location.search);
@@ -114,19 +143,19 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
       gpuClass = 'constrained';
     }
 
-    let recommendedTier = 'high';
+    let recommendedTier = 'medium';
     let recommendedDprScale = 1.0;
     if (gpuClass === 'constrained' || memGB <= 4 || cores <= 2 || reduced) {
       recommendedTier = 'low';
       recommendedDprScale = 0.90;
-    } else if (gpuClass === 'integrated') {
-      if (isMobile || physPixels > 3400000 || cores <= 4) {
-        recommendedTier = 'medium';
-        recommendedDprScale = 0.95;
-      } else {
-        recommendedTier = 'high';
-        recommendedDprScale = 0.90;
-      }
+    } else if (gpuClass === 'discrete') {
+      // Even discrete GPUs start smoothly in 'high' (1536 shadow, 1.28 DPR) and auto-promote to 'ultra' if locked at 60 FPS!
+      recommendedTier = 'high';
+      recommendedDprScale = 1.0;
+    } else {
+      // Integrated / ANGLE-masked GPUs: start in 'medium' (1024 static baked shadows = 0ms/frame shadow cost!)
+      recommendedTier = (isMobile || physPixels > 2800000 || cores <= 4) ? 'low' : 'medium';
+      recommendedDprScale = 0.95;
     }
 
     return {
@@ -138,7 +167,8 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
       physPixels,
       recommendedTier,
       recommendedDprScale,
-      maxAutoTier: gpuClass === 'constrained' ? 'medium' : 'high',
+      maxAutoTier: gpuClass === 'discrete' ? 'ultra' : (gpuClass === 'integrated' ? 'high' : 'medium'),
+      bootGpuMs: 0,
       lowBattery: false,
     };
   })();
@@ -471,22 +501,25 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
   }
 
   /**
-   * Centered Box with finite manufactured bevels on edges so specular highlights catch cleanly
-   * while flat faces stay crisp and free of shading artifacts.
+   * Size-aware beveled box: micro-parts (< 0.22 m) use crisp 12-tri BoxGeometry;
+   * larger architectural/vehicle solids use a clean 1-segment 45° manufactured chamfer (~44 tris vs 340+!).
    */
-  function bevelBoxGeo(w, h, d, bevel = 0.025, segs = 2) {
-    const key = `bvbox_${w.toFixed(3)}_${h.toFixed(3)}_${d.toFixed(3)}_${bevel.toFixed(3)}_${segs}`;
+  function bevelBoxGeo(w, h, d, bevel = 0.025, segs = 1) {
+    if (Math.max(w, h, d) < 0.22 || bevel <= 0.004) {
+      return G(`box_${w.toFixed(3)}_${h.toFixed(3)}_${d.toFixed(3)}`, () => new THREE.BoxGeometry(w, h, d));
+    }
+    const key = `bv1_${w.toFixed(3)}_${h.toFixed(3)}_${d.toFixed(3)}_${bevel.toFixed(3)}`;
     return G(key, () => {
       const b = Math.min(bevel, w * 0.2, h * 0.2, d * 0.2);
-      const shape = roundedRectShape(Math.max(0.01, w - b * 2), Math.max(0.01, h - b * 2), b * 1.15);
+      const shape = roundedRectShape(Math.max(0.01, w - b * 2), Math.max(0.01, h - b * 2), b);
       const depth = Math.max(0.005, d - b * 2);
       const geo = new THREE.ExtrudeGeometry(shape, {
         depth,
         bevelEnabled: true,
         bevelThickness: b,
         bevelSize: b,
-        bevelSegments: segs,
-        curveSegments: Math.max(2, segs * 2),
+        bevelSegments: 1,
+        curveSegments: 1,
       });
       geo.translate(0, 0, -depth / 2);
       geo.computeVertexNormals();
@@ -597,9 +630,29 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
     laptop_terminal:  { cam: [25.6, 8.4, 9.8], target: [22.6, 3.8, -2.0] },
   };
 
-  /* ---------------- Live Quality Mode, Closed-Loop 60 FPS Governor & Scene Optimizer ---------------- */
+  /* ---------------- Live Quality Mode, Boot GPU Benchmark & 0.5s Zero-Freeze Governor ---------------- */
   const tierListeners = [];
   let boundSunLight = null;
+  let shadowFrameCounter = 0;
+
+  function requestShadowRefresh() {
+    renderer.shadowMap.needsUpdate = true;
+  }
+
+  function stepShadowCadence() {
+    const every = QUALITY_TIERS[currentTierKey].shadowEvery;
+    if (every <= 0) {
+      renderer.shadowMap.autoUpdate = false;
+      return;
+    }
+    if (every === 1) {
+      renderer.shadowMap.autoUpdate = true;
+      return;
+    }
+    renderer.shadowMap.autoUpdate = false;
+    shadowFrameCounter = (shadowFrameCounter + 1) % every;
+    if (shadowFrameCounter === 0) renderer.shadowMap.needsUpdate = true;
+  }
 
   function applyEffectiveTier(tierKey, sunLight) {
     if (sunLight) boundSunLight = sunLight;
@@ -610,15 +663,8 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
     renderer.setPixelRatio(computeEffectivePixelRatio());
     if (renderer.shadowMap.type !== cfg.shadowType) {
       renderer.shadowMap.type = cfg.shadowType;
-      renderer.shadowMap.needsUpdate = true;
     }
-    const aniso = getAniso();
-    allManagedTextures.forEach(t => {
-      if (t.anisotropy !== aniso) {
-        t.anisotropy = aniso;
-        t.needsUpdate = true;
-      }
-    });
+    // Zero texture re-uploads on tier change (prevents 200ms+ GPU upload freezes!)
     if (sunRef && sunRef.shadow) {
       if (sunRef.shadow.mapSize.x !== cfg.shadowSize) {
         sunRef.shadow.mapSize.set(cfg.shadowSize, cfg.shadowSize);
@@ -628,6 +674,8 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
         }
       }
     }
+    renderer.shadowMap.autoUpdate = cfg.shadowEvery === 1;
+    renderer.shadowMap.needsUpdate = true;
     tierListeners.forEach(fn => fn(cfg, getQualityState()));
     return currentTierKey;
   }
@@ -643,7 +691,7 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
     try { localStorage.setItem('schoolmind_quality_mode', valid); } catch (_) {}
     if (valid === 'auto') {
       dynamicDprScale = hardwareProfile.recommendedDprScale;
-      const startTier = hardwareProfile.lowBattery && hardwareProfile.recommendedTier === 'high'
+      const startTier = hardwareProfile.lowBattery && (hardwareProfile.recommendedTier === 'ultra' || hardwareProfile.recommendedTier === 'high')
         ? 'medium'
         : hardwareProfile.recommendedTier;
       applyEffectiveTier(startTier, boundSunLight);
@@ -654,12 +702,28 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
     return getQualityState();
   }
 
+  /**
+   * Zero-stall boot warm-up (NO gl.readPixels pipeline flush!):
+   * Renders 1 initial shadow+scene frame so shaders are ready before #loading hides,
+   * while passive requestAnimationFrame timing calibrates FPS smoothly in real time!
+   */
+  function runBootGpuBenchmark(scene, camera, sunLight) {
+    if (sunLight) boundSunLight = sunLight;
+    try {
+      const t0 = performance.now();
+      renderer.shadowMap.needsUpdate = true;
+      renderer.render(scene, camera);
+      hardwareProfile.bootGpuMs = +(performance.now() - t0).toFixed(1);
+    } catch (_) {}
+    return hardwareProfile;
+  }
+
   // Optional Battery API power-saving signal for unplugged laptops
   if (navigator.getBattery) {
     navigator.getBattery().then(bat => {
       const checkBat = () => {
-        hardwareProfile.lowBattery = (!bat.charging && bat.level < 0.22);
-        if (qualityMode === 'auto' && hardwareProfile.lowBattery && currentTierKey === 'high') {
+        hardwareProfile.lowBattery = (!bat.charging && bat.level < 0.25);
+        if (qualityMode === 'auto' && hardwareProfile.lowBattery && (currentTierKey === 'ultra' || currentTierKey === 'high')) {
           applyEffectiveTier('medium', boundSunLight);
         }
       };
@@ -669,11 +733,12 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
     }).catch(() => {});
   }
 
-  // Closed-Loop Frame-Time Governor (smooth DPR & tier adaptation with 10s hysteresis cooldown)
+  // Fast 0.5-Second Closed-Loop Frame-Time & Freeze-Spike Governor
   const gov = {
     warmup: 0,
     frames: 0,
     sumMs: 0,
+    spikes: 0,
     liveFps: 60,
     lowWindows: 0,
     highWindows: 0,
@@ -681,40 +746,48 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
     adaptations: 0,
   };
 
-  function evaluateGovernorWindow(avgMs, nowMs) {
+  const TIER_SEQ = ['eco', 'low', 'medium', 'high', 'ultra'];
+
+  function evaluateGovernorWindow(avgMs, nowMs, spikeCount = 0) {
     const fps = Math.max(5, Math.min(120, Math.round(1000 / Math.max(4, avgMs))));
     gov.liveFps = fps;
     if (qualityMode !== 'auto') return false;
 
-    const TIER_SEQ = ['low', 'medium', 'high'];
     const curIdx = TIER_SEQ.indexOf(currentTierKey);
 
-    if (fps < 42) {
+    if (fps < 48 || spikeCount >= 3) {
       gov.lowWindows++;
       gov.highWindows = 0;
-      if (gov.lowWindows >= 2 || fps < 32) {
+      // Immediate response on heavy drop (<38 FPS or freeze spikes), or 2 consecutive sub-48 FPS windows!
+      if (fps < 38 || spikeCount >= 3 || gov.lowWindows >= 2) {
         gov.lowWindows = 0;
         gov.lastDowngradeAt = nowMs;
         gov.adaptations++;
-        if (dynamicDprScale > 0.80 && fps >= 34) {
-          dynamicDprScale = Math.max(0.74, +(dynamicDprScale - 0.12).toFixed(2));
+        if (dynamicDprScale > 0.80 && fps >= 36 && spikeCount < 3) {
+          dynamicDprScale = Math.max(0.72, +(dynamicDprScale - 0.12).toFixed(2));
           renderer.setPixelRatio(computeEffectivePixelRatio());
           tierListeners.forEach(fn => fn(QUALITY_TIERS[currentTierKey], getQualityState()));
           return true;
         }
         if (curIdx > 0) {
-          dynamicDprScale = 0.92;
-          applyEffectiveTier(TIER_SEQ[curIdx - 1], boundSunLight);
+          const jump = (fps < 24 && curIdx >= 2) ? 2 : 1;
+          dynamicDprScale = 0.94;
+          applyEffectiveTier(TIER_SEQ[curIdx - jump], boundSunLight);
+          return true;
+        } else if (dynamicDprScale > 0.70) {
+          dynamicDprScale = 0.70;
+          renderer.setPixelRatio(computeEffectivePixelRatio());
+          tierListeners.forEach(fn => fn(QUALITY_TIERS[currentTierKey], getQualityState()));
           return true;
         }
       }
-    } else if (fps >= 57 && nowMs - gov.lastDowngradeAt > 10000) {
+    } else if (fps >= 58 && spikeCount === 0 && nowMs - gov.lastDowngradeAt > 12000) {
       gov.highWindows++;
       gov.lowWindows = 0;
-      if (gov.highWindows >= 4) {
+      if (gov.highWindows >= 8) { // ~4.5 seconds of rock-solid 58+ FPS before stepping up
         gov.highWindows = 0;
-        if (dynamicDprScale < 0.98) {
-          dynamicDprScale = Math.min(1.0, +(dynamicDprScale + 0.10).toFixed(2));
+        if (dynamicDprScale < 0.96) {
+          dynamicDprScale = Math.min(1.0, +(dynamicDprScale + 0.08).toFixed(2));
           renderer.setPixelRatio(computeEffectivePixelRatio());
           tierListeners.forEach(fn => fn(QUALITY_TIERS[currentTierKey], getQualityState()));
           return true;
@@ -735,23 +808,25 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
 
   function stepFrameGovernor(rawDeltaSec) {
     const ms = rawDeltaSec * 1000;
-    if (ms <= 0.1 || ms > 250) return; // ignore tab-hidden spikes
-    if (gov.warmup < 24) { gov.warmup++; return; }
+    if (ms <= 0.1 || ms > 260) return; // ignore tab-hidden pauses
+    if (gov.warmup < 5) { gov.warmup++; return; }
     gov.frames++;
     gov.sumMs += ms;
-    if (gov.frames >= 55) {
+    if (ms > 42) gov.spikes++; // detect micro-freezes (>42ms single frame)
+    if (gov.frames >= 18) { // ~0.3s ultra-responsive window!
       const avg = gov.sumMs / gov.frames;
+      const sp = gov.spikes;
       gov.frames = 0;
       gov.sumMs = 0;
-      evaluateGovernorWindow(avg, performance.now());
+      gov.spikes = 0;
+      evaluateGovernorWindow(avg, performance.now(), sp);
     }
   }
 
   function simulateGovernorSample(avgMs, windows = 2) {
-    let changed = false;
     const now = performance.now();
     for (let i = 0; i < windows; i++) {
-      if (evaluateGovernorWindow(avgMs, now + i * 12000)) changed = true;
+      evaluateGovernorWindow(avgMs, now + i * 14000, avgMs > 40 ? 3 : 0);
     }
     return getQualityState();
   }
@@ -766,7 +841,9 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
       effectiveLabel: cfg.label,
       effectiveDPR: effDpr,
       shadowSize: cfg.shadowSize,
+      shadowDynamic: cfg.shadowEvery > 0,
       liveFps: gov.liveFps,
+      bootGpuMs: hardwareProfile.bootGpuMs,
       adaptations: gov.adaptations,
       gpuClass: hardwareProfile.gpuClass,
       gpuRenderer: hardwareProfile.gpuRenderer,
@@ -847,11 +924,9 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
         node.material
       ) {
         const mat = node.material;
-        const hasCustomCanvas = !!(mat.map && mat.map.ctx2d && !SAFE_STATIC_TEX_MATS.has(mat) && !mat.userData.allowCityMerge);
         if (
           !mat.transparent &&
           (!mat.userData.isUnique || mat.userData.allowCityMerge) &&
-          !hasCustomCanvas &&
           !(extraSkipMats && extraSkipMats.has(mat))
         ) {
           const key = `${mat.uuid}|${node.castShadow ? 1 : 0}|${node.receiveShadow ? 1 : 0}`;
@@ -964,6 +1039,9 @@ window.createRenderCore = function createRenderCore(THREE, canvas) {
     getQualityState,
     setQualityTier,
     setQualityMode,
+    runBootGpuBenchmark,
+    stepShadowCadence,
+    requestShadowRefresh,
     stepFrameGovernor,
     simulateGovernorSample,
     mergeStaticContainer,

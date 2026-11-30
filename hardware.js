@@ -53,14 +53,14 @@ window.createSchoolHardware = function createSchoolHardware(ctx) {
   }
 
   /* ---------------- 2. Wire, Ribbon Harness, Strain-Relief & Conduit Clip Helpers ---------------- */
-  function addRoutedWire(parent, points, colorHex, radius = 0.014, segs = 18) {
+  function addRoutedWire(parent, points, colorHex, radius = 0.014, segs = 9) {
     const curve = new THREE.CatmullRomCurve3(points.map(p => (p.isVector3 ? p : new THREE.Vector3(p[0], p[1], p[2]))));
-    const m = mesh(new THREE.TubeGeometry(curve, segs, radius, 7, false), wireMat(colorHex), 0, 0, 0, parent, false);
+    const m = mesh(new THREE.TubeGeometry(curve, Math.min(10, segs), radius, 5, false), wireMat(colorHex), 0, 0, 0, parent, false);
     // Molded strain-relief boot collars at start & end ports!
     const p0 = curve.getPoint(0), t0 = curve.getTangent(0);
     const p1 = curve.getPoint(1), t1 = curve.getTangent(1);
     [ [p0, t0], [p1, t1] ].forEach(([pt, tg]) => {
-      const boot = cyl(radius * 1.45, radius * 1.45, radius * 3.2, dupontBlack, pt.x, pt.y, pt.z, parent, 8, false);
+      const boot = cyl(radius * 1.45, radius * 1.45, radius * 3.2, dupontBlack, pt.x, pt.y, pt.z, parent, 6, false);
       boot.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tg.clone().normalize());
     });
     return m;

@@ -104,6 +104,9 @@ window.createSchoolArchitecture = function createSchoolArchitecture(ctx) {
 
   const nightControllableMats = [facadeWallMat, revealWallMat, quoinMat, trackMetalMat, copingMetalMat, sectionCutMat, acrylicEdgeMat, groundWindowGlassMat, ...glassVariants];
   nightControllableMats.forEach(m => { if (m.envMap) m.userData.baseEnv = m.envMapIntensity; });
+  [facadeWallMat, revealWallMat, quoinMat, trackMetalMat, copingMetalMat, sectionCutMat, ...glassVariants, ...interiorLitWalls].forEach(m => {
+    m.userData.allowCityMerge = true;
+  });
 
   /* ---------------- 2. Stepped Base Exhibition Plinth (Notched for Apron Ramp & Ped Path!) ---------------- */
   {
