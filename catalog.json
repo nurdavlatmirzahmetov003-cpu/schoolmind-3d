@@ -332,5 +332,12 @@
     "type": "Migrated source snapshot",
     "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
     "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/x1c-interactive"
+  },
+  {
+    "title": "Computer Devices · Grade 7",
+    "slug": "computer-devices-grade7",
+    "type": "Cloudflare Worker source",
+    "description": "Kazakh computer-devices lesson recovered from the connected ChatGPT Site. Requires D1 and private teacher configuration.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/computer-devices-grade7"
   }
 ]

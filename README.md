@@ -76,3 +76,7 @@ These source snapshots were copied from the existing migration staging without m
 - [technoverse](projects/technoverse)
 - [testing-platform](projects/testing-platform)
 - [x1c-interactive](projects/x1c-interactive)
+
+## Recovered cloud Site
+
+[Computer Devices — Grade 7](projects/computer-devices-grade7) contains source recovered from the owner's connected ChatGPT Site. Its existing hosting and classroom data remain unchanged.
