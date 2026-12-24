@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: nurdavlat-project-library
+    runtime: python
+    plan: free
+    buildCommand: python -m unittest -v test_server
+    startCommand: python server.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: DEMO_USER
+        value: owner
+      - key: DEMO_SALT
+        sync: false
+      - key: DEMO_PASSWORD_HASH
+        sync: false

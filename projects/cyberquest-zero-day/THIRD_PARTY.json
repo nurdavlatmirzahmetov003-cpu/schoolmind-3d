@@ -1,0 +1,116 @@
+{
+  "passenger_cars": {
+    "title": "Generic passenger car pack",
+    "author": "Comrade1280",
+    "source": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseEvidence": "Embedded asset.extras in the user-supplied GLB",
+    "sourceSha256": "1d3869f1afa742a1c401850b2e691cc93ce7255ffd1ff25ebcf1250fcba1add0",
+    "file": "assets/vehicles/passenger-cars.glb",
+    "manifest": "assets/vehicles/passenger-cars.json",
+    "modifications": [
+      "ten isolated vehicle templates",
+      "metre scale, upright axes and ground alignment",
+      "showroom floor removed",
+      "textures resized to 1024 pixels",
+      "wheel pivots and driving animation",
+      "road collision footprints and calibrated headlights"
+    ]
+  },
+  "imported_city": {
+    "title": "Cyberpunk City",
+    "author": "mortalityrexotable",
+    "source": "https://sketchfab.com/3d-models/cyberpunk-city-3f24e5c5bf924f46b30d9a392afa9624",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseEvidence": "User-supplied GLB embedded asset.extras metadata",
+    "file": "assets/city/cyberpunk_city.glb",
+    "sourceSha256": "7b3965fc54e4d42bbce988d1147f7737a695e37714af26ea38d4dbc6f390c6e9",
+    "modifications": [
+      "texture resize to at most 2048 pixels",
+      "attribute-aware mesh simplification",
+      "metre scale and centering",
+      "spatial chunks for frustum culling",
+      "street collision raster and seven mission entry points"
+    ]
+  },
+  "three": {
+    "version": "0.186.1",
+    "source": "https://registry.npmjs.org/three/-/three-0.186.1.tgz",
+    "integrity": "sha512-blFeqb49wRCSGUGj7gtpfnSGHy2lwDk94RhUmS1c/hTby70kvChbWpkJ4Pm1390LqzzvTmzgXKHPEafJwCb8jA==",
+    "license": "MIT"
+  },
+  "nova_character": {
+    "sourceName": "Vita / VRoid Studio beta",
+    "creator": "pixiv Inc.",
+    "source": "https://raw.githubusercontent.com/madjin/vrm-samples/master/vroid/beta/Vita.vrm",
+    "license": "CC0-1.0",
+    "licenseEvidence": "Embedded VRM metadata: licenseName CC0; official old-beta sample-model licensing page",
+    "officialTerms": "https://vroid.pixiv.help/hc/en-us/articles/4402614652569",
+    "manifest": "assets/characters/nova.manifest.json",
+    "modifications": [
+      "material batch merging",
+      "texture optimization",
+      "violet cyber palette",
+      "rig-mounted armor",
+      "blink morph pruning",
+      "nine authored animation clips"
+    ]
+  },
+  "cybot_robot": {
+    "source": "Original procedural geometry authored for CyberQuest",
+    "file": "src/companion.js",
+    "externalModel": false,
+    "triangles": 8274,
+    "meshes": 39,
+    "notes": "No external robot meshes or textures. Three.js primitives and original curved shapes; no Blender."
+  },
+  "fastapi": {
+    "version": "0.156.8",
+    "license": "MIT",
+    "source": "https://github.com/fastapi/fastapi"
+  },
+  "uvicorn": {
+    "version": "0.54.0",
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/Kludex/uvicorn"
+  },
+  "kazakh_voice": {
+    "voice": "kk-KZ-AigulNeural",
+    "generatedBy": "edge-tts 7.3.1",
+    "language": "kk-KZ",
+    "phrases": 192,
+    "rate": "-2%",
+    "pitch": "+0Hz",
+    "files": "assets/audio/kk/manifest.json",
+    "source": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=text-to-speech",
+    "notes": "Authored Kazakh tutor phrases only; no player notes transmitted."
+  },
+  "downloaded_character": {
+    "author": "Sam Naot (https://sketchfab.com/wanderingnote_jp)",
+    "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+    "source": "https://sketchfab.com/3d-models/rosa-elliott-ignis-tenebrarum-51a07a4dd1cf42da9c43d267e2ed3ef8",
+    "title": "Rosa Elliott - Ignis Tenebrarum",
+    "file": "assets/characters/character.glb",
+    "sourceSha256": "7cdbf7e848ee43a39521649014951b4b5a18c046393cdd845969147b74ad3e14",
+    "licenseEvidence": "Embedded metadata in the user-supplied character.glb",
+    "modifications": [
+      "2048px embedded textures",
+      "identical UV sets consolidated",
+      "attribute-aware simplification to 119970 triangles",
+      "one material draw",
+      "runtime height 1.72, ground pivot and +Z facing"
+    ],
+    "animations": "No skeleton or animation clips in supplied GLB; authored static pose retained."
+  },
+  "nexo": {
+    "author": "Dany (https://sketchfab.com/natalagnatuk682)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/robot-heese-2db320cde74d452b8e0cbf5baf0eef56",
+    "title": "Robot Сheese",
+    "file": "assets/robots/nexo.glb",
+    "sha256": "bbe04b44734de09968208b9b20c6a81f75d0271c4eb37c85fed2ef319b69dcc7",
+    "changes": "Original GLB unchanged. Runtime wrapper provides uniform scale, pivot, orientation, name sprite and collision-aware motion."
+  }
+}

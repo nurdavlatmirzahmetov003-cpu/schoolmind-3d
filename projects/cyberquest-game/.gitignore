@@ -1,0 +1,59 @@
+node_modules/
+dist/
+*.log
+.vite/
+# large or regenerated binaries stay out of git
+source-blender/
+assets-src/
+public/models/
+public/models-opt/
+*.blend1
+apps/server/data/
+# v54: local accounts, classes and messages of the site (tools/site-cf.mjs)
+/data/
+# secrets (ElevenLabs API key etc.) stay on this computer
+.env
+.env.*
+# AYU answer / voice cache and usage counters
+.cache/
+# video tools and renders (downloaded / regenerated)
+tools/ffmpeg/
+video/out/
+video/public/audio/
+tools/blender/opening/out/
+tools/blender/opening/out120/
+tools/plates/out/
+# v55: account catalogues with passwords — never committed
+/private/
+
+# v56: server secrets for the cloud deploy (deploy/gcp/upload.sh)
+deploy/gcp/server.env
+# v56: the live site (dist/client is edited by hand) is versioned; its films and the packed 3D game copy are not
+!website/CyberQuest-v51/dist/
+website/CyberQuest-v51/dist/server/
+website/CyberQuest-v51/dist/client/game3d/
+website/CyberQuest-v51/dist/client/**/*.mp4
+website/CyberQuest-v51/dist/client/**/*.webm
+website/CyberQuest-v51/source/public/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# secrets and local data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+*.pem
+*.key
+*.jks
+*.keystore
+local.properties
+google-services.json
+*credentials*.json
+__pycache__/
+.venv/
+node_modules/
+*.log

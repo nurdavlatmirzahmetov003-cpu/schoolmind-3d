@@ -1,0 +1,1506 @@
+{
+  "room": "workshop",
+  "units": "metres",
+  "coordinate_system": "Game-local X/Z, Y height; Blender (X,-Z,Y)",
+  "gallery": {
+    "x": [
+      -12.5,
+      12.5
+    ],
+    "z": [
+      3.5,
+      9.5
+    ],
+    "top": 2.6,
+    "continuous": true
+  },
+  "stairs": [
+    {
+      "x": -9,
+      "width": 3,
+      "z": [
+        -7,
+        4
+      ],
+      "risers": 20,
+      "rise": 0.13,
+      "going": 0.55
+    },
+    {
+      "x": 9,
+      "width": 3,
+      "z": [
+        -7,
+        4
+      ],
+      "risers": 20,
+      "rise": 0.13,
+      "going": 0.55
+    }
+  ],
+  "dynamic_placeholders": [
+    {
+      "name": "breakable support",
+      "x": 0,
+      "z": -3
+    },
+    {
+      "name": "shield device",
+      "x": -9,
+      "z": 5,
+      "y": 2.6
+    }
+  ],
+  "colliders": [
+    {
+      "name": "structural side wall",
+      "x": -14.85,
+      "z": 0,
+      "w": 0.15,
+      "d": 12.5,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "structural side wall",
+      "x": 14.85,
+      "z": 0,
+      "w": 0.15,
+      "d": 12.5,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "north structural wall",
+      "x": 0,
+      "z": -12.35,
+      "w": 14.7,
+      "d": 0.15,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "entry side wall",
+      "x": -10,
+      "z": 12.35,
+      "w": 5.0,
+      "d": 0.15,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "entry side wall",
+      "x": 10,
+      "z": 12.35,
+      "w": 5.0,
+      "d": 0.15,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "entrance header",
+      "x": 0,
+      "z": 12.35,
+      "w": 5.0,
+      "d": 0.15,
+      "bottom": 4.6,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "roof slab",
+      "x": 0,
+      "z": 0,
+      "w": 15.0,
+      "d": 12.5,
+      "bottom": 7.04,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "entry machined jamb",
+      "x": -5.1,
+      "z": 12.1,
+      "w": 0.1,
+      "d": 0.2,
+      "bottom": 0.0,
+      "top": 4.4,
+      "walkable": false
+    },
+    {
+      "name": "entry machined jamb",
+      "x": 5.1,
+      "z": 12.1,
+      "w": 0.1,
+      "d": 0.2,
+      "bottom": 0.0,
+      "top": 4.4,
+      "walkable": false
+    },
+    {
+      "name": "FULL_GALLERY_25x6_TOP_2.6",
+      "x": 0,
+      "z": 6.5,
+      "w": 12.5,
+      "d": 3.0,
+      "bottom": 2.35,
+      "top": 2.6,
+      "walkable": true
+    },
+    {
+      "name": "gallery support column",
+      "x": -12,
+      "z": 4.8,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": -12,
+      "z": 9,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": 0,
+      "z": 4.8,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": 0,
+      "z": 9,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": 12,
+      "z": 4.8,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": 12,
+      "z": 9,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery front guard",
+      "x": -11.5,
+      "z": 3.5,
+      "w": 0.9000000000000004,
+      "d": 0.05,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery front guard",
+      "x": 0.0,
+      "z": 3.5,
+      "w": 7.4,
+      "d": 0.05,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery front guard",
+      "x": 11.5,
+      "z": 3.5,
+      "w": 0.9000000000000004,
+      "d": 0.05,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery side guard",
+      "x": -12.4,
+      "z": 6.5,
+      "w": 0.05,
+      "d": 3,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery side guard",
+      "x": 12.4,
+      "z": 6.5,
+      "w": 0.05,
+      "d": 3,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery rear guard",
+      "x": 0,
+      "z": 9.5,
+      "w": 12.4,
+      "d": 0.05,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -6.725,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.13,
+      "top": 1.23,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -6.175,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.26,
+      "top": 1.36,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -5.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.39,
+      "top": 1.4900000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -5.074999999999999,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.52,
+      "top": 1.62,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -4.525,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.65,
+      "top": 1.75,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -3.9749999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.78,
+      "top": 1.8800000000000001,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -3.425,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.91,
+      "top": 2.0100000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -2.875,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.04,
+      "top": 2.14,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -2.3249999999999993,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.17,
+      "top": 2.27,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -1.7749999999999995,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.3,
+      "top": 2.4000000000000004,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -1.2249999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.4300000000000002,
+      "top": 2.5300000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -0.6749999999999998,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.56,
+      "top": 2.66,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -0.12499999999999911,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.69,
+      "top": 2.79,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 0.4250000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.82,
+      "top": 2.92,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 0.9750000000000005,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.9500000000000002,
+      "top": 3.0500000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 1.5250000000000004,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.08,
+      "top": 3.18,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 2.075000000000001,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.21,
+      "top": 3.31,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 2.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.34,
+      "top": 3.44,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 3.1750000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.47,
+      "top": 3.5700000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 3.7250000000000014,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -6.725,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.13,
+      "top": 1.23,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -6.175,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.26,
+      "top": 1.36,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -5.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.39,
+      "top": 1.4900000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -5.074999999999999,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.52,
+      "top": 1.62,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -4.525,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.65,
+      "top": 1.75,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -3.9749999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.78,
+      "top": 1.8800000000000001,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -3.425,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.91,
+      "top": 2.0100000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -2.875,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.04,
+      "top": 2.14,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -2.3249999999999993,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.17,
+      "top": 2.27,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -1.7749999999999995,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.3,
+      "top": 2.4000000000000004,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -1.2249999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.4300000000000002,
+      "top": 2.5300000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -0.6749999999999998,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.56,
+      "top": 2.66,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -0.12499999999999911,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.69,
+      "top": 2.79,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 0.4250000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.82,
+      "top": 2.92,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 0.9750000000000005,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.9500000000000002,
+      "top": 3.0500000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 1.5250000000000004,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.08,
+      "top": 3.18,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 2.075000000000001,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.21,
+      "top": 3.31,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 2.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.34,
+      "top": 3.44,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 3.1750000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.47,
+      "top": 3.5700000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 3.7250000000000014,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -6.725,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.13,
+      "top": 1.23,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -6.175,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.26,
+      "top": 1.36,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -5.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.39,
+      "top": 1.4900000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -5.074999999999999,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.52,
+      "top": 1.62,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -4.525,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.65,
+      "top": 1.75,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -3.9749999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.78,
+      "top": 1.8800000000000001,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -3.425,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.91,
+      "top": 2.0100000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -2.875,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.04,
+      "top": 2.14,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -2.3249999999999993,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.17,
+      "top": 2.27,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -1.7749999999999995,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.3,
+      "top": 2.4000000000000004,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -1.2249999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.4300000000000002,
+      "top": 2.5300000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -0.6749999999999998,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.56,
+      "top": 2.66,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -0.12499999999999911,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.69,
+      "top": 2.79,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 0.4250000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.82,
+      "top": 2.92,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 0.9750000000000005,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.9500000000000002,
+      "top": 3.0500000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 1.5250000000000004,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.08,
+      "top": 3.18,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 2.075000000000001,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.21,
+      "top": 3.31,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 2.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.34,
+      "top": 3.44,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 3.1750000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.47,
+      "top": 3.5700000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 3.7250000000000014,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -6.725,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.13,
+      "top": 1.23,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -6.175,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.26,
+      "top": 1.36,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -5.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.39,
+      "top": 1.4900000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -5.074999999999999,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.52,
+      "top": 1.62,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -4.525,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.65,
+      "top": 1.75,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -3.9749999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.78,
+      "top": 1.8800000000000001,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -3.425,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.91,
+      "top": 2.0100000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -2.875,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.04,
+      "top": 2.14,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -2.3249999999999993,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.17,
+      "top": 2.27,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -1.7749999999999995,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.3,
+      "top": 2.4000000000000004,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -1.2249999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.4300000000000002,
+      "top": 2.5300000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -0.6749999999999998,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.56,
+      "top": 2.66,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -0.12499999999999911,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.69,
+      "top": 2.79,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 0.4250000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.82,
+      "top": 2.92,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 0.9750000000000005,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.9500000000000002,
+      "top": 3.0500000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 1.5250000000000004,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.08,
+      "top": 3.18,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 2.075000000000001,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.21,
+      "top": 3.31,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 2.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.34,
+      "top": 3.44,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 3.1750000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.47,
+      "top": 3.5700000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 3.7250000000000014,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "robot bay plinth",
+      "x": -13.2,
+      "z": -8.8,
+      "w": 1.0,
+      "d": 1.65,
+      "bottom": 0.0,
+      "top": 0.24,
+      "walkable": false
+    },
+    {
+      "name": "repair unit -1 0 pedestal",
+      "x": -13.2,
+      "z": -8.8,
+      "w": 0.75,
+      "d": 0.75,
+      "bottom": 0.0,
+      "top": 0.3,
+      "walkable": false
+    },
+    {
+      "name": "repair unit -1 0 service torso",
+      "x": -13.2,
+      "z": -8.8,
+      "w": 0.45,
+      "d": 0.29,
+      "bottom": 1.225,
+      "top": 2.275,
+      "walkable": false
+    },
+    {
+      "name": "robot bay plinth",
+      "x": -13.2,
+      "z": -2.2,
+      "w": 1.0,
+      "d": 1.65,
+      "bottom": 0.0,
+      "top": 0.24,
+      "walkable": false
+    },
+    {
+      "name": "repair unit -1 1 pedestal",
+      "x": -13.2,
+      "z": -2.2,
+      "w": 0.75,
+      "d": 0.75,
+      "bottom": 0.0,
+      "top": 0.3,
+      "walkable": false
+    },
+    {
+      "name": "repair unit -1 1 service torso",
+      "x": -13.2,
+      "z": -2.2,
+      "w": 0.45,
+      "d": 0.29,
+      "bottom": 1.225,
+      "top": 2.275,
+      "walkable": false
+    },
+    {
+      "name": "robot bay plinth",
+      "x": -13.2,
+      "z": 5.2,
+      "w": 1.0,
+      "d": 1.65,
+      "bottom": 0.0,
+      "top": 0.24,
+      "walkable": false
+    },
+    {
+      "name": "repair unit -1 2 pedestal",
+      "x": -13.2,
+      "z": 5.2,
+      "w": 0.75,
+      "d": 0.75,
+      "bottom": 0.0,
+      "top": 0.3,
+      "walkable": false
+    },
+    {
+      "name": "repair unit -1 2 service torso",
+      "x": -13.2,
+      "z": 5.2,
+      "w": 0.45,
+      "d": 0.29,
+      "bottom": 1.225,
+      "top": 2.275,
+      "walkable": false
+    },
+    {
+      "name": "tool cabinet",
+      "x": -12.85,
+      "z": -5.5,
+      "w": 1.2,
+      "d": 0.325,
+      "bottom": 0.0,
+      "top": 0.92,
+      "walkable": false
+    },
+    {
+      "name": "workbench top",
+      "x": -12.85,
+      "z": -5.5,
+      "w": 1.25,
+      "d": 0.38,
+      "bottom": 0.92,
+      "top": 1.0,
+      "walkable": true
+    },
+    {
+      "name": "tool cabinet",
+      "x": -12.85,
+      "z": 1.2,
+      "w": 1.2,
+      "d": 0.325,
+      "bottom": 0.0,
+      "top": 0.92,
+      "walkable": false
+    },
+    {
+      "name": "workbench top",
+      "x": -12.85,
+      "z": 1.2,
+      "w": 1.25,
+      "d": 0.38,
+      "bottom": 0.92,
+      "top": 1.0,
+      "walkable": true
+    },
+    {
+      "name": "tool cabinet",
+      "x": -12.85,
+      "z": 9.9,
+      "w": 1.2,
+      "d": 0.325,
+      "bottom": 0.0,
+      "top": 0.92,
+      "walkable": false
+    },
+    {
+      "name": "workbench top",
+      "x": -12.85,
+      "z": 9.9,
+      "w": 1.25,
+      "d": 0.38,
+      "bottom": 0.92,
+      "top": 1.0,
+      "walkable": true
+    },
+    {
+      "name": "robot bay plinth",
+      "x": 13.2,
+      "z": -8.8,
+      "w": 1.0,
+      "d": 1.65,
+      "bottom": 0.0,
+      "top": 0.24,
+      "walkable": false
+    },
+    {
+      "name": "repair unit 1 0 pedestal",
+      "x": 13.2,
+      "z": -8.8,
+      "w": 0.75,
+      "d": 0.75,
+      "bottom": 0.0,
+      "top": 0.3,
+      "walkable": false
+    },
+    {
+      "name": "repair unit 1 0 service torso",
+      "x": 13.2,
+      "z": -8.8,
+      "w": 0.45,
+      "d": 0.29,
+      "bottom": 1.225,
+      "top": 2.275,
+      "walkable": false
+    },
+    {
+      "name": "robot bay plinth",
+      "x": 13.2,
+      "z": -2.2,
+      "w": 1.0,
+      "d": 1.65,
+      "bottom": 0.0,
+      "top": 0.24,
+      "walkable": false
+    },
+    {
+      "name": "repair unit 1 1 pedestal",
+      "x": 13.2,
+      "z": -2.2,
+      "w": 0.75,
+      "d": 0.75,
+      "bottom": 0.0,
+      "top": 0.3,
+      "walkable": false
+    },
+    {
+      "name": "repair unit 1 1 service torso",
+      "x": 13.2,
+      "z": -2.2,
+      "w": 0.45,
+      "d": 0.29,
+      "bottom": 1.225,
+      "top": 2.275,
+      "walkable": false
+    },
+    {
+      "name": "robot bay plinth",
+      "x": 13.2,
+      "z": 5.2,
+      "w": 1.0,
+      "d": 1.65,
+      "bottom": 0.0,
+      "top": 0.24,
+      "walkable": false
+    },
+    {
+      "name": "repair unit 1 2 pedestal",
+      "x": 13.2,
+      "z": 5.2,
+      "w": 0.75,
+      "d": 0.75,
+      "bottom": 0.0,
+      "top": 0.3,
+      "walkable": false
+    },
+    {
+      "name": "repair unit 1 2 service torso",
+      "x": 13.2,
+      "z": 5.2,
+      "w": 0.45,
+      "d": 0.29,
+      "bottom": 1.225,
+      "top": 2.275,
+      "walkable": false
+    },
+    {
+      "name": "tool cabinet",
+      "x": 12.85,
+      "z": -5.5,
+      "w": 1.2,
+      "d": 0.325,
+      "bottom": 0.0,
+      "top": 0.92,
+      "walkable": false
+    },
+    {
+      "name": "workbench top",
+      "x": 12.85,
+      "z": -5.5,
+      "w": 1.25,
+      "d": 0.38,
+      "bottom": 0.92,
+      "top": 1.0,
+      "walkable": true
+    },
+    {
+      "name": "tool cabinet",
+      "x": 12.85,
+      "z": 1.2,
+      "w": 1.2,
+      "d": 0.325,
+      "bottom": 0.0,
+      "top": 0.92,
+      "walkable": false
+    },
+    {
+      "name": "workbench top",
+      "x": 12.85,
+      "z": 1.2,
+      "w": 1.25,
+      "d": 0.38,
+      "bottom": 0.92,
+      "top": 1.0,
+      "walkable": true
+    },
+    {
+      "name": "tool cabinet",
+      "x": 12.85,
+      "z": 9.9,
+      "w": 1.2,
+      "d": 0.325,
+      "bottom": 0.0,
+      "top": 0.92,
+      "walkable": false
+    },
+    {
+      "name": "workbench top",
+      "x": 12.85,
+      "z": 9.9,
+      "w": 1.25,
+      "d": 0.38,
+      "bottom": 0.92,
+      "top": 1.0,
+      "walkable": true
+    },
+    {
+      "name": "crane elevated runway",
+      "x": -14.1,
+      "z": -1.5,
+      "w": 0.2,
+      "d": 9.5,
+      "bottom": 5.56,
+      "top": 6.04,
+      "walkable": false
+    },
+    {
+      "name": "crane elevated runway",
+      "x": 14.1,
+      "z": -1.5,
+      "w": 0.2,
+      "d": 9.5,
+      "bottom": 5.56,
+      "top": 6.04,
+      "walkable": false
+    },
+    {
+      "name": "bridge crane box girder",
+      "x": 0,
+      "z": -4.3,
+      "w": 14.1,
+      "d": 0.16,
+      "bottom": 5.575,
+      "top": 6.125,
+      "walkable": false
+    },
+    {
+      "name": "bridge crane box girder",
+      "x": 0,
+      "z": -2.9,
+      "w": 14.1,
+      "d": 0.16,
+      "bottom": 5.575,
+      "top": 6.125,
+      "walkable": false
+    },
+    {
+      "name": "crane trolley",
+      "x": 2,
+      "z": -3.6,
+      "w": 0.85,
+      "d": 1.1,
+      "bottom": 5.395,
+      "top": 5.745,
+      "walkable": false
+    },
+    {
+      "name": "gallery engineer desk desktop",
+      "x": -5,
+      "z": 8.3,
+      "w": 1.1,
+      "d": 0.4,
+      "bottom": 3.28,
+      "top": 3.35,
+      "walkable": true
+    },
+    {
+      "name": "engineer chair seat",
+      "x": -5,
+      "z": 7.35,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 2.99,
+      "top": 3.06,
+      "walkable": true
+    },
+    {
+      "name": "engineer chair footprint",
+      "x": -5,
+      "z": 7.35,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 2.6,
+      "top": 3.42,
+      "walkable": false
+    },
+    {
+      "name": "gallery engineer desk desktop",
+      "x": 5,
+      "z": 8.3,
+      "w": 1.1,
+      "d": 0.4,
+      "bottom": 3.28,
+      "top": 3.35,
+      "walkable": true
+    },
+    {
+      "name": "engineer chair seat",
+      "x": 5,
+      "z": 7.35,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 2.99,
+      "top": 3.06,
+      "walkable": true
+    },
+    {
+      "name": "engineer chair footprint",
+      "x": 5,
+      "z": 7.35,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 2.6,
+      "top": 3.42,
+      "walkable": false
+    },
+    {
+      "name": "gallery calibration rack shell",
+      "x": -13.5,
+      "z": 10,
+      "w": 0.5,
+      "d": 0.4,
+      "bottom": 2.6,
+      "top": 4.9,
+      "walkable": false
+    },
+    {
+      "name": "gallery calibration rack shell",
+      "x": 13.5,
+      "z": 10,
+      "w": 0.5,
+      "d": 0.4,
+      "bottom": 2.6,
+      "top": 4.9,
+      "walkable": false
+    }
+  ]
+}

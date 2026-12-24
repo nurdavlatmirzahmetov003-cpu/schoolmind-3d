@@ -1,0 +1,8 @@
+Ada Wong (animated)
+Author: Veterock (https://sketchfab.com/windofglass)
+Source: https://sketchfab.com/3d-models/ada-wong-animated-fef3ee5189104803b787210bba9862fe
+License: CC-BY-NC-4.0
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Runtime copy: compressed embedded textures at their original dimensions and converted legacy material extension for Three.js. Geometry, native skin weights, native skeleton and original animation buffers are preserved.
+Locomotion source: Quaternius Universal Animation Library (CC0), retargeted to the native Ada rig.

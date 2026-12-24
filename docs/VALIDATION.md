@@ -1,0 +1,9 @@
+# Verified publication checks
+
+- MAX Voice Calculator: local Gradle `testDebugUnitTest assembleDebug` passed; 71 tests, zero failures/errors. Debug APK generated. Device microphone and physical-device accessibility are not newly verified.
+- Digital Expo: 5 existing database/form tests passed in an isolated PySide6 environment.
+- CyberQuest Game source: 10 existing Node unit tests passed. Asset-dependent gameplay/build is not certified; restricted assets are absent.
+- Portfolio: 8 HTTP integration tests passed, including authentication, missing/private paths, previews and HEAD responses.
+- Secret scan of public source: two manually reviewed false positives: upstream Three.js Chevrotain (`ae.MismatchedTokenException`, line 84) and a SEZIM session/localStorage return-context key (classSession.js line 5). Neither is an authentication credential. No confirmed exposed secret in this collection. Pattern scanners do not prove absence of all sensitive data.
+- AYU Guide: the public vector-artwork edition successfully built with Gradle `assembleDebug`; a debug preview APK was produced. No device UI validation is claimed.
+- Other imported projects are source snapshots with individual limitations; no unsupported production-readiness or usage claims are made.

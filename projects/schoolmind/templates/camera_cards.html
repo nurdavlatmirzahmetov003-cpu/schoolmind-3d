@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="kk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchoolMind · Демонстрация карталары</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #122f29; background: #f3f7f5; }
+  main { width: min(760px, 100% - 30px); margin: 25px auto; }
+  h1 { font-size: 1.5rem; }
+  .cards { display: flex; flex-wrap: wrap; gap: 10mm; }
+  article { width: 52mm; padding: 2mm; border: 1px dashed #466358; border-radius: 2mm; text-align: center; background: #fff; break-inside: avoid; }
+  img { display: block; width: 46mm; height: 46mm; }
+  h2 { margin: 1mm 0 2mm; font-size: 18px; }
+  button, a { color: #105c48; font: inherit; }
+  @page { size: A4; margin: 15mm; }
+  @media print { body { background: #fff; } main { width: 100%; margin: 0; } .screen { display: none; } }
+</style>
+<main>
+  <h1>SchoolMind · Демонстрация карталары</h1>
+  <p>Үш белгіні қиып, тиісті карталарға жабыстырыңыз. Камераға бір картаны ғана көрсетіңіз.</p>
+  <div class="cards">
+  {% for role, item in roles.items() %}
+    <article><img src="/camera-cards/{{ role }}.png" alt="{{ item[0] }} QR коды"><h2>{{ item[0] }}</h2></article>
+  {% endfor %}
+  </div>
+  <p class="screen"><button type="button" onclick="window.print()">Басып шығару</button> · <a href="/#rfid-check">Карта сынағына қайту</a></p>
+</main>
+</html>

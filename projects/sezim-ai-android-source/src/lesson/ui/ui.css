@@ -1,0 +1,150 @@
+/* Ayala v3 — сабақтың дизайн жүйесі (1-кезең). Тек --ui-* токендері мен .ui-* компоненттері.
+   Ереже: сабақ ішінде батырма/карточка/белгі тек осы компоненттер арқылы жасалады. */
+:root {
+  --ui-font: var(--ff-text, 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif);
+  --ui-font-head: var(--ff-display, 'Noto Sans', var(--ui-font));
+  --ui-mono: var(--ff-mono, ui-monospace, 'Cascadia Mono', Consolas, monospace);
+
+  /* Түстер (ортақ токендермен бірыңғай, WCAG AA: мәтін ≥ 4.5:1) */
+  --ui-primary: var(--primary, #1B6FB8); --ui-primary-hover: var(--primary-strong, #145896); --ui-primary-ink: #FFFFFF; --ui-primary-soft: var(--primary-soft, #E1F2FF); --ui-primary-soft-ink: var(--primary-soft-ink, #135085);
+  --ui-ink: var(--ink, #12242E); --ui-ink-2: var(--ink-2, #2D4655); --ui-muted: var(--muted, #4A6373); --ui-line: var(--border, #CEE1F1); --ui-line-2: var(--border-strong, #AECAE2);
+  --ui-surface: var(--surface, #FFFFFF); --ui-surface-2: var(--surface-raised, #F7FBFF); --ui-surface-3: var(--surface-subtle, #EDF5FD); --ui-overlay: rgba(12, 28, 46, .48);
+  --ui-ok: var(--success, #0F764A); --ui-ok-soft: var(--success-soft, #E4F8EE); --ui-ok-line: var(--success-line, #A7E3C6);
+  --ui-warn: var(--warning, #8A4F00); --ui-warn-soft: var(--warning-soft, #FFF4DC); --ui-warn-line: var(--warning-line, #FFD68A);
+  --ui-bad: var(--danger, #C2253E); --ui-bad-soft: var(--danger-soft, #FDECEF); --ui-bad-line: var(--danger-line, #F5B8C2);
+  --ui-info: var(--info, #5B3FA6); --ui-info-soft: var(--info-soft, #F1ECFC); --ui-info-line: var(--info-line, #D4C5F5);
+
+  /* Өлшемдер: 4-pt шкаласы */
+  --ui-s1: 4px; --ui-s2: 8px; --ui-s3: 12px; --ui-s4: 16px; --ui-s5: 24px; --ui-s6: 32px;
+  --ui-r-sm: 10px; --ui-r-md: 14px; --ui-r-lg: 20px; --ui-r-pill: 999px;
+  --ui-fs-xs: 12px; --ui-fs-sm: 13.5px; --ui-fs-md: 16px; --ui-fs-lg: 18px; --ui-fs-xl: 22px; --ui-fs-2xl: 26px;
+  --ui-lh: 1.5;
+  --ui-tap: 44px;
+  --ui-shadow-1: 0 1px 2px rgba(16, 38, 64, .06), 0 2px 8px rgba(16, 38, 64, .05);
+  --ui-shadow-2: 0 8px 28px -10px rgba(16, 38, 64, .28);
+  --ui-shadow-3: 0 24px 60px -20px rgba(16, 38, 64, .45);
+  --ui-ease: cubic-bezier(.2, .7, .2, 1); --ui-dur: .2s;
+
+  /* Қабаттар (z-index) — қосымшаның өз жолақтарынан жоғары */
+  --ui-z-content: 0; --ui-z-header: 1010; --ui-z-bar: 1020; --ui-z-sheet: 1030; --ui-z-modal: 1040; --ui-z-toast: 1050;
+}
+@media (max-width: 560px) { :root { --ui-fs-2xl: 22px; --ui-fs-xl: 20px; } }
+
+/* ---------- Button ---------- */
+.ui-btn { --h: 48px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--h); min-width: var(--ui-tap);
+  padding: 0 20px; border: 1.5px solid transparent; border-radius: var(--ui-r-pill); font: 700 var(--ui-fs-md)/1 var(--ui-font); letter-spacing: -.005em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: background var(--ui-dur) var(--ui-ease), color var(--ui-dur), border-color var(--ui-dur), transform .08s, box-shadow var(--ui-dur); }
+.ui-btn > svg { flex: none; }
+.ui-btn > .ui-btn-t { overflow: hidden; text-overflow: ellipsis; }
+.ui-btn:active:not(:disabled) { transform: scale(.98); }
+.ui-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--ui-primary) 45%, transparent); outline-offset: 2px; }
+.ui-btn:disabled, .ui-btn[aria-disabled=true] { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.ui-btn--sm { --h: 44px; padding: 0 16px; font-size: var(--ui-fs-sm); }
+.ui-btn--lg { --h: 54px; padding: 0 26px; font-size: var(--ui-fs-lg); }
+.ui-btn--block { display: flex; width: 100%; }
+.ui-btn--primary { background: var(--ui-primary); color: var(--ui-primary-ink); box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--ui-primary) 80%, transparent); }
+.ui-btn--primary:hover:not(:disabled) { background: var(--ui-primary-hover); }
+.ui-btn--secondary { background: var(--ui-surface); color: var(--ui-primary-soft-ink); border-color: var(--ui-line-2); }
+.ui-btn--secondary:hover:not(:disabled) { background: var(--ui-surface-2); }
+.ui-btn--soft { background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); }
+.ui-btn--soft:hover:not(:disabled) { background: color-mix(in srgb, var(--ui-primary-soft) 70%, var(--ui-primary) 12%); }
+.ui-btn--ghost { background: transparent; color: var(--ui-primary-soft-ink); padding: 0 12px; }
+.ui-btn--ghost:hover:not(:disabled) { background: var(--ui-surface-3); }
+.ui-btn--danger { background: var(--ui-bad); color: #fff; }
+.ui-btn--ok { background: var(--ui-ok); color: #fff; }
+.ui-btn--dark { background: rgba(255, 255, 255, .08); color: #D6E8FF; border-color: rgba(255, 255, 255, .16); }
+.ui-btn--dark:hover:not(:disabled) { background: rgba(255, 255, 255, .14); }
+.ui-btn .ui-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: ui-spin .7s linear infinite; }
+@keyframes ui-spin { to { transform: rotate(360deg) } }
+
+/* ---------- IconButton ---------- */
+.ui-ibtn { display: inline-grid; place-items: center; width: var(--ui-tap); height: var(--ui-tap); flex: none; border-radius: var(--ui-r-pill); border: 1.5px solid transparent;
+  background: transparent; color: var(--ui-ink-2); cursor: pointer; transition: background var(--ui-dur); -webkit-tap-highlight-color: transparent; }
+.ui-ibtn:hover { background: var(--ui-surface-3); }
+.ui-ibtn:focus-visible { outline: 3px solid color-mix(in srgb, var(--ui-primary) 45%, transparent); outline-offset: 2px; }
+.ui-ibtn--filled { background: var(--ui-surface); border-color: var(--ui-line); box-shadow: var(--ui-shadow-1); }
+.ui-ibtn--primary { background: var(--ui-primary); color: #fff; }
+.ui-ibtn:disabled { opacity: .4; cursor: not-allowed; }
+
+/* ---------- Chip (белгі) ---------- */
+.ui-chip { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 10px; border-radius: var(--ui-r-pill); font: 700 var(--ui-fs-xs)/1.3 var(--ui-font);
+  background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ui-chip--neutral { background: var(--ui-surface-3); color: var(--ui-ink-2); }
+.ui-chip--ok { background: var(--ui-ok-soft); color: var(--ui-ok); } .ui-chip--warn { background: var(--ui-warn-soft); color: var(--ui-warn); }
+.ui-chip--bad { background: var(--ui-bad-soft); color: var(--ui-bad); } .ui-chip--info { background: var(--ui-info-soft); color: var(--ui-info); }
+button.ui-chip { min-height: var(--ui-tap); padding: 0 14px; font-size: var(--ui-fs-sm); border: 1.5px solid var(--ui-line-2); background: var(--ui-surface); color: var(--ui-ink-2); cursor: pointer; }
+button.ui-chip[aria-pressed=true] { background: var(--ui-primary); border-color: var(--ui-primary); color: #fff; }
+
+/* ---------- Card ---------- */
+.ui-card { background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-r-lg); padding: var(--ui-s4); box-shadow: var(--ui-shadow-1); min-width: 0; }
+.ui-card--tint { background: var(--ui-surface-2); box-shadow: none; }
+.ui-card--flat { box-shadow: none; }
+.ui-card--pad-lg { padding: var(--ui-s5); }
+.ui-card-h { display: flex; align-items: center; gap: 10px; margin: 0 0 var(--ui-s3); font: 800 var(--ui-fs-lg)/1.3 var(--ui-font-head); color: var(--ui-ink); }
+.ui-card-h .ui-num { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; color: #fff; background: var(--ui-primary); }
+@media (min-width: 768px) { .ui-card { padding: var(--ui-s5); } }
+
+/* ---------- Callout ---------- */
+.ui-callout { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--ui-r-md); border: 1px solid; font: 500 var(--ui-fs-sm)/1.5 var(--ui-font); }
+.ui-callout > .ui-callout-i { flex: none; font-size: 18px; line-height: 1.2; }
+.ui-callout--tip { background: var(--ui-ok-soft); border-color: var(--ui-ok-line); color: #155C3A; }
+.ui-callout--warn { background: var(--ui-warn-soft); border-color: var(--ui-warn-line); color: var(--ui-warn); }
+.ui-callout--info { background: var(--ui-info-soft); border-color: var(--ui-info-line); color: var(--ui-info); }
+.ui-callout--ok { background: var(--ui-ok-soft); border-color: var(--ui-ok-line); color: var(--ui-ok); }
+.ui-callout--bad { background: var(--ui-bad-soft); border-color: var(--ui-bad-line); color: var(--ui-bad); }
+
+/* ---------- ProgressDots ---------- */
+.ui-dots { display: inline-flex; align-items: center; gap: 5px; }
+.ui-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--ui-line-2); transition: all var(--ui-dur) var(--ui-ease); }
+.ui-dots i.done { background: #7CCFA6; } .ui-dots i.on { width: 20px; border-radius: 6px; background: var(--ui-primary); }
+.ui-dots small { margin-left: 4px; font: 800 var(--ui-fs-xs)/1 var(--ui-font); color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+
+/* ---------- Tile (таңдау плиткасы: көңіл күй, бағдаршам, әрекеттер) ---------- */
+.ui-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 72px; padding: 10px 8px; min-width: 0;
+  border-radius: var(--ui-r-md); border: 1.5px solid var(--ui-line); background: var(--ui-surface); color: var(--ui-ink); text-align: center; cursor: pointer;
+  font: 700 var(--ui-fs-sm)/1.3 var(--ui-font); transition: border-color var(--ui-dur), background var(--ui-dur), transform .08s; -webkit-tap-highlight-color: transparent; }
+.ui-tile:hover { border-color: var(--ui-line-2); background: var(--ui-surface-2); }
+.ui-tile:active { transform: scale(.98); }
+.ui-tile[aria-pressed=true] { border-color: var(--ui-primary); background: var(--ui-primary-soft); }
+.ui-tile .ui-tile-i { font-size: 26px; line-height: 1.1; } .ui-tile small { font-weight: 600; font-size: var(--ui-fs-xs); color: var(--ui-muted); }
+.ui-tile--row { flex-direction: row; justify-content: flex-start; text-align: left; min-height: 56px; padding: 10px 14px; gap: 12px; }
+.ui-tiles { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+
+/* ---------- Stat ---------- */
+.ui-stat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: var(--ui-r-md); background: var(--ui-surface-2); border: 1px solid var(--ui-line); min-width: 0; }
+.ui-stat .ui-stat-i { font-size: 20px; } .ui-stat b { font: 800 var(--ui-fs-xl)/1.1 var(--ui-font-head); color: var(--ui-ink); }
+.ui-stat small { font-size: var(--ui-fs-xs); color: var(--ui-muted); text-align: center; }
+
+/* ---------- EmptyState ---------- */
+.ui-empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: var(--ui-s5) var(--ui-s4); color: var(--ui-ink-2); }
+.ui-empty .ui-empty-i { font-size: 36px; } .ui-empty b { font-size: var(--ui-fs-lg); color: var(--ui-ink); } .ui-empty p { font-size: var(--ui-fs-sm); max-width: 360px; }
+
+/* ---------- Overlay: Modal және BottomSheet ---------- */
+.ui-overlay { position: fixed; inset: 0; z-index: var(--ui-z-modal); background: var(--ui-overlay); backdrop-filter: blur(3px); display: grid; place-items: center; padding: 16px; }
+.ui-modal { position: relative; width: min(520px, 100%); max-height: calc(100dvh - 32px); overflow: auto; background: var(--ui-surface); border-radius: 24px; padding: 20px; box-shadow: var(--ui-shadow-3); color: var(--ui-ink); }
+.ui-modal-x, .ui-sheet-x { position: absolute; top: 8px; right: 8px; }
+.ui-sheet-wrap { position: fixed; inset: 0; z-index: var(--ui-z-sheet); }
+.ui-sheet-bg { position: absolute; inset: 0; background: var(--ui-overlay); }
+.ui-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86dvh; display: flex; flex-direction: column; background: var(--ui-surface); color: var(--ui-ink);
+  border-radius: 22px 22px 0 0; box-shadow: var(--ui-shadow-3); padding-bottom: env(safe-area-inset-bottom); }
+.ui-sheet-grip { width: 40px; height: 5px; border-radius: 3px; background: var(--ui-line-2); margin: 8px auto 0; flex: none; }
+.ui-sheet-h { display: flex; align-items: center; gap: 10px; padding: 10px 56px 10px 16px; min-height: 52px; font: 800 var(--ui-fs-lg)/1.25 var(--ui-font-head); }
+.ui-sheet-b { flex: 1; overflow: auto; padding: 0 16px 16px; min-height: 0; }
+@media (min-width: 1024px) {
+  .ui-sheet { left: auto; top: 0; width: 420px; max-height: none; border-radius: 22px 0 0 22px; }
+  .ui-sheet-grip { display: none; }
+}
+
+/* ---------- Toast ---------- */
+.ui-toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: var(--ui-z-toast);
+  max-width: min(440px, calc(100vw - 32px)); padding: 10px 16px; border-radius: var(--ui-r-pill); font: 700 var(--ui-fs-sm)/1.35 var(--ui-font);
+  background: var(--ui-ink); color: #fff; box-shadow: var(--ui-shadow-2); text-align: center; pointer-events: none; }
+.ui-toast--ok { background: var(--ui-ok); } .ui-toast--bad { background: var(--ui-bad); } .ui-toast--warn { background: #9A5B00; } .ui-toast--info { background: var(--ui-info); }
+.ui-toast--inline { position: static; transform: none; display: inline-block; margin-top: 10px; }
+
+/* ---------- Әрекет қатары ---------- */
+.ui-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.ui-actions--end { justify-content: flex-end; } .ui-actions--between { justify-content: space-between; } .ui-actions--center { justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) { .ui-btn, .ui-tile, .ui-dots i { transition: none; } .ui-btn .ui-spin { animation-duration: 1.5s; } }

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MAX Дауыстық Калькулятор</string>
+
+    <!-- Navigation -->
+    <string name="nav_calculator">Калькулятор</string>
+    <string name="nav_voice">Дауыс</string>
+    <string name="nav_systems">Жүйелер</string>
+    <string name="nav_solve">Шешу</string>
+    <string name="nav_history">Тарих</string>
+    <string name="nav_settings">Параметрлер</string>
+    <string name="nav_chat">AI Ұстаз</string>
+
+    <!-- Calculator -->
+    <string name="mode_standard">Қарапайым</string>
+    <string name="mode_scientific">Ғылыми</string>
+    <string name="expression_hint">Өрнекті енгізіңіз</string>
+    <string name="copy">Көшіру</string>
+    <string name="copied">Буферге көшірілді</string>
+    <string name="save">Сақтау</string>
+    <string name="saved">Тарихқа сақталды</string>
+    <string name="speak">Дауыстау</string>
+    <string name="explain">Түсіндіру</string>
+    <string name="clear">Тазалау</string>
+    <string name="answer_prefix">=</string>
+
+    <!-- Voice -->
+    <string name="answer_language">Жауап · %1$s</string>
+    <string name="speech_stop">Тоқтату</string>
+    <string name="speech_preparing">Дауыстық жауап дайындалуда…</string>
+    <string name="speech_speaking">Есеп пен жауабы айтылып жатыр…</string>
+    <string name="speech_muted">Медиа дыбысы өшірілген. Дыбысты көтеріп, «Дауыстау» түймесін басыңыз.</string>
+    <string name="speech_busy">Дыбысты басқа қолданба пайдаланып жатыр. «Дауыстау» түймесін қайта басыңыз.</string>
+    <string name="speech_failed">Дыбысты ойнату сәтсіз аяқталды. «Дауыстау» түймесін қайта басыңыз.</string>
+    <string name="voice_examples">«12 қосу 5», «8 көбейту 4», «81-дің түбірі» деп айтыңыз</string>
+    <string name="mic_idle_hint">Микрофонды басып, есепті айтыңыз</string>
+    <string name="mic_preparing">Микрофон дайындалуда…</string>
+    <string name="mic_listening">Тыңдалуда…</string>
+    <string name="mic_processing">Өңделуде…</string>
+    <string name="mic_recognized">Танылды</string>
+    <string name="recognized_hint">Танылған мәтін (өңдеуге болады):</string>
+    <string name="recalculate">Есептеу</string>
+    <string name="permission_needed">Микрофон рұқсаты қажет</string>
+    <string name="permission_rationale">Дауыспен есептеу үшін қосымшаға микрофонға қолжетімділік керек. Дыбысты жүйелік сөйлеу қызметі өңдейді және ол ешқашан сақталмайды.</string>
+    <string name="grant_permission">Рұқсат беру</string>
+    <string name="open_settings">Параметрлерді ашу</string>
+    <string name="err_no_match">Сөйлем танылмады. Қайталап көріңіз.</string>
+    <string name="err_no_speech">Сөйлеу анықталмады.</string>
+    <string name="err_speech_timeout">Тыңдау уақыты бітті. Қайталап көріңіз.</string>
+    <string name="err_recognizer_busy">Сөйлеу қызметі бос емес. Кейінірек көріңіз.</string>
+    <string name="err_network">Сөйлеу қызметі интернетті қажет етеді.</string>
+    <string name="err_speech_unavailable">Бұл құрылғыда сөйлеу тану қолжетімсіз.</string>
+    <string name="err_language_unsupported">Таңдалған тілді сөйлеу қызметі қолдамайды.</string>
+    <string name="err_client">Сөйлеу қызметінің қатесі. Қайталап көріңіз.</string>
+
+    <!-- Math errors -->
+    <string name="err_divide_by_zero">Нөлге бөлуге болмайды</string>
+    <string name="err_modulo_by_zero">Нөлге модулді есептеуге болмайды</string>
+    <string name="err_invalid_expression">Өрнек дұрыс емес</string>
+    <string name="err_unbalanced_parens">Жақшалар жабылмаған</string>
+    <string name="err_domain">Математикалық анықталу облысынан шықты (аргументті тексеріңіз)</string>
+    <string name="err_overflow">Нәтиже тым үлкен</string>
+    <string name="err_too_large">Мән тым үлкен, есептеуге болмайды</string>
+    <string name="err_factorial">Факториал теріс емес бүтін санды қажет етеді</string>
+    <string name="err_not_understood">Сөйлем түсініксыз. Мысалы: «он қосу бес»</string>
+
+    <!-- Number systems -->
+    <string name="sys_input_base">Кіріс негізі</string>
+    <string name="sys_conversions">Айналдырулар</string>
+    <string name="sys_bitwise">Биттік амалдар</string>
+    <string name="sys_arithmetic">Арифметика</string>
+    <string name="sys_width">Бүтін санның ені</string>
+    <string name="sys_invalid_digits">%1$s негізі үшін цифрлар дұрыс емес</string>
+    <string name="sys_steps">Шешу жолын көрсету</string>
+    <string name="sys_enter_number">Санды енгізіңіз</string>
+    <string name="sys_not">NOT (екінің толықтыруы)</string>
+    <string name="bin">ЕКІЛІК</string>
+    <string name="oct">СЕГІЗДІК</string>
+    <string name="dec">ОНДЫҚ</string>
+    <string name="hex">ОНАЛТЫЛЫҚ</string>
+
+    <!-- Solve -->
+    <string name="solve_linear">Сызықтық теңдеу</string>
+    <string name="solve_quadratic">Квадрат теңдеу</string>
+    <string name="solve_proportion">Пропорция</string>
+    <string name="solve_percent">Пайыз</string>
+    <string name="solve_statistics">Статистика</string>
+    <string name="solve_equation_hint">мыс. 2x + 3 = 11</string>
+    <string name="solve_coeff_a">a</string>
+    <string name="solve_coeff_b">b</string>
+    <string name="solve_coeff_c">c</string>
+    <string name="solve_discriminant">Дискриминант</string>
+    <string name="solve_two_roots">Екі түбір</string>
+    <string name="solve_one_root">Бір түбір</string>
+    <string name="solve_no_real_roots">Нақты түбірлер жоқ</string>
+    <string name="solve_proportion_hint">a / b = c / x  →  x = b·c / a</string>
+    <string name="solve_percent_of">%2$s-ның %1$s пайызы</string>
+    <string name="solve_percent_what">%1$s — %2$s-ның неше пайызы</string>
+    <string name="solve_percent_is">Несінің %1$s пайызы %2$s-ға тең</string>
+    <string name="solve_numbers_hint">Сандарды бос орын немесе үтір арқылы енгізіңіз</string>
+    <string name="stat_mean">Арифметикалық орташа</string>
+    <string name="stat_median">Медиана</string>
+    <string name="stat_min">Ең кіші</string>
+    <string name="stat_max">Ең үлкен</string>
+    <string name="stat_stddev">Стандартты ауытқу</string>
+    <string name="stat_count">Саны</string>
+    <string name="solve">Шешу</string>
+
+    <!-- History -->
+    <string name="history_title">Тарих</string>
+    <string name="search_history">Тарихтан іздеу…</string>
+    <string name="filter_all">Барлығы</string>
+    <string name="empty_history">Есептер әзірше жоқ</string>
+    <string name="clear_history_confirm">Барлық тарихты өшіру келе ме?</string>
+    <string name="delete">Өшіру</string>
+    <string name="reuse">Қайта қолдану</string>
+
+    <!-- Chat -->
+    <string name="chat_title">AI Математика Ұстазы</string>
+    <string name="chat_hint">Математика сұрағын қойыңыз…</string>
+    <string name="chat_new">Жаңа чат</string>
+    <string name="chat_greeting">Сәлем! Мен математика тақырыптарын (санау жүйелері, пайыз, теңдеулер…) түсіндіріп, өрнектерді кірістірілген движокпен шеше аламын. Қазақша, орысша немесе ағылшынша сұраңыз.</string>
+    <string name="chat_unconfigured">Бұл құрылғыда бұлтты AI бапталмаған. Жергілікті ұстаз және детерминирленген калькулятор жұмыс істейді. Бұлттық жауаптарды қосу үшін AI_TUTOR_SETUP.md қараңыз.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Параметрлер</string>
+    <string name="app_language">Қосымша тілі</string>
+    <string name="system_default">Жүйе</string>
+    <string name="kazakh">Қазақша</string>
+    <string name="russian">Русский</string>
+    <string name="english">English</string>
+    <string name="voice_language">Дауыстық тану тілі</string>
+    <string name="auto">АВТО</string>
+    <string name="theme">Тақырып</string>
+    <string name="theme_system">Жүйе</string>
+    <string name="theme_dark">Қараңғы</string>
+    <string name="theme_light">Жарық</string>
+    <string name="voice_answers">Жауапты дауыстап айту</string>
+    <string name="haptics">Вибрациялық сигнал</string>
+    <string name="angle_mode">Бұрыш өлшемі</string>
+    <string name="deg">ГРАД</string>
+    <string name="rad">РАД</string>
+    <string name="decimal_precision">Ондық дәлдік (%1$d таңба)</string>
+    <string name="default_mode">Қосымшаның бастапқы режимі</string>
+    <string name="on_device_speech">Құрылғыдағы тануды қалау</string>
+    <string name="clear_calc_history">Есептер тарихын тазалау</string>
+    <string name="clear_chat_history">Чат тарихын тазалау</string>
+    <string name="about">Қосымша туралы</string>
+    <string name="about_text">MAX Дауыстық Калькулятор — көптілді, дауыстық есептеуге бейімделген ғылыми калькулятор: санау жүйелері, шешімдер, тарих және математика ұстазы.\n\nМатематиканы детерминирленген жергілікті движок есептейді: BigInteger/BigDecimal, дәл бүтін арифметика, қазақша, орысша, ағылшынша айтылған сандарды тану.</string>
+
+    <!-- TTS -->
+    <string name="voice_credits">Қолданбадағы аудио: ISSAI KazakhTTS2 (CC BY 4.0), Denis (CC0), LJSpeech (қоғамдық игілік). Piper арқылы жасалған.\nhttps://github.com/IS2AI/Kazakh_TTS\nhttps://creativecommons.org/licenses/by/4.0/</string>
+    <string name="tts_answer_kk_prefix">Жауабы:</string>
+</resources>

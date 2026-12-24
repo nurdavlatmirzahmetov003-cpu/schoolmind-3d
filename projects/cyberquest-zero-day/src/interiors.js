@@ -1,0 +1,33 @@
+import * as T from 'three';
+import {CollisionWorld} from './physics.js';
+import {box,cylinder,standard,glow,placard,neonLine} from './materials.js';
+
+export class InteriorSystem{
+ constructor(environment){this.environment=environment;this.cache=new Map();}
+ get(d){if(this.cache.has(d.id))return this.cache.get(d.id);const scene=new T.Scene();scene.background=new T.Color(0x070f20);scene.environment=this.environment;const physics=new CollisionWorld();physics.bound=25;const root=new T.Group();scene.add(root);scene.add(new T.HemisphereLight(0xb8cbe5,0x172333,1.05));const light=new T.PointLight(d.color,36,45,1.5);light.position.set(0,7,0);scene.add(light);const wall=standard(0x1e2e47),floor=standard(0x132338,{roughness:.3,metalness:.55}),accent=glow(d.color,.8),metal=standard(0x101b2d);box(root,54,.3,44,0,-.15,-5,floor);const addWall=(x,z,w,depth)=>{box(root,w,8,depth,x,4,z,wall);physics.box(x,z,w,depth,0,8,'interior wall');};addWall(-26,-5,1,44);addWall(26,-5,1,44);addWall(0,-27,54,1);addWall(-15.5,17,21,1);addWall(15.5,17,21,1); // Entrance gap.
+ // Three rooms linked through real openings in dividing walls.
+ addWall(-11,-14,1,26);addWall(-11,13,1,8);addWall(11,-14,1,26);addWall(11,13,1,8);addWall(-23,-5,6,1);addWall(-13.5,-5,5,1);addWall(23,-5,6,1);addWall(13.5,-5,5,1);box(root,9.5,5,.15,0,2.5,17,standard(0x1c3c50,{transparent:true,opacity:.5}));physics.box(0,17,9.5,.2,0,5,'exit door');
+ for(const x of[-24,-10,10,24])neonLine(root,[x,.06,-25],[x,.06,15],d.color,.025);for(const z of[-24,15])neonLine(root,[-24,.06,z],[24,.06,z],d.color,.035);
+ placard(root,d.name,d.color,16,4,0,6,-26.4,d.kk);placard(root,'MISSION CONTROL',d.color,10,2,0,4,-14);placard(root,'EVIDENCE VAULT',d.color,10,2,-18,5,-25);placard(root,'RESEARCH LAB',d.color,10,2,18,5,-25);placard(root,'EXIT / E',0x7bdce8,6,1.5,0,4,16.5);
+ const terminals=[];const addTerminal=(x,z,name,mission=true)=>{box(root,2,1.2,1.3,x,.65,z,metal);const screen=box(root,1.7,1.1,.10,x,1.8,z-.35,glow(d.color,.65));screen.rotation.x=-.22;physics.box(x,z,2,1.3,0,2.4,'console');terminals.push({x,z:z+1.5,name,mission});};addTerminal(0,-14,`${d.name} / Операция терминалы`);addTerminal(-18,-17,'Дәлелдер мен қауіпсіздік нұсқаулығы',false);addTerminal(18,-17,'Зерттеу консолі / операцияны бастау');
+ // Each building has a distinct procedural interior centerpiece.
+ const animated=[];
+ if(d.id==='crime'){box(root,6,.5,3,-18,1,-10,metal);for(let i=0;i<5;i++)box(root,.4,.08,.6,-20+i,1.3,-10,accent,false);for(let i=0;i<4;i++)box(root,2,4,2,16+i%2*4,2,-9-Math.floor(i/2)*6,metal);}
+ if(d.id==='deepfake'){for(let i=0;i<3;i++){placard(root,['VERIFY THE SOURCE','CHECK THE TIMESTAMP','COMPARE ORIGINAL HASH'][i],d.color,7,4,-18,3,-9-i*6);}const lens=cylinder(root,2.6,2.6,.7,18,3,-11,accent,16);lens.rotation.x=Math.PI/2;animated.push(lens);}
+ if(d.id==='university'){for(let i=0;i<8;i++){const x=(i%2?18:-18),z=-9-Math.floor(i/2)*4;box(root,4,.2,2,x,1,z,metal);box(root,1.2,.85,.1,x,1.7,z-.4,accent,false);}const globe=new T.Mesh(new T.IcosahedronGeometry(2.5,1),standard(d.color,{wireframe:true,emissive:d.color,emissiveIntensity:1}));globe.position.set(0,3,-6);root.add(globe);animated.push(globe);}
+ if(d.id==='time'){for(let i=0;i<4;i++){const ring=new T.Mesh(new T.TorusGeometry(3+i*.25,.09,6,40),accent);ring.position.set(18,3.2,-12);ring.rotation.x=i*.7;root.add(ring);animated.push(ring);}for(let i=0;i<5;i++)box(root,2,5,2,-18,2.5,-9-i*3,metal);}
+ if(d.id==='court'){box(root,6,1,3,0,.5,-22,wall);for(const x of[-18,18])for(let i=0;i<3;i++)box(root,6,.6,1.3,x,.8,-9-i*5,wall);const scales=new T.Group();scales.position.set(18,3.3,-18);neonLine(scales,[0,-2,0],[0,2,0],d.color);neonLine(scales,[-3,1,0],[3,1,0],d.color);for(const x of[-3,3])cylinder(scales,1.3,.6,.3,x,-.3,0,accent,8);root.add(scales);animated.push(scales);}
+ if(d.id==='arena'){for(const x of[-18,18]){const target=cylinder(root,2.8,2.8,.3,x,2.5,-12,accent,12);target.rotation.x=Math.PI/2;animated.push(target);box(root,6,.1,12,x,.1,-12,metal);} }
+ if(d.id==='dna'){for(let i=0;i<25;i++){const y=1+i*.18,a=i*.6;for(const side of[0,Math.PI]){const bead=new T.Mesh(new T.IcosahedronGeometry(.18,0),accent);bead.position.set(18+Math.cos(a+side)*2,y,-12+Math.sin(a+side)*2);root.add(bead);}}for(let i=0;i<5;i++)box(root,2,4,1.5,-18,2,-10-i*3,metal);}
+ // Solid desks, evidence tables, benches and server racks block the player.
+ root.traverse(mesh=>{const p=mesh.geometry?.parameters;if(mesh.geometry?.type==='BoxGeometry'&&mesh.position.y>.3&&mesh.position.y<3.5&&p.height>=.15&&(p.width>=2||p.depth>=2||p.height>=1.8))physics.box(mesh.position.x,mesh.position.z,p.width,p.depth,0,mesh.position.y+p.height/2,'interior furniture');});
+ const devices=[],deviceLights={};
+ const addDevice=(kind,x,z,name,workspace)=>{devices.push({kind,x,z,name,workspace});};
+ const serverMat=standard(0x253347,{metalness:.4,roughness:.55});box(root,1.6,3.2,1.3,6,1.6,-21,serverMat);for(let i=0;i<5;i++)box(root,1.3,.20,.05,6,.6+i*.43,-20.32,metal);deviceLights.server=box(root,.12,.12,.06,6.55,2.8,-20.30,glow(0x64b9b1,.4));physics.box(6,-21,1.6,1.3,0,3.2,'interactive server');addDevice('server',6,-18.8,'Сервер / қалпына келтіру','settings');
+ box(root,2,.15,1.5,-6,1,-21,serverMat);box(root,1.1,.32,.6,-6,1.24,-21,metal);for(const dx of[-.35,0,.35])box(root,.10,.06,.04,-6+dx,1.27,-20.68,glow(0x698fa9,.3));deviceLights.network=box(root,.12,.08,.06,-5.53,1.27,-20.66,glow(0xafa36b,.4));physics.box(-6,-21,2,1.5,0,1.6,'interactive network device');addDevice('network',-6,-18.8,'Желі құрылғысы / брандмауэр','network');
+ cylinder(root,.06,.06,4.5,-7,2.25,9,metal,8);const cameraBody=box(root,.7,.42,.9,-7,4.4,9,serverMat);cameraBody.rotation.x=.25;const lens=cylinder(root,.13,.13,.18,-7,4.35,9.55,metal,12);lens.rotation.x=Math.PI/2;deviceLights.camera=box(root,.10,.09,.05,-6.75,4.42,9.48,glow(0x77bcb1,.35));physics.box(-7,9,.35,.35,0,4.6,'camera stand');addDevice('camera',-7,9,'Қауіпсіздік камерасы / журнал','camera');
+ const data={scene,physics,terminals,animated,devices,deviceLights,spawn:new T.Vector3(0,0,12),exit:{x:0,z:15,name:'Қалаға шығу'},district:d};this.cache.set(d.id,data);return data;}
+ applySimulation(active,state){if(!active?.deviceLights)return;const states={server:state.availability&&state.integrity>70,network:state.tests>0&&state.traffic.some(p=>p.label.includes('Қонақ')&&!p.allowed),camera:Object.values(state.cameras).every(Boolean)};for(const [name,mesh]of Object.entries(active.deviceLights)){const color=states[name]?0x659d91:0xab778a;mesh.material.color.setHex(color);mesh.material.emissive.setHex(color);}}
+ update(active,dt,t){if(!active)return;for(const mesh of active.animated){mesh.rotation.y+=dt*.35;mesh.rotation.z+=dt*.12;}}
+}
+

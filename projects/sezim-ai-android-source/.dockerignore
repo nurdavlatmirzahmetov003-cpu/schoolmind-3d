@@ -1,0 +1,17 @@
+node_modules
+android
+public
+design
+design-src
+docs
+tests
+tools
+.git
+.claude
+.env
+.env.*
+/Ayala-AI.apk
+dist/ayala-ai.apk
+*.log
+server/data/*.json
+server/data/tts-cache

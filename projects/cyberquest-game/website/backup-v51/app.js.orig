@@ -1,0 +1,219 @@
+import {normalizeShellPreferences} from './preferences.js?v=master2-final-48';
+import {learnerUrl} from './route-url.js';
+import {brandMarkup} from './brand.js';
+import {openingRequired} from './brand-opening-state.js';
+import {playBrandOpening} from './brand-opening.js';
+import {createAyuCompanion} from './ayu-companion.js';
+import {primaryNavigation,profileEntry,settingsEntry} from './navigation.js?v=astport-polish-51';
+import {cohortFromAge,COHORTS} from '../academy/cohort-model.js';
+import {cityHubView,mountCityHub} from './city-hub.js?v=hub9';
+import {characterPage,mountCharacterPage} from './character-page.js?v=phase7';
+import {saveCharacter} from './character-data.js';
+import {mountRegistration} from './register-view.js?v=phase5';
+import {registrationDestination} from './register-flow.js';
+import {mountLogin} from './login-view.js?v=phase4';
+import {loginReturn} from './login-flow.js?v=astport-polish-51';
+import {createAcademy} from '../academy/app.js?v=astport-polish-51';
+import {appearance,setAppearance,setAppearanceContext} from '../academy/theme.js';
+import {welcomeView,authView,entryMode} from './entry-view.js?v=visual-reset-1';
+import {ageBand,canPlayAction,safeProfile,readDemoProfile,PROFILE_KEY} from '../story/modes.js?v=20261102-detective1';
+import {validateCase} from '../story/detective-data.js?v=almaty1';
+import {SaveStore} from '../story/save.js?v=20261102-detective1';
+import {StoryAudio} from '../story/audio.js?v=astport-polish-51';
+import {CASES,HEROES,caseUnlocked,readLearning} from './data.js?v=ayu21';
+import {icon} from './icons.js?v=almaty1';
+import {createAyuController,AYU_MOODS} from './ayu.js?v=ayu21';
+import {courseView} from './course-view.js?v=visual-reset-1';
+import {LESSON_DETAILS,LEARNING_FORMATS,courseProgress} from './lesson-content.js?v=ayu21';
+
+const app=document.querySelector('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
+const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{notice('Браузерге сақтау мүмкін болмады. Жеке режим мен бос орынды тексер.');return false;}};
+const preferences=normalizeShellPreferences(read('cq-shell-preferences-v1',{}));
+try{localStorage.setItem('cq-shell-preferences-v1',JSON.stringify(preferences));}catch{};
+const soundStore=new SaveStore(),soundPrefs=soundStore.settings();
+soundPrefs.reducedMotion=preferences.reduced;
+const audio=new StoryAudio(soundPrefs);
+const ayuMotion=createAyuController(app,{reduced:()=>preferences.reduced&&!preferences.ayuOverrideMotion,enabled:()=>preferences.ayuMotion!==false});
+let interacted=false,authDraft={},loginController=null,registrationController=null,sessionChecking=true,pendingLoginProfile=false,characterController=null,cityController=null;
+function captureAuthDraft(){const f=document.querySelector('#cq-auth-form,#cq-login-form,#cq-register-form');if(!f)return;const d=new FormData(f);for(const k of ['name','email','age'])if(d.has(k))authDraft[k]=String(d.get(k)||'');}
+
+
+let user=null,profile=null,accountUnavailable=false,screen='welcome',tab=new URLSearchParams(location.search).get('tab')==='register'?'register':'login',busy=false,selected=0,mode='detective',hero='kai',caseState=validateCase(null),learning=readLearning(null),viewer=null,lessonIndex=0,lessonFormat='demo',coursePlaying=false,courseTimer=null,speechTicket=0;
+let loginTarget=loginReturn('/play.html?screen=home');
+try{const q=new URLSearchParams(location.search),saved=JSON.parse(sessionStorage.getItem('cq-login-return-v1'));loginTarget=loginReturn(q.get('returnTo')||(saved&&Date.now()-saved.at<3600000?saved.url:''));}catch{}
+try{profile=readDemoProfile(localStorage);}catch{}
+const key=()=>user?.id||'demo';
+const academy=createAcademy({account:(body,options)=>api(body,options),ageCaptured:async age=>{if(user){const d=await api({action:'profile',age});user=d.user;profile=safeProfile(d.user.profile);}else{profile={ageBand:ageBand(age),cohort:cohortFromAge(age)};write(PROFILE_KEY,profile);}},context:()=>({user,profile,hero,preferences,soundPrefs,accountChecking:sessionChecking}),navigate:(next,params={})=>{setScreen(next,params);},city:()=>{if(!profile){profile={ageBand:'teen'};write(PROFILE_KEY,profile);}loadProgress();setScreen('city');},login:()=>beginLogin(),character:()=>setScreen('characters'),preferences:patch=>{if('muted'in patch){soundPrefs.muted=patch.muted;const saved=write('cq-story-settings',soundPrefs);audio.setVolumes(soundPrefs);return saved;}else{delete patch.contrast;delete patch.reduced;delete patch.ayuMotion;delete patch.ayuOverrideMotion;Object.assign(preferences,normalizeShellPreferences({...preferences,...patch}));const saved=write('cq-shell-preferences-v1',preferences);app.style.setProperty('--cq-scale',preferences.scale);delete app.dataset.contrast;app.dataset.reduced=String(preferences.reduced);ayuMotion.refresh();return saved;}},sound:patch=>{Object.assign(soundPrefs,patch);const saved=write('cq-story-settings',soundPrefs);audio.setVolumes(soundPrefs);return saved;},adult:()=>game(true),enterMission:async(id)=>{setScreen('mission',{id});}});
+let companion={dispose(){}};
+let openingActive=false,entryRevealed=false,continueAfterCutscene=null;
+function loadProgress(){caseState=validateCase(read('cq-detective-v1:'+key(),null));learning=readLearning(read('cq-learning-v1:'+key(),null));hero=HEROES.some(h=>h.id===read('cq-shell-hero:'+key(),null))?read('cq-shell-hero:'+key(),null):(read('cq-detective-v1:'+key(),null)?.hero||'kai');if(!HEROES.some(h=>h.id===hero))hero='kai';selected=CASES.findIndex(m=>!caseState.completed.includes(m.id));if(selected<0)selected=0;}
+function notice(text){const n=document.querySelector('#notice')||document.querySelector('#cq-status');if(!n)return;n.textContent=text;n.classList.add('visible');clearTimeout(notice.timer);notice.timer=setTimeout(()=>n.classList.remove('visible'),5000);}
+async function api(body,{signal}={}){const r=await fetch('/api/account',body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:signal||AbortSignal.timeout(12000)}:{signal:AbortSignal.timeout(8000)});const d=await r.json().catch(()=>({error:'Аккаунт қызметімен байланыс орнамады.'}));if(!r.ok){const error=Error(d.error||'Сұранысты орындау мүмкін болмады.');error.status=r.status;throw error;}return d;}
+const button=(label,action,kind='',attrs='')=>`<button type="button" class="cq-btn ${kind}" data-cq="${action}" ${attrs}>${label}</button>`;
+function header(){const account=profileEntry({name:user?.name||'Зерттеуші',user:!!user,active:['profile','passport','characters','class'].includes(screen)});return `<header class="cq-header v3-header ${screen==='city'?'':'d01-header'}">${brandMarkup()}${primaryNavigation(screen)}${screen==='city'?account:'<div class="v2-account-actions">'+account+settingsEntry(['settings','access'].includes(screen))+'</div>'}</header>`;}
+
+function shell(content,cls=''){cityController?.dispose();cityController=null;characterController?.dispose();characterController=null;registrationController?.dispose();registrationController=null;loginController?.dispose();loginController=null;academy.disposeView();app.className='cq-shell';app.dataset.screen=screen;app.dataset.design=screen==='city'?'legacy':'d01';app.dataset.integration=['home','academy','lesson','mission','islands','achievements','missions','profile','passport','results','evidence','settings','access','certificate','challenge'].includes(screen)?'d04':'';setAppearanceContext(screen);app.dataset.day=String(preferences.day);app.dataset.contrast=String(preferences.contrast);app.dataset.reduced=String(preferences.reduced);app.style.setProperty('--cq-scale',preferences.scale);app.innerHTML=`<a class="cq-skip" href="#cq-main">Негізгі мазмұнға өту</a><div class="cq-city-background" aria-hidden="true"></div><div class="cq-shade" aria-hidden="true"></div><div class="cq-content ${cls}">${content}</div>${!['auth','welcome','intro','cutscene'].includes(screen)?primaryNavigation(screen,{mobile:true}):''}<dialog id="cq-dialog" class="cq-dialog"></dialog><div id="cq-status" class="cq-sr" role="status" aria-live="polite"></div>`;ayuMotion.attach();ayuMotion.setBase(screen==='practice'?'thinking':screen==='learning'?'guiding':'idle');window.dispatchEvent(new CustomEvent('cq-ayu-context'));}
+function setScreen(next,params={}){if(screen!=='city'&&next!=='city'&&(next!==screen||next==='home'))app.scrollTop=0;if(!['learning','practice'].includes(next))stopCoursePlayback();screen=next;history.replaceState(null,'',learnerUrl(next,params,tab==='register'));render();}
+function render(){const routeQuery=new URLSearchParams(location.search);if(['world','region','island'].includes(screen)||screen==='achievements'&&routeQuery.has('island')){const island=routeQuery.get('island')||routeQuery.get('id');setScreen('islands',island?{island}:{});return;}if(['learning','practice'].includes(screen)){const id=COHORTS[academy.getCohort()]?.lessonIds[selected];academy.open(id?'lesson':'academy',id?{id}:{});return;}if(screen==='cutscene'){cutscene();return;}if(screen==='intro'){intro();return;}if(screen==='characters'){characters();return;}if(academy.accepts(screen)){shell(header(screen!=='grade')+academy.render(screen),'aq-screen'+(screen==='grade'?' cq-grade-screen cq-login-screen':''));academy.mount(app,screen);return;}if(screen==='city')city();else if(screen==='auth')auth();else if(screen==='learning')lesson();else if(screen==='practice')practice();else welcome();}
+function intro(){shell(header()+'<main id="cq-main" class="cq-char-checking">Бір хаттан басталған оқиға · 0:35</main>','cq-login-screen');if(!sessionChecking)academy.opening(profile?'academy':'auth','kai',reason=>{if(reason==='close')setScreen('welcome');});}
+function welcome(){shell(header()+welcomeView({saved:!!profile,authenticated:!!user,checking:sessionChecking}),'cq-welcome-screen cq-entry-screen');}
+function auth(){const entering=app.dataset.screen!=='auth',login=tab==='login';shell(authView({register:!login,draft:authDraft,mode,unavailable:accountUnavailable,user,checking:sessionChecking,returnLabel:loginTarget.label,knownProfile:!user&&profile?{...profile,cohort:academy.getCohort()||profile.cohort}:null}),'cq-auth-screen cq-login-screen'+(login?'':' cq-register-screen'));if(entering)app.scrollTop=0;const form=document.querySelector('#cq-login-form');if(form)loginController=mountLogin(form,{request:(values,options)=>api({action:'login',...values},options),onSuccess:completeLogin,onInteract:()=>interacted=true});const registration=document.querySelector('#cq-register-form');if(registration)registrationController=mountRegistration(registration,{request:(values,options)=>api({action:'register',...values},options),onSuccess:completeRegistration,onDraft:(draft,nextMode)=>{authDraft=draft;mode=nextMode;},onInteract:()=>interacted=true});}
+function showCutscene(next){
+ continueAfterCutscene=next;
+ audio.setPaused(true);
+ setScreen('cutscene');
+ document.querySelector('[data-cq="cutscene-continue"]')?.focus({preventScroll:true});
+}
+function cutscene(){
+ shell('<main id="cq-main" class="cq-cutscene-slot" aria-label="Оқиға">'+brandMarkup()+'<div class="cq-cutscene-frame" aria-hidden="true"></div>'+button('Жалғастыру','cutscene-continue','cq-arrival-start')+'</main>');
+}
+function completeRegistration(data,selection){const nextProfile=safeProfile(data.user.profile);if(!nextProfile)throw Error('Profile not confirmed');user=data.user;profile=nextProfile;authDraft={};accountUnavailable=false;loadProgress();try{sessionStorage.removeItem('cq-login-return-v1');}catch{}showCutscene(()=>academy.open(registrationDestination(selection)));}
+
+function beginLogin(){if(screen!=='auth'){const current=new URL(location.href);loginTarget=loginReturn(screen==='welcome'?'/play.html?screen=home':current.pathname+current.search);try{sessionStorage.setItem('cq-login-return-v1',JSON.stringify({url:loginTarget.url,at:Date.now()}));}catch{}}tab='login';setScreen('auth');if(loginTarget.screen!=='city'){const u=new URL(location.href);u.searchParams.set('returnTo',loginTarget.url);history.replaceState(null,'',u.pathname+u.search);}}
+function finishLoginTarget(){pendingLoginProfile=false;try{sessionStorage.removeItem('cq-login-return-v1');}catch{}const target=loginTarget;showCutscene(()=>{if(academy.accepts(target.screen)||['lab','labs'].includes(target.screen))academy.open(target.screen,target.params);else{history.replaceState(null,'',target.url);screen=target.screen;render();restoreCourseRoute(target.screen);}audio.start().then(()=>audio.setMood('city')).catch(()=>{});});}
+function completeLogin(data){user=data.user;profile=safeProfile(user.profile);authDraft={};accountUnavailable=false;loadProgress();if(!profile){pendingLoginProfile=true;ageDialog();return;}finishLoginTarget();}
+function city(){
+ loadProgressIfNeeded();
+ shell(header(true)+cityHubView({heroName:HEROES.find(h=>h.id===hero)?.name||'Кай',grade:academy.getGrade(),completed:CASES.filter(m=>caseState.completed.includes(m.id)).length}),'cq-city-screen cq-hub-screen');
+ if(!sessionChecking)cityController=mountCityHub(app,{hero,owner:key(),grade:academy.getGrade(),audio,notice,onOpen:id=>{interacted=true;if(id==='characters')setScreen('characters');else academy.open(id);}});
+}
+function loadProgressIfNeeded(){/* State is loaded at account transitions; selecting a map pin must keep its selection. */}
+function dialog(title,body,wide=false){if(coursePlaying){stopCoursePlayback();if(screen==='learning')lesson();}viewer?.dispose();viewer=null;const d=document.querySelector('#cq-dialog');if(d.open)d.close();d.className='cq-dialog'+(wide?' cq-dialog-wide':'');d.innerHTML=`<header><h2 id="cq-dialog-title">${title}</h2>${button(icon('close'),'close','cq-icon','aria-label="Жабу"')}</header><div class="cq-dialog-body">${body}</div>`;d.setAttribute('aria-labelledby','cq-dialog-title');d.showModal();cityController?.setPaused(true);characterController?.setPaused(true);ayuMotion.attach();d.oncancel=e=>{e.preventDefault();closeDialog();};d.onclose=()=>{viewer?.dispose();viewer=null;};}
+function closeDialog(){characterController?.setPaused(document.hidden);viewer?.dispose();viewer=null;if('speechSynthesis' in window)speechSynthesis.cancel();document.querySelector('#cq-dialog')?.close();if(screen==='city'&&!busy)cityController?.setPaused(document.hidden);else{ayuMotion.attach();ayuMotion.setBase(screen==='learning'?'guiding':screen==='practice'?'thinking':'idle');}}
+function ageDialog(){dialog('Өзіңе сай оқу жолын ашайық',`<p>Жасыңа қарай оқу бағытың автоматты таңдалады. Кейін баптаудан ауыстыра аласың.</p><form id="cq-demo-form"><label class="cq-field"><span>Жасың нешеде?</span><div>${icon('user')}<input name="age" type="number" min="6" max="120" step="1" inputmode="numeric" placeholder="Мысалы, 12" required></div></label><p class="cq-fine">6–17 жас — атыссыз кибердетектив. Бұл — өзің көрсеткен жас; жеке құжат сұралмайды.</p><p class="cq-error" role="alert" id="cq-demo-error"></p><button class="cq-btn cq-primary cq-full" type="submit">${icon('arrow')}Оқу жолын ашу</button></form>`);}
+function resumeDemo(defaultScreen){
+ if(['lab','labs'].includes(loginTarget.screen)){
+  const target=loginTarget;
+  loginTarget=loginReturn('/play.html?screen=home');
+  try{sessionStorage.removeItem('cq-login-return-v1');}catch{}
+  academy.open(target.screen,target.params);
+ }else academy.open(defaultScreen);
+}
+async function demo(){if(sessionChecking){notice('Сессия тексеріліп жатыр. Бір сәт күте тұр.');return;}await audio.start();if(user&&!profile){ageDialog();return;}if(!user&&!profile){ageDialog();return;}loadProgress();resumeDemo('home');}
+function settings(){setScreen('settings');}
+
+function learn(){if(!caseUnlocked(selected,caseState.completed)){notice('Бұл істі ашу үшін алдыңғы істі аяқта.');ayuMotion.react('gentle');return;}stopCoursePlayback();const saved=courseProgress(learning.cases[CASES[selected].id]);lessonIndex=saved.page;lessonFormat=saved.format;lesson();}
+function lesson(){clearTimeout(courseTimer);const m=CASES[selected],previous=learning.cases[m.id]||{},saved=courseProgress(previous),visited=[...new Set([...saved.visited,lessonIndex])].sort();learning.cases[m.id]={...previous,page:lessonIndex,format:lessonFormat,visited};saveLearning();screen='learning';history.replaceState(null,'','/play.html?screen=learning&case='+m.id);shell(`${header(true)}${courseView({mission:m,index:selected,page:lessonIndex,format:lessonFormat,visited,playing:coursePlaying,read:previous.read})}`,'cq-learning-screen');audio.duck(true);if(coursePlaying&&lessonFormat==='demo')courseTimer=setTimeout(()=>{if(lessonIndex<2){lessonIndex++;lesson();ayuMotion.react('speaking',2800,LESSON_DETAILS[m.id][lessonIndex].title);}else{coursePlaying=false;lesson();ayuMotion.react('wink',2200,'Дайын болсаң, жаттығуға өтейік.');}},10000);}
+function stopNarration(){speechTicket++;if('speechSynthesis' in window)speechSynthesis.cancel();if(screen==='learning')ayuMotion.setBase('guiding');}
+window.addEventListener('cq-narration-stop',event=>{if(event.detail?.source==='ayu'&&screen==='learning')stopNarration();});
+function stopCoursePlayback(){clearTimeout(courseTimer);courseTimer=null;coursePlaying=false;stopNarration();}
+function speakLesson(){if(soundPrefs.muted||soundPrefs.dialogue===0){notice('Нұсқаулық дауысы өшірілген. Оны дыбыс баптауларынан қосуға болады.');return;}if(!('speechSynthesis' in window)){notice('Бұл браузерде мәтінді дыбыстау қолжетімсіз. Мәтін толық берілген.');ayuMotion.react('gentle');return;}const voice=speechSynthesis.getVoices().find(v=>/^kk[-_]?/i.test(v.lang));if(!voice){notice('Құрылғыда қазақша дауыс табылмады. Мәтін мен слайд толық қолжетімді.');ayuMotion.react('gentle',3000,'Мәтін мен слайдтан бірге үйренейік.');return;}window.dispatchEvent(new CustomEvent('cq-narration-stop',{detail:{source:'lesson'}}));speechSynthesis.cancel();const ticket=++speechTicket,u=new SpeechSynthesisUtterance(CASES[selected].lesson[lessonIndex]);u.lang='kk-KZ';u.voice=voice;u.volume=Math.max(0,Math.min(1,soundPrefs.dialogue));u.onstart=()=>{if(ticket===speechTicket)ayuMotion.setBase('speaking');};u.onend=()=>{if(ticket===speechTicket)ayuMotion.setBase('guiding');};u.onerror=e=>{if(ticket===speechTicket&&!['canceled','interrupted'].includes(e.error)){notice('Дыбыстау тоқтады. Мәтінді оқуға болады.');ayuMotion.setBase('guiding');}};speechSynthesis.speak(u);}
+
+function practice(){stopCoursePlayback();const m=CASES[selected];if(!learning.cases[m.id]?.read){learn();return;}screen='practice';history.replaceState(null,'','/play.html?screen=practice&case='+m.id);shell(`${header(true)}${courseView({mission:m,index:selected,page:lessonIndex,format:lessonFormat,visited:courseProgress(learning.cases[m.id]).visited,practice:true,read:true})}`,'cq-learning-screen cq-practice-screen');audio.duck(true);ayuMotion.react('thinking',3000,'Асықпай, қауіпсіз әрекетті таңда.');}
+function saveLearning(){write('cq-learning-v1:'+key(),learning);}
+async function game(action=false,roam=false){if(busy)return;if(action&&!canPlayAction(profile)){notice('Операция режимі тек 18 жасқа толғандарға ашылады.');return;}busy=true;cityController?.dispose();cityController=null;stopCoursePlayback();closeDialog();ayuMotion.stop();audio.dispose();app.innerHTML='<div class="cq-entering"><h1>Қалаға қосылып жатырмыз…</h1><p>Түпнұсқа модельдер жүктеледі.</p></div>';try{if(action){await import('../story/app.js?v=astport-polish-51');}else{caseState.hero=hero;write('cq-detective-v1:'+key(),caseState);const {startDetective}=await import('../story/detective.js?v=case23');await startDetective({user,profile,mode:'detective',initialMission:roam?null:CASES[selected].id,freeRoam:roam,returnToCity:true});}}catch(e){busy=false;render();notice('Жүктеу аяқталмады: '+e.message);}}
+function profileDialog(){setScreen('profile');}
+function characters(){shell(header()+characterPage({hero,user,checking:sessionChecking}),'cq-characters-screen cq-login-screen');characterController=mountCharacterPage(app,{hero,reduced:document.documentElement.dataset.motion==='reduced',persist:id=>{saveCharacter(localStorage,key(),id);hero=id;caseState=validateCase(read('cq-detective-v1:'+key(),null));}});}
+function journey(){academy.open('passport');return;dialog('Менің жолым',`<p>${CASES.filter(m=>caseState.completed.includes(m.id)).length} / 4 іс аяқталды. Сабақ пен жаттығу күйі тергеу нәтижесінен бөлек сақталады.</p><ol class="cq-journey">${CASES.map((m,i)=>`<li><span>${icon(caseState.completed.includes(m.id)?'check':caseUnlocked(i,caseState.completed)?'pin':'lock')}</span><div><strong>${m.title}</strong><small>Оқу: ${learning.cases[m.id]?.read?'қаралды':'әлі оқылмаған'} · Жаттығу: ${learning.cases[m.id]?.practiced?'орындалды':'әлі орындалмаған'} · Тергеу: ${caseState.completed.includes(m.id)?'аяқталды':'аяқталмаған'}</small></div></li>`).join('')}</ol><p class="cq-fine">Төрт істің оқу және тергеу нәтижесін байланыстыратын сертификат бөлімі келесі кезеңде қосылады.</p>`);}
+function ayuHelp(){window.dispatchEvent(new CustomEvent('cq-ayu-open'));}
+
+
+
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-cq]');if(!b||b.disabled)return;const a=b.dataset.cq;interacted=true;
+ if(a==='learn'||a==='journey'||a==='ayu'||a==='team'){setScreen({learn:'academy',journey:'passport',ayu:'ayu',team:'class'}[a]);return;}
+ if(a==='entry-continue'){await demo();return;}
+ if(a==='intro-start'){await academy.opening('auth','kai');return;}
+ if(a==='story'){await academy.opening(null,'kai');return;}
+ if(a==='access'||a==='settings'){setScreen('settings');return;}
+ if(a==='close'){closeDialog();return;}
+ if(a==='recovery'){dialog('Құпиясөзді қалпына келтіру',`<p>Құпиясөзді автоматты қалпына келтіру қызметі әзірге қосылмаған. Поштаға хат жіберілген жоқ.</p><p>Демо режимінде оқу мен тергеуді тіркелмей көруге болады.</p>${button('Кіру бетіне оралу','close','cq-primary cq-full')}${button('Демоны ашу','demo','cq-glass cq-full')}`);return;}
+ if(a==='case-list'){dialog('Қаладағы төрт іс',`<p>Істі таңда. Тізім мен карта бірдей оқу жолын ашады.</p><div class="cq-case-list">${CASES.map((m,i)=>button(`<span>${String(i+1).padStart(2,'0')}</span><span><strong>${m.title}</strong><small>${caseState.completed.includes(m.id)?'Аяқталды':caseUnlocked(i,caseState.completed)?'Қолжетімді':'Алдыңғы істен кейін ашылады'}</small></span>`,'case-'+i,'cq-glass')).join('')}</div>`);return;}
+ if(a==='welcome'){location.assign(learnerUrl('auth',{opening:'replay'},tab==='register'));return;}
+ if(a==='cutscene-continue'){const next=continueAfterCutscene;continueAfterCutscene=null;audio.setPaused(false);if(next)next();else academy.open('home');return;}
+ if(a==='login'||a==='register'){
+  const switching=screen==='auth';
+  if(switching&&tab===a&&b.closest('.cq-login-tabs'))return;
+  captureAuthDraft();closeDialog();
+  if(a==='login')beginLogin();
+  else{tab='register';mode=entryMode(authDraft.age,mode);setScreen('auth');}
+  if(switching)app.querySelector('.cq-login-tabs [aria-pressed="true"]')?.focus({preventScroll:true});
+  return;
+ }
+ if(a==='login-resume'){if(!profile){pendingLoginProfile=true;ageDialog();}else finishLoginTarget();return;}
+ if(a==='login-switch'){b.disabled=true;const message=document.querySelector('#cq-session-error');try{await api({action:'logout',ownerId:user?.id});user=null;profile=readDemoProfile(localStorage);loadProgress();if(screen==='auth'){auth();app.querySelector('#cq-auth-title')?.focus({preventScroll:true});}}catch(error){if(message?.isConnected){message.hidden=false;message.textContent='Аккаунттан шығу орындалмады. Байланысты тексеріп, қайта көр.';}b.disabled=false;}return;}
+ if(a==='demo'){closeDialog();demo();return;}
+ if(a==='password'){const input=document.querySelector('#cq-password'),show=input.type==='password';input.type=show?'text':'password';b.setAttribute('aria-pressed',String(show));b.setAttribute('aria-label',show?'Құпиясөзді жасыру':'Құпиясөзді көрсету');return;}
+ if(a==='access'||a==='settings'){settings(a==='access');return;}
+ if(a==='mute'){soundPrefs.muted=!soundPrefs.muted;if(soundPrefs.muted)stopNarration();soundStore.saveSettings(soundPrefs);await audio.start();audio.setVolumes(soundPrefs);if(!soundPrefs.muted)audio.setMood('city');b.innerHTML=icon(soundPrefs.muted?'mute':'volume');b.setAttribute('aria-label',soundPrefs.muted?'Дыбысты қосу':'Дыбысты өшіру');b.setAttribute('aria-pressed',String(soundPrefs.muted));return;}
+
+ if(a.startsWith('case-')){closeDialog();selected=Math.max(0,Math.min(3,Number(a.slice(5))||0));city();ayuMotion.react('guiding',2400,caseUnlocked(selected,caseState.completed)?'Осы істі бірге зерттейік!':'Алдымен алдыңғы істің дәлелдерін жинайық.');return;}
+ if(a==='city'||a==='course-exit'){closeDialog();setScreen('city');audio.duck(false);ayuMotion.react('wink',1800);return;}
+ if(a==='start-case'){if(!caseUnlocked(selected,caseState.completed)){notice('Алдымен алдыңғы істі аяқта.');return;}const c=learning.cases[CASES[selected].id];if(caseState.completed.includes(CASES[selected].id)||c?.practiced)await game();else if(c?.read)practice();else learn();return;}
+ if(a==='learn'||a==='ayu-learn'){if(!profile){closeDialog();await demo();}else{closeDialog();learn();}return;}
+ if(a==='lesson-next'){stopCoursePlayback();if(lessonIndex<2){lessonIndex++;lesson();ayuMotion.react('guiding',2000);}else{const id=CASES[selected].id;if(courseProgress(learning.cases[id]).visited.length<3){notice('Жаттығуға дейін үш бөлімді де қара.');ayuMotion.react('guiding',2200,'Алдымен барлық белгіні қарап шығайық.');return;}learning.cases[id]={...learning.cases[id],read:true};saveLearning();practice();}return;}
+ if(a==='lesson-back'){stopCoursePlayback();lessonIndex=Math.max(0,lessonIndex-1);lesson();return;}
+ if(a==='read-aloud'){speakLesson();return;}
+ if(a.startsWith('lesson-page-')){stopCoursePlayback();lessonIndex=Math.max(0,Math.min(2,Number(a.slice(12))||0));lesson();ayuMotion.react('guiding',1800);return;}
+ if(a.startsWith('format-')){const f=a.slice(7);if(LEARNING_FORMATS.includes(f)){stopCoursePlayback();lessonFormat=f;lesson();ayuMotion.react(f==='audio'?'thinking':'guiding',1800);}return;}
+ if(a==='course-play'){coursePlaying=!coursePlaying;lesson();ayuMotion.react(coursePlaying?'speaking':'idle',2000);return;}
+ if(a==='speech-stop'){stopCoursePlayback();ayuMotion.setBase('guiding');return;}
+ if(a.startsWith('ayu-emotion-')){const mood=a.slice(12);if(AYU_MOODS[mood])ayuMotion.react(mood,3200);return;}
+ if(a==='investigate'){await game();return;}
+ if(a==='roam'){setScreen('city');return;}
+ if(a==='profile'){await profileDialog();return;}
+ if(a.startsWith('hero-')){const id=a.slice(5);if(!HEROES.some(h=>h.id===id))return;hero=id;caseState.hero=hero;write('cq-shell-hero:'+key(),hero);write('cq-detective-v1:'+key(),caseState);for(const el of document.querySelectorAll('.cq-hero-options [data-cq^="hero-"]')){el.classList.toggle('selected',el.dataset.cq===a);el.setAttribute('aria-pressed',String(el.dataset.cq===a));}try{await viewer?.choose(hero);}catch{notice('Модель жүктелмеді. Таңдауың сақталды.');}return;}
+ if(a==='turn-left'||a==='turn-right'){viewer?.turn(a==='turn-left'?-.5:.5);return;}
+ if(a==='mode-detective'||a==='mode-action'){mode=entryMode(document.querySelector('[name=age]')?.value,a==='mode-action'?'action':'detective');for(const el of document.querySelectorAll('.cq-mode')){const active=el.dataset.cq==='mode-'+mode;el.classList.toggle('selected',active);el.setAttribute('aria-pressed',String(active));}const status=document.querySelector('#cq-mode-status');if(status)status.textContent=mode==='action'?'Операция таңдалды. Оқу жолы бөлек сақталады.':'Кибердетектив таңдалды. Алдымен оқып, кейін тергеуге кірісесің.';return;}
+ if(a==='action-mode'){dialog('Операция · 18+',`<p>Бұл — ересектерге арналған бұрынғы экшен оқиғасы. Қару, атыс және шайқас бар. Оқу тергеуінің прогресі бөлек сақталады.</p>${button('Экшен нұсқасын ашу','open-action','cq-primary cq-full')}${button('Кибердетективте қалу','close','cq-glass cq-full')}`);return;}
+ if(a==='open-action'){await game(true);return;}
+ if(a==='journey'){journey();return;}
+ if(a==='team'){dialog('Жедел топ',`<div class="cq-feature-icon">${icon('team')}</div><h3>Істі бірге зерттеу</h3><p>Сынып не достар тобымен қосылу келесі кезеңде жасалады. Қазір әр зерттеушінің оқу жолы жеке сақталады.</p><p class="cq-fine">Топ кодын енгізу мен мұғалім панелі бұл нұсқада әлі қосылмаған.</p>${button('Менің жолымды көру','journey','cq-primary cq-full')}`);return;}
+ if(a==='ayu-enable-motion'){preferences.ayuMotion=true;preferences.ayuOverrideMotion=true;write('cq-shell-preferences-v1',preferences);ayuMotion.refresh();ayuMotion.react('happy',2800,'Міне, мен ояндым!');return;}
+ if(a==='ayu'){ayuHelp();return;}
+ if(a==='ayu-save'){dialog('Прогрессің қайда?',`<p>Оқу, жаттығу және тергеу нәтижелері осы браузерде ${user?'аккаунтыңның id мәніне':'демоға'} байланыстырылып сақталады. Басқа құрылғыға толық синхрондау әзірге қосылмаған.</p><p>Браузердің сайт деректерін өшірсең, жергілікті нәтиже жоғалуы мүмкін.</p>${button('Менің жолым','journey','cq-primary cq-full')}`);return;}
+ if(a==='story'){dialog('Бір хаттан басталған оқиға',`<span class="cq-pill">КИБЕРӘЛЕМ</span><h3>Қаладағы сенімге сызат түсті.</h3><p>Мира күмәнді хат алды. MASK қалдырған белгі аккаунт журналында да, метро хабарламасында да көрінеді. Кай мен команда асығыс айыптаудың орнына төрт дереккөзді тексереді.</p><p>Сен алдымен қауіпсіз әрекеттерді үйренесің. Кейін қалаға кіріп, дәлелдердің байланысын анықтайсың. Қорытынды істі уәкілетті мамандарға тапсырасың.</p>${button('Демоны бастау','demo','cq-primary cq-full')}`);return;}
+ if(a==='logout'){try{await api({action:'logout',ownerId:user?.id});user=null;profile=readDemoProfile(localStorage);loadProgress();setScreen('welcome');}catch(error){notice(error.message);}return;}
+});
+app.addEventListener('input',e=>{interacted=true;if(e.target.name==='age'&&screen==='auth'){const adult=ageBand(Number(e.target.value))==='adult',b=document.querySelector('#cq-adult-mode');if(b){b.disabled=!adult;document.querySelector('#cq-adult-hint').textContent=adult?'Бөлек экшен оқиғасы':'Тек 18 жасқа толғандарға';if(!adult&&mode==='action'){mode='detective';document.querySelector('[data-cq="mode-detective"]').click();}captureAuthDraft();}}});
+app.addEventListener('change',e=>{const pref=e.target.dataset.pref,sound=e.target.dataset.sound;if(pref){if(['contrast','reduced','ayuMotion','ayuOverrideMotion'].includes(pref))return;if(pref==='ayuMotion'&&e.target.checked)preferences.ayuOverrideMotion=true;preferences[pref]=pref==='scale'?Number(e.target.value):e.target.checked;write('cq-shell-preferences-v1',preferences);app.style.setProperty('--cq-scale',preferences.scale);app.dataset.contrast=String(preferences.contrast);app.dataset.reduced=String(preferences.reduced);soundPrefs.reducedMotion=preferences.reduced;soundStore.saveSettings(soundPrefs);viewer?.setReduced(preferences.reduced);ayuMotion.refresh();}if(sound){soundPrefs[sound]=sound==='muted'?e.target.checked:Number(e.target.value);if(soundPrefs.muted||soundPrefs.dialogue===0)stopNarration();soundStore.saveSettings(soundPrefs);audio.setVolumes(soundPrefs);}});
+app.addEventListener('submit',async e=>{if(!['cq-auth-form','cq-demo-form','cq-practice-form'].includes(e.target.id))return;e.preventDefault();const form=e.target,f=new FormData(form);
+ if(form.id==='cq-practice-form'){const m=CASES[selected],correct=Number(f.get('answer'))===m.answer,feedback=document.querySelector('#cq-practice-feedback');feedback.className='cq-feedback '+(correct?'success':'retry');feedback.innerHTML=correct?`${icon('check')}<div><strong>Дұрыс! Енді біліміңді қалада қолдан.</strong><p>Тергеуде басқа мысал кездеседі. Оның деректерін өзің тексер.</p></div>`:`<strong>Тағы бір рет ойланып көр.</strong><p>${m.lesson[2]}</p>`;ayuMotion.setBase(correct?'wink':'thinking');ayuMotion.react(correct?'happy':'gentle',4800,correct?'Керемет! Біліміңді қалада қолдан!':'Қателесу қалыпты. Белгілерді бірге тексерейік.');if(correct){learning.cases[m.id]={...learning.cases[m.id],read:true,practiced:true};saveLearning();form.querySelector('button[type="submit"]').remove();form.insertAdjacentHTML('beforeend',button(icon('arrow')+'3D тергеуге өту','investigate','cq-primary cq-full'));for(const input of form.querySelectorAll('input'))input.disabled=true;}return;}
+ if(form.id==='cq-demo-form'){const band=ageBand(Number(f.get('age')));if(!band){document.querySelector('#cq-demo-error').textContent='6–120 аралығындағы бүтін жасты енгіз.';return;}const submit=form.querySelector('[type=submit]');submit.disabled=true;try{if(user){const d=await api({action:'profile',age:Number(f.get('age'))});user=d.user;profile=safeProfile(d.user.profile);}else{profile={ageBand:band,cohort:cohortFromAge(Number(f.get('age')))};write(PROFILE_KEY,profile);}closeDialog();loadProgress();if(pendingLoginProfile)finishLoginTarget();else resumeDemo('academy');await audio.start();audio.setMood('city');}catch(error){document.querySelector('#cq-demo-error').textContent=error.message;submit.disabled=false;}return;}
+ if(busy)return;busy=true;const submit=form.querySelector('[type=submit]'),label=submit.innerHTML;submit.disabled=true;submit.textContent='Тексерілуде…';document.querySelector('#cq-auth-error').textContent='';try{const d=await api({action:tab,name:f.get('name'),email:f.get('email'),password:f.get('password'),...(tab==='register'?{age:Number(f.get('age')),mode:entryMode(f.get('age'),mode)}:{})});user=d.user;profile=safeProfile(user.profile);authDraft={};loadProgress();busy=false;if(!profile){ageDialog();return;}setScreen('city');await audio.start();audio.setMood('city');if(mode==='action'&&canPlayAction(profile))dialog('Операция · 18+',`<p>Тіркелу аяқталды. Операция — ересектерге арналған бөлек оқиға. Оқу мен тергеу қала картасында қолжетімді.</p>${button('Операцияны ашу','open-action','cq-primary cq-full')}${button('Қала картасында қалу','close','cq-glass cq-full')}`);}catch(error){document.querySelector('#cq-auth-error').textContent=error.name==='TimeoutError'?'Байланыс ұзаққа созылды. Қайта көр немесе демоны аш.':error.message;submit.disabled=false;submit.innerHTML=label;}finally{busy=false;}
+});
+window.addEventListener('beforeunload',()=>{cityController?.dispose();characterController?.dispose();registrationController?.dispose();loginController?.dispose();stopCoursePlayback();companion.dispose();ayuMotion.dispose();audio.dispose();viewer?.dispose();});
+document.addEventListener('visibilitychange',()=>{characterController?.setPaused(document.hidden||!!document.querySelector('#cq-dialog')?.open);ayuMotion.pause(document.hidden);if(document.hidden){const wasPlaying=coursePlaying;stopCoursePlayback();if(wasPlaying&&screen==='learning')lesson();audio.setPaused(true);if('speechSynthesis' in window)speechSynthesis.cancel();}else if(!openingActive&&screen!=='cutscene')audio.setPaused(false);});
+
+function restoreCourseRoute(route){if(route==='journey'){academy.open('passport');return true;}if(!['learning','practice'].includes(route))return false;const id=new URLSearchParams(location.search).get('case'),index=CASES.findIndex(m=>m.id===id),lesson=COHORTS[academy.getCohort()]?.lessonIds[Math.max(0,index)];academy.open(lesson?'lesson':'academy',lesson?{id:lesson}:{});return true;}
+app.addEventListener('keydown',e=>{if(e.key==='Escape'&&app.classList.contains('cq-shell')&&['learning','practice'].includes(screen)&&!document.querySelector('#cq-dialog')?.open){e.preventDefault();setScreen('city');audio.duck(false);}});
+// Keep every form/portrait hidden until the real session and branded entrance are ready.
+loadProgress();
+const entryQuery=new URLSearchParams(location.search),initialScreen=entryQuery.get('screen');
+if(initialScreen==='intro')screen='intro';else if(initialScreen==='characters')screen='characters';else if(initialScreen==='auth')screen='auth';else if(initialScreen==='city')screen='city';else if(academy.accepts(initialScreen)||['learning','practice','journey','island'].includes(initialScreen))screen=initialScreen;
+try{const d=await api();if(d.user){user=d.user;profile=safeProfile(user.profile);loadProgress();}}catch{accountUnavailable=true;}
+sessionChecking=false;
+let openingStorage;try{openingStorage=sessionStorage;}catch{openingStorage={getItem:()=>null,setItem(){}};}
+if(initialScreen==='cutscene'&&user)screen='cutscene';
+const replay=entryQuery.get('opening')==='replay';
+const retiredLabEntry=['lab','labs'].includes(initialScreen);
+if(openingRequired({user,storage:openingStorage,replay})){
+ if(!user&&retiredLabEntry){
+  loginTarget=loginReturn(location.pathname+location.search);
+  try{sessionStorage.setItem('cq-login-return-v1',JSON.stringify({url:loginTarget.url,at:Date.now()}));}catch{}
+ }
+ app.inert=true;
+ try{await playBrandOpening({settings:soundPrefs,storage:openingStorage,onActive:active=>{openingActive=active;audio.setPaused(active);},onReveal:()=>{if(!user){screen='auth';history.replaceState(null,'',learnerUrl('auth',{},tab==='register'));}else if(screen==='welcome')screen=profile?'home':'auth';render();entryRevealed=true;}});}catch{openingActive=false;audio.setPaused(false);}
+ app.inert=false;
+ // Entry always leads to the existing account form. No learning/profile state is reset.
+ if(!user){screen='auth';history.replaceState(null,'',learnerUrl('auth',{},tab==='register'));}
+}else if(retiredLabEntry){
+ if(user)await academy.refresh();
+ const target=academy.resolveLabLink(entryQuery.get('id'));
+ academy.open(target.screen,target.params);
+ entryRevealed=true;
+}else if(screen==='welcome'){screen=user&&profile?'home':'auth';}
+document.querySelector('#cq-opening-boot')?.remove();document.documentElement.dataset.cqOpening='complete';
+companion=createAyuCompanion({context:()=>({...academy.getMentorContext(),user,screen,checking:sessionChecking,preferences,soundPrefs}),setMuted:value=>{soundPrefs.muted=value;soundStore.saveSettings(soundPrefs);audio.setVolumes(soundPrefs);if(value)stopNarration();},navigate:(next)=>{if(app.classList.contains('cq-shell'))academy.open(next);else location.assign('/play.html?screen='+encodeURIComponent(next));}});
+if(!entryRevealed)render();if(entryRevealed){const title=document.querySelector('#cq-auth-title');if(title){title.tabIndex=-1;title.focus({preventScroll:true});}}
+if(screen===initialScreen&&restoreCourseRoute(initialScreen)){}else if(academy.accepts(screen))academy.refresh().then(()=>render());
+
+window.addEventListener('cq-interface-sound', async event => {
+ const {name, intensity = .55} = event.detail || {};
+ if (soundPrefs.muted || !['interact','door','reward','unlock-drum','unlock-insert','unlock-turn','unlock-clack','unlock-burst'].includes(name)) return;
+ try {
+  await audio.start();
+  audio.sfx(name,{intensity});
+ } catch {}
+});

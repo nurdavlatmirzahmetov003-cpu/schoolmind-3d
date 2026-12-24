@@ -1,0 +1,120 @@
+nbzeg	В живой записи всегда есть шум комнаты или улицы.	A live recording always has room or street noise.
+1lgl4ho	Чтобы проверить поддельное объявление, достаточно послушать сам динамик.	To check a fake announcement, listening to the speaker itself is enough.
+19dyv6y	Нужен другой канал: официальное табло, журнал, звонок напрямую диспетчеру.	You need another channel: the official board, the log, a direct call to the dispatcher.
+1l0os0k	Запись дипфейка нужно удалить — она опасна.	A deepfake recording should be deleted; it's dangerous.
+od4gl3	Сохрани: это улика. Передай в официальную службу.	Keep it: it's evidence. Hand it to the official service.
+32v2wa	Какой голос поддельный?	Which voice is fake?
+1r16ss	Есть две записи из динамика метро. Послушай обе: одна — настоящий диспетчер Бекзат, другая — копия, сделанная MASK.	There are two recordings from the metro speaker. Listen to both: one is the real dispatcher Bekzat, the other a copy made by MASK.
+1m4jr9n	Отметь признаки поддельной записи:	Mark the signs of the fake recording:
+eu4kzn	Запись 1	Recording 1
+5o8f4l	вчера, 08:10	yesterday, 08:10
+2ewa32	Уважаемые пассажиры, следующий поезд… (кашляет) …через две минуты.	Dear passengers, the next train… (coughs) …in two minutes.
+1kod3qc	На станции Абай двери открываются справа. Спасибо!	At Abai station the doors open on the right. Thank you!
+1ka6feo	Запись 2	Recording 2
+1eon3f5	сегодня, 18:35	today, 18:35
+1t8tsyd	Всем пассажирам немедленно выйти.	All passengers leave immediately.
+j7or	Угроза взрыва. Быстро. Быстро. Быстро выходите.	Bomb threat. Quickly. Quickly. Get out quickly.
+m23wd4	Голос ровный, не поднимается и не опускается	The voice is flat, it never rises or falls
+k0hqz5	Да — живой голос меняется, как волна.	Yes, a living voice moves like a wave.
+e23ncf	Дыхания совсем не слышно	No breathing can be heard at all
+1mzekt5	Да — в волне нет пауз (дыхания).	Yes, there are no pauses (breaths) in the wave.
+1cw2y7e	Сзади нет шума комнаты	There's no room noise behind it
+rda1yr	Да — в настоящей записи всегда есть фоновый шум.	Yes, a real recording always has background noise.
+nnzdyo	Торопит: «Быстро. Быстро. Быстро»	It rushes you: "Quickly. Quickly. Quickly"
+64tew9	Да — спешка — главный приём мошенников.	Yes, pressure is the scammers' main trick.
+fz6c5s	Голос звучит громко	The voice is loud
+1fbb2md	Громкость — не признак: настоящее объявление тоже громкое.	Loudness isn't a sign: a real announcement is loud too.
+whwka5	Названа станция	A station was named
+ji16gl	Это нормально, не признак подделки.	That's normal, not a sign of a fake.
+i59vv5	Сравни спектрограммы	Compare the spectrograms
+11ymwp8	Настоящее голосовое сообщение Бекзата и запись звонка «мамы». Сравни волны — какая из них синтез?	Bekzat's real voice message and a recording of "Mum's" call. Compare the waves: which one is synthetic?
+1nbv0oe	Технические признаки синтеза:	Technical signs of synthesis:
+7wzzrt	Запись А	Recording A
+1gnzim8	Бекзат, сообщение в журнале	Bekzat, a message in the log
+wwqdy8	Бекзат, диспетчер. Проверяем систему… (вдох) …всё в порядке.	Bekzat, dispatcher. We're checking the system… (breath) …all normal.
+byp4k6	Дежурная смена в 20:00.	The duty shift starts at 20:00.
+1jo4a90	Запись Б	Recording B
+f13bz3	«Мама», неизвестный номер	"Mum", unknown number
+11oigxa	Сынок, это я. Быстро пришли мне денег.	Sweetheart, it's me. Send me money quickly.
+gx3dh	Никому не говори. Отправь сейчас. Сейчас.	Don't tell anyone. Send it now. Now.
+15ivl2	Амплитуда ровная, «гладкая полоса»	The amplitude is even, a "smooth band"
+zy6gex	Да — в синтезе громкость слишком ровная.	Yes, in synthesis the loudness is too even.
+zbgtw7	Между фразами нет пауз (дыхания)	No pauses (breaths) between phrases
+b7330g	Да — нейросеть не дышит.	Yes, a neural network doesn't breathe.
+z2hnr2	Уровень фонового шума равен нулю	The background noise level is zero
+1o5tufn	Да — в настоящем телефонном звонке есть шум.	Yes, a real phone call has noise.
+17r3uxk	Требует хранить секрет	It demands secrecy
+xtmi4j	Да — «никому не говори» — слова мошенника.	Yes, "don't tell anyone" is a scammer's phrase.
+c1gq8f	Предложения короткие	The sentences are short
+19b2bco	Короткие предложения — это нормально.	Short sentences are normal.
+ez3ctk	Симулятор звонков	Call simulator
+1ar22s4	Звонит телефон. Ответь правильно — вспомни правило трёх шагов.	The phone is ringing. Answer correctly: remember the three-step rule.
+1jjkbbx	«Мама»	"Mum"
+dlfzz2	+7 771 *** 40 09 · неизвестный номер	+7 771 *** 40 09 · unknown number
+ryfzz3	Сынок, это я, мама! Мой телефон сломался, звоню с этого номера.	Sweetheart, it's me, Mum! My phone broke, I'm calling from this number.
+1f7wm1o	Мне срочно нужны деньги — 50 000. Никому не говори, потом объясню!	I urgently need money, 50,000. Don't tell anyone, I'll explain later!
+ymsgw8	Хорошо, сейчас отправлю	OK, I'll send it now
+z31ng8	Стоп! Неизвестный номер + спешка + секрет — это вишинг. Сначала проверь.	Stop! An unknown number + pressure + secrecy = vishing. Check first.
+1q3cet8	Быстрее, сынок…	Hurry, sweetheart…
+9zvohu	Прерву звонок и перезвоню маме на её собственный номер	End the call and ring Mum back on her own number
+1bazwld	Верно! Проверь по номеру, который знаешь сам.	Right! Check on a number you know yourself.
+1fdqfex	(Настоящий номер мамы) Да, сынок? Я на работе, телефон при мне. Что случилось?	(Mum's real number) Yes, sweetheart? I'm at work, my phone's right here. What happened?
+1cag7v6	Кто-то твоим голосом просил денег! Скажи наше секретное слово?	Someone asked for money in your voice! Can you say our secret word?
+7c6co2	Отлично! Секретное слово — ключ против дипфейка.	Excellent! The secret word is the key against deepfakes.
+1xiuyli	Ничего, просто так…	Nothing, never mind…
+1923854	Расскажи! Взрослый должен знать — он сообщит в полицию.	Tell her! An adult needs to know, they'll report it to the police.
+12j6pg3	«Администрация метро»	"Metro administration"
+328kon	Администрация метро. Возвращаем вещи, потерянные во время эвакуации.	Metro administration. We're returning items lost during the evacuation.
+6puizj	Назовите номер карты и трёхзначный код — переведём компенсацию.	Tell us your card number and the three-digit code and we'll send compensation.
+fjen1x	Номер моей карты: 4400…	My card number is 4400…
+1oyqcj4	Никому не называй данные карты — это мошенничество.	Never tell anyone your card details: it's a scam.
+1vf9tay	Не скажу. Сам позвоню по номеру с официального сайта	I won't. I'll call the number from the official website myself
+1ng48vv	Верно! Проверяй по официальному каналу.	Right! Check through the official channel.
+oldn0w	«Родственник» позвонил голосом и попросил денег. Что сделаешь? Нажми шаги в правильном порядке.	A "relative" called by voice and asked for money. What do you do? Tap the steps in the right order.
+1bfansd	Не спешить, прервать звонок	Don't rush: end the call
+1vc3bmy	Мошенник торопит — остановившись, ты получаешь время подумать.	The scammer rushes you; stopping gives you time to think.
+1vdode0	Перезвонить этому человеку по номеру, который знаешь сам	Call that person back on a number you know yourself
+t4v9ad	Настоящий человек расскажет, что случилось.	The real person will tell you what happened.
+8jsxvq	Спросить семейное «секретное слово»	Ask for the family's "secret word"
+gg4z16	Секретное слово знает только свой человек.	Only your own family knows the secret word.
+muk1wz	Рассказать взрослому и сохранить запись как улику	Tell an adult and keep the recording as evidence
+18c13lc	Взрослый сообщит в официальную службу.	The adult will report it to the official service.
+3no23x	Метро · журнал объявлений	Metro · announcement log
+17cnmen	Сравни объявление из динамика с официальным табло и журналом диспетчера. Найди записи, которых нет ни в одном официальном источнике.	Compare the speaker's announcement with the official board and the dispatcher's log. Find the entries that appear in no official source.
+1ku74nr	Нет в официальном источнике	Not in any official source
+cpfp4s	Не дежурное время	Off-duty time
+1j8jcfw	Чужой источник	Foreign source
+um6d1n	Время|Сообщение|Источник|Табло	Time|Message|Source|Board
+mf6tzl	18:00|По расписанию поездов|Бекзат (пульт)|Есть	18:00|Trains on schedule|Bekzat (console)|Yes
+12jo3kp	18:20|Абай: двери справа|Бекзат (пульт)|Есть	18:20|Abai: doors on the right|Bekzat (console)|Yes
+1rmwaie	18:35|«Всем выйти! Взрыв!»|Неизвестное устройство|НЕТ	18:35|"Everyone out! Bomb!"|Unknown device|NO
+1qth3qa	На официальном табло нет — только в динамике. Это поддельное объявление.	It's not on the official board, only on the speaker. It's a fake announcement.
+1dkg57z	18:35|Пульт заблокирован|Внешняя сеть|—	18:35|Console locked|External network|—
+1waazca	Пультом управляла внешняя сеть — MASK проник внутрь.	An external network controlled the console: MASK got inside.
+9fnnku	03:12|Загрузка образца голоса|Неизвестное устройство|—	03:12|Voice sample upload|Unknown device|—
+1tnr89g	В 3 часа ночи загружены записи голоса Бекзата — так MASK украл голос.	At 3 a.m. Bekzat's voice recordings were uploaded: that's how MASK stole the voice.
+65dkn8	Что сказать пассажирам?	What should we tell the passengers?
+1ggjceb	Слушайте официальное табло и сообщения диспетчера — эвакуация ложная	Follow the official board and the dispatcher's messages: the evacuation is fake
+kdfs0e	Верно — надёжен только официальный источник.	Right, only an official source is reliable.
+q23yar	Пусть все поверят голосу из динамика и выйдут	Let everyone trust the voice on the speaker and leave
+16lv21m	Этот голос — копия MASK.	That voice is MASK's copy.
+1fciqwq	Ядро голосового ретранслятора	Core of the voice relay
+1gpbv70	Ретранслятор распространяет фальшивые объявления MASK. Повтори последовательность сигналов — и ядро будет взломано.	The relay spreads MASK's fake announcements. Repeat the signal sequence and the core breaks.
+v8ji9f	Теперь в метро! Диспетчерская — на восточной улице.	Now to the metro! The control room is on the east street.
+og705d	Бекзат	Bekzat
+ytaxt4	Детектив! Кто-то меня связал, пультом управляет внешняя сеть… А из динамика звучит мой голос! Я такого не говорил!	Detective! Someone tied me up and an external network is controlling the console… And my voice is coming out of the speakers! I never said that!
+fq4n68	Мы вас освободим. А чтобы сказать пассажирам правду, докажем, что запись поддельная.	We'll free you. And to tell the passengers the truth, let's prove the recording is fake.
+1pfo2ah	Послушай две записи на пульте. Какая — настоящий голос Бекзата, а какая — копия?	Listen to the two recordings on the console. Which is Bekzat's real voice, and which is the copy?
+e9bfub	Искусственный голос разоблачён! Сообщим пассажирам через официальное табло, что «эвакуация ложная». Я сообщил и капитану Арману.	The artificial voice is exposed! We'll tell the passengers on the official board that "the evacuation is fake". I've told Captain Arman too.
+8zrago	По словам Бекзата, MASK звонит людям в городе и голосами их «родственников». Потренируемся на симуляторе звонков.	Bekzat says MASK is also calling people in the city with their "relatives'" voices. Let's practise on the call simulator.
+80ljil	Теперь закрепим правило: если голосом просят деньги — что мы делаем?	Now let's lock in the rule: if a voice asks for money, what do we do?
+1vnu80g	Пульт показывает спектрограммы. Сравни настоящее сообщение Бекзата с записью «мамы».	The console shows spectrograms. Compare Bekzat's real message with "Mum's" recording.
+ikdqhi	Последняя проверка: есть ли объявление из динамика на официальном табло? Посмотрим журнал.	A final check: is the speaker's announcement on the official board? Let's look at the log.
+15jscuc	Сигнал идёт с ретранслятора на восточной улице — он питает Голосовую башню. Идём туда!	The signal comes from the relay on the east street, and it powers the Voice tower. Let's go there!
+8to6pn	Ретранслятор охраняют роботы MASK. Приготовься!	MASK's robots guard the relay. Get ready!
+g605mz	Идут ещё! Спрячься за опору!	More are coming! Hide behind a pillar!
+khqtby	Послушай моё «Эхо»! Его голос прижмёт тебя к земле!	Listen to my "Echo"! Its voice will pin you to the ground!
+2mmtvq	Звуковой мех! Когда идёт волна, прыгай или прячься за стену. Сначала разбей динамики на его плечах!	A sound mech! When the wave comes, jump or hide behind a wall. Break the speakers on its shoulders first!
+14kpcxj	«Эхо» замолчало! Теперь терминал ретранслятора.	The "Echo" has gone quiet! Now the relay terminal.
+nnktpr	Взломай ядро в терминале — фальшивые объявления прекратятся.	Break the core in the terminal and the fake announcements will stop.
+1g9wdi2	Ядро наше! Модуль-паразит на ретрансляторе питают три опоры — свали их!	The core is ours! Three supports power the parasite module on the relay: bring them down!

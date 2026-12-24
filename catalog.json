@@ -1,0 +1,179 @@
+[
+  {
+    "title": "Max Voice Calculator",
+    "slug": "max-voice-calculator",
+    "type": "Android",
+    "description": "Kazakh, Russian and English voice calculator. 71 unit tests passed; debug preview APK available.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/max-voice-calculator"
+  },
+  {
+    "title": "Ayu Guide",
+    "slug": "ayu-guide",
+    "type": "Android",
+    "description": "Unofficial offline university guide. Historical admission data; original vector artwork in the public edition.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/ayu-guide"
+  },
+  {
+    "title": "Mktu 3D Campus",
+    "slug": "mktu-3d-campus",
+    "type": "3D web",
+    "description": "Procedural university campus exploration with camera views and adjustable labels.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/mktu-3d-campus",
+    "demo": "campus"
+  },
+  {
+    "title": "Schoolmind",
+    "slug": "schoolmind",
+    "type": "3D web + Python",
+    "description": "Smart-school visualization. Hosted preview is read-only; local hardware and backend features are separate.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/schoolmind",
+    "demo": "schoolmind"
+  },
+  {
+    "title": "Digital Expo",
+    "slug": "digital-expo",
+    "type": "Desktop Python",
+    "description": "PySide6 project exhibition with SQLite, filters, ratings and local project launchers.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/digital-expo"
+  },
+  {
+    "title": "Student Performance Ai",
+    "slug": "student-performance-ai",
+    "type": "ML prototype",
+    "description": "Educational UCI student-performance model and Gradio inference. Original training notebook is missing.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/student-performance-ai"
+  },
+  {
+    "title": "Cyberquest Game",
+    "slug": "cyberquest-game",
+    "type": "Game source prototype",
+    "description": "Babylon.js educational game source. Asset pack withheld pending open-redistribution review; not a complete playable release.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/cyberquest-game"
+  },
+  {
+    "title": "Cyberquest Zero Day",
+    "slug": "cyberquest-zero-day",
+    "type": "Game source prototype",
+    "description": "Three.js/Python cyber-city prototype. Restricted characters omitted; current character-dependent runtime is not verified.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/cyberquest-zero-day"
+  },
+  {
+    "title": "qalam-flow-ios",
+    "slug": "qalam-flow-ios",
+    "type": "Other repository",
+    "description": "The QalamFlow journal as a web app and a SwiftUI project",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/qalam-flow-ios"
+  },
+  {
+    "title": "smart-student",
+    "slug": "smart-student",
+    "type": "Other repository",
+    "description": "A desktop study planner for students",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/smart-student"
+  },
+  {
+    "title": "cyber-logic-quest",
+    "slug": "cyber-logic-quest",
+    "type": "Other repository",
+    "description": "An offline Android game about logic gates and truth tables",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyber-logic-quest"
+  },
+  {
+    "title": "qalam-flow",
+    "slug": "qalam-flow",
+    "type": "Other repository",
+    "description": "An offline personal journal for Android in Kazakh",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/qalam-flow"
+  },
+  {
+    "title": "sapar-kazakhstan",
+    "slug": "sapar-kazakhstan",
+    "type": "Other repository",
+    "description": "An offline Android travel guide to 32 places in Kazakhstan",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/sapar-kazakhstan"
+  },
+  {
+    "title": "cyber-safe",
+    "slug": "cyber-safe",
+    "type": "Other repository",
+    "description": "A digital safety academy for school students, on Android and the web",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyber-safe"
+  },
+  {
+    "title": "cyberquest-python",
+    "slug": "cyberquest-python",
+    "type": "Other repository",
+    "description": "A Kazakh-language cybersecurity learning platform built with FastAPI",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyberquest-python"
+  },
+  {
+    "title": "3d-model-quest",
+    "slug": "3d-model-quest",
+    "type": "Other repository",
+    "description": "A browser game that teaches 3D modelling to school students",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/3d-model-quest"
+  },
+  {
+    "title": "nova-ai-assistant",
+    "slug": "nova-ai-assistant",
+    "type": "Other repository",
+    "description": "A voice-driven AI assistant for Windows 11 with a 3D character",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/nova-ai-assistant"
+  },
+  {
+    "title": "guess-the-number",
+    "slug": "guess-the-number",
+    "type": "Other repository",
+    "description": "A small command-line game in Python",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/guess-the-number"
+  },
+  {
+    "title": "virtual-informatics-lab-3d",
+    "slug": "virtual-informatics-lab-3d",
+    "type": "Other repository",
+    "description": "Оқушыларға арналған виртуалды 3D информатика зертханасы — Virtual Informatics Lab 3D",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/virtual-informatics-lab-3d"
+  },
+  {
+    "title": "makta-zauyt-3d",
+    "slug": "makta-zauyt-3d",
+    "type": "Other repository",
+    "description": "Separate repository in the maintainer account. Validation and license details are maintained there.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/makta-zauyt-3d"
+  },
+  {
+    "title": "Smart School Arduino",
+    "slug": "smart-school-arduino",
+    "type": "Additional source snapshot",
+    "description": "Recovered educational source. See project README for rebuild instructions and current validation limits.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/smart-school-arduino"
+  },
+  {
+    "title": "Fractions Duet",
+    "slug": "fractions-duet",
+    "type": "Additional source snapshot",
+    "description": "Recovered educational source. See project README for rebuild instructions and current validation limits.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/fractions-duet"
+  },
+  {
+    "title": "Sezim Ai Android Source",
+    "slug": "sezim-ai-android-source",
+    "type": "Additional source snapshot",
+    "description": "Recovered educational source. See project README for rebuild instructions and current validation limits.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/sezim-ai-android-source"
+  },
+  {
+    "title": "Sezim Walk Android Source",
+    "slug": "sezim-walk-android-source",
+    "type": "Additional source snapshot",
+    "description": "Recovered educational source. See project README for rebuild instructions and current validation limits.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/sezim-walk-android-source"
+  },
+  {
+    "title": "Colab Perceptron",
+    "slug": "colab-perceptron",
+    "type": "Additional source snapshot",
+    "description": "Recovered educational source. See project README for rebuild instructions and current validation limits.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/colab-perceptron"
+  }
+]

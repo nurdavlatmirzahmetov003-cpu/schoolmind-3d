@@ -1,0 +1,21 @@
+.gradle/
+.idea/
+.kotlin/
+.voice-build/
+**/build/
+local.properties
+*.apk
+*.zip
+voice-sample-*.wav
+
+# Local artifacts and private configuration
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+google-services.json
+*.aab
+*.p12
+*.pfx
+*.sqlite3

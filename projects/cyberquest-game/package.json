@@ -1,0 +1,27 @@
+{
+  "name": "cyberquest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm -w apps/game run dev",
+    "build": "npm -w apps/game run build",
+    "test:unit": "node --test \"tests/unit/*.test.mjs\"",
+    "credits": "node tools/credits/build-credits.mjs",
+    "purge-tests": "node apps/server/src/index.mjs --purge-tests --purge-only",
+    "models:import": "node tools/pipeline/prepare-models.mjs",
+    "models:audit": "node tools/pipeline/audit-models.mjs",
+    "models:optimize": "node tools/pipeline/optimize.mjs"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "draco3dgltf": "^1.5.9",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.5"
+  }
+}

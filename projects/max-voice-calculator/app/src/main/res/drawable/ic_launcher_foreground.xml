@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Calculator body -->
+    <path
+        android:pathData="M36,26 L72,26 A6,6 0 0 1 78,32 L78,76 A6,6 0 0 1 72,82 L36,82 A6,6 0 0 1 30,76 L30,32 A6,6 0 0 1 36,26 Z"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000" />
+    <!-- Screen -->
+    <path
+        android:pathData="M37,33 L71,33 A2,2 0 0 1 73,35 L73,44 A2,2 0 0 1 71,46 L37,46 A2,2 0 0 1 35,44 L35,35 A2,2 0 0 1 37,33 Z"
+        android:fillColor="#8B5CF6"
+        android:fillAlpha="0.85" />
+    <!-- Keys -->
+    <path android:pathData="M38,52 h6 v6 h-6 Z" android:fillColor="#22D3EE" />
+    <path android:pathData="M51,52 h6 v6 h-6 Z" android:fillColor="#22D3EE" />
+    <path android:pathData="M64,52 h6 v6 h-6 Z" android:fillColor="#22D3EE" />
+    <path android:pathData="M38,63 h6 v6 h-6 Z" android:fillColor="#22D3EE" />
+    <path android:pathData="M51,63 h6 v6 h-6 Z" android:fillColor="#22D3EE" />
+    <path android:pathData="M64,63 h6 v6 h-6 Z" android:fillColor="#8B5CF6" />
+    <path android:pathData="M38,74 h6 v6 h-6 Z" android:fillColor="#22D3EE" />
+    <path android:pathData="M51,74 h6 v6 h-6 Z" android:fillColor="#22D3EE" />
+    <path android:pathData="M64,74 h6 v6 h-6 Z" android:fillColor="#8B5CF6" />
+</vector>

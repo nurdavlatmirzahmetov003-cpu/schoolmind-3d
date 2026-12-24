@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MAX Voice Calculator</string>
+
+    <!-- Navigation -->
+    <string name="nav_calculator">Calc</string>
+    <string name="nav_voice">Voice</string>
+    <string name="nav_systems">Systems</string>
+    <string name="nav_solve">Solve</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_chat">AI Tutor</string>
+
+    <!-- Calculator -->
+    <string name="mode_standard">Standard</string>
+    <string name="mode_scientific">Scientific</string>
+    <string name="expression_hint">Enter expression</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied to clipboard</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved to history</string>
+    <string name="speak">Speak</string>
+    <string name="explain">Explain</string>
+    <string name="clear">Clear</string>
+    <string name="answer_prefix">=</string>
+
+    <!-- Voice -->
+    <string name="answer_language">Answer · %1$s</string>
+    <string name="speech_stop">Stop</string>
+    <string name="speech_preparing">Preparing the spoken answer…</string>
+    <string name="speech_speaking">Speaking the calculation and answer…</string>
+    <string name="speech_muted">Media volume is zero. Turn it up and tap Speak.</string>
+    <string name="speech_busy">Audio is in use. Tap Speak to try again.</string>
+    <string name="speech_failed">Audio playback failed. Tap Speak to try again.</string>
+    <string name="voice_examples">Try “12 plus 5”, “8 times 4”, or “square root of 81”</string>
+    <string name="mic_idle_hint">Tap the microphone and speak a calculation</string>
+    <string name="mic_preparing">Preparing microphone…</string>
+    <string name="mic_listening">Listening…</string>
+    <string name="mic_processing">Processing…</string>
+    <string name="mic_recognized">Recognized</string>
+    <string name="recognized_hint">Recognized text (you can edit it):</string>
+    <string name="recalculate">Calculate</string>
+    <string name="permission_needed">Microphone permission required</string>
+    <string name="permission_rationale">To calculate by voice, the app needs microphone access. Audio is processed by the system speech service and is never stored.</string>
+    <string name="grant_permission">Grant</string>
+    <string name="open_settings">Open settings</string>
+    <string name="err_no_match">Speech not recognized. Try again.</string>
+    <string name="err_no_speech">No speech detected.</string>
+    <string name="err_speech_timeout">Listening timed out. Try again.</string>
+    <string name="err_recognizer_busy">Speech service is busy. Try again.</string>
+    <string name="err_network">Speech service needs internet connection.</string>
+    <string name="err_speech_unavailable">Speech recognition is not available on this device.</string>
+    <string name="err_language_unsupported">The selected language is not supported by the speech service.</string>
+    <string name="err_client">Speech client error. Try again.</string>
+
+    <!-- Math errors -->
+    <string name="err_divide_by_zero">Division by zero is not allowed</string>
+    <string name="err_modulo_by_zero">Modulo by zero is not allowed</string>
+    <string name="err_invalid_expression">Invalid expression</string>
+    <string name="err_unbalanced_parens">Unbalanced parentheses</string>
+    <string name="err_domain">Math domain error (check the argument)</string>
+    <string name="err_overflow">Result is too large</string>
+    <string name="err_too_large">Value too large to compute</string>
+    <string name="err_factorial">Factorial needs a non-negative integer</string>
+    <string name="err_not_understood">Could not understand the phrase. Try: “10 plus 5”</string>
+
+    <!-- Number systems -->
+    <string name="sys_input_base">Input base</string>
+    <string name="sys_conversions">Conversions</string>
+    <string name="sys_bitwise">Bitwise operations</string>
+    <string name="sys_arithmetic">Arithmetic</string>
+    <string name="sys_width">Integer width</string>
+    <string name="sys_invalid_digits">Invalid digits for base %1$s</string>
+    <string name="sys_steps">Show steps</string>
+    <string name="sys_enter_number">Enter a number</string>
+    <string name="sys_not">NOT (two\u2019s complement)</string>
+    <string name="bin">BIN</string>
+    <string name="oct">OCT</string>
+    <string name="dec">DEC</string>
+    <string name="hex">HEX</string>
+
+    <!-- Solve -->
+    <string name="solve_linear">Linear equation</string>
+    <string name="solve_quadratic">Quadratic equation</string>
+    <string name="solve_proportion">Proportion</string>
+    <string name="solve_percent">Percent</string>
+    <string name="solve_statistics">Statistics</string>
+    <string name="solve_equation_hint">e.g. 2x + 3 = 11</string>
+    <string name="solve_coeff_a">a</string>
+    <string name="solve_coeff_b">b</string>
+    <string name="solve_coeff_c">c</string>
+    <string name="solve_discriminant">Discriminant</string>
+    <string name="solve_two_roots">Two roots</string>
+    <string name="solve_one_root">One root</string>
+    <string name="solve_no_real_roots">No real roots</string>
+    <string name="solve_proportion_hint">a / b = c / x  →  x = b·c / a</string>
+    <string name="solve_percent_of">%1$s %% of %2$s</string>
+    <string name="solve_percent_what">%1$s is what %% of %2$s</string>
+    <string name="solve_percent_is">%1$s %% of what is %2$s</string>
+    <string name="solve_numbers_hint">Enter numbers separated by spaces or commas</string>
+    <string name="stat_mean">Mean</string>
+    <string name="stat_median">Median</string>
+    <string name="stat_min">Min</string>
+    <string name="stat_max">Max</string>
+    <string name="stat_stddev">Std deviation</string>
+    <string name="stat_count">Count</string>
+    <string name="solve">Solve</string>
+
+    <!-- History -->
+    <string name="history_title">History</string>
+    <string name="search_history">Search history…</string>
+    <string name="filter_all">All</string>
+    <string name="empty_history">No calculations yet</string>
+    <string name="clear_history_confirm">Delete all history?</string>
+    <string name="delete">Delete</string>
+    <string name="reuse">Reuse</string>
+
+    <!-- Chat -->
+    <string name="chat_title">AI Math Tutor</string>
+    <string name="chat_hint">Ask a math question…</string>
+    <string name="chat_new">New chat</string>
+    <string name="chat_greeting">Hi! I can explain math topics (number systems, percent, equations…) and solve expressions with the built-in engine. Ask in Kazakh, Russian or English.</string>
+    <string name="chat_unconfigured">Cloud AI is not configured on this device. The local tutor and the deterministic calculator still work. See AI_TUTOR_SETUP.md to enable cloud answers.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="app_language">App language</string>
+    <string name="system_default">System</string>
+    <string name="kazakh">Қазақша</string>
+    <string name="russian">Русский</string>
+    <string name="english">English</string>
+    <string name="voice_language">Voice recognition language</string>
+    <string name="auto">AUTO</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="voice_answers">Speak answers aloud</string>
+    <string name="haptics">Vibration feedback</string>
+    <string name="angle_mode">Angle mode</string>
+    <string name="deg">DEG</string>
+    <string name="rad">RAD</string>
+    <string name="decimal_precision">Decimal precision (%1$d digits)</string>
+    <string name="default_mode">Default calculator mode</string>
+    <string name="on_device_speech">Prefer on-device recognition</string>
+    <string name="clear_calc_history">Clear calculation history</string>
+    <string name="clear_chat_history">Clear chat history</string>
+    <string name="about">About</string>
+    <string name="about_text">MAX Voice Calculator — a multilingual voice-first scientific calculator with number systems, solver, history and a math tutor.\n\nMath is computed by a deterministic local engine: BigInteger/BigDecimal, exact integer arithmetic, spoken-number parsing in Kazakh, Russian and English.</string>
+
+    <!-- TTS -->
+    <string name="voice_credits">Bundled audio: ISSAI KazakhTTS2 (CC BY 4.0), Denis (CC0), LJSpeech (public domain). Generated with Piper.\nhttps://github.com/IS2AI/Kazakh_TTS\nhttps://creativecommons.org/licenses/by/4.0/</string>
+    <string name="tts_answer_kk_prefix">Answer:</string>
+</resources>

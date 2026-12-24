@@ -1,0 +1,15 @@
+{
+    "dataset_records": 649,
+    "training_records": 454,
+    "validation_records": 97,
+    "testing_records": 98,
+    "input_features": 58,
+    "model_parameters": 18433,
+    "epochs_completed": 96,
+    "best_epoch": 76,
+    "best_validation_mae": 1.0510176420211792,
+    "test_mae": 1.1974994065810223,
+    "test_rmse": 1.6846243242595222,
+    "test_r2": 0.7646734242514801,
+    "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]"
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Neon Afterglow",
+  "bpm": 112,
+  "author": "Original CyberQuest deterministic synthesis / 2026-10-24",
+  "license": "Original project audio. No external recordings or commercial song samples.",
+  "tracks": [
+    {
+      "file": "neon-afterglow-city.wav",
+      "seconds": 34.28571875,
+      "peakDbFS": -1.7237223386764526,
+      "rmsDbFS": -16.08519744873047,
+      "bytes": 4388616
+    },
+    {
+      "file": "neon-afterglow-action.wav",
+      "seconds": 34.28571875,
+      "peakDbFS": -1.7237229347229004,
+      "rmsDbFS": -16.592151641845703,
+      "bytes": 4388616
+    }
+  ]
+}

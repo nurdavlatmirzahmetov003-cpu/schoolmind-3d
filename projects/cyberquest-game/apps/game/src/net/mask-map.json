@@ -1,0 +1,36 @@
+{
+  "_": "v55 «Маскты тап»: the places of the round in the city district (x, y, z on the walkable street grid, checked with NavGrid). Shared by the server (tools/site-mask.mjs) and the game (net/mask.ts). topic = the academy question set (1 phishing, 2 accounts, 3 sources, 4 evidence, 5 footprint).",
+  "hall": { "name": "Кеңес алаңы (орталық қиылыс)", "x": -1, "y": 0, "z": 2, "r": 5 },
+  "stations": [
+    { "id": "sms", "kind": "task", "topic": 1, "name": "SMS сүзгісі", "x": -69.5, "y": 0.06, "z": 20.5 },
+    { "id": "mail", "kind": "task", "topic": 1, "name": "Пошта бекеті", "x": -79.5, "y": 0.06, "z": -9.5 },
+    { "id": "pass", "kind": "task", "topic": 2, "name": "Құпиясөз бекеті", "x": -19.5, "y": 0, "z": 3.5 },
+    { "id": "acct", "kind": "task", "topic": 2, "name": "Аккаунт қорғанысы", "x": 40.5, "y": 0, "z": 2.5 },
+    { "id": "site", "kind": "task", "topic": 3, "name": "Жалған сайт", "x": 24.5, "y": 0.05, "z": 70.5 },
+    { "id": "news", "kind": "task", "topic": 3, "name": "Жаңалықты тексер", "x": -1.5, "y": 0, "z": 40.5 },
+    { "id": "deep", "kind": "task", "topic": 4, "name": "Дипфейк қоңырау", "x": -25.5, "y": 0.05, "z": 80.5 },
+    { "id": "foot", "kind": "task", "topic": 5, "name": "Цифрлық із", "x": 75.5, "y": 0.06, "z": -9.5 },
+    { "id": "t1", "kind": "tower", "tower": 0, "name": "1-мұнара", "x": -51.5, "y": 0.02, "z": -34.5 },
+    { "id": "t2", "kind": "tower", "tower": 1, "name": "2-мұнара", "x": 62.5, "y": 0.02, "z": 36.5 },
+    { "id": "power", "kind": "power", "name": "Электр щиті", "x": 58.5, "y": 0, "z": 1.5 },
+    { "id": "bell", "kind": "bell", "name": "Кеңес қоңырауы", "x": -1, "y": 0, "z": 13 }
+  ],
+  "devices": [
+    { "name": "Көк", "hex": "#38bdf8" },
+    { "name": "Қызғылт", "hex": "#f472b6" },
+    { "name": "Жасыл", "hex": "#4ade80" },
+    { "name": "Сары", "hex": "#fbbf24" }
+  ],
+  "phrases": [
+    "Менде дәлел бар!",
+    "{name} — күдікті.",
+    "Мен {name}-мен бірге болдым.",
+    "{name} тапсырма орындап жүрді.",
+    "Дәлел жеткіліксіз.",
+    "Уақыт пен орынды салыстырайық.",
+    "Келісемін.",
+    "Келіспеймін.",
+    "Өткізіп жіберейік.",
+    "Мен ешкімге дауыс бермеймін."
+  ]
+}

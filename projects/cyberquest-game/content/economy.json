@@ -1,0 +1,15 @@
+{
+  "note": "M10 economy. Read by the game (chapter rewards) and by tools/sim/economy-sim.mjs, which checks the targets. No real money anywhere.",
+  "xpCurve": "level N → N+1 needs 100 + 60·N XP (app/content.ts levelXp); companion level N → N+1 needs 120·N XP",
+  "chapter": { "first": 300, "perStar": 100, "replay": 80, "xpFirst": 150, "xpReplay": 50, "diamondsFor3Stars": 5 },
+  "normalPlaythrough": {
+    "chapters": 10, "avgStars": 2.2, "days": 12, "dailyClaimRate": 0.6, "weeks": 2, "weeklyClaimRate": 0.5,
+    "codexRead": 10, "streakDays": 7, "seasonMissions": ["s_chapters3", "s_chapters10", "s_codex10", "s_play60"],
+    "achievementShare": 0.5, "eventMissionGoldBoost": 1.0
+  },
+  "targets": {
+    "extraCompanions": ["barys", "kyran"],
+    "armorSet": ["vest3", "helmet3"],
+    "note": "a normal story playthrough must afford two extra companions AND a full top armour set (master prompt §15)"
+  }
+}

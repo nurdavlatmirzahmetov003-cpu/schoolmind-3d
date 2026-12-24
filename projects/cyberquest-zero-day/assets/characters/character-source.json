@@ -1,0 +1,67 @@
+{
+  "source": {
+    "author": "Sam Naot (https://sketchfab.com/wanderingnote_jp)",
+    "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+    "source": "https://sketchfab.com/3d-models/rosa-elliott-ignis-tenebrarum-51a07a4dd1cf42da9c43d267e2ed3ef8",
+    "title": "Rosa Elliott - Ignis Tenebrarum"
+  },
+  "source_sha256": "7cdbf7e848ee43a39521649014951b4b5a18c046393cdd845969147b74ad3e14",
+  "source_bytes": 124677740,
+  "source_triangles": 1707718,
+  "source_skins": 0,
+  "source_animations": [],
+  "textures": [
+    {
+      "source_size": [
+        4096,
+        4096
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "bytes": 1040124
+    },
+    {
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "bytes": 570101
+    },
+    {
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "bytes": 124256
+    },
+    {
+      "source_size": [
+        4096,
+        4096
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "bytes": 415338
+    }
+  ],
+  "prepared_bytes": 6440072,
+  "prepared_sha256": "ba0b34f22ee0cea02c9a9a2809303f82668307b204b207cb6b3e2f5279765713",
+  "prepared_triangles": 119970,
+  "prepared_meshes": 1,
+  "target_height": 1.72,
+  "forward_yaw_radians": 0,
+  "animation_mode": "static: no skeleton or clips present in supplied file",
+  "forward_axis": "Source faces +Z; controller +Z follows its movement heading."
+}

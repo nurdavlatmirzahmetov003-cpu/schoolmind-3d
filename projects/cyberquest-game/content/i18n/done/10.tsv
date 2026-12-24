@@ -1,0 +1,133 @@
+1gdqfxi	Терминал — столбик с голубым экраном перед банком.	The terminal is the post with a blue screen in front of the bank.
+tnv1ks	Прицелься в дронов (правая кнопка) и отключи выстрелом (левая кнопка).	Aim at the drones (right button) and shoot them down (left button).
+1t19mz0	Пули проходят сквозь голограмму. У настоящего на груди мигает красное сердце — отметь его сканером X. После каждого попадания они меняются местами.	Bullets pass through holograms. The real one has a red heart blinking on its chest: mark it with the X scanner. After each hit they swap places.
+ny6rh7	Бесплатные алмазы	Free diamonds
+1xmz4dq	Игровое мошенничество, поддельный сайт, QR	Game scams, fake websites, QR codes
+15a186b	Регистрационные данные поддельного сайта	Registration data of the fake site
+ost6r5	Игровой зал	Game arcade
+1w9ugjj	Инспектор сайтов	Site inspector
+1jtm90e	QR-генератор	QR generator
+woutew	Сервер поддельных сайтов	Fake-site server
+1lsf5vh	20:45. Игровой зал Kira Mall. На стенах светятся QR-коды «БЕСПЛАТНО 10 000 АЛМАЗОВ!».	20:45. The Kira Mall arcade. QR codes glow on the walls: "10,000 FREE DIAMONDS!"
+r47a16	Дети любят алмазы. Одно сканирование — и аккаунт мой. Бесплатного не бывает, детектив… по крайней мере для тебя.	Kids love diamonds. One scan and the account is mine. Nothing is free, detective… not for you.
+1mp0crv	Устройство из журнала Миры создаёт эти QR-коды! Аккаунты детей, которые их сканируют, крадут.	The device from Mira's log is making these QR codes! The accounts of the kids who scan them are being stolen.
+1vvlrb4	Сначала — урок об игровом мошенничестве и поддельных сайтах.	First, a lesson on game scams and fake websites.
+1nqrkxk	Что такое «бесплатные алмазы»?	What are "free diamonds"?
+1ilr82f	Если в игре или на улице видишь надпись «Бесплатные алмазы! Бесплатный скин!» — это ловушка. Мошенник хочет забрать твой аккаунт.	If you see "Free diamonds! Free skin!" in a game or on the street, it's a trap. The scammer wants your account.
+1g7l6ff	Ловушка с QR-кодом	The QR code trap
+a7th7f	QR-код — это ссылка. Отсканируешь незнакомый QR-код — попадёшь на сайт мошенника.	A QR code is a link. Scan an unknown QR code and you land on the scammer's site.
+vy9cmy	Не сканируй незнакомые QR	Don't scan unknown QR codes
+mndg3m	Нигде не вводи пароль и код	Never type your password or code anywhere
+1xurz2u	Входи в игру только через официальное приложение. Увидел что-то подозрительное — скажи взрослому.	Only enter the game through the official app. If you see something suspicious, tell an adult.
+17nyssm	Не верь	Don't believe it
+uzf87c	Не сканируй	Don't scan
+18eywmu	Игровое мошенничество	Game scams
+1ujxbfn	«Бесплатные алмазы», «купи аккаунт», «скин со скидкой 90%» — всё это способы украсть аккаунт или деньги. Официальная игра никогда не просит пароль, SMS-код или карту родителей.	"Free diamonds", "buy an account", "a skin at 90% off": all ways to steal an account or money. An official game never asks for your password, SMS code or your parents' card.
+18gvh9p	Как распознать поддельный сайт	Spotting a fake website
+7d7zwf	Проверь сайт лупой:	Check the site with the magnifier:
+idbqkm	Домен: cybercraft.kz или cybercratf.kz, cybercraft-free.top?	The domain: cybercraft.kz, or cybercratf.kz, cybercraft-free.top?
+18jtjf6	Уловка с поддоменом: cybercraft.kz.bonus-gift.ru — настоящий домен bonus-gift.ru	The subdomain trick: in cybercraft.kz.bonus-gift.ru the real domain is bonus-gift.ru
+dsaw38	Таймер «Только сегодня! 04:59» — давление	A "Today only! 04:59" timer is pressure
+qv5des	Просьба о пароле, SMS-коде, карте	Asking for a password, SMS code or card
+1c2yzpc	Замок HTTPS не означает, что сайт честный	The HTTPS padlock doesn't mean the site is honest
+1eajj45	Бесплатные алмазы, скины, деньги — это мошенничество в 99% случаев.	Free diamonds, skins, money: 99% are scams.
+1iqpvqh	Входи в игру только через официальное приложение.	Only enter the game through the official app.
+bnzmsm	Не сканируй неизвестный QR-код, а если отсканировал — проверь адрес.	Don't scan an unknown QR code; if you do, check the address.
+4gnanw	Значок замка (HTTPS) не означает, что сайт честный.	The padlock icon (HTTPS) doesn't mean the site is honest.
+1hk8q4y	Если тебя обманули — смени пароль и скажи родителям.	If you've been tricked, change your password and tell your parents.
+13ptgal	Фишинг-киты и QR-фишинг	Phishing kits and QR phishing
+7e6fa2	Мошенники используют готовые «фишинг-киты»: копию официального сайта, новый домен, бесплатный HTTPS-сертификат. QR-код прячет ссылку — люди открывают её, не видя адреса (quishing).	Scammers use ready-made "phishing kits": a copy of the official site, a new domain, a free HTTPS certificate. A QR code hides the link, so people open it without seeing the address (quishing).
+kpk07v	Список проверки	Checklist
+afn7zs	Когда сайт открылся:	When a site opens:
+106xylw	Читай зарегистрированный домен справа налево: …bonus-gift.ru	Read the registered domain from right to left: …bonus-gift.ru
+1bt6jac	Гомоглифы: кириллическая «с» вместо латинской «c»	Homoglyphs: a Cyrillic "с" instead of a Latin "c"
+1cge8ic	Недавно зарегистрированный домен, таймер «только сегодня»	A newly registered domain, a "today only" timer
+18jsge0	Форма данных: логин + SMS-код = захват аккаунта	A data form: login + SMS code = account takeover
+xv0okf	Если данные отправлены:	If the details were sent:
+1wk2y47	Сразу смени пароль, включи 2FA.	Change the password at once and turn on 2FA.
+bz5qvd	Сообщи в поддержку игры по официальному каналу.	Report it to the game's support through the official channel.
+6uog32	Сообщи о поддельном сайте и QR платформе.	Report the fake site and QR code to the platform.
+g5oclp	На стене написано: «БЕСПЛАТНО 10 000 АЛМАЗОВ! Сканируй QR!» Что сделаешь?	The wall says: "10,000 FREE DIAMONDS! Scan the QR!" What do you do?
+hw7apn	Быстро отсканирую	Scan it quickly
+1sfxk6v	Не буду сканировать, скажу взрослому	I won't scan it, I'll tell an adult
+1542clb	Бесплатные алмазы — ловушка. Не сканируй незнакомый QR-код.	Free diamonds are a trap. Don't scan an unknown QR code.
+16hnncc	Сайт попросил твой пароль ради алмазов. Что сделаешь?	A site asked for your password in exchange for diamonds. What do you do?
+1qfnza1	Введу	Type it in
+2pi6ve	Не введу и закрою сайт	I won't type it, I'll close the site
+c3prn6	Пароль не вводят ни за какой подарок.	You never type your password for any gift.
+ff2ldx	Как правильно входить в игру?	What's the right way into the game?
+liq33p	По ссылке от друга	Through a link from a friend
+1vbgyk7	Только через официальное приложение	Only through the official app
+19w824c	Через QR-код	Through a QR code
+178ouhk	Официальное приложение — безопасный путь.	The official app is the safe way.
+11emkpy	Рассортируй предложения	Sort the offers
+9ubd60	Еженедельное задание в официальном приложении игры: +50 алмазов	A weekly quest in the game's official app: +50 diamonds
+qkd0gw	Подарок внутри официального приложения — это нормально.	A reward inside the official app is normal.
+1p0cdk5	«БЕСПЛАТНО 10 000 АЛМАЗОВ — введи логин и код!»	"10,000 FREE DIAMONDS: type your login and code!"
+1bcia6m	Логин + код = кража твоего аккаунта.	Login + code = your account stolen.
+c9yyj0	Незнакомец в чате: «Продаю свой аккаунт дёшево»	A stranger in chat: "Selling my account cheap"
+13bg1xb	Продажа аккаунтов нарушает правила и является мошенничеством.	Selling accounts breaks the rules and is a scam.
+z0b9xu	Друг: «Смотри, на этом сайте скины дешёвые»	A friend: "Look, skins are cheap on this site"
+1lmc0oy	Друга тоже могли обмануть. Проверь домен.	Your friend may have been tricked too. Check the domain.
+11um7zy	QR на улице: «Игровой зал — расписание»	A QR code on the street: "Arcade timetable"
+epj08f	Если сканируешь — проверь адрес до того, как он откроется.	If you scan it, check the address before it opens.
+m7shbu	cybercraft.kz.bonus-gift.ru — это раздел сайта cybercraft.kz.	cybercraft.kz.bonus-gift.ru is a section of cybercraft.kz.
+1zfuxs	Читай домен справа налево: это сайт bonus-gift.ru.	Read the domain from right to left: it's the bonus-gift.ru site.
+1wnlri3	Сайт с замком HTTPS обязательно честный.	A site with the HTTPS padlock is always honest.
+1iasmew	Замок означает только то, что соединение зашифровано. Мошенники тоже получают бесплатные сертификаты.	The padlock only means the connection is encrypted. Scammers get free certificates too.
+1fl6trg	Ссылку внутри QR-кода можно увидеть до того, как её открыть.	You can see the link inside a QR code before opening it.
+1cbo21f	Многие сканеры заранее показывают адрес — обязательно проверь его.	Many scanners show the address first; always check it.
+1m4hf2u	Официальная игра может попросить SMS-код, чтобы выдать подарок.	An official game may ask for your SMS code to give you a gift.
+1tktbfe	Никогда. SMS-код — только твой.	Never. The SMS code is yours alone.
+1yiuw5t	Если тебя обманули, первым делом нужно сменить пароль и включить 2FA.	If you've been tricked, the first thing is to change the password and turn on 2FA.
+coyw1t	Верно, затем выйди из сеансов и сообщи в поддержку.	Right, then sign out of the sessions and tell support.
+15869y1	Сайт 1	Site 1
+78ugsp	Проверь сайт лупой. Сначала реши: этот сайт настоящий или поддельный?	Check the site with the magnifier. First decide: is it real or fake?
+4kx1cr	Новый сезон: карта «Алматы 2040»!	New season: the "Almaty 2040" map!
+7v4nbu	Чтобы войти в игру, пользуйтесь официальным приложением.	Use the official app to sign in to the game.
+1dm7xgl	Войти	Sign in
+1rg2lk5	© CyberCraft, Алматы. Мы никогда не просим пароль и SMS-код.	© CyberCraft, Almaty. We never ask for your password or SMS code.
+74xq9g	Что это за сайт?	What kind of site is this?
+14lbov2	Настоящий, официальный сайт	A real, official site
+144iquh	Официальный домен, не обещает подарков, не просит данные.	An official domain, no gift promises, no request for details.
+5lh88u	Подозрительных признаков нет: домен верный, ничего не просит. Не каждый сайт поддельный — решаем после проверки.	No warning signs: the domain is right and it asks for nothing. Not every site is fake; we decide after checking.
+vjvezi	Сайт 2	Site 2
+1xtf3ot	Прими решение, а если сайт поддельный — найди минимум 3 признака.	Decide, and if it's fake, find at least 3 signs.
+myp7do	Обещание «бесплатно»	A "free" promise
+ul1sy1	Просьба об SMS-коде	Asking for the SMS code
+1ra6fah	Официальный домен — cybercraft.kz. А это совсем другой сайт: cybercraft-free.top.	The official domain is cybercraft.kz. This is a different site altogether: cybercraft-free.top.
+1ertxxi	БЕСПЛАТНО 10 000 АЛМАЗОВ!	10,000 FREE DIAMONDS!
+pjd340	Никто не дарит 10 000 алмазов. Это приманка.	Nobody gives away 10,000 diamonds. It's bait.
+y9vwvp	Акция заканчивается: 04:59	Offer ends in: 04:59
+12mmvbl	Таймер нужен, чтобы не дать тебе подумать.	The timer is there so you don't stop to think.
+3opzr8	Логин	Login
+1woqm3y	Пароль	Password
+1suceqb	Просить пароль за подарок — это кража.	Asking for a password for a gift is theft.
+1y8vujh	SMS-код	SMS code
+1nddq0z	Логин + SMS-код = полный захват твоего аккаунта.	Login + SMS code = your account taken over completely.
+14vo8sa	Получить алмазы	Get the diamonds
+1itqoau	Настоящий сайт	Real site
+3quzyr	Посмотри на домен: cybercraft-free.top. Бесплатные алмазы, таймер, код — всё признаки ловушки.	Look at the domain: cybercraft-free.top. Free diamonds, a timer, a code: all signs of a trap.
+wrp2zz	Верно! Теперь найди его признаки и подготовься сообщить.	Right! Now find its signs and get ready to report it.
+1k6ei2v	Сайт 3	Site 3
+180dyfu	Здесь есть значок замка. Что он означает? Прими решение и найди признаки.	There's a padlock here. What does it mean? Decide and find the signs.
+1d89dlt	Уловка с поддоменом	Subdomain trick
+vk8vor	Доверие замку	Trusting the padlock
+1gcflnt	Просьба о карте	Asking for a card
+am1fl7	Читай домен справа налево: настоящий сайт — bonus-gift.ru, а «cybercraft.kz» — только слово перед ним.	Read the domain from right to left: the real site is bonus-gift.ru, and "cybercraft.kz" is just a word in front of it.
+yxr3h4	Официальная неделя бонусов	Official bonus week
+1woxwht	Чтобы получить подарок, подтвердите свой аккаунт.	Confirm your account to receive the gift.
+1gylcj7	Номер карты родителей	Your parents' card number
+1bfzp44	Игра не просит номер карты ради подарка.	A game doesn't ask for a card number for a gift.
+1xryg3k	Подтвердить	Confirm
+1ur8gtb	🔒 HTTPS — этот сайт защищён, ему можно доверять!	🔒 HTTPS: this site is protected, you can trust it!
+1tendph	Замок означает лишь, что соединение зашифровано, а не что сайт честный.	The padlock only means the connection is encrypted, not that the site is honest.
+10jdpn2	Настоящий — есть замок, логотип правильный	Real: it has a padlock and the right logo
+10h6o5u	Замок и логотип мошенник делает легко. Читай домен справа налево: bonus-gift.ru.	A scammer can easily fake a padlock and a logo. Read the domain from right to left: bonus-gift.ru.
+brpnij	Верно! Теперь найди его признаки.	Right! Now find its signs.
+1qktsro	Сайт 4	Site 4
+1ctqvvy	Ещё один сайт. Смотри внимательно.	One more site. Look carefully.
+1nc6wzz	Kira Mall · Игровой зал	Kira Mall · Arcade
+194agyg	Часы работы: 10:00–22:00	Opening hours: 10:00–22:00
+1llnyig	Турнир: суббота, 14:00. Регистрация — на кассе игрового зала.	Tournament: Saturday, 14:00. Sign up at the arcade's till.
+1vcr0rz	Мы никогда не просим деньги или код онлайн.	We never ask for money or codes online.

@@ -1,0 +1,105 @@
+{
+  "nickname": "Детектив",
+  "tier": 1,
+  "level": 1,
+  "xp": 0,
+  "gold": 600,
+  "diamonds": 30,
+  "tokens": 5,
+  "hero": "kai",
+  "companion": "ayu",
+  "heroLevels": {
+    "kai": 1,
+    "aiko": 1,
+    "ren": 1,
+    "yuna": 1
+  },
+  "companions": {
+    "ayu": {
+      "level": 1,
+      "xp": 0,
+      "skin": "default"
+    }
+  },
+  "emotes": [
+    "wave",
+    "bow",
+    "respond"
+  ],
+  "emoteWheel": [
+    "wave",
+    "bow",
+    "respond",
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "inventory": {
+    "medkit": 2,
+    "energy": 1,
+    "scanner": 1,
+    "flashlight": 1
+  },
+  "backpackSlots": 12,
+  "evidence": [],
+  "chapters": {
+    "1": {
+      "unlocked": 1,
+      "stars": {}
+    },
+    "2": {
+      "unlocked": 1,
+      "stars": {}
+    },
+    "3": {
+      "unlocked": 1,
+      "stars": {}
+    }
+  },
+  "missions": {
+    "day": "",
+    "week": "",
+    "progress": {},
+    "claimed": []
+  },
+  "pass": {
+    "xp": 0,
+    "claimed": []
+  },
+  "codexRead": [],
+  "achievements": [],
+  "loginStreak": {
+    "last": "",
+    "count": 0
+  },
+  "stats": {
+    "playSeconds": 0,
+    "emotesPlayed": 0,
+    "purchases": 0,
+    "codexOpened": 0,
+    "sandboxRuns": 0
+  },
+  "mailRead": [],
+  "settings": {
+    "quality": "auto",
+    "musicVolume": 0.7,
+    "sfxVolume": 0.8,
+    "voiceVolume": 1,
+    "language": "kk",
+    "subtitles": true,
+    "largeText": false,
+    "highContrast": false,
+    "reducedMotion": false,
+    "sensitivity": 1,
+    "invertY": false,
+    "defaultView": "tpp",
+    "dayNight": "real",
+    "playReminder": true,
+    "showFps": false,
+    "aimAssist": true
+  },
+  "toys": [],
+  "petPlay": {}
+}

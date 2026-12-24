@@ -1,0 +1,452 @@
+{
+  "units": "metres",
+  "coordinates": "Blender Z-up; glTF transforms x,y,z to x,z,-y",
+  "colliders": [
+    {
+      "name": "ground",
+      "shape": "box",
+      "center_blender_m": [
+        12,
+        9,
+        -0.16
+      ],
+      "size_m": [
+        24,
+        18,
+        0.32
+      ]
+    },
+    {
+      "name": "wall_west",
+      "shape": "box",
+      "center_blender_m": [
+        0.15,
+        9,
+        4
+      ],
+      "size_m": [
+        0.3,
+        18,
+        8
+      ]
+    },
+    {
+      "name": "wall_east",
+      "shape": "box",
+      "center_blender_m": [
+        23.85,
+        9,
+        4
+      ],
+      "size_m": [
+        0.3,
+        18,
+        8
+      ]
+    },
+    {
+      "name": "wall_north",
+      "shape": "box",
+      "center_blender_m": [
+        12,
+        17.85,
+        4
+      ],
+      "size_m": [
+        23.4,
+        0.3,
+        8
+      ]
+    },
+    {
+      "name": "south pier",
+      "shape": "box",
+      "center_blender_m": [
+        0.9,
+        0.15,
+        4
+      ],
+      "size_m": [
+        1.2,
+        0.3,
+        8
+      ]
+    },
+    {
+      "name": "south pier",
+      "shape": "box",
+      "center_blender_m": [
+        5.6,
+        0.15,
+        4
+      ],
+      "size_m": [
+        5.8,
+        0.3,
+        8
+      ]
+    },
+    {
+      "name": "south pier",
+      "shape": "box",
+      "center_blender_m": [
+        21.1,
+        0.15,
+        4
+      ],
+      "size_m": [
+        5.199999999999999,
+        0.3,
+        8
+      ]
+    },
+    {
+      "name": "vehicle_gate_header",
+      "shape": "box",
+      "center_blender_m": [
+        13.5,
+        0.15,
+        6.6
+      ],
+      "size_m": [
+        10,
+        0.3,
+        2.8
+      ]
+    },
+    {
+      "name": "pedestrian_header",
+      "shape": "box",
+      "center_blender_m": [
+        2.1,
+        0.15,
+        5.2
+      ],
+      "size_m": [
+        1.2,
+        0.3,
+        5.6
+      ]
+    },
+    {
+      "name": "west deck",
+      "shape": "box",
+      "center_blender_m": [
+        2.6,
+        14.26,
+        3.025
+      ],
+      "size_m": [
+        4.6,
+        6.88,
+        0.35
+      ]
+    },
+    {
+      "name": "rear deck",
+      "shape": "box",
+      "center_blender_m": [
+        14.3,
+        16.15,
+        3.025
+      ],
+      "size_m": [
+        18.8,
+        3.1,
+        0.35
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        0.7,
+        11.1,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        4.55,
+        11.1,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        0.7,
+        14.85,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        4.55,
+        14.85,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        0.7,
+        17.2,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        4.55,
+        17.2,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        10.0,
+        14.85,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        17.0,
+        14.85,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        23.3,
+        14.85,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        10.0,
+        17.2,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        17.0,
+        17.2,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "deck support",
+      "shape": "box",
+      "center_blender_m": [
+        23.3,
+        17.2,
+        1.425
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        2.85
+      ]
+    },
+    {
+      "name": "stair guardrail",
+      "shape": "sloped_guard",
+      "center_blender_m": [
+        3.28,
+        8.16,
+        2.22
+      ],
+      "size_m": [
+        0.08,
+        5.32,
+        1.1
+      ]
+    },
+    {
+      "name": "stair guardrail",
+      "shape": "sloped_guard",
+      "center_blender_m": [
+        4.92,
+        8.16,
+        2.22
+      ],
+      "size_m": [
+        0.08,
+        5.32,
+        1.1
+      ]
+    },
+    {
+      "name": "stairs_traversal",
+      "shape": "ramp",
+      "x_min": 3.3,
+      "x_max": 4.9,
+      "y_min": 5.5,
+      "y_max": 10.82,
+      "z_min": 0.16,
+      "z_max": 3.2
+    },
+    {
+      "name": "gantry post",
+      "shape": "box",
+      "center_blender_m": [
+        6,
+        3,
+        3.4
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        6.8
+      ]
+    },
+    {
+      "name": "gantry post",
+      "shape": "box",
+      "center_blender_m": [
+        6,
+        13.5,
+        3.4
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        6.8
+      ]
+    },
+    {
+      "name": "gantry post",
+      "shape": "box",
+      "center_blender_m": [
+        22.5,
+        3,
+        3.4
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        6.8
+      ]
+    },
+    {
+      "name": "gantry post",
+      "shape": "box",
+      "center_blender_m": [
+        22.5,
+        13.5,
+        3.4
+      ],
+      "size_m": [
+        0.4,
+        0.4,
+        6.8
+      ]
+    },
+    {
+      "name": "mission console",
+      "shape": "box",
+      "center_blender_m": [
+        19.3,
+        9.9,
+        0.85
+      ],
+      "size_m": [
+        1.3,
+        1.2,
+        1.7
+      ]
+    }
+  ],
+  "entry": [
+    13.5,
+    0,
+    0
+  ],
+  "player_spawn": [
+    5.5,
+    1.7,
+    0
+  ],
+  "mission_console": [
+    19.3,
+    9.9,
+    0
+  ],
+  "status": "Collision specification only; application must create colliders/controllers. No gameplay integration has been done."
+}

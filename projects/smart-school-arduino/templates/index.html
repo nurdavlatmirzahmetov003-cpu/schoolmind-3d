@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart School — басқару жүйесі</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">S</div><div><b>SMART SCHOOL</b><small>Автоматты басқару</small></div></div>
+    <div class="nav-label">НЕГІЗГІ БӨЛІМ</div>
+    <button class="nav active" data-page="dashboard">▦ <span>Басқару панелі</span></button>
+    <button class="nav" data-page="parking">▣ <span>Парковка</span></button>
+    <button class="nav" data-page="classroom">☼ <span>Сынып жарығы және дыбыс</span></button>
+    <button class="nav" data-page="garden">♧ <span>Гүлзарды суару</span></button>
+    <button class="nav" data-page="students">▤ <span>Оқушылар тізімі</span></button>
+    <button class="nav" data-page="cafeteria">♙ <span>Асхана навигациясы</span></button>
+    <div class="sidebar-bottom"><span class="dot" id="sideDot"></span><span id="sideStatus">Arduino қосылмаған</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">SMART CAMPUS / CONTROL CENTER</div><h1 id="pageTitle">Басқару панелі</h1></div>
+      <div class="connection">
+        <select id="portSelect"><option value="">COM портты таңдаңыз</option></select>
+        <button class="primary" id="connectBtn">Қосу</button>
+        <button class="ghost" id="refreshPorts">↻</button>
+      </div>
+    </header>
+
+    <section class="page active" id="dashboard">
+      <div class="welcome"><div><div class="eyebrow light">БІРІКТІРІЛГЕН БАСҚАРУ ЖҮЙЕСІ</div><h2>Мектеп инфрақұрылымын<br>бір жерден бақылаңыз</h2><p>Arduino датчиктері мен камера көрсеткіштері нақты уақытта жаңартылады.</p></div><div class="welcome-art">⌂</div></div>
+      <div class="section-head"><h3>Жүйе көрсеткіштері</h3><span class="muted" id="updatedAt">Деректер күтілуде</span></div>
+      <div class="cards">
+        <article class="metric"><div class="metric-top"><span>Парковка қашықтығы</span><span class="metric-icon">↔</span></div><strong id="dDistance">—</strong><small>см</small><div class="sub" id="parkingState">Датчик күтілуде</div></article>
+        <article class="metric"><div class="metric-top"><span>Сынып жарығы</span><span class="metric-icon">☼</span></div><strong id="dLight">—</strong><small>ADC</small><div class="sub" id="lightState">—</div></article>
+        <article class="metric"><div class="metric-top"><span>Топырақ ылғалдылығы</span><span class="metric-icon">♧</span></div><strong id="dMoisture">—</strong><small>%</small><div class="sub" id="moistureState">—</div></article>
+        <article class="metric"><div class="metric-top"><span>Дыбыс датчигі</span><span class="metric-icon">♫</span></div><strong id="dSound">—</strong><small>күйі</small><div class="sub" id="soundState">—</div></article>
+      </div>
+      <div class="bottom-grid"><div class="panel"><div class="panel-head"><h3>Құрылғылар күйі</h3><span class="pill" id="connectionPill">OFFLINE</span></div><div class="device-row"><span>Сервомотор</span><b id="servoState">—</b></div><div class="device-row"><span>Суару релесі</span><b id="relayState">—</b></div><div class="device-row"><span>Соңғы RFID оқушысы</span><b id="studentState">Әзірге жоқ</b></div></div>
+      <div class="panel"><div class="panel-head"><h3>Жылдам нұсқаулық</h3></div><p class="muted">Жоғарыдан COM портты таңдап, «Қосу» батырмасын басыңыз. Arduino IDE Serial Monitor ашық тұрса, оны жабыңыз.</p><p class="muted">Камера санағы «Асхана навигациясы» бөлімінде бөлек іске қосылады.</p></div></div>
+    </section>
+
+    <section class="page" id="parking"><div class="page-intro"><h2>Парковка жүйесі</h2><p>HC-SR04 қашықтық датчигі мен сервомоторды бақылау.</p></div><div class="two-col"><div class="panel big-stat"><span class="muted">Кедергіге дейінгі қашықтық</span><strong id="pDistance">— см</strong><div class="status-line" id="pStatus">Дерек күтілуде</div></div><div class="panel"><h3>Сервомотор</h3><div class="angle" id="pAngle">—°</div><p class="muted">15 см-ден аз болса — 90°, 3 секундтан кейін — 0°.</p><div class="button-row"><button class="primary" onclick="sendCommand('SERVO_OPEN')">90° бұру</button><button class="ghost" onclick="sendCommand('SERVO_CLOSE')">0° қайтару</button></div></div></div></section>
+
+    <section class="page" id="classroom"><div class="page-intro"><h2>Сынып жарығы және дыбыс</h2><p>LDR датчигі жарық деңгейін, дыбыс датчигі шу оқиғасын бақылайды.</p></div><div class="two-col"><div class="panel"><h3>Автоматты жарық</h3><div class="large-number" id="cLight">—</div><p class="muted">LDR мәні: 1023 — қараңғы, 33 — жарық (сенің өлшеуің бойынша).</p><div class="status-line" id="cLightState">—</div></div><div class="panel"><h3>Дыбыс бақылауы</h3><div class="large-number" id="cSound">—</div><p class="muted">Дыбыс кезінде қызыл LED 2 секунд жанады. Тыныштықта жасыл LED жанады.</p><div class="status-line" id="cSoundState">—</div></div></div></section>
+
+    <section class="page" id="garden"><div class="page-intro"><h2>Гүлзарды автоматты суару</h2><p>Топырақ ылғалдылығына қарай реле арқылы су сорғысын басқару.</p></div><div class="two-col"><div class="panel big-stat"><span class="muted">Топырақ ылғалдылығы</span><strong id="gMoisture">—%</strong><div class="meter"><div id="moistureBar"></div></div><div class="status-line" id="gMoistureState">—</div></div><div class="panel"><h3>Суару релесі</h3><div class="large-number" id="gRelay">—</div><p class="muted">50%-дан төмен болса 3 секунд қосылады. Әр циклден кейін 5 секунд күтіп, қайта өлшейді.</p><div class="button-row"><button class="primary" onclick="sendCommand('RELAY_ON')">Релені қосу</button><button class="ghost" onclick="sendCommand('RELAY_OFF')">Релені өшіру</button></div></div></div></section>
+
+    <section class="page" id="students"><div class="page-intro"><h2>Оқушылар тізімі</h2><p>RFID картасы танылған кезде LCD экранға оқушының аты-жөні шығарылады.</p></div><div class="panel"><div class="panel-head"><h3>Тіркелген оқушылар</h3><span class="pill green">RFID</span></div><div class="student-list"><div class="student"><span class="avatar">А</span><div><b>Айым</b><small>UID: 24 C5 4D 7B</small></div></div><div class="student"><span class="avatar">Н</span><div><b>Нұрдәулет</b><small>UID: 44 12 4E 7B</small></div></div><div class="student"><span class="avatar">М</span><div><b>Мирас</b><small>UID: 5B 40 AC 55</small></div></div></div><div class="last-scan"><span class="muted">Соңғы танылған оқушы</span><strong id="lastStudent">Әзірге карта оқылған жоқ</strong><small id="lastUid">—</small></div></div></section>
+
+    <section class="page" id="cafeteria"><div class="page-intro"><h2>Асхана навигациясы</h2><p>Камера көрінісіндегі адамдарды анықтап, кезек санын есептеу.</p></div><div class="camera-grid"><div class="panel camera-panel"><div class="panel-head"><h3>Камера көрінісі</h3><span class="pill" id="cameraStatus">ӨШІРУЛІ</span></div><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas><div class="button-row"><button class="primary" id="startCamera">Камераны қосу</button><button class="ghost" id="stopCamera">Тоқтату</button></div></div><div class="panel queue-panel"><span class="muted">Кадрдағы адамдар саны</span><div class="queue-number" id="peopleCount">0</div><div class="status-line">Болжамды асхана кезегі</div><p class="muted small">Санау камера кадрында анықталған «person» нысандары бойынша жүргізіледі. Бір адам бірнеше рет көрінсе, кадрдағы ағымдағы саны есептеледі.</p><div class="device-row"><span>AI модель</span><b id="modelStatus">Жүктелмеген</b></div></div></div></section>
+
+    <footer>SMART SCHOOL · Arduino UNO + Flask · <span id="clock"></span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>

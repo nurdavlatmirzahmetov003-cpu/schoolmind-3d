@@ -1,0 +1,194 @@
+{
+  "source": {
+    "author": "Veterock (https://sketchfab.com/windofglass)",
+    "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+    "source": "https://sketchfab.com/3d-models/ada-wong-animated-fef3ee5189104803b787210bba9862fe",
+    "title": "Ada Wong (animated)"
+  },
+  "source_path": "C:\\Users\\HUAWEI MM\\Downloads\\ada_wong_animated.glb",
+  "source_sha256": "4d03b6cbe5669bd9a63a15f44752fdb97761b19232e7d1f8e1968642c314d4e8",
+  "source_bytes": 44666296,
+  "prepared_sha256": "7d81a3bc22e1180f8f06a674e4895857b940ff7c8169cfba2c8be4b3157c5965",
+  "prepared_bytes": 28697996,
+  "triangles": 256164,
+  "skins": 1,
+  "joints": 282,
+  "meshes": 32,
+  "original_clips": [
+    "Take 001"
+  ],
+  "original_duration": 31.5,
+  "textures": [
+    {
+      "image": 0,
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "alpha": false,
+      "bytes": 718374
+    },
+    {
+      "image": 1,
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "alpha": false,
+      "bytes": 1174177
+    },
+    {
+      "image": 2,
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "alpha": false,
+      "bytes": 1123044
+    },
+    {
+      "image": 3,
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "alpha": false,
+      "bytes": 554481
+    },
+    {
+      "image": 4,
+      "source_size": [
+        1024,
+        1024
+      ],
+      "prepared_size": [
+        1024,
+        1024
+      ],
+      "alpha": false,
+      "bytes": 247567
+    },
+    {
+      "image": 5,
+      "source_size": [
+        1024,
+        1024
+      ],
+      "prepared_size": [
+        1024,
+        1024
+      ],
+      "alpha": false,
+      "bytes": 139031
+    },
+    {
+      "image": 6,
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "alpha": false,
+      "bytes": 642760
+    },
+    {
+      "image": 7,
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "alpha": false,
+      "bytes": 933169
+    },
+    {
+      "image": 8,
+      "source_size": [
+        2048,
+        2048
+      ],
+      "prepared_size": [
+        2048,
+        2048
+      ],
+      "alpha": false,
+      "bytes": 727819
+    },
+    {
+      "image": 9,
+      "source_size": [
+        1024,
+        1024
+      ],
+      "prepared_size": [
+        1024,
+        1024
+      ],
+      "alpha": false,
+      "bytes": 168632
+    },
+    {
+      "image": 10,
+      "source_size": [
+        128,
+        128
+      ],
+      "prepared_size": [
+        128,
+        128
+      ],
+      "alpha": false,
+      "bytes": 1329
+    },
+    {
+      "image": 11,
+      "source_size": [
+        1024,
+        1024
+      ],
+      "prepared_size": [
+        1024,
+        1024
+      ],
+      "alpha": false,
+      "bytes": 159000
+    },
+    {
+      "image": 12,
+      "source_size": [
+        2048,
+        1024
+      ],
+      "prepared_size": [
+        2048,
+        1024
+      ],
+      "alpha": false,
+      "bytes": 137110
+    }
+  ],
+  "geometry_skin_animation_buffers": "unchanged byte-for-byte",
+  "material_conversion": "legacy specular/glossiness diffuse maps converted to supported metallic/roughness; source file unchanged"
+}

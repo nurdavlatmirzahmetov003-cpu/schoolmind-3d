@@ -1,0 +1,39 @@
+# Render Blueprint: бір веб-қызмет — Node сервері (Gemini прокси, API) + Vite build (dist) статикасы.
+# Render → New → Blueprint → осы репозиторийді таңдаңыз. GEMINI_API_KEYS мәнін Render панелінде енгізіңіз (репода сақталмайды).
+services:
+  - type: web
+    name: sezim-ai
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node server/index.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_API_KEYS
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.6-flash
+      - key: GEMINI_TTS_MODEL
+        value: gemini-3.8-flash-tts
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sezim-db
+          property: connectionString
+      - key: ADMIN_LOGIN
+        value: sezim-admin
+      - key: ADMIN_PASS_HASH
+        value: e569fabfd474cdfd1c5fc925af561832:988b4a2e2e211d33a927925fa038786f6ab29f27e713f2c04b4344092bb71b93
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+
+databases:
+  - name: sezim-db
+    plan: free
+    databaseName: sezim
+    user: sezim

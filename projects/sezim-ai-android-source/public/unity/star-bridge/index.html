@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e1edff">
+  <title>SEZIM AI · Жұлдыз көпірі</title>
+  <link rel="stylesheet" href="quest.css">
+  <script defer src="quest.js"></script>
+</head>
+<body>
+  <main id="game" class="game" data-phase="loading">
+    <canvas id="unity-canvas" tabindex="0" aria-label="Airi роботының 3D әлемі"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="hud">
+      <div class="quest-state">
+        <span id="zone">01 / 04</span>
+        <strong id="stage-title">Тыңдау аралы</strong>
+      </div>
+      <div class="hud-tools">
+        <div class="stars" id="stars" aria-label="0 / 3 жұлдыз"><span>✦</span><span>✦</span><span>✦</span></div>
+        <button id="mute" class="icon-button" type="button" aria-pressed="false" aria-label="Дыбысты өшіру">♪</button>
+        <button id="fullscreen" class="icon-button" type="button" aria-label="Толық экран">⛶</button>
+      </div>
+    </header>
+    <div class="aim" aria-hidden="true"></div>
+    <footer class="controls">
+      <div id="joystick" aria-hidden="true"><i></i></div>
+      <div class="guidance" role="status" aria-live="polite">
+        <div class="guidance-line"><span class="crystal"></span><b id="gems">0 / 2</b><span id="hint">Екі кристалды жина.</span></div>
+        <small class="desktop-note">WASD · Камераны бұру үшін тінтуірмен сүйре</small>
+        <small class="touch-note">Камераны бұру үшін экранды сырғыт</small>
+      </div>
+      <button id="interact" class="primary action" type="button" disabled><kbd>E</kbd> <span>Әрекет</span></button>
+    </footer>
+    <div id="intro" class="overlay">
+      <section class="glass hero" aria-labelledby="title">
+        <p class="eyebrow">SEZIM AI <span>✦</span> 3D КВЕСТ</p>
+        <div class="hero-gem" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h1 id="title">Жұлдыз көпірі</h1>
+        <p class="lead">Airi-мен үш аралды арала, кристалдарды жинап, обсерваторияға жол аш.</p>
+        <p class="progress" id="loading" role="status"><span id="progress-label">3D әлем жүктелуде…</span><progress id="progress" max="1" value="0"></progress></p>
+        <button id="start" class="primary" type="button" hidden>Саяхатты бастау <span aria-hidden="true">→</span></button>
+        <p class="error" id="error" hidden>3D әлемді іске қосу мүмкін болмады. Бетті қайта жүктеп көр.</p>
+        <button id="retry" class="secondary" type="button" hidden>Қайта жүктеу</button>
+      </section>
+    </div>
+    <div id="question" class="overlay question-overlay" hidden>
+      <section class="glass dialogue" role="dialog" aria-modal="true" aria-labelledby="quest-title">
+        <div class="dialogue-top">
+          <p class="eyebrow"><span class="crystal"></span> <span id="quest-number">01-КВЕСТ</span></p>
+          <button id="close" class="icon-button" type="button" aria-label="Квесті жабу">×</button>
+        </div>
+        <h2 id="quest-title"></h2>
+        <p id="situation" class="lead"></p>
+        <div id="options" class="options"></div>
+        <p id="feedback" class="feedback" role="status" hidden></p>
+        <button id="next" class="primary" type="button" hidden>Көпірге өт <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+    <div id="winner" class="overlay winner" hidden>
+      <section class="glass hero" role="dialog" aria-modal="true" aria-labelledby="win-title">
+        <p class="eyebrow">SEZIM AI <span>✦</span> САЯХАТ АЯҚТАЛДЫ</p>
+        <div class="trophy" aria-hidden="true">✦</div>
+        <h2 id="win-title">Обсерватория ашылды!</h2>
+        <p class="lead">Үш жұлдызды жинап, көпірлерді аштың. Airi сенімен бірге финишке жетті.</p>
+        <div class="medals"><span>✦ 3 / 3 жұлдыз</span><span>◇ 6 кристалл</span></div>
+        <button id="replay" class="primary" type="button">Қайта ойнау <span aria-hidden="true">↻</span></button>
+      </section>
+    </div>
+    <div id="cinematic" aria-hidden="true"><span>✦</span> Жұлдыз порталы ашылды</div>
+  </main>
+  <script>
+    window.sezimBuild = {
+      loader: "Build/StarBridge.loader.js",
+      dataUrl: "Build/StarBridge.data",
+      frameworkUrl: "Build/StarBridge.framework.js",
+      codeUrl: "Build/StarBridge.wasm",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "SEZIM AI",
+      productName: "Star Bridge",
+      productVersion: "1.0.0",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+    };
+  </script>
+</body>
+</html>

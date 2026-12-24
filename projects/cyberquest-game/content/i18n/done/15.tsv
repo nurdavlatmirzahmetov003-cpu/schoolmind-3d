@@ -1,0 +1,128 @@
+17i00fn	Всего одна кнопка — «Установить». Ваши роботы теперь моя армия.	Just one button: "Install". Your robots are my army now.
+194e6sn	Это вредоносная программа! Поддельное обновление захватило роботов. Пойдём к мастеру Ерлану.	It's malware! A fake update has taken over the robots. Let's go to master Yerlan.
+54dxup	Сначала — урок о вредоносных приложениях и разрешениях.	First, a lesson on malicious apps and permissions.
+1en64h4	Что такое вредоносная программа?	What is malware?
+1tn4lpk	Некоторые приложения притворяются игрой или помощником, а втайне воруют: твои фото, сообщения, коды.	Some apps look like a game or a helper but secretly steal your photos, messages and codes.
+buyt6j	Смотри на разрешения	Look at the permissions
+ca95ja	Что просит приложение?	What does the app ask for?
+4qidjt	Калькулятору не нужен микрофон	A calculator doesn't need the microphone
+z0om2n	Фонарику не нужны SMS	A torch doesn't need SMS
+6itw9g	Игре не нужны контакты	A game doesn't need your contacts
+rp5ak6	Устанавливай приложения только из официального магазина и вместе со взрослым. Если просит странное разрешение — нажми «Нет».	Only install apps from the official store, together with an adult. If it asks for a strange permission, press "No".
+1xnhhfp	Официальный магазин	Official store
+110ib71	Проверь разрешения	Check the permissions
+1g755kn	Признаки поддельного приложения	Signs of a fake app
+t08y7a	С неизвестного сайта (APK), без автора или с названием как у известного приложения, однотипные хвалебные отзывы, лишние разрешения.	From an unknown site (APK), with no author or a name like a famous app, identical praising reviews, unnecessary permissions.
+p9haos	Обновление — только из настроек	Updates only from settings
+1bl88xw	Не нажимай ссылку «Установить обновление» в уведомлении. Настоящее обновление — в настройках устройства или в официальном магазине.	Don't tap an "Install update" link in a notification. A real update is in the device settings or the official store.
+1qjqiun	Вирус-червь	Worm virus
+1pz3uy6	Червь сам распространяется по сети. Отключи заражённое устройство от сети, перекрой путь распространения.	A worm spreads through the network on its own. Disconnect the infected device and cut off its path.
+1aswv9n	Выключи интернет	Turn off the internet
+h4b0xa	Проверь официальным антивирусом	Scan with an official antivirus
+gkyleu	Атака на цепочку поставок	Supply-chain attack
+v1fznu	MASK проник на сервер обновлений и спрятал свой код внутри официального обновления. Поэтому проверяют подпись (цифровую подпись).	MASK got into the update server and hid his code inside the official update. That's why the signature (the digital signature) is checked.
+dnwekw	Минимум разрешений	Least privilege
+3hmh7z	Каждому приложению — только те разрешения, что нужны для его работы. Роботу-уборщику не нужен полный доступ к камере и сети.	Each app gets only the permissions its job needs. A cleaning robot doesn't need full access to the camera and network.
+w9sntw	Инцидент: изолируй, проверь, восстанови	Incident: isolate, check, restore
+jf417w	Раздели сеть на сегменты, изолируй заражённые узлы, восстанови из чистой резервной копии.	Split the network into segments, isolate the infected nodes, restore from a clean backup.
+g94hgu	Приложение-калькулятор попросило микрофон. Что сделаешь?	A calculator app asked for the microphone. What do you do?
+1qjq50o	Разрешу	Allow it
+15w1tgy	Нажму «Нет» и скажу взрослому	Press "No" and tell an adult
+1ndne71	Калькулятору не нужен микрофон — это подозрительно.	A calculator doesn't need a microphone: that's suspicious.
+yixkq3	Откуда правильно скачивать игру?	Where's the right place to download a game?
+t2vt3x	По ссылке, которую прислал друг	From a link a friend sent
+1gs35do	Из официального магазина, вместе со взрослым	From the official store, with an adult
+h4i375	Официальный магазин — безопасный путь.	The official store is the safe way.
+h3iv6i	Уведомление: «Установи обновление — нажмите!» Что сделаешь?	A notification: "Install the update, tap here!" What do you do?
+1a9a3s4	Не нажму, проверю в настройках	I won't tap; I'll check in settings
+19kkk55	Настоящее обновление — только из настроек.	A real update comes only from settings.
+1jsr9o9	Если все отзывы на 5 звёзд и одинаковыми словами — приложению можно доверять.	If all the reviews are 5 stars in the same words, the app can be trusted.
+gynxgn	Одинаковые отзывы — признак фальшивых отзывов.	Identical reviews are a sign of fake reviews.
+3egaxh	Отключить заражённое устройство от интернета — первый шаг.	Disconnecting an infected device from the internet is the first step.
+59ly1a	Это останавливает распространение червя.	It stops the worm spreading.
+8x4jra	Установить APK-файл с незнакомого сайта — нормально.	Installing an APK file from an unknown site is normal.
+1h1c11l	В непроверенном файле может быть любой код.	An unchecked file can contain any code.
+o7qmb2	Даже официальное обновление может оказаться вредоносным, если сервер взломан.	Even an official update can be malicious if the server is hacked.
+a4sbfy	Поэтому проверяют цифровую подпись.	That's why the digital signature is checked.
+1amilgo	Сегментация сети замедляет распространение червя.	Network segmentation slows a worm down.
+yzo5z8	Отдельные сегменты — отдельные двери.	Separate segments are separate doors.
+1v6jm74	Чтобы удалить вирус, достаточно сразу всё перезагрузить.	To remove a virus, just reboot everything at once.
+2k1306	Сначала изолируй и найди источник, иначе заразишься снова.	Isolate and find the source first, or it will reinfect.
+1ku46qu	Рассортируй разрешения: подходит ли то, что просит приложение, его работе?	Sort the permissions: does what each app asks for fit its job?
+uw4z4a	Калькулятор → микрофон и контакты	Calculator → microphone and contacts
+1anh3mk	Калькулятору они не нужны.	A calculator doesn't need them.
+1d3yu7d	Карты → местоположение (только при использовании)	Maps → location (only while in use)
+132ppsz	Картам нужно местоположение — это нормально.	Maps need location: that's normal.
+27qu6o	Фонарик → чтение SMS	Torch → read SMS
+1mynfrm	Фонарик не читает SMS — это кража кодов!	A torch doesn't read SMS: that's stealing codes!
+nb3cdl	Камера → камера	Camera → camera
+1ihnuqm	Это её работа.	That's its job.
+q15m9y	Игра «Супер Скин» → все файлы и контакты	"Super Skin" game → all files and contacts
+1leh47k	Игре не нужны контакты и файлы.	A game doesn't need contacts and files.
+1n3r5bk	Музыкальный плеер → звук	Music player → audio
+nqo01w	Нормально.	Normal.
+1d19xim	Страница магазина: «Robo Update Pro»	Store page: "Robo Update Pro"
+5jlckc	Приложение-«обновление», установленное роботам мастерской. Найди 5 признаков, показывающих, что оно поддельное.	The "update" app installed on the workshop's robots. Find 5 signs that show it's fake.
+k43ld8	Чужой сайт (APK)	A foreign site (APK)
+1lw07jc	Неизвестный автор	Unknown author
+12dr8k4	Лишние разрешения	Excess permissions
+igyqgz	Фальшивые отзывы	Fake reviews
+1ve1ncw	Не официальный магазин — APK с неизвестного сайта.	Not the official store: an APK from an unknown site.
+1pu8heo	Разработчик: dev_2040_unknown	Developer: dev_2040_unknown
+ynq29a	Не официальный производитель — неизвестный аккаунт.	Not the official maker: an unknown account.
+faej06	⚠ УСТАНОВИ НЕМЕДЛЕННО! Через 1 час твои роботы остановятся!	⚠ INSTALL NOW! Your robots will stop in 1 hour!
+1su6xec	Запугать и поторопить — приём мошенника.	Scaring and rushing you is a scammer's trick.
+2pmjla	Разрешения: камера, микрофон, контакты, SMS, вся сеть, удалённое управление	Permissions: camera, microphone, contacts, SMS, the whole network, remote control
+bkl7cz	Обновлению всё это не нужно — это удалённое управление.	An update doesn't need any of that: it's remote control.
+1t7jae2	★★★★★ «Супер!» · ★★★★★ «Супер!» · ★★★★★ «Супер!»	★★★★★ "Amazing!" · ★★★★★ "Amazing!" · ★★★★★ "Amazing!"
+ngq1fw	Одинаковые похвалы — фальшивые отзывы.	Identical praise means fake reviews.
+q40gn4	Версия 9.9.9 · 2,1 МБ	Version 9.9.9 · 2.1 MB
+1im9zg7	УСТАНОВИТЬ	INSTALL
+6a6ezv	Что скажем дяде Ерлану?	What do we tell Yerlan?
+z7nj57	Удалим приложение, отключим роботов от сети и установим официальное обновление из настроек	Remove the app, disconnect the robots from the network and install the official update from settings
+1dqlu29	Верно — изолировать, удалить, обновить официальным путём.	Right: isolate, remove, update the official way.
+1r6h20x	Версия же новая — оставим	The version is new, let's keep it
+b87ca9	Номер версии ничего не доказывает.	A version number proves nothing.
+ha1br8	Путь вируса «Червь»	The "Worm" virus's path
+amba9f	Червь перешёл с Робота-7 на роутер цеха. Каждое нажатие отключает один узел от сети. Не дай ему дойти до серверной!	The worm has jumped from Robot-7 to the workshop router. Each tap disconnects one node from the network. Don't let it reach the server room!
+wf2fxd	Робот-7	Robot-7
+1jlo0u7	Роутер цеха	Workshop router
+348y6c	Моющий робот	Washing robot
+13i6iz2	Сварочный робот	Welding robot
+90gdpt	Роутер склада	Storage router
+1qg546h	Роутер офиса	Office router
+1153mt8	Серверная	Server room
+1jjsrva	Планшет Ерлана	Yerlan's tablet
+51tuhh	Червь остановлен! Серверная чиста — теперь установим официальное обновление.	The worm is stopped! The server room is clean; now let's install the official update.
+1cd5yp6	Червь добрался до серверной! Сначала перекрывай пути, ближайшие к вирусу. Попробуй ещё раз.	The worm reached the server room! Cut the paths closest to the virus first. Try again.
+1rcxe42	Ядро распространяет вирус «Червь» на роботов. Повтори последовательность сигналов — и ядро будет взломано.	The core spreads the "Worm" virus to the robots. Repeat the signal sequence and the core breaks.
+13n50kh	Мастерская — внутри гаража. Иди к дяде Ерлану!	The workshop is inside the garage. Go to Yerlan!
+aiv5xe	Дядя Ерлан (мастер)	Yerlan (master mechanic)
+cfhkl4	Детектив, смотри: Робот-7 и роботы-уборщики взбесились после ночного «обновления». Я нажал кнопку в уведомлении… прости.	Detective, look: Robot-7 and the cleaning robots went haywire after the night's "update". I tapped the button in the notification… sorry.
+1qffjvv	Не стыдитесь, правильно, что рассказали! Теперь исправим вместе.	Don't be ashamed, you were right to tell us! Now let's fix it together.
+kocb2h	Сначала — разрешения. Рассортируй, какое приложение просит лишнее.	First, permissions. Sort out which app asks for too much.
+jf9ium	Теперь «вылечим» роботов: установи каждому официальное обновление через настройки.	Now let's "cure" the robots: install the official update on each one through settings.
+vtv0b3	Робот снова светится голубым — он здоров!	The robot glows blue again: it's healthy!
+n9dpwh	Откроем в лаборатории приложений страницу «Robo Update Pro». Оно поддельное!	Let's open the "Robo Update Pro" page in the app lab. It's fake!
+13ugam7	Червь распространяется по сети! Перекрой его путь на карте сети.	The worm is spreading through the network! Cut off its path on the network map.
+wpdgld	Захваченные роботы идут на нас — и «Брутфорс» с ними! Отключи их ядра!	The hijacked robots are coming at us, and a "Brute force" too! Shut down their cores!
+9v7d65	Ещё одна группа! Стреляй в ядро на спине Брутфорса!	Another group! Shoot the core on the Brute force's back!
+1ibswdm	Ядро вируса за тяжёлой дверью. FROST, помоги!	The virus core is behind a heavy door. FROST, help!
+ta0qqc	БИП. Тяжёлый груз — моя работа. Поднимаю дверь!	BEEP. Heavy loads are my job. Lifting the door!
+yrox4z	Спасибо, FROST! Внутри… гнездо «Червя»!	Thanks, FROST! Inside… the "Worm" nest!
+14zy1md	Гнездо выпускает червей-ботов. Если подойдут близко — отступай и стреляй в зелёное ядро гнезда!	The nest spits out worm bots. If they get close, back off and shoot the nest's green core!
+1sraj8	Гнездо уничтожено! Теперь терминал ядра вируса.	The nest is destroyed! Now the virus core's terminal.
+jecfdq	Взломай ядро в терминале — роботы освободятся.	Break the core in the terminal and the robots will be freed.
+910b5k	Модуль-паразит ядра питают три опоры — свали их!	Three supports power the core's parasite module: bring them down!
+f034wu	Модуль рухнул! Далёкая башня Червя окрасилась в голубой!	The module has fallen! The distant Worm tower has turned blue!
+100abqb	Подпись вредоносного обновления! Ключ… старый рабочий ключ Дамира. Настоящее имя MASK — Дамир?	The malicious update's signature! The key… Damir's old work key. Is MASK's real name Damir?
+yhmxrk	Дядя Ерлан	Yerlan
+1wxbeiq	Спасибо! Теперь буду ставить обновления только из настроек и не нажимать кнопки в уведомлениях.	Thank you! From now on I'll only install updates from settings and never tap buttons in notifications.
+1x81qhv	Приложения — только из официального магазина, проверяй разрешения, а если что-то странное — скажи взрослому!	Apps only from the official store, check the permissions, and if anything seems odd, tell an adult!
+1i4bj4	Урок: вредоносные приложения	Lesson: malicious apps
+n52k0w	Поддельное обновление захватило роботов	A fake update has hijacked the robots
+1qe3je9	Иди в мастерскую	Go to the workshop
+6iyt5b	Там дядя Ерлан	Yerlan is there
+1q8h97x	Иди в мастерскую часть гаража	Go to the workshop part of the garage
+1qzyb1m	Иди к сортировщику разрешений	Go to the permission sorter
+yz04h3	Какое приложение просит лишнее?	Which app asks for too much?

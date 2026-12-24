@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>МКТУ 3D Campus</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.166.1/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="viewer" aria-label="МКТУ 3D көрінісі">
+        <canvas id="campus-canvas"></canvas>
+
+        <aside class="panel" aria-label="3D модель басқаруы">
+          <div class="brand">
+            <p>Қожа Ахмет Ясауи атындағы</p>
+            <h1>МКТУ 3D</h1>
+          </div>
+
+          <div class="button-grid" aria-label="Камера ракурстары">
+            <button type="button" class="view-button" data-view="front">Фасад</button>
+            <button type="button" class="view-button is-active" data-view="isometric">3/4</button>
+            <button type="button" class="view-button" data-view="aerial">Үсті</button>
+            <button type="button" class="view-button" data-view="detail">Күмбез</button>
+          </div>
+
+          <label class="switch-row">
+            <input id="auto-rotate" type="checkbox" checked />
+            <span>Жай айналу</span>
+          </label>
+
+          <label class="switch-row">
+            <input id="show-labels" type="checkbox" checked />
+            <span>Атаулар</span>
+          </label>
+
+          <figure class="reference">
+            <img src="./assets/mktu-reference.jpeg" alt="МКТУ бас ғимаратының референс фотосы" />
+            <figcaption>Негізгі референс фото</figcaption>
+          </figure>
+        </aside>
+
+        <div class="model-credit" aria-live="polite">
+          Орта детализациялы концепт модель: фасад, күмбез, шыны мұнара, кіреберіс, саябақ.
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

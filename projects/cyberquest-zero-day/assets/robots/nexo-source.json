@@ -1,0 +1,18 @@
+{
+  "name": "NEXO",
+  "source": {
+    "author": "Dany (https://sketchfab.com/natalagnatuk682)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/robot-heese-2db320cde74d452b8e0cbf5baf0eef56",
+    "title": "Robot Сheese"
+  },
+  "source_sha256": "bbe04b44734de09968208b9b20c6a81f75d0271c4eb37c85fed2ef319b69dcc7",
+  "runtime_sha256": "bbe04b44734de09968208b9b20c6a81f75d0271c4eb37c85fed2ef319b69dcc7",
+  "bytes": 696104,
+  "triangles": 20304,
+  "height": 0.9,
+  "source_front_axis": "+X",
+  "runtime_yaw": -1.5707963267948966,
+  "appearance": "Original GLB bytes, materials and geometry unchanged; uniform scale and centred foot pivot applied by wrapper groups.",
+  "root_motion": "Sphere.position animation retained in file but not played, to keep visual model attached to collision body."
+}

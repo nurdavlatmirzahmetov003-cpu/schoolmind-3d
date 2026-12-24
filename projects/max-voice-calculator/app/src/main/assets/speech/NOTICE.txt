@@ -1,0 +1,24 @@
+MAX Voice Calculator — bundled calculator audio
+
+Audio clips were synthesized locally with Piper 1.3.0, trimmed and normalized
+for concatenated arithmetic speech. No user recordings were used.
+Only the generated audio is included in this app, not Piper or ONNX models.
+
+Kazakh: ISSAI KazakhTTS2 / kk_KZ-issai-high, speaker 0.
+Dataset by the Institute of Smart Systems and Artificial Intelligence (ISSAI),
+Nazarbayev University. Dataset license: Creative Commons Attribution 4.0.
+https://github.com/IS2AI/Kazakh_TTS
+https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/rhasspy/piper-voices/tree/main/kk/kk_KZ/issai/high
+
+Russian: Denis / ru_RU-denis-medium. Dataset: OHF Voice voice-datasets, CC0.
+https://github.com/OHF-Voice/voice-datasets
+https://huggingface.co/rhasspy/piper-voices/tree/main/ru/ru_RU/denis/medium
+
+English: LJSpeech / en_US-ljspeech-high. LJSpeech dataset: public domain.
+https://keithito.com/LJ-Speech-Dataset/
+https://huggingface.co/rhasspy/piper-voices/tree/main/en/en_US/ljspeech/high
+
+Piper voices repository: https://huggingface.co/rhasspy/piper-voices
+Model hashes, speaker choices, exact clip texts and audio hashes are recorded
+in the language-specific manifest.json files shipped alongside this notice.

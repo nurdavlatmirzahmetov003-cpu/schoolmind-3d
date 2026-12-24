@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e6efff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2715%27 fill=%27%23654cdf%27/%3E%3Cpath d=%27M32 49 13 30a11 11 0 0 1 19-9 11 11 0 0 1 19 9z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
+  <title>SEZIM AI · Эмоция аралдары</title>
+  <link rel="stylesheet" href="quest.css">
+  <script defer src="quest.js"></script>
+</head>
+<body>
+<main id="game" class="game" data-phase="loading">
+  <canvas id="unity-canvas" tabindex="0" aria-label="Эмоция аралдарының 3D әлемі"></canvas>
+  <div class="shade" aria-hidden="true"></div>
+  <header class="hud">
+    <div class="quest-state"><span id="zone"></span><strong id="stage-title"></strong></div>
+    <div class="hud-tools">
+      <div id="player-chip" class="player-chip"><span id="robot-glyph">◇</span><b id="player-name"></b><span id="player-level"></span></div>
+      <button id="map" class="icon-button labeled" type="button" aria-label="Арал картасын ашу"><span aria-hidden="true">▧</span><b>Карта</b></button>
+      <button id="mute" class="icon-button" type="button" aria-pressed="false" aria-label="Дыбысты өшіру">♪</button>
+      <button id="fullscreen" class="icon-button" type="button" aria-label="Толық экран">⛶</button>
+    </div>
+  </header>
+  <footer class="controls">
+    <div id="joystick" aria-label="Қозғалу джойстигі"><i></i></div>
+    <div class="guidance" role="status" aria-live="polite">
+      <div class="guidance-line"><span class="crystal"></span><span id="hint"></span></div>
+      <div id="waypoint" hidden><span id="way-arrow" aria-hidden="true">↑</span><b id="way-distance"></b></div>
+      <small class="desktop-note">WASD · Shift жүгіру · Space секіру · Тінтуірмен камераны бұр</small>
+      <small class="touch-note">Камераны бұру үшін экранды сырғыт</small>
+    </div>
+    <div class="move-actions">
+      <button id="run" class="secondary touch-control" type="button" aria-pressed="false">Жүгір</button>
+      <button id="jump" class="secondary touch-control" type="button">Секір</button>
+      <button id="interact" class="primary action" type="button" disabled><kbd>E</kbd> <span>Әрекет</span></button>
+    </div>
+  </footer>
+  <section id="intro" class="overlay">
+    <div class="glass landing">
+      <div class="landing-copy">
+        <p class="eyebrow">✦ SEZIM AI · UNITY 3D</p>
+        <h1>Эмоция<br><span>аралдары</span></h1>
+        <p class="lead">Өз роботыңды таңда. Достарға көмектесіп, бес дағды белгісін жина да, Жұлдыз обсерваториясын аш.</p>
+        <div class="intro-stats"><span><b>5</b> миссия</span><span><b>4</b> робот</span><span><b>6</b> деңгей</span></div>
+        <p class="progress" id="loading" role="status"><span id="progress-label">3D әлем жүктелуде…</span><progress id="progress" max="1" value="0"></progress></p>
+        <div class="button-row">
+          <button id="new" class="primary" type="button" hidden>Жаңа ойын <span aria-hidden="true">→</span></button>
+          <button id="restore" class="secondary" type="button" hidden>Жалғастыру</button>
+        </div>
+        <p id="error" class="error" hidden>3D әлемді іске қосу мүмкін болмады. Бетті қайта жүктеп көр.</p>
+        <button id="retry" class="secondary" type="button" hidden>Қайта жүктеу</button>
+      </div>
+      <div class="landing-art" aria-hidden="true">
+        <div class="sky-dot dot-a">✧</div><div class="sky-dot dot-b">✦</div><div class="sky-dot dot-c">✦</div>
+        <div class="robot-illustration luma"><span class="antenna"></span><span class="robot-head"><i></i><i></i><b></b></span><span class="robot-body">♥</span></div>
+        <div class="landing-island"></div>
+      </div>
+    </div>
+  </section>
+  <section id="profile" class="overlay" hidden>
+    <div class="glass panel wide" aria-labelledby="profile-title">
+      <div class="panel-head"><p class="eyebrow">01 · САЯХАТҚА ДАЙЫНДЫҚ</p><button id="profile-back" class="icon-button" type="button" aria-label="Артқа">×</button></div>
+      <h2 id="profile-title">Өз роботыңды таңда</h2>
+      <p class="lead">Жас тобы диалогтың күрделілігін, ал таңдау роботтың бастапқы ұсынысын өзгертеді.</p>
+      <form id="setup">
+        <div class="profile-fields">
+          <fieldset><legend>Жас тобы</legend><div class="choices compact">
+            <label><input type="radio" name="age" value="0">7–10</label><label><input type="radio" name="age" value="1">11–14</label><label><input type="radio" name="age" value="2">15–18</label>
+          </div></fieldset>
+          <fieldset><legend>Бастапқы кейіпкер</legend><div class="choices compact">
+            <label><input type="radio" name="style" value="0">Ұл</label><label><input type="radio" name="style" value="1">Қыз</label>
+          </div></fieldset>
+        </div>
+        <fieldset><legend>Робот</legend><div id="robots" class="robot-grid">
+          <button type="button" class="robot-card orbit" data-robot="0" aria-pressed="false"><span class="mini-robot"><i></i><i></i></span><b>Orbit</b><small>Көк зерттеуші</small></button>
+          <button type="button" class="robot-card airi" data-robot="1" aria-pressed="false"><span class="mini-robot"><i></i><i></i></span><b>Airi</b><small>Күлгін жүрек</small></button>
+          <button type="button" class="robot-card nova" data-robot="2" aria-pressed="false"><span class="mini-robot"><i></i><i></i></span><b>Nova</b><small>Жалбыз түсті дос</small></button>
+          <button type="button" class="robot-card luma" data-robot="3" aria-pressed="false"><span class="mini-robot"><i></i><i></i></span><b>Luma</b><small>Қызғылт жұлдыз</small></button>
+        </div></fieldset>
+        <button id="setup-next" class="primary" type="submit" disabled>Арал картасына өт <span aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </section>
+  <section id="islands" class="overlay" hidden>
+    <div class="glass panel wide" aria-labelledby="map-title">
+      <div class="panel-head"><p class="eyebrow">02 · САЯХАТ КАРТАСЫ</p><button id="character" class="secondary" type="button">Роботты өзгерту</button></div>
+      <div class="map-head"><h2 id="map-title">Қай аралға барамыз?</h2><span id="map-score" class="pill"></span></div>
+      <div id="island-grid" class="island-grid"></div>
+      <button id="resume" class="secondary" type="button">Қазіргі аралға қайту</button>
+    </div>
+  </section>
+  <section id="question" class="overlay" hidden>
+    <div class="glass panel dialogue" role="dialog" aria-modal="true" aria-labelledby="quest-title">
+      <div class="panel-head"><p class="eyebrow"><span class="crystal"></span><span id="speaker"></span></p><button id="close-question" class="icon-button" type="button" aria-label="Сұхбатты жабу">×</button></div>
+      <h2 id="quest-title"></h2><p id="situation" class="lead"></p><div id="options" class="options"></div>
+      <p id="feedback" class="feedback" role="status" hidden></p>
+      <button id="next" class="primary panel-action" type="button" hidden>Жалғастыру <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+  <section id="rhythm" class="overlay" hidden>
+    <div class="glass panel rhythm-panel" role="dialog" aria-modal="true" aria-labelledby="rhythm-title">
+      <div class="panel-head"><p class="eyebrow">◌ · ӨЗІҢДІ РЕТТЕУ</p><button id="close-rhythm" class="icon-button" type="button" aria-label="Ырғақты жабу">×</button></div>
+      <h2 id="rhythm-title">Тыныштық ырғағы</h2>
+      <p class="lead">Шардың қозғалысын бақыла. Деміңді ұстамай-ақ, дайын белгі шыққанда батырманы баса аласың.</p>
+      <div class="breath-orb" id="orb" aria-hidden="true"></div>
+      <b id="beat-label" role="status"></b><p id="beat-count"></p>
+      <button id="beat-action" class="primary" type="button">Ырғақты бастау</button>
+    </div>
+  </section>
+  <section id="team" class="overlay" hidden>
+    <div class="glass panel dialogue" role="dialog" aria-modal="true" aria-labelledby="team-title">
+      <div class="panel-head"><p class="eyebrow">◇ · ATLAS</p><button id="close-team" class="icon-button" type="button" aria-label="Жоспарды жабу">×</button></div>
+      <h2 id="team-title">Ортақ жоспар құр</h2>
+      <p class="lead">Жаңа робот топқа қосылды. Үш қадамды орындау ретімен таңда.</p>
+      <div id="team-options" class="options"></div>
+      <ol id="team-order"></ol>
+      <p id="team-feedback" class="feedback" role="status" hidden></p>
+      <div class="button-row"><button id="team-clear" class="secondary" type="button">Тазарту</button><button id="team-check" class="primary" type="button" disabled>Жоспарды тексер</button></div>
+    </div>
+  </section>
+  <section id="mission-won" class="overlay" hidden>
+    <div class="glass panel achievement" role="dialog" aria-modal="true" aria-labelledby="mission-title">
+      <p class="eyebrow">✦ ДАҒДЫ БЕЛГІСІ · +100 XP</p><div class="award-mark" aria-hidden="true">✦</div>
+      <h2 id="mission-title">Роботың өсті!</h2><p id="mission-result" class="lead"></p>
+      <div id="growth-level" class="pill" role="status"></div>
+      <div class="button-row"><button id="mission-map" class="primary" type="button">Келесі аралды таңда</button><button id="mission-stay" class="secondary" type="button">Аралда қалу</button></div>
+    </div>
+  </section>
+  <section id="winner" class="overlay" hidden>
+    <div class="glass panel achievement" role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <p class="eyebrow">✦ SEZIM AI · САЯХАТ АЯҚТАЛДЫ</p><div class="award-mark" aria-hidden="true">✦</div>
+      <h2 id="win-title">Обсерватория ашылды!</h2>
+      <p class="lead">Сен тыңдау, қолдау, сезімді байқау, өзіңді реттеу және топпен әрекет ету дағдыларын қолдандың.</p>
+      <div class="medals"><span>✦ 5 / 5 белгі</span><span>◇ 500 XP</span><span>6-деңгей</span></div>
+      <button id="win-map" class="primary" type="button">Арал картасына қайту</button>
+    </div>
+  </section>
+  <div id="cinematic" aria-hidden="true">✦ Жұлдыз порталы ашылды</div>
+</main>
+<script>
+  window.sezimBuild = {
+    loader: "Build/EmotionIslands.loader.js",
+    dataUrl: "Build/EmotionIslands.data",
+    frameworkUrl: "Build/EmotionIslands.framework.js",
+    codeUrl: "Build/EmotionIslands.wasm",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "SEZIM AI",
+    productName: "Emotion Islands",
+    productVersion: "2.0.0",
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.4)
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="kk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchoolMind · Сабаққа қатысу</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f2f6f4; color: #17332e; font: 16px/1.55 system-ui, sans-serif; }
+  main { width: min(100% - 32px, 780px); margin: 36px auto; }
+  header, section, article { background: #fff; border: 1px solid #cddbd5; border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+  h1, h2, p { margin: 0 0 10px; }
+  h1 { font-size: clamp(24px, 5vw, 34px); }
+  form { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; margin-top: 8px; }
+  label { display: grid; gap: 4px; }
+  input, button { font: inherit; padding: 7px 12px; border: 1px solid #9eb8ad; border-radius: 8px; }
+  button { background: #11654f; color: #fff; cursor: pointer; }
+  img { width: 190px; max-width: 100%; display: block; }
+  a { color: #075b46; }
+  .error { color: #a02626; }
+  .present { color: #11654f; font-weight: 700; }
+  .small { color: #426258; }
+</style>
+<main>
+  <header>
+    <p class="small">SchoolMind</p>
+    <h1>{% if account and account.role == 'parent' %}Ата-ана кабинеті{% elif account and account.role in ['teacher', 'admin'] %}Мұғалім кабинеті{% else %}Сабаққа қатысу{% endif %}</h1>
+    {% if account %}
+    <p>{{ account.full_name }}</p>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button name="action" value="logout">Шығу</button>
+    </form>
+    {% endif %}
+  </header>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  {% if not account %}
+  <section>
+    <h2>Кіру</h2>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Логин <input name="username" autocomplete="username" required></label>
+      <label>Құпиясөз <input name="password" autocomplete="current-password" type="password" required></label>
+      <button name="action" value="login">Кіру</button>
+    </form>
+  </section>
+  {% elif account.role in ['teacher', 'admin', 'parent'] %}
+  <section>
+    <h2>{{ state.session.subject_kk }} · {{ state.session.grade_kk }}</h2>
+    <p>{{ state.session.room_kk }}</p>
+    {% if account.role != 'parent' %}
+    <p>Қатысқан оқушы {{ state.present_count }} / {{ state.total_students }}</p>
+    {% if qr_target %}
+    <img src="/api/classroom/qr.svg?url={{ qr_target | urlencode }}" alt="Сабаққа қатысу QR коды">
+    {% else %}
+    <p>Сабақтың QR коды синхрондалып жатыр. Осы бетті жаңартыңыз.</p>
+    {% endif %}
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Пән <input name="subject" value="{{ state.session.subject_kk }}" maxlength="80" required></label>
+      <label>Кабинет <input name="room" value="{{ state.session.room_kk }}" maxlength="60" required></label>
+      <button name="action" value="lesson">Жаңа сабақтың QR кодын ашу</button>
+    </form>
+    {% endif %}
+  </section>
+  {% for student in state.students %}
+  <article>
+    <h2>{{ student.full_name }}</h2>
+    <p {% if student.present %}class="present"{% endif %}>{{ 'Сабақта' if student.present else 'Сабақта жоқ' }}{% if student.checked_at %} · {{ student.checked_at }}{% endif %}</p>
+    {% if account.role != 'parent' %}
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="student_no" value="{{ student.student_no }}">
+      <input type="hidden" name="lesson" value="{{ state.session.qr_token }}">
+      {% if student.present %}
+      <button name="action" value="absent">Жоқ деп белгілеу</button>
+      {% else %}
+      <button name="action" value="present">Бар деп белгілеу</button>
+      {% endif %}
+    </form>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="student_no" value="{{ student.student_no }}">
+      <input type="hidden" name="lesson" value="{{ state.session.qr_token }}">
+      <label>Ата-анаға хабарлама <input name="message" maxlength="300" required></label>
+      <button name="action" value="notify">Жіберу</button>
+    </form>
+    {% endif %}
+  </article>
+  {% endfor %}
+  {% if account.role == 'parent' %}
+  <section>
+    <h2>Хабарламалар</h2>
+    {% for note in state.parent_notifications %}
+    <p>{{ note.message_kk }} <small>{{ note.created_at }}</small></p>
+    {% else %}
+    <p>Хабарлама әлі жоқ.</p>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% elif account.role == 'student' %}
+  <section><p>Қатысу үшін мұғалім көрсеткен сабақтың QR кодын телефон камерасымен сканерлеңіз.</p></section>
+  {% endif %}
+</main>
+</html>

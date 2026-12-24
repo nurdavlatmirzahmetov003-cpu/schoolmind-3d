@@ -1,0 +1,1854 @@
+{
+  "room": "mall",
+  "units": "metres",
+  "coordinate_system": "Game-local X/Z, Y height; Blender (X,-Z,Y)",
+  "gallery": {
+    "x": [
+      -12.5,
+      12.5
+    ],
+    "z": [
+      3.5,
+      9.5
+    ],
+    "top": 2.6,
+    "continuous": true
+  },
+  "stairs": [
+    {
+      "x": -9,
+      "width": 3,
+      "z": [
+        -7,
+        4
+      ],
+      "risers": 20,
+      "rise": 0.13,
+      "going": 0.55
+    },
+    {
+      "x": 9,
+      "width": 3,
+      "z": [
+        -7,
+        4
+      ],
+      "risers": 20,
+      "rise": 0.13,
+      "going": 0.55
+    }
+  ],
+  "dynamic_placeholders": [],
+  "colliders": [
+    {
+      "name": "structural side wall",
+      "x": -14.85,
+      "z": 0,
+      "w": 0.15,
+      "d": 12.5,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "structural side wall",
+      "x": 14.85,
+      "z": 0,
+      "w": 0.15,
+      "d": 12.5,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "north structural wall",
+      "x": 0,
+      "z": -12.35,
+      "w": 14.7,
+      "d": 0.15,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "entry side wall",
+      "x": -10,
+      "z": 12.35,
+      "w": 5.0,
+      "d": 0.15,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "entry side wall",
+      "x": 10,
+      "z": 12.35,
+      "w": 5.0,
+      "d": 0.15,
+      "bottom": 0.0,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "entrance header",
+      "x": 0,
+      "z": 12.35,
+      "w": 5.0,
+      "d": 0.15,
+      "bottom": 4.6,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "roof slab",
+      "x": 0,
+      "z": 0,
+      "w": 15.0,
+      "d": 12.5,
+      "bottom": 7.04,
+      "top": 7.2,
+      "walkable": false
+    },
+    {
+      "name": "entry machined jamb",
+      "x": -5.1,
+      "z": 12.1,
+      "w": 0.1,
+      "d": 0.2,
+      "bottom": 0.0,
+      "top": 4.4,
+      "walkable": false
+    },
+    {
+      "name": "entry machined jamb",
+      "x": 5.1,
+      "z": 12.1,
+      "w": 0.1,
+      "d": 0.2,
+      "bottom": 0.0,
+      "top": 4.4,
+      "walkable": false
+    },
+    {
+      "name": "FULL_GALLERY_25x6_TOP_2.6",
+      "x": 0,
+      "z": 6.5,
+      "w": 12.5,
+      "d": 3.0,
+      "bottom": 2.35,
+      "top": 2.6,
+      "walkable": true
+    },
+    {
+      "name": "gallery support column",
+      "x": -12,
+      "z": 4.8,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": -12,
+      "z": 9,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": 0,
+      "z": 4.8,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": 0,
+      "z": 9,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": 12,
+      "z": 4.8,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery support column",
+      "x": 12,
+      "z": 9,
+      "w": 0.12,
+      "d": 0.12,
+      "bottom": 0.0,
+      "top": 2.35,
+      "walkable": false
+    },
+    {
+      "name": "gallery front guard",
+      "x": -11.5,
+      "z": 3.5,
+      "w": 0.9000000000000004,
+      "d": 0.05,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery front guard",
+      "x": 0.0,
+      "z": 3.5,
+      "w": 7.4,
+      "d": 0.05,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery front guard",
+      "x": 11.5,
+      "z": 3.5,
+      "w": 0.9000000000000004,
+      "d": 0.05,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery side guard",
+      "x": -12.4,
+      "z": 6.5,
+      "w": 0.05,
+      "d": 3,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery side guard",
+      "x": 12.4,
+      "z": 6.5,
+      "w": 0.05,
+      "d": 3,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "gallery rear guard",
+      "x": 0,
+      "z": 9.5,
+      "w": 12.4,
+      "d": 0.05,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -6.725,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.13,
+      "top": 1.23,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -6.175,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.26,
+      "top": 1.36,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -5.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.39,
+      "top": 1.4900000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -5.074999999999999,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.52,
+      "top": 1.62,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -4.525,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.65,
+      "top": 1.75,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -3.9749999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.78,
+      "top": 1.8800000000000001,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -3.425,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.91,
+      "top": 2.0100000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -2.875,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.04,
+      "top": 2.14,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -2.3249999999999993,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.17,
+      "top": 2.27,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -1.7749999999999995,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.3,
+      "top": 2.4000000000000004,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -1.2249999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.4300000000000002,
+      "top": 2.5300000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -0.6749999999999998,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.56,
+      "top": 2.66,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": -0.12499999999999911,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.69,
+      "top": 2.79,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 0.4250000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.82,
+      "top": 2.92,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 0.9750000000000005,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.9500000000000002,
+      "top": 3.0500000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 1.5250000000000004,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.08,
+      "top": 3.18,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 2.075000000000001,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.21,
+      "top": 3.31,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 2.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.34,
+      "top": 3.44,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 3.1750000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.47,
+      "top": 3.5700000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -10.53,
+      "z": 3.7250000000000014,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -6.725,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.13,
+      "top": 1.23,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -6.175,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.26,
+      "top": 1.36,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -5.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.39,
+      "top": 1.4900000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -5.074999999999999,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.52,
+      "top": 1.62,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -4.525,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.65,
+      "top": 1.75,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -3.9749999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.78,
+      "top": 1.8800000000000001,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -3.425,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.91,
+      "top": 2.0100000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -2.875,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.04,
+      "top": 2.14,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -2.3249999999999993,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.17,
+      "top": 2.27,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -1.7749999999999995,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.3,
+      "top": 2.4000000000000004,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -1.2249999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.4300000000000002,
+      "top": 2.5300000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -0.6749999999999998,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.56,
+      "top": 2.66,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": -0.12499999999999911,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.69,
+      "top": 2.79,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 0.4250000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.82,
+      "top": 2.92,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 0.9750000000000005,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.9500000000000002,
+      "top": 3.0500000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 1.5250000000000004,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.08,
+      "top": 3.18,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 2.075000000000001,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.21,
+      "top": 3.31,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 2.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.34,
+      "top": 3.44,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 3.1750000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.47,
+      "top": 3.5700000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": -7.47,
+      "z": 3.7250000000000014,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -6.725,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.13,
+      "top": 1.23,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -6.175,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.26,
+      "top": 1.36,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -5.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.39,
+      "top": 1.4900000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -5.074999999999999,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.52,
+      "top": 1.62,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -4.525,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.65,
+      "top": 1.75,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -3.9749999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.78,
+      "top": 1.8800000000000001,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -3.425,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.91,
+      "top": 2.0100000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -2.875,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.04,
+      "top": 2.14,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -2.3249999999999993,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.17,
+      "top": 2.27,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -1.7749999999999995,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.3,
+      "top": 2.4000000000000004,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -1.2249999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.4300000000000002,
+      "top": 2.5300000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -0.6749999999999998,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.56,
+      "top": 2.66,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": -0.12499999999999911,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.69,
+      "top": 2.79,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 0.4250000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.82,
+      "top": 2.92,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 0.9750000000000005,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.9500000000000002,
+      "top": 3.0500000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 1.5250000000000004,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.08,
+      "top": 3.18,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 2.075000000000001,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.21,
+      "top": 3.31,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 2.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.34,
+      "top": 3.44,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 3.1750000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.47,
+      "top": 3.5700000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 7.47,
+      "z": 3.7250000000000014,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -6.725,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.13,
+      "top": 1.23,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -6.175,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.26,
+      "top": 1.36,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -5.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.39,
+      "top": 1.4900000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -5.074999999999999,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.52,
+      "top": 1.62,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -4.525,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.65,
+      "top": 1.75,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -3.9749999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.78,
+      "top": 1.8800000000000001,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -3.425,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 0.91,
+      "top": 2.0100000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -2.875,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.04,
+      "top": 2.14,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -2.3249999999999993,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.17,
+      "top": 2.27,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -1.7749999999999995,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.3,
+      "top": 2.4000000000000004,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -1.2249999999999996,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.4300000000000002,
+      "top": 2.5300000000000002,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -0.6749999999999998,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.56,
+      "top": 2.66,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": -0.12499999999999911,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.69,
+      "top": 2.79,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 0.4250000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.82,
+      "top": 2.92,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 0.9750000000000005,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 1.9500000000000002,
+      "top": 3.0500000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 1.5250000000000004,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.08,
+      "top": 3.18,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 2.075000000000001,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.21,
+      "top": 3.31,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 2.625,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.34,
+      "top": 3.44,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 3.1750000000000007,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.47,
+      "top": 3.5700000000000003,
+      "walkable": false
+    },
+    {
+      "name": "stair side guard",
+      "x": 10.53,
+      "z": 3.7250000000000014,
+      "w": 0.04,
+      "d": 0.275,
+      "bottom": 2.6,
+      "top": 3.7,
+      "walkable": false
+    },
+    {
+      "name": "storefront canopy",
+      "x": -13.55,
+      "z": -8.2,
+      "w": 1.25,
+      "d": 2.75,
+      "bottom": 3.06,
+      "top": 3.24,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": -12.42,
+      "z": -10.0,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": -12.42,
+      "z": -6.3999999999999995,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": -8.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.3175,
+      "top": 0.3825,
+      "walkable": true
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": -8.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.9875,
+      "top": 1.0525,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": -8.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 1.6675,
+      "top": 1.7325,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": -8.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 2.3375,
+      "top": 2.4025,
+      "walkable": false
+    },
+    {
+      "name": "storefront canopy",
+      "x": -13.55,
+      "z": -1.8,
+      "w": 1.25,
+      "d": 2.75,
+      "bottom": 3.06,
+      "top": 3.24,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": -12.42,
+      "z": -3.6,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": -12.42,
+      "z": 0.0,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": -1.8,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.3175,
+      "top": 0.3825,
+      "walkable": true
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": -1.8,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.9875,
+      "top": 1.0525,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": -1.8,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 1.6675,
+      "top": 1.7325,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": -1.8,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 2.3375,
+      "top": 2.4025,
+      "walkable": false
+    },
+    {
+      "name": "storefront canopy",
+      "x": -13.55,
+      "z": 5.2,
+      "w": 1.25,
+      "d": 2.75,
+      "bottom": 3.06,
+      "top": 3.24,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": -12.42,
+      "z": 3.4000000000000004,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": -12.42,
+      "z": 7.0,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": 5.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.3175,
+      "top": 0.3825,
+      "walkable": true
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": 5.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.9875,
+      "top": 1.0525,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": 5.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 1.6675,
+      "top": 1.7325,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": -14,
+      "z": 5.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 2.3375,
+      "top": 2.4025,
+      "walkable": false
+    },
+    {
+      "name": "square planter",
+      "x": -12.8,
+      "z": -11.2,
+      "w": 0.45,
+      "d": 0.45,
+      "bottom": 0.0,
+      "top": 0.7,
+      "walkable": false
+    },
+    {
+      "name": "square planter",
+      "x": -12.8,
+      "z": 10.65,
+      "w": 0.45,
+      "d": 0.45,
+      "bottom": 0.0,
+      "top": 0.7,
+      "walkable": false
+    },
+    {
+      "name": "storefront canopy",
+      "x": 13.55,
+      "z": -8.2,
+      "w": 1.25,
+      "d": 2.75,
+      "bottom": 3.06,
+      "top": 3.24,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": 12.42,
+      "z": -10.0,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": 12.42,
+      "z": -6.3999999999999995,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": -8.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.3175,
+      "top": 0.3825,
+      "walkable": true
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": -8.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.9875,
+      "top": 1.0525,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": -8.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 1.6675,
+      "top": 1.7325,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": -8.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 2.3375,
+      "top": 2.4025,
+      "walkable": false
+    },
+    {
+      "name": "storefront canopy",
+      "x": 13.55,
+      "z": -1.8,
+      "w": 1.25,
+      "d": 2.75,
+      "bottom": 3.06,
+      "top": 3.24,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": 12.42,
+      "z": -3.6,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": 12.42,
+      "z": 0.0,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": -1.8,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.3175,
+      "top": 0.3825,
+      "walkable": true
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": -1.8,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.9875,
+      "top": 1.0525,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": -1.8,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 1.6675,
+      "top": 1.7325,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": -1.8,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 2.3375,
+      "top": 2.4025,
+      "walkable": false
+    },
+    {
+      "name": "storefront canopy",
+      "x": 13.55,
+      "z": 5.2,
+      "w": 1.25,
+      "d": 2.75,
+      "bottom": 3.06,
+      "top": 3.24,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": 12.42,
+      "z": 3.4000000000000004,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "shopfront glass",
+      "x": 12.42,
+      "z": 7.0,
+      "w": 0.0175,
+      "d": 0.75,
+      "bottom": 0.1,
+      "top": 2.9,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": 5.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.3175,
+      "top": 0.3825,
+      "walkable": true
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": 5.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 0.9875,
+      "top": 1.0525,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": 5.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 1.6675,
+      "top": 1.7325,
+      "walkable": false
+    },
+    {
+      "name": "retail shelf",
+      "x": 14,
+      "z": 5.2,
+      "w": 0.525,
+      "d": 2.425,
+      "bottom": 2.3375,
+      "top": 2.4025,
+      "walkable": false
+    },
+    {
+      "name": "square planter",
+      "x": 12.8,
+      "z": -11.2,
+      "w": 0.45,
+      "d": 0.45,
+      "bottom": 0.0,
+      "top": 0.7,
+      "walkable": false
+    },
+    {
+      "name": "square planter",
+      "x": 12.8,
+      "z": 10.65,
+      "w": 0.45,
+      "d": 0.45,
+      "bottom": 0.0,
+      "top": 0.7,
+      "walkable": false
+    },
+    {
+      "name": "cafe table desktop",
+      "x": -4.2,
+      "z": -10.2,
+      "w": 0.7,
+      "d": 0.35,
+      "bottom": 0.68,
+      "top": 0.75,
+      "walkable": true
+    },
+    {
+      "name": "cafe table footprint",
+      "x": -4.2,
+      "z": -10.2,
+      "w": 0.7,
+      "d": 0.35,
+      "bottom": 0,
+      "top": 0.75,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair seat",
+      "x": -4.62,
+      "z": -9.35,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 0.39,
+      "top": 0.46,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair footprint",
+      "x": -4.62,
+      "z": -9.35,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 0,
+      "top": 0.82,
+      "walkable": false
+    },
+    {
+      "name": "cafe chair seat",
+      "x": -3.7800000000000002,
+      "z": -9.35,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 0.39,
+      "top": 0.46,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair footprint",
+      "x": -3.7800000000000002,
+      "z": -9.35,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 0,
+      "top": 0.82,
+      "walkable": false
+    },
+    {
+      "name": "cafe table desktop",
+      "x": 3.8,
+      "z": -10.2,
+      "w": 0.7,
+      "d": 0.35,
+      "bottom": 0.68,
+      "top": 0.75,
+      "walkable": true
+    },
+    {
+      "name": "cafe table footprint",
+      "x": 3.8,
+      "z": -10.2,
+      "w": 0.7,
+      "d": 0.35,
+      "bottom": 0,
+      "top": 0.75,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair seat",
+      "x": 3.38,
+      "z": -9.35,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 0.39,
+      "top": 0.46,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair footprint",
+      "x": 3.38,
+      "z": -9.35,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 0,
+      "top": 0.82,
+      "walkable": false
+    },
+    {
+      "name": "cafe chair seat",
+      "x": 4.22,
+      "z": -9.35,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 0.39,
+      "top": 0.46,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair footprint",
+      "x": 4.22,
+      "z": -9.35,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 0,
+      "top": 0.82,
+      "walkable": false
+    },
+    {
+      "name": "cafe table desktop",
+      "x": -5.3,
+      "z": 0.4,
+      "w": 0.7,
+      "d": 0.35,
+      "bottom": 0.68,
+      "top": 0.75,
+      "walkable": true
+    },
+    {
+      "name": "cafe table footprint",
+      "x": -5.3,
+      "z": 0.4,
+      "w": 0.7,
+      "d": 0.35,
+      "bottom": 0,
+      "top": 0.75,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair seat",
+      "x": -5.72,
+      "z": 1.25,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 0.39,
+      "top": 0.46,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair footprint",
+      "x": -5.72,
+      "z": 1.25,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 0,
+      "top": 0.82,
+      "walkable": false
+    },
+    {
+      "name": "cafe chair seat",
+      "x": -4.88,
+      "z": 1.25,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 0.39,
+      "top": 0.46,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair footprint",
+      "x": -4.88,
+      "z": 1.25,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 0,
+      "top": 0.82,
+      "walkable": false
+    },
+    {
+      "name": "cafe table desktop",
+      "x": 5.3,
+      "z": 0.4,
+      "w": 0.7,
+      "d": 0.35,
+      "bottom": 0.68,
+      "top": 0.75,
+      "walkable": true
+    },
+    {
+      "name": "cafe table footprint",
+      "x": 5.3,
+      "z": 0.4,
+      "w": 0.7,
+      "d": 0.35,
+      "bottom": 0,
+      "top": 0.75,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair seat",
+      "x": 4.88,
+      "z": 1.25,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 0.39,
+      "top": 0.46,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair footprint",
+      "x": 4.88,
+      "z": 1.25,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 0,
+      "top": 0.82,
+      "walkable": false
+    },
+    {
+      "name": "cafe chair seat",
+      "x": 5.72,
+      "z": 1.25,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 0.39,
+      "top": 0.46,
+      "walkable": true
+    },
+    {
+      "name": "cafe chair footprint",
+      "x": 5.72,
+      "z": 1.25,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 0,
+      "top": 0.82,
+      "walkable": false
+    },
+    {
+      "name": "upper study table desktop",
+      "x": -4,
+      "z": 8.3,
+      "w": 0.8,
+      "d": 0.35,
+      "bottom": 3.28,
+      "top": 3.35,
+      "walkable": true
+    },
+    {
+      "name": "upper cafe chair seat",
+      "x": -4,
+      "z": 7.5,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 2.99,
+      "top": 3.06,
+      "walkable": true
+    },
+    {
+      "name": "upper cafe chair footprint",
+      "x": -4,
+      "z": 7.5,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 2.6,
+      "top": 3.42,
+      "walkable": false
+    },
+    {
+      "name": "upper study table desktop",
+      "x": 0,
+      "z": 8.3,
+      "w": 0.8,
+      "d": 0.35,
+      "bottom": 3.28,
+      "top": 3.35,
+      "walkable": true
+    },
+    {
+      "name": "upper cafe chair seat",
+      "x": 0,
+      "z": 7.5,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 2.99,
+      "top": 3.06,
+      "walkable": true
+    },
+    {
+      "name": "upper cafe chair footprint",
+      "x": 0,
+      "z": 7.5,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 2.6,
+      "top": 3.42,
+      "walkable": false
+    },
+    {
+      "name": "upper study table desktop",
+      "x": 4,
+      "z": 8.3,
+      "w": 0.8,
+      "d": 0.35,
+      "bottom": 3.28,
+      "top": 3.35,
+      "walkable": true
+    },
+    {
+      "name": "upper cafe chair seat",
+      "x": 4,
+      "z": 7.5,
+      "w": 0.245,
+      "d": 0.24,
+      "bottom": 2.99,
+      "top": 3.06,
+      "walkable": true
+    },
+    {
+      "name": "upper cafe chair footprint",
+      "x": 4,
+      "z": 7.5,
+      "w": 0.25,
+      "d": 0.25,
+      "bottom": 2.6,
+      "top": 3.42,
+      "walkable": false
+    }
+  ]
+}

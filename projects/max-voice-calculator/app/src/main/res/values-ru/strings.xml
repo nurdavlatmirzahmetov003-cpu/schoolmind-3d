@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MAX Голосовой Калькулятор</string>
+
+    <!-- Navigation -->
+    <string name="nav_calculator">Калькулятор</string>
+    <string name="nav_voice">Голос</string>
+    <string name="nav_systems">Системы</string>
+    <string name="nav_solve">Решение</string>
+    <string name="nav_history">История</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="nav_chat">AI Учитель</string>
+
+    <!-- Calculator -->
+    <string name="mode_standard">Обычный</string>
+    <string name="mode_scientific">Инженерный</string>
+    <string name="expression_hint">Введите выражение</string>
+    <string name="copy">Копировать</string>
+    <string name="copied">Скопировано в буфер</string>
+    <string name="save">Сохранить</string>
+    <string name="saved">Сохранено в историю</string>
+    <string name="speak">Озвучить</string>
+    <string name="explain">Объяснить</string>
+    <string name="clear">Очистить</string>
+    <string name="answer_prefix">=</string>
+
+    <!-- Voice -->
+    <string name="answer_language">Ответ · %1$s</string>
+    <string name="speech_stop">Остановить</string>
+    <string name="speech_preparing">Подготовка голосового ответа…</string>
+    <string name="speech_speaking">Озвучиваю вычисление и ответ…</string>
+    <string name="speech_muted">Громкость медиа равна нулю. Увеличьте её и нажмите «Озвучить».</string>
+    <string name="speech_busy">Звук занят другим приложением. Нажмите «Озвучить» ещё раз.</string>
+    <string name="speech_failed">Не удалось воспроизвести звук. Нажмите «Озвучить» ещё раз.</string>
+    <string name="voice_examples">Скажите «12 плюс 5», «8 умножить на 4» или «корень из 81»</string>
+    <string name="mic_idle_hint">Нажмите микрофон и произнесите вычисление</string>
+    <string name="mic_preparing">Подготовка микрофона…</string>
+    <string name="mic_listening">Слушаю…</string>
+    <string name="mic_processing">Обработка…</string>
+    <string name="mic_recognized">Распознано</string>
+    <string name="recognized_hint">Распознанный текст (можно изменить):</string>
+    <string name="recalculate">Вычислить</string>
+    <string name="permission_needed">Требуется доступ к микрофону</string>
+    <string name="permission_rationale">Для голосовых вычислений приложению нужен доступ к микрофону. Аудио обрабатывается системным сервисом распознавания и не сохраняется.</string>
+    <string name="grant_permission">Разрешить</string>
+    <string name="open_settings">Открыть настройки</string>
+    <string name="err_no_match">Речь не распознана. Попробуйте ещё раз.</string>
+    <string name="err_no_speech">Речь не обнаружена.</string>
+    <string name="err_speech_timeout">Время прослушивания истекло. Попробуйте ещё раз.</string>
+    <string name="err_recognizer_busy">Сервис распознавания занят. Попробуйте позже.</string>
+    <string name="err_network">Сервису распознавания нужен интернет.</string>
+    <string name="err_speech_unavailable">Распознавание речи недоступно на этом устройстве.</string>
+    <string name="err_language_unsupported">Выбранный язык не поддерживается сервисом распознавания.</string>
+    <string name="err_client">Ошибка клиента распознавания. Попробуйте ещё раз.</string>
+
+    <!-- Math errors -->
+    <string name="err_divide_by_zero">Деление на ноль недопустимо</string>
+    <string name="err_modulo_by_zero">Остаток по модулю нуля недопустим</string>
+    <string name="err_invalid_expression">Некорректное выражение</string>
+    <string name="err_unbalanced_parens">Незакрытые скобки</string>
+    <string name="err_domain">Ошибка области определения (проверьте аргумент)</string>
+    <string name="err_overflow">Результат слишком большой</string>
+    <string name="err_too_large">Значение слишком велико для вычисления</string>
+    <string name="err_factorial">Факториал требует неотрицательного целого числа</string>
+    <string name="err_not_understood">Фразу не удалось понять. Например: «десять плюс пять»</string>
+
+    <!-- Number systems -->
+    <string name="sys_input_base">Основание ввода</string>
+    <string name="sys_conversions">Переводы</string>
+    <string name="sys_bitwise">Побитовые операции</string>
+    <string name="sys_arithmetic">Арифметика</string>
+    <string name="sys_width">Разрядность целого</string>
+    <string name="sys_invalid_digits">Недопустимые цифры для основания %1$s</string>
+    <string name="sys_steps">Показать решение</string>
+    <string name="sys_enter_number">Введите число</string>
+    <string name="sys_not">NOT (дополнительный код)</string>
+    <string name="bin">ДВОИЧ.</string>
+    <string name="oct">ВОСЬМЕР.</string>
+    <string name="dec">ДЕСЯТИЧ.</string>
+    <string name="hex">ШЕСТНАДЦ.</string>
+
+    <!-- Solve -->
+    <string name="solve_linear">Линейное уравнение</string>
+    <string name="solve_quadratic">Квадратное уравнение</string>
+    <string name="solve_proportion">Пропорция</string>
+    <string name="solve_percent">Проценты</string>
+    <string name="solve_statistics">Статистика</string>
+    <string name="solve_equation_hint">напр. 2x + 3 = 11</string>
+    <string name="solve_coeff_a">a</string>
+    <string name="solve_coeff_b">b</string>
+    <string name="solve_coeff_c">c</string>
+    <string name="solve_discriminant">Дискриминант</string>
+    <string name="solve_two_roots">Два корня</string>
+    <string name="solve_one_root">Один корень</string>
+    <string name="solve_no_real_roots">Действительных корней нет</string>
+    <string name="solve_proportion_hint">a / b = c / x  →  x = b·c / a</string>
+    <string name="solve_percent_of">%1$s %% от %2$s</string>
+    <string name="solve_percent_what">%1$s — сколько %% от %2$s</string>
+    <string name="solve_percent_is">%1$s %% от какого числа равно %2$s</string>
+    <string name="solve_numbers_hint">Введите числа через пробел или запятую</string>
+    <string name="stat_mean">Среднее арифметическое</string>
+    <string name="stat_median">Медиана</string>
+    <string name="stat_min">Минимум</string>
+    <string name="stat_max">Максимум</string>
+    <string name="stat_stddev">Стандартное отклонение</string>
+    <string name="stat_count">Количество</string>
+    <string name="solve">Решить</string>
+
+    <!-- History -->
+    <string name="history_title">История</string>
+    <string name="search_history">Поиск по истории…</string>
+    <string name="filter_all">Все</string>
+    <string name="empty_history">Вычислений пока нет</string>
+    <string name="clear_history_confirm">Удалить всю историю?</string>
+    <string name="delete">Удалить</string>
+    <string name="reuse">Использовать</string>
+
+    <!-- Chat -->
+    <string name="chat_title">AI Учитель Математики</string>
+    <string name="chat_hint">Задайте вопрос по математике…</string>
+    <string name="chat_new">Новый чат</string>
+    <string name="chat_greeting">Привет! Я объясняю темы математики (системы счисления, проценты, уравнения…) и решаю выражения встроенным движком. Спрашивайте на казахском, русском или английском.</string>
+    <string name="chat_unconfigured">Облачный AI на этом устройстве не настроен. Локальный учитель и детерминированный калькулятор работают. Для облачных ответов см. AI_TUTOR_SETUP.md.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="app_language">Язык приложения</string>
+    <string name="system_default">Системный</string>
+    <string name="kazakh">Қазақша</string>
+    <string name="russian">Русский</string>
+    <string name="english">English</string>
+    <string name="voice_language">Язык распознавания речи</string>
+    <string name="auto">АВТО</string>
+    <string name="theme">Тема</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="voice_answers">Озвучивать ответы</string>
+    <string name="haptics">Виброотклик</string>
+    <string name="angle_mode">Единица углов</string>
+    <string name="deg">ГРАД</string>
+    <string name="rad">РАД</string>
+    <string name="decimal_precision">Точность (%1$d знаков)</string>
+    <string name="default_mode">Режим калькулятора по умолчанию</string>
+    <string name="on_device_speech">Предпочитать распознавание на устройстве</string>
+    <string name="clear_calc_history">Очистить историю вычислений</string>
+    <string name="clear_chat_history">Очистить историю чата</string>
+    <string name="about">О приложении</string>
+    <string name="about_text">MAX Голосовой Калькулятор — многоязычный голосовой научный калькулятор: системы счисления, решатель, история и учитель математики.\n\nМатематика считается детерминированным локальным движком: BigInteger/BigDecimal, точная целочисленная арифметика, распознавание чисел, произнесённых на казахском, русском и английском.</string>
+
+    <!-- TTS -->
+    <string name="voice_credits">Встроенное аудио: ISSAI KazakhTTS2 (CC BY 4.0), Denis (CC0), LJSpeech (общественное достояние). Создано с помощью Piper.\nhttps://github.com/IS2AI/Kazakh_TTS\nhttps://creativecommons.org/licenses/by/4.0/</string>
+    <string name="tts_answer_kk_prefix">Ответ:</string>
+</resources>

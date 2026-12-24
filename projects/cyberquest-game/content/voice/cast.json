@@ -1,0 +1,418 @@
+{
+ "note": "M11 voice cast. speaker = Piper kk_KZ-issai-high speaker id (0 M2 · 1 M1 Iseke · 2 F3 · 3 F1 Raya · 4 F1 · 5 F2). pitch in semitones, rate = length scale (>1 slower). fx: robot | mask | radio | none. A character is matched by the start of the «who» text; the first match wins. neural = S7 human voice (tools/voice/neural.py: kk-KZ Daulet / Aigul neural voices, pitch in Hz, rate in %); robots, MASK and Жүйе keep Piper. gemini = Gemini TTS voice + character profile (tools/voice/gemini.mjs); when its WAV exists generate.py uses it.",
+ "model": "D:/MAXVoiceCalculator/.voice-build/models/kk_KZ-issai-high.onnx",
+ "characters": [
+  {
+   "who": "Судья",
+   "speaker": 2,
+   "pitch": -1,
+   "rate": 1.08,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": -10,
+    "rate": -7
+   },
+   "gemini": {
+    "voice": "Alnilam",
+    "profile": "The judge of the Almaty city court: a grey-haired man in his sixties, calm, firm, deeply respected; formal courtroom voice, measured pace."
+   }
+  },
+  {
+   "who": "PIXEL",
+   "speaker": 3,
+   "pitch": 2.5,
+   "rate": 0.96,
+   "fx": "robot",
+   "gemini": {
+    "voice": "Zephyr",
+    "profile": "PIXEL, a small, kind and lively robot companion with a bright, young, friendly voice; caring, playful, sometimes worried."
+   }
+  },
+  {
+   "who": "MASK",
+   "speaker": 0,
+   "pitch": -3.5,
+   "rate": 1.08,
+   "fx": "mask",
+   "gemini": {
+    "voice": "Fenrir",
+    "profile": "MASK, a theatrical cyber-villain: cold, sly and mocking, with dramatic pauses; menacing like an anime villain, never gory."
+   }
+  },
+  {
+   "who": "Дамир",
+   "speaker": 0,
+   "pitch": -1,
+   "rate": 1.08,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": -14,
+    "rate": -6
+   },
+   "gemini": {
+    "voice": "Orus",
+    "profile": "Damir, a man in his thirties, the person behind MASK: bitter, tired, proud, finally honest; low and quiet."
+   }
+  },
+  {
+   "who": "Капитан Арман",
+   "speaker": 1,
+   "pitch": -1,
+   "rate": 1.06,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": -6,
+    "rate": -4
+   },
+   "gemini": {
+    "voice": "Iapetus",
+    "profile": "Captain Arman, a calm, trustworthy and authoritative police officer."
+   }
+  },
+  {
+   "who": "Баяндаушы",
+   "speaker": 1,
+   "pitch": -2,
+   "rate": 1.14,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": -10,
+    "rate": -8
+   },
+   "gemini": {
+    "voice": "Sadaltager",
+    "profile": "The narrator of a film: a warm, deep male voice, clear and cinematic."
+   }
+  },
+  {
+   "who": "Жүйе",
+   "speaker": 5,
+   "pitch": 0,
+   "rate": 1.0,
+   "fx": "radio",
+   "gemini": {
+    "voice": "Erinome",
+    "profile": "The city computer system announcer: clear, even, a little cold, like an alarm broadcast."
+   }
+  },
+  {
+   "who": "KAI",
+   "speaker": 0,
+   "pitch": 1,
+   "rate": 1.0,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": 6,
+    "rate": 2
+   },
+   "gemini": {
+    "voice": "Puck",
+    "profile": "KAI, a confident teenage team leader, warm and energetic."
+   }
+  },
+  {
+   "who": "AIKO",
+   "speaker": 5,
+   "pitch": 0.5,
+   "rate": 0.98,
+   "fx": "none",
+   "neural": {
+    "voice": "female",
+    "pitch": 8,
+    "rate": 2
+   },
+   "gemini": {
+    "voice": "Kore",
+    "profile": "AIKO, a sharp young detective girl, clear, focused and smart."
+   }
+  },
+  {
+   "who": "Мира",
+   "speaker": 4,
+   "pitch": 1,
+   "rate": 1.0,
+   "fx": "none",
+   "neural": {
+    "voice": "female",
+    "pitch": 4,
+    "rate": 0
+   },
+   "gemini": {
+    "voice": "Leda",
+    "profile": "Mira, a brave teenage girl, a hacker-student; youthful voice, scared at times but strong."
+   }
+  },
+  {
+   "who": "Әлішер",
+   "speaker": 0,
+   "pitch": 3,
+   "rate": 1.0,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": 28,
+    "rate": 4
+   },
+   "gemini": {
+    "voice": "Sadachbia",
+    "profile": "Alisher, a lively ten-year-old boy, curious and quick."
+   }
+  },
+  {
+   "who": "BOLT",
+   "speaker": 4,
+   "pitch": 4,
+   "rate": 0.92,
+   "fx": "robot",
+   "gemini": {
+    "voice": "Achird",
+    "profile": "BOLT, a cheerful, chunky helper robot, friendly and a bit clumsy."
+   }
+  },
+  {
+   "who": "FROST",
+   "speaker": 1,
+   "pitch": -2.5,
+   "rate": 1.04,
+   "fx": "robot",
+   "gemini": {
+    "voice": "Rasalgethi",
+    "profile": "FROST, a cool, precise security robot with a deep, steady voice."
+   }
+  },
+  {
+   "who": "Нұрлан",
+   "speaker": 1,
+   "pitch": 1,
+   "rate": 1.0,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": -2,
+    "rate": 0
+   },
+   "gemini": {
+    "voice": "Algieba",
+    "profile": "Nurlan, a polite, smooth-spoken bank specialist in his thirties."
+   }
+  },
+  {
+   "who": "Бекзат",
+   "speaker": 0,
+   "pitch": 0,
+   "rate": 1.0,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": 4,
+    "rate": 2
+   },
+   "gemini": {
+    "voice": "Zubenelgenubi",
+    "profile": "Bekzat, a casual, friendly young man around twenty."
+   }
+  },
+  {
+   "who": "Ерлан",
+   "speaker": 1,
+   "pitch": 0,
+   "rate": 1.04,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": -10,
+    "rate": -2
+   },
+   "gemini": {
+    "voice": "Enceladus",
+    "profile": "Yerlan aga, an older craftsman, warm, a little gruff, kind."
+   }
+  },
+  {
+   "who": "Айжан",
+   "speaker": 2,
+   "pitch": 0,
+   "rate": 1.02,
+   "fx": "none",
+   "neural": {
+    "voice": "female",
+    "pitch": 2,
+    "rate": 0
+   },
+   "gemini": {
+    "voice": "Sulafat",
+    "profile": "Aizhan apai, a warm, chatty woman who runs a café."
+   }
+  },
+  {
+   "who": "Гүлмира",
+   "speaker": 5,
+   "pitch": -0.5,
+   "rate": 1.04,
+   "fx": "none",
+   "neural": {
+    "voice": "female",
+    "pitch": -6,
+    "rate": -2
+   },
+   "gemini": {
+    "voice": "Vindemiatrix",
+    "profile": "Gulmira apai, a gentle, patient school teacher."
+   }
+  },
+  {
+   "who": "Әсел",
+   "speaker": 2,
+   "pitch": 0.5,
+   "rate": 1.04,
+   "fx": "none",
+   "neural": {
+    "voice": "female",
+    "pitch": -4,
+    "rate": -2
+   },
+   "gemini": {
+    "voice": "Gacrux",
+    "profile": "Asel apai, a mature, caring woman in her fifties."
+   }
+  },
+  {
+   "who": "Гүлнұр",
+   "speaker": 2,
+   "pitch": -1,
+   "rate": 1.06,
+   "fx": "none",
+   "neural": {
+    "voice": "female",
+    "pitch": -8,
+    "rate": -4
+   },
+   "gemini": {
+    "voice": "Autonoe",
+    "profile": "Gulnur apai, a sensible, slightly anxious woman in her forties."
+   }
+  },
+  {
+   "who": "Сәуле",
+   "speaker": 5,
+   "pitch": -1,
+   "rate": 1.06,
+   "fx": "none",
+   "neural": {
+    "voice": "female",
+    "pitch": 6,
+    "rate": 2
+   },
+   "gemini": {
+    "voice": "Callirrhoe",
+    "profile": "Saule apai, an easy-going, friendly young woman."
+   }
+  },
+  {
+   "who": "REN",
+   "speaker": 1,
+   "pitch": 0.5,
+   "rate": 1.0,
+   "fx": "none",
+   "neural": {
+    "voice": "male",
+    "pitch": 2,
+    "rate": 6
+   },
+   "gemini": {
+    "voice": "Charon",
+    "profile": "REN, a calm, thoughtful young data analyst who explains things in a measured way."
+   }
+  },
+  {
+   "who": "YUNA",
+   "speaker": 2,
+   "pitch": 1.5,
+   "rate": 1.0,
+   "fx": "none",
+   "neural": {
+    "voice": "female",
+    "pitch": 14,
+    "rate": 4
+   },
+   "gemini": {
+    "voice": "Aoede",
+    "profile": "YUNA, an energetic, cheerful young engineer girl who loves building things."
+   }
+  },
+  {
+   "who": "SHADOW",
+   "speaker": 4,
+   "pitch": -1.0,
+   "rate": 1.0,
+   "fx": "robot",
+   "gemini": {
+    "voice": "Umbriel",
+    "profile": "SHADOW, a quiet, mysterious stealth robot, low and soft."
+   }
+  },
+  {
+   "who": "",
+   "speaker": 2,
+   "pitch": 0,
+   "rate": 1.0,
+   "fx": "none",
+   "gemini": {
+    "voice": "Despina",
+    "profile": "A friendly citizen of Almaty."
+   }
+  }
+ ],
+ "moods": {
+  "neutral": {
+   "rate": 1.0,
+   "noise": 0.667,
+   "pitch": 0
+  },
+  "happy": {
+   "rate": 0.95,
+   "noise": 0.75,
+   "pitch": 0.6
+  },
+  "angry": {
+   "rate": 0.92,
+   "noise": 0.8,
+   "pitch": -0.3
+  },
+  "sad": {
+   "rate": 1.12,
+   "noise": 0.6,
+   "pitch": -0.6
+  },
+  "surprised": {
+   "rate": 0.94,
+   "noise": 0.8,
+   "pitch": 1.0
+  },
+  "thinking": {
+   "rate": 1.06,
+   "noise": 0.62,
+   "pitch": 0
+  },
+  "afraid": {
+   "rate": 0.95,
+   "noise": 0.85,
+   "pitch": 0.8
+  },
+  "mocking": {
+   "rate": 1.04,
+   "noise": 0.75,
+   "pitch": 0.3
+  },
+  "proud": {
+   "rate": 1.04,
+   "noise": 0.7,
+   "pitch": 0.2
+  }
+ }
+}

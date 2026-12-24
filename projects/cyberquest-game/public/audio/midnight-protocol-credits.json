@@ -1,0 +1,82 @@
+{
+  "title": "Midnight Protocol",
+  "author": "Original CyberQuest deterministic synthesis / 2026-10-27",
+  "license": "Original project composition and synthesis. No third-party samples, recordings or commercial song melodies.",
+  "source": "S:/Projects/CyberQuest/work/step-07-08-release/compose-night.py",
+  "loopContract": "All tracks: 16 bars, 120 BPM, 32 seconds; tails wrapped; stereo 16-bit PCM at 32 kHz. Preserve a shared 32-second epoch for crossfades.",
+  "listening": "Objective signal checks passed; subjective listening is not certified by this generator.",
+  "tracks": [
+    {
+      "file": "cq-night-city.wav",
+      "mood": "city",
+      "bpm": 120,
+      "bars": 16,
+      "seconds": 32.0,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -5.573,
+      "rmsDbFS": -19.5,
+      "boundaryJump": 0.0,
+      "dcOffset": [
+        -1.79e-06,
+        -1.89e-06
+      ],
+      "bytes": 4096044,
+      "sha256": "531600f86a9c518527e7dbdd39d541b400a2619103654c67e6c3bb98820f3e73"
+    },
+    {
+      "file": "cq-night-action.wav",
+      "mood": "action",
+      "bpm": 120,
+      "bars": 16,
+      "seconds": 32.0,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -4.488,
+      "rmsDbFS": -17.701,
+      "boundaryJump": 0.0,
+      "dcOffset": [
+        -4.79e-06,
+        -6.82e-06
+      ],
+      "bytes": 4096044,
+      "sha256": "54085e2ce6f229d5240a0aba5ba3bba242e266c46183112ea3586f8171944b0f"
+    },
+    {
+      "file": "cq-night-mask.wav",
+      "mood": "mask",
+      "bpm": 120,
+      "bars": 16,
+      "seconds": 32.0,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -8.56,
+      "rmsDbFS": -21.001,
+      "boundaryJump": 0.0,
+      "dcOffset": [
+        -4.15e-06,
+        -4.67e-06
+      ],
+      "bytes": 4096044,
+      "sha256": "a126ea5bc7d036abdf565fffc95fa776786f1514ea04cc4f7918052453079b0f"
+    },
+    {
+      "file": "cq-night-dawn.wav",
+      "mood": "dawn",
+      "bpm": 120,
+      "bars": 16,
+      "seconds": 32.0,
+      "sampleRate": 32000,
+      "channels": 2,
+      "peakDbFS": -9.581,
+      "rmsDbFS": -21.001,
+      "boundaryJump": 0.0,
+      "dcOffset": [
+        9.8e-07,
+        3.8e-07
+      ],
+      "bytes": 4096044,
+      "sha256": "11f36f0618d281e07fc2da76553fe4126eb395a949c1b021d2dc23fd8fd78202"
+    }
+  ]
+}

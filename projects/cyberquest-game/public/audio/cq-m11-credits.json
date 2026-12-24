@@ -1,0 +1,54 @@
+{
+  "title": "CyberQuest M11 states",
+  "author": "Original CyberQuest deterministic synthesis / 2026-11-18",
+  "license": "Original project composition and synthesis. No third-party samples, recordings or commercial song melodies.",
+  "source": "tools/music/compose.py",
+  "loopContract": "16 bars, 120 BPM, 32 s, tails wrapped (same epoch as Midnight Protocol); Opus 112 kbps in Ogg, 48 kHz stereo.",
+  "listening": "Objective signal checks passed; subjective listening is not certified by this generator.",
+  "tracks": [
+    {
+      "file": "cq-investigation.ogg",
+      "mood": "investigation",
+      "bpm": 120,
+      "bars": 16,
+      "seconds": 32.0,
+      "peakDbFS": -9.01,
+      "rmsDbFS": -20.5,
+      "bytes": 454106,
+      "sha256": "63082dd0a65d579c2324157199300e383cffb4d3023560005e93d6dd4e847c09"
+    },
+    {
+      "file": "cq-boss.ogg",
+      "mood": "boss",
+      "bpm": 120,
+      "bars": 16,
+      "seconds": 32.0,
+      "peakDbFS": -2.16,
+      "rmsDbFS": -17.55,
+      "bytes": 454106,
+      "sha256": "3c8203dfbbcab5c36cc2a00a1575c5a021d013ab98e6cb18a2c30cafff73b941"
+    },
+    {
+      "file": "cq-victory.ogg",
+      "mood": "victory",
+      "bpm": 120,
+      "bars": 16,
+      "seconds": 32.0,
+      "peakDbFS": -6.2,
+      "rmsDbFS": -18.0,
+      "bytes": 454106,
+      "sha256": "af7ea6648a3099f5652a0a622626c6562d586ad05a462062eb4a2bc2abf264a2"
+    },
+    {
+      "file": "cq-credits.ogg",
+      "mood": "credits",
+      "bpm": 120,
+      "bars": 16,
+      "seconds": 32.0,
+      "peakDbFS": -5.98,
+      "rmsDbFS": -21.0,
+      "bytes": 454106,
+      "sha256": "bc4066ee3408d255e41631e000e49928a6ce7617fd404df3613ffd1814ab1dae"
+    }
+  ]
+}

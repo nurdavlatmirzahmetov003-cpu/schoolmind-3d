@@ -1,0 +1,2 @@
+f3a4e88d4cb58cd99aed6c4dc025345ce968c1d1d90c32d532fcce0c3fb6a399  MAXVoiceCalculator-1.1.apk
+c8c1f456297c584e579d3360fc312cf8b83b14907e5425217fe8be2f38190a8c  MAXVoiceCalculator-AndroidStudio-1.1.zip

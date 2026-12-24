@@ -1,0 +1,21 @@
+{
+  "file": "nova.glb",
+  "bytes": 2251580,
+  "triangles": 27810,
+  "primitives": 26,
+  "textures": 16,
+  "bones": 155,
+  "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Jump",
+    "Fall",
+    "Land",
+    "TurnLeft",
+    "TurnRight",
+    "Interact"
+  ],
+  "sha256": "e74bff556c763e557e604d9db10be23aab5547dc74e17b225bab485c5794992c",
+  "sourceSHA256": "f2bf78f28a24e2f75f5ca0b6c3b646654c394e4b03592dfaa0d0633ef0972b4d"
+}

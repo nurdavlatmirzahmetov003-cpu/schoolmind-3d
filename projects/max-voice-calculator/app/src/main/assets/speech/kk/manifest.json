@@ -1,0 +1,685 @@
+{
+  "sampleRate": 22050,
+  "channels": 1,
+  "sampleWidth": 2,
+  "model": "kk_KZ-issai-high",
+  "modelSha256": "4dee767c893e8535da821447d12cb030e3569e11254c14030a1da5d8b2222c16",
+  "speakerId": 0,
+  "clips": {
+    "n0": {
+      "text": "нөл",
+      "bytes": 15780,
+      "sha256": "2ec704105a0c0a2951c12fadb0f0b584c525860f28a4de11e758532b8cad145b"
+    },
+    "n1": {
+      "text": "бір",
+      "bytes": 17726,
+      "sha256": "6a8c06cfded86149e9f652ea4ad8f2ec12c17c8b8b5544e07a600b81643038bc"
+    },
+    "n2": {
+      "text": "екі",
+      "bytes": 19968,
+      "sha256": "9a3b7093db1bc441b4464292dfce9c539a9a29f70234272e3d250a6830d68c17"
+    },
+    "n3": {
+      "text": "үш",
+      "bytes": 7680,
+      "sha256": "6a07584887fe83b96200e8802d0d7dc9396a7f8255028ad10da594afc72a5d33"
+    },
+    "n4": {
+      "text": "төрт",
+      "bytes": 17408,
+      "sha256": "03ec3029709666996d55e9dd6310b068d64932f3166cc45aa9ef8a5325720b36"
+    },
+    "n5": {
+      "text": "бес",
+      "bytes": 12288,
+      "sha256": "65966f070fdab9194512dc7f16c290da6889ae25186edfb9779c413e71c31404"
+    },
+    "n6": {
+      "text": "алты",
+      "bytes": 22016,
+      "sha256": "9d37be147357d557337fd7849dd564d52d056adb13a44ac6e6002e4bc715b367"
+    },
+    "n7": {
+      "text": "жеті",
+      "bytes": 22748,
+      "sha256": "b30ac041fa4b88cd7b8b7e74e9bb020280aa2e635a0f7b210cda3e61e6364ad7"
+    },
+    "n8": {
+      "text": "сегіз",
+      "bytes": 20480,
+      "sha256": "db5097f242ad3e3b5dde8975a6504556a679ba7031ef1ae68323d58b65cffbde"
+    },
+    "n9": {
+      "text": "тоғыз",
+      "bytes": 24426,
+      "sha256": "0a9c55cc865a3eadeca5e4144bd2c07816f874e85dbd122f449fc08a2e23db23"
+    },
+    "n10": {
+      "text": "он",
+      "bytes": 9216,
+      "sha256": "fed2bf8a346cc3ef1c9b8f1a95f30e7abe86a0727c07e7f9ed489db9432c6fa4"
+    },
+    "n11": {
+      "text": "он бір",
+      "bytes": 23040,
+      "sha256": "efdbce5eff22c44b38866ac98c53ba21ca68ee7bc36cc516249bafd6ffa52d2b"
+    },
+    "n12": {
+      "text": "он екі",
+      "bytes": 28672,
+      "sha256": "9f7ef10fd79e8a73e9b698557f6be785b92f5b2294aea9d9b0797eeeeb5eaa83"
+    },
+    "n13": {
+      "text": "он үш",
+      "bytes": 23126,
+      "sha256": "2b9e850c24484af776e02dd05db3c6cea393b53f88235a12fd9a1eeafd04650d"
+    },
+    "n14": {
+      "text": "он төрт",
+      "bytes": 26606,
+      "sha256": "7b25c336db61d1bdd56ee9c72c8d86b6007ffdb01e7a0483109a00c4b34911ad"
+    },
+    "n15": {
+      "text": "он бес",
+      "bytes": 25600,
+      "sha256": "03657bce012b50c4863c3cc19368336c9d0a639f4d2adf5f0d626cbddd019f54"
+    },
+    "n16": {
+      "text": "он алты",
+      "bytes": 27648,
+      "sha256": "f7c02def87df01f9633597157476016120706e5f11da5aa170da8a3be190bec1"
+    },
+    "n17": {
+      "text": "он жеті",
+      "bytes": 30208,
+      "sha256": "0c06d3624a33ce68153c37365964a34f40bd716848de387ea5bc5d7dd35c67f8"
+    },
+    "n18": {
+      "text": "он сегіз",
+      "bytes": 32768,
+      "sha256": "0f89284ea41cf7e2eb13b5d8aff61730134c26f75d7c8c6de63be35afac97cc3"
+    },
+    "n19": {
+      "text": "он тоғыз",
+      "bytes": 27852,
+      "sha256": "4ba090cf06b4494fd2f442cef5b00d186858a28d88e526c19ea88d82607cb690"
+    },
+    "n20": {
+      "text": "жиырма",
+      "bytes": 20992,
+      "sha256": "4c6bf9371f0438c583ebd460799d19c654da534ece4290b15925cccb3ed0d2ff"
+    },
+    "n21": {
+      "text": "жиырма бір",
+      "bytes": 26624,
+      "sha256": "aaeaff92ca8a903add469f1b19d2fd3c8366391df669df95e502b8cd45b7d9b9"
+    },
+    "n22": {
+      "text": "жиырма екі",
+      "bytes": 40448,
+      "sha256": "8f13871a0515e19aed3f009b2ab9cfc11e74f86bc523e67ecc95bf77b169a383"
+    },
+    "n23": {
+      "text": "жиырма үш",
+      "bytes": 22016,
+      "sha256": "fa3e87f0996df83e73132f5a843d6bb191f1ca9b0a45fc2b648bcc0a6e15fbef"
+    },
+    "n24": {
+      "text": "жиырма төрт",
+      "bytes": 32014,
+      "sha256": "2c6a843760f7dfc449f127e1b6de8c7cc8267aac95b472d27531401a96d7a357"
+    },
+    "n25": {
+      "text": "жиырма бес",
+      "bytes": 31702,
+      "sha256": "e923ab81b12740bee831aaa0ce6bf35b40cdf26d172836226476f99f191d8b67"
+    },
+    "n26": {
+      "text": "жиырма алты",
+      "bytes": 22016,
+      "sha256": "74fd35b711add2c43cfb85a2cc1fc3a74a52b73f00d1257aaaaa95fc61d2c505"
+    },
+    "n27": {
+      "text": "жиырма жеті",
+      "bytes": 38742,
+      "sha256": "a5626146023470f1d59969aa66aaa7cbaf1d31d318b141d63434bac706ed9aad"
+    },
+    "n28": {
+      "text": "жиырма сегіз",
+      "bytes": 37888,
+      "sha256": "3fd48759cde72fa5c63208f7df582930d7ac3cd28cd829f5127d3b02046300d9"
+    },
+    "n29": {
+      "text": "жиырма тоғыз",
+      "bytes": 38400,
+      "sha256": "f5c6b51075d39c179f8256d4911d2fc4fd945593ca1ecbd88e90f621766bed5a"
+    },
+    "n30": {
+      "text": "отыз",
+      "bytes": 21504,
+      "sha256": "7962d735a2c46f9ed383ed63493432ed0dc75b0b6fa2765ed038b26d8d3ef620"
+    },
+    "n31": {
+      "text": "отыз бір",
+      "bytes": 31444,
+      "sha256": "13ff40f561bf2fa6e94f5aeb8e244b59203d72184cd8ab32e2a902fa38dbcf52"
+    },
+    "n32": {
+      "text": "отыз екі",
+      "bytes": 27648,
+      "sha256": "695165f1fffede9d4ca1a930bf34bec406b5ac9d6ac8a73dd53ffa3061cbf5d5"
+    },
+    "n33": {
+      "text": "отыз үш",
+      "bytes": 28672,
+      "sha256": "751acc8f59a0c7045188a8b96c11898ae2959e6b6286e501928eaee8d7b87df7"
+    },
+    "n34": {
+      "text": "отыз төрт",
+      "bytes": 26976,
+      "sha256": "bba063f84730a5f8d2405e112b7bdc1b74ad79b25cdf611201f24886fe18cf2f"
+    },
+    "n35": {
+      "text": "отыз бес",
+      "bytes": 26112,
+      "sha256": "99f681947a925f0c927cbbcb2bb9276d3a905514092242df50858390293a2be4"
+    },
+    "n36": {
+      "text": "отыз алты",
+      "bytes": 29686,
+      "sha256": "dfc4ff5056ece378eca381df9ae35a91db76ebbb29d97033fb774e396053ca82"
+    },
+    "n37": {
+      "text": "отыз жеті",
+      "bytes": 31776,
+      "sha256": "d1a0d6b95b59e1b7803e0b612ec7f6f676a53c53080f42978bbe6b32790c710b"
+    },
+    "n38": {
+      "text": "отыз сегіз",
+      "bytes": 31744,
+      "sha256": "218c8fe5c11af27a819eeab40fb538cc84f2b653d1fad2f424b3eb2b270ef4e4"
+    },
+    "n39": {
+      "text": "отыз тоғыз",
+      "bytes": 34162,
+      "sha256": "fb79b7d68632a503d86596ce991fda648063cf33f54f6028aa53c562d2c9a1b0"
+    },
+    "n40": {
+      "text": "қырық",
+      "bytes": 12288,
+      "sha256": "b5f206ea9cdf26fe7dd08896b4a1e78be53b9247742c94bc89e9806ff713d918"
+    },
+    "n41": {
+      "text": "қырық бір",
+      "bytes": 28160,
+      "sha256": "0347098e0a8266359daf71398f25555b8f1b1f3a1f88148422d45b257930290a"
+    },
+    "n42": {
+      "text": "қырық екі",
+      "bytes": 33792,
+      "sha256": "9e0ddc83044bff656a23db5cfe0c0d75eb7f677e61c1e5fafb2d43aa94118545"
+    },
+    "n43": {
+      "text": "қырық үш",
+      "bytes": 23200,
+      "sha256": "2fb38255db85b5ac905597fc8ec432e45b6651af91d133721e8192cb33c1cfeb"
+    },
+    "n44": {
+      "text": "қырық төрт",
+      "bytes": 27136,
+      "sha256": "e7e2a1531c209e3301174a4e1a35abb9cc2fb34ed1b19f933ef9ce086e7c22f6"
+    },
+    "n45": {
+      "text": "қырық бес",
+      "bytes": 25088,
+      "sha256": "d5d01821526afe00e0f369c7da7ee325e38b466e11ae6d6c821eb3f174aee8d8"
+    },
+    "n46": {
+      "text": "қырық алты",
+      "bytes": 32768,
+      "sha256": "897d629f5bc1fd45e3a01ddbe636afe9e9c3ded0aa2fc1353040db516b61566f"
+    },
+    "n47": {
+      "text": "қырық жеті",
+      "bytes": 40448,
+      "sha256": "ed3f8e4ba8865ed549f1683e8a13c145872c1d4d5111fab3e53d3649c4e25610"
+    },
+    "n48": {
+      "text": "қырық сегіз",
+      "bytes": 26624,
+      "sha256": "28c4654997e1c72e09fc9f9b660da94fe946ab6371beee5b8606efd22591b5d9"
+    },
+    "n49": {
+      "text": "қырық тоғыз",
+      "bytes": 30720,
+      "sha256": "570095b1e150049e2f1d95fbbf04addb5dd41fa200e91f56dcec20ce0da4c39d"
+    },
+    "n50": {
+      "text": "елу",
+      "bytes": 22598,
+      "sha256": "af8270055802ee4643e6660c17076c1bf14dc9262347aa255ba12fe84e5ed31d"
+    },
+    "n51": {
+      "text": "елу бір",
+      "bytes": 24468,
+      "sha256": "235b1df7095b6b7327d98be22e2868165bfe4692c6a436cf30aa0ff026834f7f"
+    },
+    "n52": {
+      "text": "елу екі",
+      "bytes": 30732,
+      "sha256": "e5b1c8c0c8213d611f1541b812668458776a9083d09fef19995ea669dc449947"
+    },
+    "n53": {
+      "text": "елу үш",
+      "bytes": 24986,
+      "sha256": "e493d3926886777eebccddf1c3f6c98eab1c567e1b8c862a96574c58bb7dca50"
+    },
+    "n54": {
+      "text": "елу төрт",
+      "bytes": 29642,
+      "sha256": "ac5d6bfd1c9627a279699112c48ffe8d28077f51f4b5f0b32331c96a4c4c9fcd"
+    },
+    "n55": {
+      "text": "елу бес",
+      "bytes": 30252,
+      "sha256": "21661199ab26d22f29d17df963e7676c0eed43d399bd2e5cb213858d716acc43"
+    },
+    "n56": {
+      "text": "елу алты",
+      "bytes": 35190,
+      "sha256": "41784e99c582cc9d57499089d8a54318f4d1e00084f4fd198cb1196ecbf87d4f"
+    },
+    "n57": {
+      "text": "елу жеті",
+      "bytes": 36878,
+      "sha256": "077c93f108805bc368b0b4a75b36917007ca40c229ce0b3f6e401fdbe3ce29b7"
+    },
+    "n58": {
+      "text": "елу сегіз",
+      "bytes": 34304,
+      "sha256": "870afe8f39d2c57ece85277c036d8be8cd6151892d0ec49c380a585da353ef4c"
+    },
+    "n59": {
+      "text": "елу тоғыз",
+      "bytes": 30720,
+      "sha256": "3315ef0516f8cc24fa8caa2c940d7c2b2b7b9bf88d91315de9f54a28e19fe792"
+    },
+    "n60": {
+      "text": "алпыс",
+      "bytes": 25720,
+      "sha256": "f9b1f2b8a1b215f347c89a781324d9a169607db767fbbe9eaa621eb7d633f0eb"
+    },
+    "n61": {
+      "text": "алпыс бір",
+      "bytes": 29184,
+      "sha256": "08aeed39a6133a38d8739ce0026bfb6813957543dc50ef5dd1b64bebf0bf7c79"
+    },
+    "n62": {
+      "text": "алпыс екі",
+      "bytes": 37376,
+      "sha256": "fcc91f58ab45040d532ab68db1bf74bce7ff86d80882f13fe4ec7e5d604b6fc6"
+    },
+    "n63": {
+      "text": "алпыс үш",
+      "bytes": 30720,
+      "sha256": "5d17615791d57114b30280881258dc3805c34a3fd3c3949c6891401530c9ff1e"
+    },
+    "n64": {
+      "text": "алпыс төрт",
+      "bytes": 28160,
+      "sha256": "c957ba983c75a43e843b649d68c22a6970efb4bd0c37c26e159fc67b87b28689"
+    },
+    "n65": {
+      "text": "алпыс бес",
+      "bytes": 30588,
+      "sha256": "ea1cc1471c6d2c0dafe1954e451b32e2400aad0d23e523421fea60b5f528b3ce"
+    },
+    "n66": {
+      "text": "алпыс алты",
+      "bytes": 35808,
+      "sha256": "4467c85bdc059ab215ddc1474e07b539e1b4ab365dbb698b01b688dad7ea6bab"
+    },
+    "n67": {
+      "text": "алпыс жеті",
+      "bytes": 33792,
+      "sha256": "29a3534f8cb3ae883e6a693f58bbb1e038107cae315386e6b068431d6479ffae"
+    },
+    "n68": {
+      "text": "алпыс сегіз",
+      "bytes": 42496,
+      "sha256": "5d038ab7f077cd6ef7c11c89d79f84aee37005a55409a949170cfa0fb430b0c0"
+    },
+    "n69": {
+      "text": "алпыс тоғыз",
+      "bytes": 33670,
+      "sha256": "66bcda262a4a433c5b5422f661a4c2a3afa925d341a7bd5ca9ea7cd92fbc2ad7"
+    },
+    "n70": {
+      "text": "жетпіс",
+      "bytes": 26624,
+      "sha256": "bfb6918e75feac573bb996705f3e1b1177e23c404888a4534a103ff442c84b4f"
+    },
+    "n71": {
+      "text": "жетпіс бір",
+      "bytes": 32810,
+      "sha256": "7af9eba7c2bf1c174345da987c66a2d4cce3641598ce81b43736bee3adb1524d"
+    },
+    "n72": {
+      "text": "жетпіс екі",
+      "bytes": 39424,
+      "sha256": "ee982239c8e9a32f721ca96958222938e83083511e615bda482f87f41c15cd87"
+    },
+    "n73": {
+      "text": "жетпіс үш",
+      "bytes": 36084,
+      "sha256": "8f7d94d23c6465d33aa8bfb006cb93df33ca67200f182ba19f3fbd9f67b72af5"
+    },
+    "n74": {
+      "text": "жетпіс төрт",
+      "bytes": 34304,
+      "sha256": "2ef11c21947d5b6151b21563f45d627e6e3559a9d6985debeec56e279f924809"
+    },
+    "n75": {
+      "text": "жетпіс бес",
+      "bytes": 33280,
+      "sha256": "729aa669da6a6e77f9deedf5bb8aecb7e29cb6e2676d63df90806c396331ec16"
+    },
+    "n76": {
+      "text": "жетпіс алты",
+      "bytes": 37234,
+      "sha256": "46b3f4a6a5f0a64e26dd77dc92f01b2108fba072f1fce6c25c111e60a403a05b"
+    },
+    "n77": {
+      "text": "жетпіс жеті",
+      "bytes": 40448,
+      "sha256": "cea3043b8b44d783a6cb1f7dc1a0141ad5856f39a8831cf142fbc6aea11fad16"
+    },
+    "n78": {
+      "text": "жетпіс сегіз",
+      "bytes": 37882,
+      "sha256": "cfc035b1b4c8d12605a3e2b54ff7a8828285cf016e378bbca771c9ee7ff4bf00"
+    },
+    "n79": {
+      "text": "жетпіс тоғыз",
+      "bytes": 33792,
+      "sha256": "22c7cb772fe649ba03cf1306b250d2a28086d7fa87f9453d7564f181f15777bb"
+    },
+    "n80": {
+      "text": "сексен",
+      "bytes": 28160,
+      "sha256": "fb4ab17c765ef4ad870b1ea41e7223471946fd38d90397373afea7b2e3cfecf7"
+    },
+    "n81": {
+      "text": "сексен бір",
+      "bytes": 32708,
+      "sha256": "50c70febad4c42c9df39afa5e47c814aafd0f5cbe155d9ff4b44a19aa0320576"
+    },
+    "n82": {
+      "text": "сексен екі",
+      "bytes": 37888,
+      "sha256": "17d500f261a1fdf6ffa108af3f4ca40ea6cba41d8d1be37c0cb8ec94a89f6fc6"
+    },
+    "n83": {
+      "text": "сексен үш",
+      "bytes": 30720,
+      "sha256": "10fb89eca25b4d2004ea5ba214e736d8ca9c8daed542e82d9d909df7778c657e"
+    },
+    "n84": {
+      "text": "сексен төрт",
+      "bytes": 34304,
+      "sha256": "69283757a4c00ea459132c12b0104b6b9a20dae06734f73f39c8f4599d3cca76"
+    },
+    "n85": {
+      "text": "сексен бес",
+      "bytes": 31390,
+      "sha256": "f9f0d16831ae1834e76c6f5a1aace50a7c1bb0068dc66486d36b42b4b2e1ee89"
+    },
+    "n86": {
+      "text": "сексен алты",
+      "bytes": 41726,
+      "sha256": "f14e8d75542a6125f4f2b94901c35c58b0d59db9a888b7d8b1bf4011de09f28b"
+    },
+    "n87": {
+      "text": "сексен жеті",
+      "bytes": 39424,
+      "sha256": "bd2dfd8a53b9e24dc47606cc90c2e024d5a569ba0dada0d7be5d0322f4b9e0a0"
+    },
+    "n88": {
+      "text": "сексен сегіз",
+      "bytes": 39042,
+      "sha256": "8ea364dcbd16cd808ad3c5a2f535405f5cf3fc90e971771989ed96018365228d"
+    },
+    "n89": {
+      "text": "сексен тоғыз",
+      "bytes": 39732,
+      "sha256": "4e702155493dd0dca8261e699ca6d515f131956fc90ce75533a9628b7f34ec58"
+    },
+    "n90": {
+      "text": "тоқсан",
+      "bytes": 22016,
+      "sha256": "29b3a83d72fc717a4889369ddfa3462e6fdee3f6ddf3896db5ddbecdd34f794a"
+    },
+    "n91": {
+      "text": "тоқсан бір",
+      "bytes": 31232,
+      "sha256": "d258df3abdcefe5af2a2657ad1e13b1fafee7f5e567489a721389f518a05e792"
+    },
+    "n92": {
+      "text": "тоқсан екі",
+      "bytes": 33792,
+      "sha256": "bfc2b86b0073b6568a0f7990506a5d5a9571e49e21ff4837c049f89590000879"
+    },
+    "n93": {
+      "text": "тоқсан үш",
+      "bytes": 29500,
+      "sha256": "6f22401f180f37fd4c3f41898058aa2203706ce48e7ad4062cd44876fb1c0600"
+    },
+    "n94": {
+      "text": "тоқсан төрт",
+      "bytes": 34266,
+      "sha256": "482a246aa2467645a51e18f433ed73a3bdcbc93f8cdbef0d486c8406d989571e"
+    },
+    "n95": {
+      "text": "тоқсан бес",
+      "bytes": 29696,
+      "sha256": "aee1d84be17ca07a95a7f0065f9553eb3924b89295ef39257d4aac2857e11508"
+    },
+    "n96": {
+      "text": "тоқсан алты",
+      "bytes": 34816,
+      "sha256": "187b227d4cae17e4b2f8bc1314415d454004f6a6481b690359c605582af758c3"
+    },
+    "n97": {
+      "text": "тоқсан жеті",
+      "bytes": 38888,
+      "sha256": "64756ffd6d6b2d2d99546b4459ff58f034e314f79b833c298cd8674534dcf901"
+    },
+    "n98": {
+      "text": "тоқсан сегіз",
+      "bytes": 38838,
+      "sha256": "7dc3c01f12f5dbc85fcbc8c79124f6cb7ee4fd8ed7a66e1835232b1182287e8c"
+    },
+    "n99": {
+      "text": "тоқсан тоғыз",
+      "bytes": 35328,
+      "sha256": "f7846930abb6a6a4bd43ba5c5436584d68c801eed01f20ec2cb8ac2be3eef23f"
+    },
+    "n100": {
+      "text": "жүз",
+      "bytes": 21238,
+      "sha256": "6a42f0bdc5f2a036f8b750e483fae106f8cbb5a0ba5f2d54f962da124378cb1e"
+    },
+    "n200": {
+      "text": "екі жүз",
+      "bytes": 23028,
+      "sha256": "bed4f799368955b8f7ff38fc2fe3a2b9eb9f56bb496f616d5947a170259bf0e6"
+    },
+    "n300": {
+      "text": "үш жүз",
+      "bytes": 24064,
+      "sha256": "a7f5e00536b06af3e8ee095b778b00065ba87dd26a3ada995117d15a282b2823"
+    },
+    "n400": {
+      "text": "төрт жүз",
+      "bytes": 24576,
+      "sha256": "b1fbab4b823eee3ed6c065306124f733d5ca6220d01dc607207b9b8fd84fd658"
+    },
+    "n500": {
+      "text": "бес жүз",
+      "bytes": 28132,
+      "sha256": "483f449c9fee6c5a6ad7fa0f052388247eab609d3bd81a0642f853cd9bba856a"
+    },
+    "n600": {
+      "text": "алты жүз",
+      "bytes": 29184,
+      "sha256": "9b2ef7c6b69cec3d1fdc35c431fcba49fc4d8171c3f91bd3d0ed62aa11f77b63"
+    },
+    "n700": {
+      "text": "жеті жүз",
+      "bytes": 28314,
+      "sha256": "79387101b76dcba2dd3bb1f2b5254cf6fec2d6ecf06e935b5c220a4944682893"
+    },
+    "n800": {
+      "text": "сегіз жүз",
+      "bytes": 33854,
+      "sha256": "03b789b2691fcdb4849fa6e1b6d33ca2a2440cd6626afa465b815194e03ea1cc"
+    },
+    "n900": {
+      "text": "тоғыз жүз",
+      "bytes": 24576,
+      "sha256": "a68edcccc941c3cc676248701773bd2d438a46700fa320ff484f70315091e9b2"
+    },
+    "answer": {
+      "text": "Жауабы",
+      "bytes": 29184,
+      "sha256": "95858d071c3dc9761f7ccc6093f4c4f23b7fd37ac6f683724a199afdba66d539"
+    },
+    "equals": {
+      "text": "тең",
+      "bytes": 13312,
+      "sha256": "0ac2f81e5b71b9c3aaf33bae193f385dc968e6ca46f39e4211806f9b1064f673"
+    },
+    "plus": {
+      "text": "қосу",
+      "bytes": 20480,
+      "sha256": "0a3260dd2ff4b4fda7519267b1436e6350ade318b9610323fb4d2cf06b8ab275"
+    },
+    "minus": {
+      "text": "азайту",
+      "bytes": 28764,
+      "sha256": "02bea4c7b4dfb485dd420f3578948781a84be03dfb0b1dfa2c8b081c02b9ffdc"
+    },
+    "negative": {
+      "text": "минус",
+      "bytes": 22900,
+      "sha256": "be34db12535d4e1d22588ed1d0c3bc8c8f93d52293288ea405999e311276323b"
+    },
+    "multiply": {
+      "text": "көбейту",
+      "bytes": 29394,
+      "sha256": "fee701bcf42956ec6305f42e16d18848c5e16224d19ac9efee2306e2febe2ad7"
+    },
+    "divide": {
+      "text": "бөлу",
+      "bytes": 22898,
+      "sha256": "2fe09684a06f7b22e73fa09a41997ce8193c50f194112c623d7764c6bcbe688f"
+    },
+    "sqrt": {
+      "text": "квадрат түбір",
+      "bytes": 38098,
+      "sha256": "bfacb7f23a18bd25b0882e8c1de5ec904caa40d813f1ee26ac87e1909606c09a"
+    },
+    "cbrt": {
+      "text": "куб түбір",
+      "bytes": 30652,
+      "sha256": "bd30eee44fcb30e27224573803c3ed15011af5891099a206206a348456383106"
+    },
+    "power": {
+      "text": "дәрежесі",
+      "bytes": 39260,
+      "sha256": "3f831c354d10d1da6db44e234874ca152728f49d2b3c049eead4ec9c43d43e05"
+    },
+    "point": {
+      "text": "үтір",
+      "bytes": 16384,
+      "sha256": "f21ff04236d67010cb74108721251e8cea36ecc664dbc204815da6cb9453e762"
+    },
+    "percent": {
+      "text": "пайыз",
+      "bytes": 20266,
+      "sha256": "b33707de45fa67092d7e8602db27af346449711033cf67a736ff6738a75c0ad7"
+    },
+    "factorial": {
+      "text": "факториал",
+      "bytes": 33280,
+      "sha256": "4e6002016febd223c94307ab38f8d10a82cf8dcd489198de6423dd9e8f07f12d"
+    },
+    "open": {
+      "text": "жақша ашылады",
+      "bytes": 47616,
+      "sha256": "a1acbc4c0ffa03427110de82cb2240d3cceee6347c42affe659b4a2070f7bf2e"
+    },
+    "close": {
+      "text": "жақша жабылады",
+      "bytes": 47844,
+      "sha256": "8c5ec5e92943fc1208c1298c8d7ea7b8a8bdf3dc7677508370d68889ae647ea7"
+    },
+    "scale3": {
+      "text": "мың",
+      "bytes": 8704,
+      "sha256": "ec731d7ed7184563c7589be3d0c0842b2aa4252f3385763c09b5d820c73fa337"
+    },
+    "scale6": {
+      "text": "миллион",
+      "bytes": 20992,
+      "sha256": "87ee1a20b2f92152787d8cf7f340954c099051532dd68ec705a0076d958e68a6"
+    },
+    "scale9": {
+      "text": "миллиард",
+      "bytes": 22262,
+      "sha256": "9cd94927d6d6a8b02d22d2c1eeaa55614cb60eb627a36fbcc465aaebc762a83c"
+    },
+    "scale12": {
+      "text": "триллион",
+      "bytes": 28786,
+      "sha256": "9344f1f90ca0981de4eed75717f54fcb8b1ac6f6949ccffa523f0ce7adba7cc1"
+    },
+    "err_invalid": {
+      "text": "Өрнек дұрыс емес. Есепті қайта айтыңыз.",
+      "bytes": 97792,
+      "sha256": "b635cb044ccebb020523637c07c7874cbf796f35434027b8d6c75d4e86339a24"
+    },
+    "err_zero": {
+      "text": "Нөлге бөлуге болмайды.",
+      "bytes": 59992,
+      "sha256": "038239acde8d1b0e573c30c9e626880964d173715ca89834d8e3d6bd74078fdd"
+    },
+    "err_domain": {
+      "text": "Бұл есептің нақты сандарда шешімі жоқ.",
+      "bytes": 103002,
+      "sha256": "6d4f97abe3821f692b9a1c1d3d1016a59e110be3eb2772ba308091f014ffbe12"
+    },
+    "err_large": {
+      "text": "Нәтиже тым үлкен.",
+      "bytes": 50286,
+      "sha256": "0298e9bf092d70916117dea31f57e9a642c70b0889b78d1544030e07176e0ed0"
+    },
+    "err_factorial": {
+      "text": "Факториал үшін теріс емес бүтін сан қажет.",
+      "bytes": 93806,
+      "sha256": "453a366c91167e28121c76c5e1397c5567650701fec46c95776a7db3d684c81e"
+    },
+    "err_brackets": {
+      "text": "Жақшалар жабылмаған.",
+      "bytes": 52736,
+      "sha256": "20a3937eddb5f14f500f57b3d17667783507e0feb1106da7f3f0d5b7b8ac2c56"
+    },
+    "err_understood": {
+      "text": "Түсінбедім. Есепті қайта айтыңыз.",
+      "bytes": 86528,
+      "sha256": "c7f39c65144cddc00f8cbdbf4d37c2e3d12e5b9a501b991fb7842085de516988"
+    }
+  }
+}

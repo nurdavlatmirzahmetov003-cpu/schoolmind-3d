@@ -1,0 +1,11 @@
+import {env} from 'cloudflare:workers';
+export const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+export async function signedUser(request:Request){const token=request.headers.get('cookie')?.split(';').map(x=>x.trim()).find(x=>x.startsWith('cq_session='))?.slice(11);if(!token||!env.DB)return null;const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token)))).map(x=>x.toString(16).padStart(2,'0')).join('');return env.DB.prepare('SELECT p.id,p.name,p.progress FROM players p JOIN sessions s ON p.id=s.player_id WHERE s.token=? AND s.expires_at>?').bind(hash,Date.now()).first<{id:string,name:string,progress:string}>();}
+export const profile=(u:{progress:string})=>{try{return JSON.parse(u.progress)?.profile||{};}catch{return {};}};
+export function validOrigin(request:Request){return request.headers.get('origin')===new URL(request.url).origin&&request.headers.get('content-type')?.includes('application/json');}
+export async function academyDb(){if(!env.DB)throw Error('Аккаунт қызметі қолжетімсіз.');const db=env.DB;await db.batch([
+db.prepare("CREATE TABLE IF NOT EXISTS academy_profiles (player_id TEXT PRIMARY KEY, grade INTEGER NOT NULL DEFAULT 8, role TEXT NOT NULL DEFAULT 'student', progress TEXT NOT NULL DEFAULT '{}', updated_at INTEGER NOT NULL)"),
+db.prepare('CREATE TABLE IF NOT EXISTS academy_classes (id TEXT PRIMARY KEY, owner_id TEXT NOT NULL, title TEXT NOT NULL, grade INTEGER NOT NULL, code TEXT NOT NULL UNIQUE, created_at INTEGER NOT NULL)'),
+db.prepare('CREATE TABLE IF NOT EXISTS academy_members (class_id TEXT NOT NULL, player_id TEXT NOT NULL, joined_at INTEGER NOT NULL, PRIMARY KEY(class_id,player_id))'),
+db.prepare('CREATE TABLE IF NOT EXISTS academy_assignments (id TEXT PRIMARY KEY, class_id TEXT NOT NULL, kind TEXT NOT NULL, content_id TEXT NOT NULL, title TEXT NOT NULL, due TEXT, accessible INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)'),
+db.prepare('CREATE TABLE IF NOT EXISTS academy_events (player_id TEXT NOT NULL, kind TEXT NOT NULL, content_id TEXT NOT NULL, detail TEXT NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY(player_id,kind,content_id))')]);return db;}

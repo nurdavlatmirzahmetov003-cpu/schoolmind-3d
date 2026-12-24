@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1E7FE6"/><stop offset=".5" stop-color="#38A8F5"/><stop offset="1" stop-color="#5FE0EE"/></linearGradient>
+    <radialGradient id="glowB" cx=".86" cy=".9" r=".55"><stop offset="0" stop-color="#8DF6FF" stop-opacity=".85"/><stop offset="1" stop-color="#8DF6FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowT" cx=".16" cy=".1" r=".6"><stop offset="0" stop-color="#B9E4FF" stop-opacity=".55"/><stop offset="1" stop-color="#B9E4FF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3F4FF"/></linearGradient>
+    <filter id="sh" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#0B4E8F" flood-opacity=".35"/></filter>
+    <filter id="sp" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <g id="bgshape">
+    <rect width="1024" height="1024" rx="236" fill="url(#bg)"/>
+    <rect width="1024" height="1024" rx="236" fill="url(#glowT)"/>
+    <rect width="1024" height="1024" rx="236" fill="url(#glowB)"/>
+    <path d="M236 30H788Q994 30 994 236V330Q700 250 512 300Q300 360 30 300V236Q30 30 236 30Z" fill="url(#gloss)" opacity=".7"/>
+    <rect x="14" y="14" width="996" height="996" rx="224" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="10"/>
+  </g>
+  <g id="mark">
+    <g filter="url(#sh)" transform="scale(16)">
+      <g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+        <path d="M16.5 19.5Q12 19.5 12 24V29Q12 32.2 9 33.4Q12 34.6 12 37.8V42.8Q12 47.3 16.5 47.3"/>
+        <path d="M47.5 19.5Q52 19.5 52 24V29Q52 32.2 55 33.4Q52 34.6 52 37.8V42.8Q52 47.3 47.5 47.3"/>
+      </g>
+      <g transform="translate(32 34.6) scale(.66) translate(-32 -34)">
+        <path d="M32 51C15 40 9.5 28.5 16.5 20.5 22 14.5 29.5 16.5 32 22.5 34.5 16.5 42 14.5 47.5 20.5 54.5 28.5 49 40 32 51Z" fill="url(#heart)"/>
+        <path d="M20.5 31Q24.5 25.8 28.5 31M35.5 31Q39.5 25.8 43.5 31" fill="none" stroke="#1F78C8" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M26.8 36.2Q32 42 37.2 36.2" fill="none" stroke="#1F78C8" stroke-width="3.4" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g filter="url(#sp)" fill="#fff"><path d="M803 104Q816 171 878 186Q816 200 803 267Q790 200 728 186Q790 171 803 104Z"/></g>
+  </g>
+</svg>

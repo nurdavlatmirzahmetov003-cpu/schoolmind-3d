@@ -1,0 +1,192 @@
+{
+  "source": {
+    "author": "mortalityrexotable (https://sketchfab.com/mortalityrexotable)",
+    "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "source": "https://sketchfab.com/3d-models/cyberpunk-city-3f24e5c5bf924f46b30d9a392afa9624",
+    "title": "Cyberpunk City"
+  },
+  "source_sha256": "7b3965fc54e4d42bbce988d1147f7737a695e37714af26ea38d4dbc6f390c6e9",
+  "source_bytes": 164191716,
+  "source_triangles": 1257909,
+  "world_scale": 10,
+  "world_bounds": {
+    "min": [
+      -149.18896073350254,
+      -2.859883423596159,
+      -78.7100455669975
+    ],
+    "max": [
+      149.18896073350254,
+      202.51367491737142,
+      78.7100455669975
+    ]
+  },
+  "textures": [
+    {
+      "original": [
+        4096,
+        4096
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 731698
+    },
+    {
+      "original": [
+        4096,
+        4096
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 890001
+    },
+    {
+      "original": [
+        8192,
+        8192
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 24860
+    },
+    {
+      "original": [
+        4096,
+        2048
+      ],
+      "prepared": [
+        2048,
+        1024
+      ],
+      "bytes": 215162
+    },
+    {
+      "original": [
+        4096,
+        2048
+      ],
+      "prepared": [
+        2048,
+        1024
+      ],
+      "bytes": 260362
+    },
+    {
+      "original": [
+        4096,
+        4096
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 416181
+    },
+    {
+      "original": [
+        4096,
+        4096
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 486336
+    },
+    {
+      "original": [
+        4096,
+        4096
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 563907
+    },
+    {
+      "original": [
+        8192,
+        8192
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 556528
+    },
+    {
+      "original": [
+        8192,
+        8192
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 753820
+    },
+    {
+      "original": [
+        4096,
+        4096
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 750728
+    },
+    {
+      "original": [
+        8192,
+        8192
+      ],
+      "prepared": [
+        2048,
+        2048
+      ],
+      "bytes": 716852
+    }
+  ],
+  "navigation_cells": 142816,
+  "prepared_bytes": 35809688,
+  "prepared_triangles": 589488,
+  "prepared_bounds": {
+    "min": [
+      -149.18896484375,
+      -2.8598833084106445,
+      -78.71004486083984
+    ],
+    "max": [
+      149.18896484375,
+      150.06822204589844,
+      78.71004486083984
+    ]
+  },
+  "runtime_transform": {
+    "scale": [
+      1,
+      1,
+      1
+    ],
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "up": "Y",
+    "note": "Source node transforms, x10 scale and X/Z centering are already baked in the GLB and collision raster. Source accessor bounds include unused vertices; prepared bounds describe retained geometry."
+  }
+}

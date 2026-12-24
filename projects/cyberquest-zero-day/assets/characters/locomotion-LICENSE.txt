@@ -1,0 +1,19 @@
+Humanoid motion: Quaternius Universal Animation Library (Standard).
+Source: https://quaternius.com/packs/universalanimationlibrary.html
+Download: https://quaternius.itch.io/universal-animation-library
+License: CC0 1.0 Universal, public domain dedication.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Only sampled joint motion is used. No donor mesh, textures or character replace the user model.
+-------------------------------------------------------
+License:
+CC0 1.0 Universal (CC0 1.0) 
+Public Domain Dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+------------------------------------------------------
+Models by @Quaternius
+Consider supporting me on Patreon!
+
+https://www.patreon.com/quaternius
+

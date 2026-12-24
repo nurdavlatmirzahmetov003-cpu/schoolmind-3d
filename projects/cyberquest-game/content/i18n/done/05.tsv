@@ -1,0 +1,113 @@
+1rbx7if	Нужно ли нажать кнопку «Подтвердить» в письме?	Should you press the "Confirm" button in the e-mail?
+z0neo5	Да, все нажимают	Yes, everyone does
+9efs53	Нет, сначала проверю со взрослым	No, I'll check with an adult first
+1wzakao	Кнопка может вести на сайт мошенника.	The button may lead to the scammer's site.
+dnykap	Рассортируй письма	Sort the e-mails
+1tt6xsy	info@altynbank.kz: «Выписка за март готова во вложении»	info@altynbank.kz: "Your March statement is ready in the app"
+17u3yad	Официальный домен, ничего не просит, ссылки нет.	An official domain, asks for nothing, no link.
+1b5f7d	support@altynbank-kz.support: «Касса будет заблокирована, подтвердите логин»	support@altynbank-kz.support: "Your till will be blocked, confirm your login"
+1itquhc	Похожий, но другой домен, и просит логин.	A similar but different domain, and it asks for the login.
+tlnle2	Незнакомец: «По вашему заказу, смотрите вложение: Shot.pdf.exe»	A stranger: "About your order, see the attachment: Shot.pdf.exe"
+90qfgh	Двойное расширение — это программа.	A double extension means it's a program.
+129dxsl	noreply@kiramall.kz: «В субботу день скидок!»	noreply@kiramall.kz: "Saturday is discount day!"
+hu3iut	Официальный домен, реклама, ничего не просит.	An official domain, an advert, asks for nothing.
+pokr6	manager.kira@gmail.com: «Я директор, срочно переведи 50 000 ₸»	manager.kira@gmail.com: "I'm the director, transfer 50,000 ₸ now"
+jnecj3	Свяжись с директором сам другим способом (по телефону) и проверь.	Contact the director yourself another way (by phone) and check.
+s2k0f0	Если в поле From стоит altynbank.kz, письмо точно из банка.	If the From field says altynbank.kz, the e-mail is definitely from the bank.
+15jpnii	Поле From можно подделать. Проверь Return-Path, Received и SPF.	The From field can be faked. Check Return-Path, Received and SPF.
+130cb5q	SPF: FAIL означает, что серверу не разрешено отправлять письма от имени домена.	SPF: FAIL means the server isn't allowed to send e-mail for the domain.
+xdezrk	Верно. Это сильный признак поддельного отправителя.	Right. It's a strong sign of a fake sender.
+l5p2ao	«Kelisimshart.pdf.exe» — обычный PDF-документ.	"Kelisimshart.pdf.exe" is an ordinary PDF document.
+wu2pjk	Последнее расширение — .exe, то есть программа.	The last extension is .exe, so it's a program.
+9bva3t	Ответить на подозрительное письмо «Это вы?» — безопасный способ проверки.	Replying "Is this you?" to a suspicious e-mail is a safe way to check.
+1t4tnfo	Мошенник ответит «да». Сам свяжись по официальному номеру.	The scammer will say "yes". Contact them yourself on the official number.
+q5zpe9	Текст ссылки и её настоящий адрес могут различаться.	A link's text and its real address can differ.
+jve19r	Поэтому наводим курсор (не нажимая) и смотрим настоящий адрес.	That's why we hover (without clicking) and look at the real address.
+3o2aha	Настоящее письмо и поддельное	The real e-mail and the fake one
+gdgds2	Слева — прежнее настоящее письмо банка. Справа — письмо, пришедшее вчера. Найди в правом письме 5 отличий и нажми на них.	On the left is an earlier real e-mail from the bank. On the right is the one that came yesterday. Find 5 differences in the right one and tap them.
+3qc8iu	Алтын Банк	Altyn Bank
+10g2opr	Алтын Банк <info@altynbank.kz>	Altyn Bank <info@altynbank.kz>
+1hqotzz	Уведомление по вашему счёту	A notice about your account
+1ax3tr6	Уважаемая Гульнур Сериковна!	Dear Gulnur Serikqyzy,
+12kwvd2	Ваша выписка за март готова. Её можно посмотреть в приложении Алтын Банка.	Your March statement is ready. You can see it in the Altyn Bank app.
+m7u83f	С уважением, Алтын Банк. Мы никогда не просим пароль и код.	Kind regards, Altyn Bank. We never ask for your password or code.
+k1q462	Алтин Банк	Altin Bank
+1eqz3s7	Алтын Банк <info@altynbank-kz.support>	Altyn Bank <info@altynbank-kz.support>
+fhpi2e	Ваш счёт заблокирован! Если не подтвердите данные в течение 24 часов, ваши деньги пропадут!	Your account is blocked! If you don't confirm your details within 24 hours, your money will be lost!
+1ixyis8	Нажмите здесь для подтверждения	Click here to confirm
+j12j8	Неверное название	Wrong name
+1k81s98	«Алтин» — с ошибкой. Мошенники слегка меняют название.	"Altin" is misspelled. Scammers change the name slightly.
+19ajmi3	Чужой адрес	A foreign address
+get80i	Настоящий адрес — altynbank.kz. Здесь другой домен: altynbank-kz.support.	The real address is altynbank.kz. This is a different domain: altynbank-kz.support.
+6a643o	Нет имени	No name
+1wqc5qv	Банк называет тебя по имени. «Уважаемый клиент» — признак массовой рассылки.	A bank addresses you by name. "Dear customer" is a sign of a mass mailing.
+xmw8y2	Запугивание	Threats
+182lysl	«24 часа, деньги пропадут!» — пугает, чтобы не дать подумать.	"24 hours, your money will be lost!" It scares you so you don't stop to think.
+1ijpei	Подозрительная кнопка	Suspicious button
+hmoiqk	В настоящем письме только название официального сайта. Эта кнопка ведёт на сайт мошенника.	The real e-mail only names the official site. This button leads to the scammer's site.
+1p3u2ac	Письмо тёте Гульнур	The e-mail Aunt Gulnur received
+15nk8v5	Проверь письмо от начала до конца. Посмотри заголовок (серые строки), ссылку (наведи мышь) и вложение. Нажми на подозрительное место.	Check the e-mail from top to bottom. Look at the header (the grey lines), the link (hover the mouse) and the attachment. Tap anything suspicious.
+1boog4h	Чужой домен	Foreign domain
+1uw8zyi	Спешка	Pressure
+1ionpth	Поддельная ссылка	Fake link
+1jrfmwk	Просьба о пароле	Asking for a password
+1jm7e8l	Двойное расширение	Double extension
+1lqp015	Поддержка Алтын Банка <support@altynbank-kz.support>	Altyn Bank Support <support@altynbank-kz.support>
+r3l1n2	Официальный домен — altynbank.kz. Этот адрес из другого домена: altynbank-kz.support.	The official domain is altynbank.kz. This address is from another domain: altynbank-kz.support.
+1gbnqf3	Адрес для ответа — на совсем другом сервере. Отправитель выдаёт себя за другого.	The reply address is on a completely different server. The sender is pretending to be someone else.
+31u6pe	SPF: FAIL — этот сервер не имеет права отправлять письма от имени банка.	SPF: FAIL — this server has no right to send e-mail for the bank.
+1on33kb	Платёжная система вашей кассы требует обновления	Your till's payment system needs an update
+gbiju1	Уважаемый партнёр! Ваша платёжная система переходит на новый стандарт.	Dear partner! Your payment system is moving to a new standard.
+hjzzq2	Если не подтвердите сегодня до 18:00, касса будет заблокирована.	If you don't confirm today before 18:00, the till will be blocked.
+1oow42g	Спешка и запугивание: не дают времени подумать и проверить.	Pressure and threats leave no time to think and check.
+1og1ajw	Текст похож на altynbank.kz, но настоящий адрес — verify-pay.top, совсем другой сайт.	The text looks like altynbank.kz, but the real address is verify-pay.top, a different site altogether.
+1vrjfy6	Для подтверждения введите логин кассы, пароль и SMS-код.	To confirm, enter the till login, password and SMS code.
+1bpev6p	Банк никогда не просит пароль и код в письме.	A bank never asks for a password or code by e-mail.
+rq1oev	Kelisimshart_2040.pdf.exe (2,1 МБ)	Kelisimshart_2040.pdf.exe (2.1 MB)
+1bcdf98	Двойное расширение: .pdf.exe — это не документ, а программа. Откроешь — запустится вредоносный файл.	Double extension: .pdf.exe is not a document but a program. Open it and the harmful file runs.
+1hh7qry	С уважением, отдел поддержки партнёров	Kind regards, Partner Support
+rvvaqg	Что должна была сделать тётя Гульнур, получив письмо?	What should Aunt Gulnur have done when she got the e-mail?
+1vocgu6	Открыть ссылку и ввести данные, чтобы касса не остановилась	Open the link and enter the details so the till doesn't stop
+akb5vq	Данные уйдут к MASK. Именно так и заблокировали кассу.	The details go to MASK. That's exactly how the till got locked.
+ykrp8o	Открыть вложение и прочитать договор	Open the attachment and read the contract
+1qfbjwp	Файл .exe — это программа, она установит на компьютер вредоносный код.	A .exe file is a program; it installs harmful code on the computer.
+1uuwozc	Самой позвонить в банк по официальному номеру и отметить письмо как «фишинг»	Call the bank herself on its official number and mark the e-mail as phishing
+vpe2sw	Верно! Проверяй сам официальным путём и отмечай письмо-ловушку.	Right! Check it yourself the official way and flag the trap e-mail.
+1m1si94	Ответить на письмо: «Это вы?»	Reply to the e-mail: "Is this you?"
+1k9vnd9	Мошенник ответит: «Да, это мы». Начинай связь сам, официальным путём.	The scammer will answer "Yes, it's us". Start the contact yourself, the official way.
+1vh2ptn	Кто и когда открыл кассу?	Who opened the till, and when?
+zmx2jp	Трое сотрудников говорят по-разному. Задай вопросы и сравни ответы. Кто говорит правду — чьи слова подтверждаются уликами?	Three employees tell different stories. Ask questions and compare the answers. Who is telling the truth, and whose words are backed by evidence?
+remcp	Ерлан	Yerlan
+1cxn8kj	Охранник	Security guard
+jzfiqd	Я до вечера стоял у двери. К кассе никто не подходил, я всё видел!	I stood at the door until evening. Nobody went near the till, I saw everything!
+19unqam	Где вы были в 17:40?	Where were you at 17:40?
+4wmsz3	Э-э… выходил попить кофе. Но всё равно ничего не случилось!	Er… I'd gone out for a coffee. But nothing happened anyway!
+60p46i	Вы видели компьютер тёти?	Did you see Aunt Gulnur's computer?
+pm8efy	Я на компьютер не смотрю, моя работа — дверь.	I don't look at computers, my job is the door.
+6uj6mk	В 17:40 Ерлана не было на месте. Он говорит «видел» о том, чего не видел.	Yerlan wasn't at his post at 17:40. He says he "saw" what he never saw.
+10ud3s6	Айгерим	Aigerim
+rnlfvu	Кассир	Cashier
+15i3tu3	Тётя показала мне письмо, но я ничего не нажимала.	Aunt Gulnur showed me the e-mail, but I didn't press anything.
+1lzp5ip	Кто ввёл логин?	Who entered the login?
+1sprhku	Я… нет, то есть тётя сама ввела. Я только держала экран.	I… no, I mean she entered it herself. I was just holding the screen.
+fb54f9	Когда вы увидели письмо?	When did you see the e-mail?
+189lqvt	После обеда… или вечером, не помню.	After lunch… or in the evening, I don't remember.
+5b0ri6	Ответы Айгерим противоречат друг другу. Она напугана и путается — это ещё не улика.	Aigerim's answers contradict each other. She's scared and confused, but that's not evidence yet.
+1lm815y	Бауыржан	Bauyrzhan
+18zs893	IT-специалист	IT specialist
+al5qtg	Письмо открыли на компьютере тёти в 17:42. Данные ушли на чужой сервер.	The e-mail was opened on Aunt Gulnur's computer at 17:42. The details went to a foreign server.
+q0z8p9	Откуда вы это знаете?	How do you know that?
+1r5bhb3	Из журнала почтового сервера. Я сохранил скриншот — вот время и адрес сервера.	From the mail server's log. I saved a screenshot: here's the time and the server address.
+qxpg33	На какой сервер они ушли?	Which server did they go to?
+36pumx	На сервер mailer-x7. Он же стоит в строке Return-Path письма.	A server called mailer-x7. It's also in the e-mail's Return-Path line.
+1rs8k4g	Верно! Бауыржан подтвердил слова уликами: журнал, скриншот, адрес сервера совпадает с заголовком письма.	Right! Bauyrzhan backed his words with evidence: the log, the screenshot, and a server address matching the e-mail header.
+1742y83	Ядро башни писем	Core of the mail tower
+y4sf49	MASK закрыл ядро трёхслойным сигнальным замком. Внимательно посмотри последовательность на пульте и повтори её точно.	MASK has locked the core with a three-layer signal lock. Watch the sequence on the panel carefully and repeat it exactly.
+1yhkcnm	Молодец! Теперь идём в Kira Mall. Он на западной стороне проспекта. Нужна дорога — V.	Well done! Now let's go to Kira Mall. It's on the west side of the avenue. Need the way? Press V.
+1361lbh	Тётя Гульнур	Aunt Gulnur
+16jglj3	Ой, детка, ты пришёл! Вчера пришло письмо «из банка»: «ваш счёт заблокирован»… Я ввела свои данные. Теперь касса не открывается!	Oh, dear, you've come! Yesterday an e-mail came "from the bank" saying "your account is blocked"… I typed in my details. Now the till won't open!
+wm5hmf	Не волнуйтесь, тётя. Давайте проверим письмо вместе — должен остаться след.	Don't worry, Aunt Gulnur. Let's check the e-mail together; it must have left a trace.
+1lth7sd	На планшете тёти два письма: прежнее настоящее письмо банка и вчерашнее. Найдём отличия!	There are two e-mails on her tablet: an earlier real one from the bank and yesterday's. Let's find the differences!
+1s84yej	Открой заголовок письма. Проверь отправителя, ссылку, вложение — всё.	Open the e-mail header. Check the sender, the link, the attachment, everything.
+asodov	Теперь спросим сотрудников: кто и когда открыл кассу? Верим не словам, а уликам.	Now let's ask the staff: who opened the till, and when? We trust evidence, not words.
+1bpnufp	Письмо пришло с сервера «mailer-x7». Это башня писем MASK! Она стоит на площади на юго-западе. Пошли!	The e-mail came from the "mailer-x7" server. That's MASK's mail tower! It stands on the square to the south-west. Let's go!

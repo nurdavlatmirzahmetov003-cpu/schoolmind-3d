@@ -1,0 +1,23 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+server/data/*.json
+server/data/tts-cache
+android/app/build
+*.log
+design/
+# Android құрастыру артефактілері
+android/.gradle
+android/build
+android/app/src/main/assets/public
+android/app/src/main/assets/capacitor.config.json
+android/local.properties
+*.keystore
+*.jks
+# APK файлдары GitHub Release арқылы таратылады
+*.apk
+.claude/
+# Тексеру құралдарының нәтижесі
+tools/out/

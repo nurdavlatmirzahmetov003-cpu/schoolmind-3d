@@ -1,0 +1,84 @@
+{
+  "crime": {
+    "name": "Cyber Crime Scene", "objective": "Build a supported account-takeover timeline without blaming the account owner.",
+    "steps": ["Inspect the original email and verified logs.", "Compare the login and session timestamps.", "Support a hypothesis with independent evidence."],
+    "practice": "In real life, preserve logs, record timestamps and verify the sender through a trusted channel. Never test a suspicious link on your own device.",
+    "rules": [
+      {"field":"theory","op":"eq","value":"owner","reason":"An account name identifies an account, not the person who used a stolen session.","question":"What independent evidence identifies the actor?","next":"Compare the verified login record with session reuse before deciding who acted.","step":2},
+      {"field":"evidence","op":"contains","value":"rumor","reason":"An unverified chat accusation is not reliable forensic evidence.","question":"Can this source be independently authenticated?","next":"Separate allegations from hash-verified records.","step":0},
+      {"field":"evidence","op":"notcontains","value":"auth","reason":"The timeline needs an authenticated login record.","question":"Which record can establish when the unfamiliar device signed in?","next":"Inspect the original login record and its integrity check.","step":0},
+      {"field":"evidence","op":"notcontains","value":"token","reason":"A login alone does not explain the later archive download.","question":"What happened to the session immediately after the email?","next":"Inspect the session-reuse evidence and compare its timestamp.","step":1},
+      {"field":"evidence","op":"notcontains","value":"mail","reason":"The email that preceded the access has not been preserved in your evidence set.","question":"What could explain how the session was first exposed?","next":"Inspect the sender domain and retain the original message as evidence without opening its link.","step":0},
+      {"field":"link","op":"ne","value":"auth-token","reason":"A useful causal link connects independently verified events.","question":"Which two verified events form a chronological sequence?","next":"Use the evidence board to connect the login and the subsequent session activity.","step":1},
+      {"field":"theory","op":"ne","value":"external","reason":"Your report still needs a hypothesis that fits the verified sequence.","question":"Could an external actor reuse an exposed session?","next":"Compare each hypothesis with the preserved email, login and session records.","step":2}
+    ]
+  },
+  "deepfake": {
+    "name":"Deepfake Hunter", "objective":"Verify a media claim using its source, chronology and original file rather than appearance alone.",
+    "steps":["Pause redistribution while checking the claim.","Inspect the author, publication times and original-file hash.","State what is verified and what is still uncertain."],
+    "practice":"Find the original publication, contact the claimed organization through its official directory and compare independent sources. A changed hash proves a file changed, not that AI created it.",
+    "rules":[
+      {"field":"contain","op":"eq","value":false,"reason":"Redistributing an unverified claim can amplify harm before verification.","question":"How can you limit harm while investigating?","next":"Hold redistribution while preserving the original material.","step":0},
+      {"field":"verdict","op":"eq","value":"ai","reason":"Visual artifacts and unequal hashes do not prove that a video is AI-generated.","question":"Could editing or compression explain a changed file?","next":"Describe the uncertainty and verify the original source before claiming a cause.","step":2},
+      {"field":"inspected","op":"notcontains","value":"source","reason":"The source has not been checked yet.","question":"Who originally published this claim?","next":"Open the source check and compare it with an official directory.","step":1},
+      {"field":"inspected","op":"notcontains","value":"time","reason":"Publication order can reveal missing context.","question":"Does the copy's publication time fit the claimed original?","next":"Inspect both publication times.","step":1},
+      {"field":"inspected","op":"notcontains","value":"hash","reason":"The original file has not been compared yet.","question":"Are these actually the same file?","next":"Inspect the hash comparison and explain what a mismatch does and does not prove.","step":1},
+      {"field":"verdict","op":"ne","value":"verify","reason":"Your checks still need a conclusion that acknowledges uncertainty.","question":"What can you claim with the evidence you actually verified?","next":"Write a cautious conclusion and identify which official source should be contacted next.","step":2}
+    ]
+  },
+  "university": {
+    "name":"Digital Twin University", "objective":"Contain a guest device while preserving only the access it actually needs.",
+    "steps":["Trace guest access to the private archive.","Separate trust zones and remove unnecessary privileges.","Strengthen authentication and patch the vulnerable service."],
+    "practice":"Use a separate guest Wi-Fi or VLAN, deny access to private resources by default, enable MFA for important accounts and apply verified security updates.",
+    "rules":[
+      {"field":"adminAccess","op":"eq","value":true,"reason":"The current policy gives a guest administrator privileges, widening the damage a compromised guest could cause.","question":"What is the least privilege a guest actually needs?","next":"Review the guest administrator permission before enabling more defenses.","step":1},
+      {"field":"guestIsolated","op":"ne","value":true,"reason":"The guest network can still reach the private archive.","question":"Which trust boundary should separate a visitor from private records?","next":"Inspect the guest-to-archive connection in the network diagram.","step":0},
+      {"field":"mfa","op":"ne","value":true,"reason":"A stolen password is still enough to access the internal account.","question":"What additional authentication factor can reduce this risk?","next":"Review authentication separately from network isolation.","step":2},
+      {"field":"patched","op":"ne","value":true,"reason":"Network isolation does not repair a vulnerable service.","question":"Which weakness remains even with a safer network boundary?","next":"Check the service update policy.","step":2}
+    ]
+  },
+  "time": {
+    "name":"Cyber Time Machine", "objective":"Recover safely from a compromised system using containment and a verified backup.",
+    "steps":["Contain the affected system.","Select a known-good offline backup and verify its integrity.","Restore only after checking both prerequisites; use rewind to examine a mistake."],
+    "practice":"Disconnect a suspected infected device from the network, preserve evidence and follow the organization's recovery process. Verify an offline backup before restoring; do not open suspicious packages.",
+    "rules":[
+      {"field":"backup","op":"eq","value":"corrupt","reason":"The selected backup is damaged, so it cannot establish a trustworthy recovery point.","question":"What would prove a backup is known-good?","next":"Inspect the backup integrity option before restoring.","step":1},
+      {"field":"integrity","op":"lt","value":60,"reason":"The last risky operation reduced integrity or attempted an unsafe restore.","question":"Which prerequisite was missing before that operation?","next":"Use rewind to inspect the preceding state, then check isolation and backup integrity.","step":2},
+      {"field":"isolated","op":"ne","value":true,"reason":"An active connection may allow the incident to spread during recovery.","question":"How will you contain the affected system first?","next":"Check containment before selecting a recovery point.","step":0},
+      {"field":"backup","op":"ne","value":"verified","reason":"No verified recovery point is selected.","question":"Which backup has a checked integrity value?","next":"Inspect the backup choices and their integrity.","step":1},
+      {"field":"restored","op":"ne","value":true,"reason":"The prerequisites look safer, but recovery has not completed.","question":"Are both containment and backup verification still in place?","next":"Check the current system state, then test the recovery operation.","step":2}
+    ]
+  },
+  "court": {
+    "name":"Cyber Court", "objective":"Distinguish a verified technical finding from an unsupported accusation.",
+    "steps":["Authenticate the records admitted as evidence.","Identify systemic control failures separately from personal responsibility.","Write a conclusion proportional to the evidence."],
+    "practice":"Preserve original logs and an evidence chain. Record facts separately from hypotheses and escalate an incident through the authorized process rather than publicly accusing someone.",
+    "rules":[
+      {"field":"conclusion","op":"eq","value":"accuse","reason":"A compromised account does not establish the owner's responsibility.","question":"Which fact proves who controlled the session?","next":"Review the limits of the authenticated evidence before making a personal accusation.","step":2},
+      {"field":"rules","op":"contains","value":"guilty","reason":"Personal guilt is not a verified system-control failure.","question":"Can you separate a missing security control from an allegation?","next":"Classify authentication and permission failures as technical findings.","step":1},
+      {"field":"evidence","op":"contains","value":"rumor","reason":"The chat accusation has no independently verified author or supporting record.","question":"Would this claim survive an integrity and provenance check?","next":"Compare its provenance with the authenticated records.","step":0},
+      {"field":"evidence","op":"notcontains","value":"auth","reason":"An authenticated login record is missing from your evidence set.","question":"Which record has an integrity check?","next":"Review the provenance of the available records.","step":0},
+      {"field":"evidence","op":"notcontains","value":"token","reason":"The account-access timeline is incomplete without session activity.","question":"What connects the login to the later download?","next":"Compare the session record against the login record.","step":0},
+      {"field":"rules","op":"len_lt","value":2,"reason":"The report still needs supported system-level findings.","question":"Which missing controls made account misuse easier?","next":"Review authentication and privilege boundaries separately.","step":1},
+      {"field":"conclusion","op":"ne","value":"evidence","reason":"The report needs a conclusion that preserves evidence and does not overstate what it proves.","question":"How can the investigation continue without an unsupported accusation?","next":"Retain authenticated evidence and distinguish known facts from hypotheses.","step":2}
+    ]
+  },
+  "arena": {
+    "name":"Cyber Battle Arena", "objective":"Choose a defense that addresses the mechanism of each attack.",
+    "steps":["Read the current threat before choosing a shield.","Match the defense to the attack's mechanism, then intercept the moving packet.","Review each wave and explain why that defense fits."],
+    "practice":"A stolen session needs revocation as well as stronger authentication. Isolate suspected malware, patch vulnerable services and use segmentation to limit lateral movement.",
+    "rules":[
+      {"field":"wrongWave","op":"gte","value":0,"reason":"A previous shield did not address that wave's attack mechanism.","question":"Was that wave about credentials, malware, an unpatched service or lateral movement?","next":"Compare the wave description with what your selected control actually changes. Start a new attempt if needed.","step":2},
+      {"field":"answers","op":"len_lt","value":4,"reason":"There are still live attack waves to inspect.","question":"What is the current packet trying to exploit?","next":"Read the threat, select a control and intercept the packet. Selecting a shield alone does not intercept it.","step":0}
+    ]
+  },
+  "dna": {
+    "name":"Cyber DNA", "objective":"Choose your next learning goal using measured performance rather than guessing.",
+    "steps":["Complete an operation to obtain measured skills.","Compare only skills with saved measurements.","Choose a weaker measured area and plan a focused practice task."],
+    "practice":"Treat this profile as game performance, not a psychological diagnosis. Revisit a weaker topic, explain your reasoning and compare your result after practice.",
+    "rules":[
+      {"field":"measuredCount","op":"eq","value":0,"reason":"No skill has a saved measurement yet. Unmeasured does not mean zero ability.","question":"Which operation would you like to try first?","next":"Complete an operation, then return to compare the measured skills.","step":0},
+      {"field":"weakChoice","op":"eq","value":false,"reason":"Your selected learning goal is not one of the weaker measured areas.","question":"Which measured percentage is lowest, and what could you practice there?","next":"Compare saved measurements and choose a focused improvement goal.","step":2}
+    ]
+  }
+}

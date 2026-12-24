@@ -1,0 +1,32 @@
+{
+  "city": {
+    "url": "/game/assets/cyberpunk-city.glb",
+    "source": "cyberpunk_city (2).glb",
+    "navigation": "/game/assets/city-navigation.json"
+  },
+  "aiko": "aiko",
+  "yuna": "yuna",
+  "kai": "kai",
+  "ren": "ren",
+  "MASK": "mask",
+  "Mira": "citizen-student",
+  "shopEmployee": "citizen-courier",
+  "witness": "citizen-commuter",
+  "playerCar": "player-car",
+  "ambientTraffic": "traffic",
+  "hoverTraffic": "hovercar",
+  "skyAircraft": "aircraft",
+  "enemyDrone": "drone",
+  "heavyRobot": "mech",
+  "impulseWeapon": "weapon",
+  "garageJacket": "jacket",
+  "robotCat": "original procedural placeholder",
+  "ambientResidents": [
+    "citizen-commuter",
+    "citizen-courier",
+    "citizen-engineer",
+    "citizen-student",
+    "citizen-analyst",
+    "citizen-barista"
+  ]
+}

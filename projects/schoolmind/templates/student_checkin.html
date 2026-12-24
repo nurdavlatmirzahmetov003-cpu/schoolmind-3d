@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="kk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchoolMind · Сабаққа тіркелу</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf4f1;color:#132b32;font:1rem/1.5 system-ui,sans-serif}
+main{margin:10vh auto 0;padding:24px;max-width:390px;background:#fff;border-radius:16px;box-shadow:0 14px 48px #132b321c}
+h1{font-size:1.5rem;margin:.35rem 0}.brand{font-weight:800;color:#00695d}
+label{display:grid;gap:5px;margin:14px 0}input,button{font:inherit;padding:11px;border-radius:8px;border:1px solid #87989f}
+button{width:100%;color:white;background:#00695d;border-color:#00695d;font-weight:700}.error{color:#9b2036}.ok{color:#00695d;font-weight:bold}
+@media(max-width:430px){main{margin:5vh 12px 0}}
+</style>
+<main>
+  <div class="brand">SchoolMind</div>
+  <h1>{{ subject }}</h1>
+  {% if success %}
+    <p class="ok" role="status">{{ student_name }} сабақта.</p>
+    <p>Қатысу жазбасы ата-ана мен әкімші панельдеріне түсті.</p>
+  {% elif valid %}
+    <p>Оқушы аккаунтыңызбен кіріп, қатысуыңызды растаңыз.</p>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/student">
+      <input type="hidden" name="qr_session" value="{{ token }}">
+      <label>Оқушы логині<input name="username" autocomplete="username" required></label>
+      <label>Құпиясөз<input type="password" name="password" autocomplete="current-password" required></label>
+      <button type="submit">Сабақта екенімді растау</button>
+    </form>
+  {% else %}
+    <p class="error" role="status">Мұғалім экранындағы сабақ QR кодын сканерлеңіз.</p>
+  {% endif %}
+</main>
+</html>

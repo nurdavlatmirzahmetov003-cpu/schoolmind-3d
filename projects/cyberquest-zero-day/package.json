@@ -1,0 +1,13 @@
+{
+  "name": "cyberquest-living-city",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline procedural Three.js cyber city with Python persistence",
+  "scripts": {
+    "test": "node --no-warnings --loader ./tests/three-loader.mjs --test tests/city.test.js tests/player.test.js tests/tutor.test.js tests/imported-city.test.js tests/passenger-cars.test.js tests/downloaded-character.test.js tests/nexo.test.js tests/ada-gait.test.js tests/ada-retarget.test.js tests/stability.test.js tests/native-ada.test.js"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  }
+}

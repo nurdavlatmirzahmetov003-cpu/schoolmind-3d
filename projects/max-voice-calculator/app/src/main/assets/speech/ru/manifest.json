@@ -1,0 +1,735 @@
+{
+  "sampleRate": 22050,
+  "channels": 1,
+  "sampleWidth": 2,
+  "model": "ru_RU-denis-medium",
+  "modelSha256": "15fab56e11a097858ee115545d0f697fc2a316c41a291a5362349fb870411b0a",
+  "speakerId": 0,
+  "clips": {
+    "n0": {
+      "text": "ноль",
+      "bytes": 22832,
+      "sha256": "24d71b71e0be3fad0b4ed8344f8a0f70d7b688ee7ab86c31e32b2150b7417fe6"
+    },
+    "n1": {
+      "text": "один",
+      "bytes": 25532,
+      "sha256": "5a741286f7ce1cb7cee9cc439413e7bf7aa229cba1ff3562f181a567b9743456"
+    },
+    "n2": {
+      "text": "два",
+      "bytes": 24152,
+      "sha256": "6876862e5987c8e9fec67346ec8f861f3739e37fc5b170a45a39030a08ad3089"
+    },
+    "n3": {
+      "text": "три",
+      "bytes": 21708,
+      "sha256": "52e78e86f238b7df4384949c0d64a3993d062cc31121fbe344aac6dad46a50c3"
+    },
+    "n4": {
+      "text": "четыре",
+      "bytes": 28688,
+      "sha256": "d0f7383e00906ed8f9fbc48013e13ee34a89408463306d1cf0a0cd04901ad052"
+    },
+    "n5": {
+      "text": "пять",
+      "bytes": 19238,
+      "sha256": "da1132750034d046cc3314cab62896e8ddfffc1d71bf3198d1caded49f4accf4"
+    },
+    "n6": {
+      "text": "шесть",
+      "bytes": 25526,
+      "sha256": "0cdee1e8aa317ac81ac4628405a53dcdde79a4a5b5071f9c6749cf0787750188"
+    },
+    "n7": {
+      "text": "семь",
+      "bytes": 23810,
+      "sha256": "125f373307589058fedc070c5a8e210e92e31c1dccf8d5a69ff8ee1571e8017e"
+    },
+    "n8": {
+      "text": "восемь",
+      "bytes": 30936,
+      "sha256": "1733bd7eb1e7dbd2860862ebc80b0ac7f0d8e41348e04870a8d94c60a68b5128"
+    },
+    "n9": {
+      "text": "девять",
+      "bytes": 27100,
+      "sha256": "b2ce0e4d5eae4b873a51cc72eb923f743b3f698380cbd1ccb642fffea33c44d0"
+    },
+    "n10": {
+      "text": "десять",
+      "bytes": 28398,
+      "sha256": "fd47bdcd5c43f615f66ab844b9fddf3b2df3cff9df90f3528c060bffd32d24d9"
+    },
+    "n11": {
+      "text": "одиннадцать",
+      "bytes": 39586,
+      "sha256": "9712494c98c2ac4bb9367e9cbe347d170eedf6ec0f91317cabfb73be2911836d"
+    },
+    "n12": {
+      "text": "двенадцать",
+      "bytes": 38632,
+      "sha256": "654ed6ee443826525da9861d8ec7be58cee879fa8d4829592ae2ed1487659199"
+    },
+    "n13": {
+      "text": "тринадцать",
+      "bytes": 38566,
+      "sha256": "33e77c84aac5882fc6b16288204bd88142234edc4f918d8dfe9f720f9a197670"
+    },
+    "n14": {
+      "text": "четырнадцать",
+      "bytes": 38556,
+      "sha256": "a61d30b3a1b60ed70d6f70d59e20bde4cda66959be34beb99b819329b15acc4d"
+    },
+    "n15": {
+      "text": "пятнадцать",
+      "bytes": 36946,
+      "sha256": "6ef9fee86f5e7c25c3a0aee37e82749f4caea8c2d921758048403dfff67ab52a"
+    },
+    "n16": {
+      "text": "шестнадцать",
+      "bytes": 36912,
+      "sha256": "9b5af0350bbc9d752ed9e8a9a8ec3a13612bf934b8ec74846b3d9faf0ef5ca48"
+    },
+    "n17": {
+      "text": "семнадцать",
+      "bytes": 36196,
+      "sha256": "35fa403820b5b1f2fa4e680c5befb58a8b1a8a5e73b1fd7b018c81e8931a66c2"
+    },
+    "n18": {
+      "text": "восемнадцать",
+      "bytes": 44738,
+      "sha256": "0faed2cb6578ee1f2ec82bb16961b3b446ef9c0d4a6de372c661f1cdded6ed5f"
+    },
+    "n19": {
+      "text": "девятнадцать",
+      "bytes": 41710,
+      "sha256": "4c84ce07825b5e556941397d96b48323648937d0f0d285a3c2ffcc17987f7585"
+    },
+    "n20": {
+      "text": "двадцать",
+      "bytes": 32926,
+      "sha256": "9d22fa194c864989f8903edc5b458955dab5ef5a5ec86266752bbde21061cdc5"
+    },
+    "n21": {
+      "text": "двадцать один",
+      "bytes": 46324,
+      "sha256": "eded63db9db891db70ee06679bf02c567a5b3fc640a84c33d6c070b82309e337"
+    },
+    "n22": {
+      "text": "двадцать два",
+      "bytes": 45080,
+      "sha256": "badc695b2a62a24a8e24804f5f9b757c74cef84f10fe9298dce1eaefd129e2c3"
+    },
+    "n23": {
+      "text": "двадцать три",
+      "bytes": 44172,
+      "sha256": "1cfcce2a3a7f03004d4054373ac6690f98efe91f9d09bd284168e600b01afb8a"
+    },
+    "n24": {
+      "text": "двадцать четыре",
+      "bytes": 47820,
+      "sha256": "d5ce4eb9cc69e80495e916b7e760110ff7f8db250222974cd7d02b8e891be046"
+    },
+    "n25": {
+      "text": "двадцать пять",
+      "bytes": 42320,
+      "sha256": "ba6cb340df75495c20b9002020ac8e5b4cf9aef0c22c38051ae36cdecd5bd918"
+    },
+    "n26": {
+      "text": "двадцать шесть",
+      "bytes": 40798,
+      "sha256": "150bdd6381ae8b757bcd76b582f2120c230f63cb21eb791e75b1cb0f88872a69"
+    },
+    "n27": {
+      "text": "двадцать семь",
+      "bytes": 44376,
+      "sha256": "1e03fe85b03c7393e7a2142f5de508256e664b2452299c5aab9df8eef1de3285"
+    },
+    "n28": {
+      "text": "двадцать восемь",
+      "bytes": 50690,
+      "sha256": "35973c30ed4b371d9fd0898ef7760551f55bf07e36e43e8ef502ccec38568234"
+    },
+    "n29": {
+      "text": "двадцать девять",
+      "bytes": 43504,
+      "sha256": "358ca5586ad695e9612eec37ad99979a0d88244b8a4b4ca9734a65864d3c5e8c"
+    },
+    "n30": {
+      "text": "тридцать",
+      "bytes": 29480,
+      "sha256": "e5233a20da79737937254172181ca6a8ecfc5de3aa387c6ebd4b8d5584dceac6"
+    },
+    "n31": {
+      "text": "тридцать один",
+      "bytes": 46262,
+      "sha256": "94e96754caae53d1bb52d464d8242f8eded3bd855229eb08ed39de20d5159b58"
+    },
+    "n32": {
+      "text": "тридцать два",
+      "bytes": 43562,
+      "sha256": "e65fb29227d9382791cd49d95d463be275a81e45e352dca6fdc208419cb13a30"
+    },
+    "n33": {
+      "text": "тридцать три",
+      "bytes": 41426,
+      "sha256": "19dc51ec879764f094099f2dcb1ad6bd300b951e8c10b32625c74c7c77694911"
+    },
+    "n34": {
+      "text": "тридцать четыре",
+      "bytes": 47316,
+      "sha256": "38e24ff68ed5035432d35706aa5d21f46900747e873398d2dd99236921edf3e3"
+    },
+    "n35": {
+      "text": "тридцать пять",
+      "bytes": 41276,
+      "sha256": "b66f62bfc52f6bd6309b57a7f4104a256e88caa479fdeeaac33f80dfb1d67b72"
+    },
+    "n36": {
+      "text": "тридцать шесть",
+      "bytes": 42230,
+      "sha256": "9802aca7b4feb6b5e60383d19255a15f9d78cabea5f1f0236c1c5c2769693fac"
+    },
+    "n37": {
+      "text": "тридцать семь",
+      "bytes": 40458,
+      "sha256": "22ec22618b429a16125e64c0eef680b355a86a063116009a35d9e1b43383970b"
+    },
+    "n38": {
+      "text": "тридцать восемь",
+      "bytes": 48352,
+      "sha256": "85d5af96bcdab2d22c6687b232db2f8669703acdb815870e86e767c8f5e30e17"
+    },
+    "n39": {
+      "text": "тридцать девять",
+      "bytes": 44530,
+      "sha256": "af52c2fbe89b194276d3eca0c0d065a310f8e7aabcae9560cc720b0f2edfddde"
+    },
+    "n40": {
+      "text": "сорок",
+      "bytes": 24442,
+      "sha256": "d4086c284f8851f7a2c6a610016d087c65385b18206d6ca507899221897ea1d6"
+    },
+    "n41": {
+      "text": "сорок один",
+      "bytes": 38384,
+      "sha256": "894bd377696af96db053b00cb8052a4794d9d4ccc41f6629c7ec6d46fbb5d52e"
+    },
+    "n42": {
+      "text": "сорок два",
+      "bytes": 40204,
+      "sha256": "1b295485eba7da15406b29c1382b6cceaac3035b18ca0cb63481ae66fcceab7d"
+    },
+    "n43": {
+      "text": "сорок три",
+      "bytes": 35830,
+      "sha256": "d217a1382210c0b175bd8c33a24f36cf818aba6b12a6359f9a216b2432ec093a"
+    },
+    "n44": {
+      "text": "сорок четыре",
+      "bytes": 44752,
+      "sha256": "7dc8d4e864f11139f5f7a85ea26296dba618b65004c36b4f1dbdf5461103c9fc"
+    },
+    "n45": {
+      "text": "сорок пять",
+      "bytes": 38566,
+      "sha256": "d3809e8967f97f01a158cd8367e9c2284999938c2c11d986a4786c334bd769a9"
+    },
+    "n46": {
+      "text": "сорок шесть",
+      "bytes": 35600,
+      "sha256": "09e0f704f438f8869c4db553b318db7e447eb776a647ea284d15e6aa2edffdce"
+    },
+    "n47": {
+      "text": "сорок семь",
+      "bytes": 39624,
+      "sha256": "7931ac5f8e28c2925f0b4152e82b258cae42ea2cabbe7b6c8c94f38af0db5595"
+    },
+    "n48": {
+      "text": "сорок восемь",
+      "bytes": 44952,
+      "sha256": "7b794c40778ff93bbaff00256bdc7bb442fe61f3d1e57f221c85f99615ba7f46"
+    },
+    "n49": {
+      "text": "сорок девять",
+      "bytes": 41920,
+      "sha256": "0abe5f20df8e0bc47a9a84b7600befaef135e77454ea40744766c16a781f9a07"
+    },
+    "n50": {
+      "text": "пятьдесят",
+      "bytes": 35498,
+      "sha256": "3955e5816c9ff6ce47049f935df5a3a901b00f9f7a022c990632e68210594e87"
+    },
+    "n51": {
+      "text": "пятьдесят один",
+      "bytes": 49174,
+      "sha256": "a92eeb193bea6e5c614f8f291854449827eebc99b4cb3189045076f7de81190f"
+    },
+    "n52": {
+      "text": "пятьдесят два",
+      "bytes": 50216,
+      "sha256": "fc4baa642703f197a174954bb147c0dae984637a28ba71712ac6b32e5ed6a2bc"
+    },
+    "n53": {
+      "text": "пятьдесят три",
+      "bytes": 47810,
+      "sha256": "84243c4332b7a8d033f7eca35cfaaa7f58d141355b993918bde529d92a9f76d1"
+    },
+    "n54": {
+      "text": "пятьдесят четыре",
+      "bytes": 51968,
+      "sha256": "4a973af6c2690e2a5db1af1ade37bb032136c357ee2d43d9f03c1fc46135bab4"
+    },
+    "n55": {
+      "text": "пятьдесят пять",
+      "bytes": 45390,
+      "sha256": "083236fbf632bf45232efcab98916c09c75bcd2a3d63f4017fa70ba3ec7d8ab8"
+    },
+    "n56": {
+      "text": "пятьдесят шесть",
+      "bytes": 48000,
+      "sha256": "5e2ecb51002c572ebe628e21cebc4b210853223b4b3185794a3e6540fade52a8"
+    },
+    "n57": {
+      "text": "пятьдесят семь",
+      "bytes": 45000,
+      "sha256": "1c6f0056c05761167a767ae4b02e647dee34a3d9f1d761060e34b9cb7440e333"
+    },
+    "n58": {
+      "text": "пятьдесят восемь",
+      "bytes": 50206,
+      "sha256": "1545b38146c942f9cf8b495ca055f332713f067203cab22e91b116820d1b0e84"
+    },
+    "n59": {
+      "text": "пятьдесят девять",
+      "bytes": 46238,
+      "sha256": "655eca8ddfc7f850af6594d3e01fd83b9952a5ac924142d2c80ecf5f64156bbe"
+    },
+    "n60": {
+      "text": "шестьдесят",
+      "bytes": 38094,
+      "sha256": "24b50ee4a4d518f868b57fdd44f86337d5780be758f6704c8366dba4a154d538"
+    },
+    "n61": {
+      "text": "шестьдесят один",
+      "bytes": 50910,
+      "sha256": "a937efc67f9baac46c2e38b05fdbdd703788195cc586cc0955c15e37bc7041c0"
+    },
+    "n62": {
+      "text": "шестьдесят два",
+      "bytes": 50204,
+      "sha256": "73524dc84181091134169b8d747ecc09d3ab38afa81e85fa355e370749e5ada9"
+    },
+    "n63": {
+      "text": "шестьдесят три",
+      "bytes": 48768,
+      "sha256": "cba83175a1f0ced1c25a4c7cc836b1f41b907e4e3ab72c048636dfe9fea3099d"
+    },
+    "n64": {
+      "text": "шестьдесят четыре",
+      "bytes": 55800,
+      "sha256": "83a4c84e4bc6fa6ae972ac150cbd5f29383ffb411e81f40a6337996726d3d7fa"
+    },
+    "n65": {
+      "text": "шестьдесят пять",
+      "bytes": 48182,
+      "sha256": "8498ef308cd6684f99b5c0d52eb92ae716925a4fa09eedc1b61c08cb53ca74d5"
+    },
+    "n66": {
+      "text": "шестьдесят шесть",
+      "bytes": 50414,
+      "sha256": "6d4e28a70c0a8eea69fd2d0e6e6f88a5abb24e8b46c4f079c1843fd749eda1f0"
+    },
+    "n67": {
+      "text": "шестьдесят семь",
+      "bytes": 49868,
+      "sha256": "cef1f217105eeeb27bfa6070320d9ae85425a11f5b5dfc855f4baf1cf230de51"
+    },
+    "n68": {
+      "text": "шестьдесят восемь",
+      "bytes": 54298,
+      "sha256": "13ccb102b55001c419fec22f718d4632ad4ad8d71b03f43c2e01042a19f98fe1"
+    },
+    "n69": {
+      "text": "шестьдесят девять",
+      "bytes": 48376,
+      "sha256": "b14a80e30f012bad8a5737b5346936ecb17ca60fd4ca66059879295018de3115"
+    },
+    "n70": {
+      "text": "семьдесят",
+      "bytes": 35594,
+      "sha256": "97f17e9bec09399fb70efae97519ded9be0565118c2d95cb8f50f35793cf7381"
+    },
+    "n71": {
+      "text": "семьдесят один",
+      "bytes": 49892,
+      "sha256": "c86a42019715938ecca6f9bf35c5e1738f97b88a34c2a6d692fd224ab8b5b978"
+    },
+    "n72": {
+      "text": "семьдесят два",
+      "bytes": 50534,
+      "sha256": "c77ee34e7cae5bdbe787f2526d0d6476a1aaff4e0388ef7ac026e8f456d8725e"
+    },
+    "n73": {
+      "text": "семьдесят три",
+      "bytes": 47056,
+      "sha256": "1d058758629cc719943dd5629a18169010a447b1ed72d02baaebe55c6c154a8f"
+    },
+    "n74": {
+      "text": "семьдесят четыре",
+      "bytes": 52276,
+      "sha256": "98bfdb5b167b6be347b59ae72d65abba02516df7aee362a5c572d4f35205207e"
+    },
+    "n75": {
+      "text": "семьдесят пять",
+      "bytes": 46644,
+      "sha256": "5f31822aefe1061ea33370491855220a4002cba28658212db2ee1c16dd03647c"
+    },
+    "n76": {
+      "text": "семьдесят шесть",
+      "bytes": 47862,
+      "sha256": "09196f5b7b3a38f56d034f619396991bb785b93ba8ee237324e5d1f0113db5ff"
+    },
+    "n77": {
+      "text": "семьдесят семь",
+      "bytes": 48624,
+      "sha256": "8b3f7d46a79e1287caeecec6e9c3076f77481192d468cdc10d51ba60a41d3586"
+    },
+    "n78": {
+      "text": "семьдесят восемь",
+      "bytes": 52636,
+      "sha256": "85b828d8b2de40ce7fdf31f3533a9257a1f0d6491d348c87548eda5397a53b61"
+    },
+    "n79": {
+      "text": "семьдесят девять",
+      "bytes": 51508,
+      "sha256": "79065138dc9d269a11bab773f527cd785869e0f200e9abc9f9f51453d45de38d"
+    },
+    "n80": {
+      "text": "восемьдесят",
+      "bytes": 43106,
+      "sha256": "28a7387f265a67b8c8e6db84bd3107ccceaa1b94037342399c3405d66ce02146"
+    },
+    "n81": {
+      "text": "восемьдесят один",
+      "bytes": 55022,
+      "sha256": "78730bc6aeed0af0c369c320dfffe4641a86d3dbffa8b384fd4f4855524a2ab7"
+    },
+    "n82": {
+      "text": "восемьдесят два",
+      "bytes": 54004,
+      "sha256": "8cf0b3047e31f03fc4aa04f804c5ed604994dfdacdb3aa383fe58a6cf2d9426d"
+    },
+    "n83": {
+      "text": "восемьдесят три",
+      "bytes": 55266,
+      "sha256": "b2b2eb5d99602d57e36464012579b8a46ea378c5784a6e711c732ad1a9fff6be"
+    },
+    "n84": {
+      "text": "восемьдесят четыре",
+      "bytes": 61698,
+      "sha256": "257e6abddd5f0a616869175efcd4f38c7cb5d0bd9901e088fc55466c6a1c6921"
+    },
+    "n85": {
+      "text": "восемьдесят пять",
+      "bytes": 51264,
+      "sha256": "e23e70866f0acbeb0b41f69f1b8dc4db4d832ea69cc66031d48d8f0c4b13d63c"
+    },
+    "n86": {
+      "text": "восемьдесят шесть",
+      "bytes": 55534,
+      "sha256": "2a10ca0b08e78686e53e9c988b87849f84dfde2051a687a7ecdbcf125be4f835"
+    },
+    "n87": {
+      "text": "восемьдесят семь",
+      "bytes": 56020,
+      "sha256": "c0627a3aa26082598feb2c857e9c16da0526ebaed3ebcb8af59f88e3a74d5cee"
+    },
+    "n88": {
+      "text": "восемьдесят восемь",
+      "bytes": 58750,
+      "sha256": "0eaf7302dd1960076d14403b5655a71a5de1dd081610743b03d74a87b54e40d4"
+    },
+    "n89": {
+      "text": "восемьдесят девять",
+      "bytes": 56738,
+      "sha256": "0d7c6c193f4a38597d5634df6d483e6a396d77f30b733257f726bc21d3f1286c"
+    },
+    "n90": {
+      "text": "девяносто",
+      "bytes": 40896,
+      "sha256": "96a3ef34a816881cca211844927fb831842331cff626420e02374090bf983f09"
+    },
+    "n91": {
+      "text": "девяносто один",
+      "bytes": 49562,
+      "sha256": "27cfe015751364ef5432ac8f86e9b569c58a77092ba98000c6b816fab8564128"
+    },
+    "n92": {
+      "text": "девяносто два",
+      "bytes": 50202,
+      "sha256": "f1d6b6b6eee40a73b24c5d1267f5a85b7c10fb2238e6ad9a465ea63ba8407f5d"
+    },
+    "n93": {
+      "text": "девяносто три",
+      "bytes": 48098,
+      "sha256": "67659b77298e47b7ecccf9c694e9c535f975c488981761182231ec3675b70a29"
+    },
+    "n94": {
+      "text": "девяносто четыре",
+      "bytes": 54396,
+      "sha256": "325b5a6958b1f4dc97448f3005f86805b712edb317acf632e6d025cd1b6ca0bd"
+    },
+    "n95": {
+      "text": "девяносто пять",
+      "bytes": 51190,
+      "sha256": "c890a14c7f6ffacf3647978ff9f2938bc9c4b98dabd625501f19ba1ce775bdaa"
+    },
+    "n96": {
+      "text": "девяносто шесть",
+      "bytes": 53822,
+      "sha256": "e032e4097457a509f0ffe7de32e051cc083d252d0cefc3fb2799dd7d91c19ca5"
+    },
+    "n97": {
+      "text": "девяносто семь",
+      "bytes": 50394,
+      "sha256": "8edfdc014c7c303e8e7cdd39602792a483b689340fb406f596916b191ecab966"
+    },
+    "n98": {
+      "text": "девяносто восемь",
+      "bytes": 52752,
+      "sha256": "d551a926a714a2eae416a1020e232f91b1b0a8167fd51edddb998aa4146ce3bc"
+    },
+    "n99": {
+      "text": "девяносто девять",
+      "bytes": 52688,
+      "sha256": "28231a76ee2ea1675210d5e1b320577448046f6b35a51b2329e716efa3c8cc94"
+    },
+    "n100": {
+      "text": "сто",
+      "bytes": 21762,
+      "sha256": "1a091ccab356db4cdc03fabe9b4c5e9f72e5958b0bbd3204fcc45505eea1f8af"
+    },
+    "n200": {
+      "text": "двести",
+      "bytes": 31862,
+      "sha256": "199da17d0a8739a92a178dec42f234c6c8721ea65f4bfcd8d7ea01ea96409d67"
+    },
+    "n300": {
+      "text": "триста",
+      "bytes": 29206,
+      "sha256": "932eccf3226f2b6c13d5458ca8ca4bf00a2913aa5c3f4a036284249caf4bf7ad"
+    },
+    "n400": {
+      "text": "четыреста",
+      "bytes": 37376,
+      "sha256": "32fe6407ef2ce21aa000fdbb3fa5561497ba9e031621bbf27cc24a91aba42f7e"
+    },
+    "n500": {
+      "text": "пятьсот",
+      "bytes": 29744,
+      "sha256": "aebb98522a271254ced4a08dea567ee18f2db45a7da70459c6a31ecdceb9aac1"
+    },
+    "n600": {
+      "text": "шестьсот",
+      "bytes": 31076,
+      "sha256": "15365290136035b653b04035e9271dd2c0c987cbead6fb47a1cfb0b26a9bf69c"
+    },
+    "n700": {
+      "text": "семьсот",
+      "bytes": 31676,
+      "sha256": "d19b2844c0b0c086840c6f73bb288fa3cfccf0944974397eb4c8c83480bb1473"
+    },
+    "n800": {
+      "text": "восемьсот",
+      "bytes": 40376,
+      "sha256": "c71eee03e152f8abd854ab40579f296617dc55538eebfb1e6fe91884f0e00eec"
+    },
+    "n900": {
+      "text": "девятьсот",
+      "bytes": 35266,
+      "sha256": "5898007b0dc8d48cfdee21e02e320253498dac40eea446016bb784048e848d96"
+    },
+    "answer": {
+      "text": "Ответ",
+      "bytes": 30414,
+      "sha256": "df0ac8b59b9dcaa8ab5d8b823de383dc0734b53934bc920f5aed333632956649"
+    },
+    "equals": {
+      "text": "равно",
+      "bytes": 25204,
+      "sha256": "54d4ef63ea0ffaf5d311d853c25df0840f44f934679ac4eb43e14a46d4459915"
+    },
+    "plus": {
+      "text": "плюс",
+      "bytes": 24978,
+      "sha256": "acc11c66a378099ee102ae8af42e5ae977f768064b059b0056e4c0ea710154a3"
+    },
+    "minus": {
+      "text": "минус",
+      "bytes": 26858,
+      "sha256": "ed7f8999898d43275ba1ac5e3fac0cdeaa7d47e24d3c9651797dcb6a39c2deaa"
+    },
+    "negative": {
+      "text": "минус",
+      "bytes": 27092,
+      "sha256": "a830f0e872e7d130e1f51ac185502431a4cb14a150ae547af0fb472dd5080160"
+    },
+    "multiply": {
+      "text": "умножить на",
+      "bytes": 41984,
+      "sha256": "0b31a8602f1e197002c6311d2f634c14c21be0152f79c8d02d0b1bdff178a17d"
+    },
+    "divide": {
+      "text": "разделить на",
+      "bytes": 44160,
+      "sha256": "5feea031bcb0ffaec9125a06d9fda75a01b7623c0c11dfe7322179505b0444fc"
+    },
+    "sqrt": {
+      "text": "квадратный корень из",
+      "bytes": 57866,
+      "sha256": "9d2c53e47f14f1869fa03d56de5424816a22b4a5a48632fd46167fc74a72b8b8"
+    },
+    "cbrt": {
+      "text": "кубический корень из",
+      "bytes": 62382,
+      "sha256": "8562018e7696c5a9102a736cc8cccf7425e1f6d393ad812836d85c0fd2e1e4c3"
+    },
+    "power": {
+      "text": "в степени",
+      "bytes": 36620,
+      "sha256": "2218510ddeb741ee86aa5c459b970ef3e4bc01ac2ba1fd3dd9f46fdd816cb027"
+    },
+    "point": {
+      "text": "запятая",
+      "bytes": 36844,
+      "sha256": "3ce4f0134b5063c2e0244fdbcf981e9401d0b366c97058e5bde89bc9096be1f0"
+    },
+    "percent": {
+      "text": "процентов",
+      "bytes": 36390,
+      "sha256": "609fb7ba6d0ba61e6b4699c987492b307ae251f7ce4e5080ad08e7368f9a46da"
+    },
+    "factorial": {
+      "text": "факториал",
+      "bytes": 37638,
+      "sha256": "79ff94a61cb97580639727afd5511085fbb60e6bc58cee8387f66fe49a60458c"
+    },
+    "open": {
+      "text": "скобка открывается",
+      "bytes": 54766,
+      "sha256": "05a4f7f1f0682f7e48643e451a33d09a24ac6ef17302e3a484b494a09765aae1"
+    },
+    "close": {
+      "text": "скобка закрывается",
+      "bytes": 58390,
+      "sha256": "b4c97afc91e3ec7882cdb023eb144084dc24e61c51c86f4f84e082b8176dab17"
+    },
+    "scale3": {
+      "text": "тысяча",
+      "bytes": 31158,
+      "sha256": "8946fe1109c5dff065bd0084f6081b85262194b1e00d9c83e1e43d6c4a2fb3cf"
+    },
+    "scale3_few": {
+      "text": "тысячи",
+      "bytes": 32330,
+      "sha256": "ab565bd11c8456a801045ae67cd4d31f956fc11b26f2e988271ea9a9eed8e51b"
+    },
+    "scale3_many": {
+      "text": "тысяч",
+      "bytes": 29010,
+      "sha256": "bd505c5edbd50da73a1c7bda4be42aa9ece15a6d36cb9282b9e171d931725461"
+    },
+    "scale6": {
+      "text": "миллион",
+      "bytes": 32954,
+      "sha256": "836b502f7577d2a46396fba4169ca50b4ca35a4f7dcf14388daa992ed768560a"
+    },
+    "scale6_few": {
+      "text": "миллиона",
+      "bytes": 35820,
+      "sha256": "a93a770d4971ceeb057e7d4c3c512cc4a0e00ab2ecd751463492249c3f769ae0"
+    },
+    "scale6_many": {
+      "text": "миллионов",
+      "bytes": 36532,
+      "sha256": "db1dd3071fd834de0a10a02d56491174b8f2e01f0acaee9b9380423343ba8375"
+    },
+    "scale9": {
+      "text": "миллиард",
+      "bytes": 32218,
+      "sha256": "db878f79c48fb168b31b152be595f8b075d260a99783e26d8a865d3ec3f893fd"
+    },
+    "scale9_few": {
+      "text": "миллиарда",
+      "bytes": 35254,
+      "sha256": "e16e1712813b4e717476c29665615be2cbbf3ca6fe8bcb510f70468cb5f955d6"
+    },
+    "scale9_many": {
+      "text": "миллиардов",
+      "bytes": 35514,
+      "sha256": "5cb93271cd38c7593a90beb471bcbb460e1b68314cae5a0ff667724dc3820f1a"
+    },
+    "scale12": {
+      "text": "триллион",
+      "bytes": 36030,
+      "sha256": "b1f378100d00f510ad4abbe08f9707bd8c7a1387aa80cdd824a8fafc0c6f5bbb"
+    },
+    "scale12_few": {
+      "text": "триллиона",
+      "bytes": 37354,
+      "sha256": "e269a11c011f94733af47b8c50c29c268f329f89522d252536e9af6fad5b8f66"
+    },
+    "scale12_many": {
+      "text": "триллионов",
+      "bytes": 36718,
+      "sha256": "bcb0c7121e19b604b0a13573718bf50e9a779dffabb552a732e631c7a1f16f36"
+    },
+    "n1_f": {
+      "text": "одна",
+      "bytes": 27782,
+      "sha256": "70463125e5227793377217b1b84c9176d712e124cad43e9dfae3a3c80ef05740"
+    },
+    "n2_f": {
+      "text": "две",
+      "bytes": 24378,
+      "sha256": "448a8272af02fd74a09ba5db5c371f76793612ee8a92f12222362d2769be3f65"
+    },
+    "err_invalid": {
+      "text": "Некорректное выражение. Повторите вычисление.",
+      "bytes": 135450,
+      "sha256": "260f5c91c4221a3408384f183265bbaca2f62ef39dd42dd52515be9656956fbb"
+    },
+    "err_zero": {
+      "text": "Деление на ноль недопустимо.",
+      "bytes": 83244,
+      "sha256": "e1854d491b57a1a6dc46089e7ccda1910cd02d6a4872cb38e5a3ca62503ae6ad"
+    },
+    "err_domain": {
+      "text": "У этого выражения нет действительного значения.",
+      "bytes": 127126,
+      "sha256": "cbbe4db5141979a1d1e591e6315f8acd227ac3f97aabebaf8b55ffad6637222c"
+    },
+    "err_large": {
+      "text": "Результат слишком большой.",
+      "bytes": 79160,
+      "sha256": "ed1cf2cff15ee15be1c6f980e6488aec2562bd464045b06cf66b453365ef2010"
+    },
+    "err_factorial": {
+      "text": "Факториал требует неотрицательное целое число.",
+      "bytes": 130150,
+      "sha256": "a725edd064566d3f019a5cc4018496b8b14b4a7e50539547f8b3463555e5f18c"
+    },
+    "err_brackets": {
+      "text": "Скобки не закрыты.",
+      "bytes": 55514,
+      "sha256": "847f9585d50ce31ca0f7f828d37819ec0ce6610a17f509b6f2e3e49a27a3c2f2"
+    },
+    "err_understood": {
+      "text": "Не удалось понять. Повторите вычисление.",
+      "bytes": 120084,
+      "sha256": "35bd580ab1c804dea7b43f32b8e90553f16e233542f20c323030f93445050502"
+    }
+  }
+}

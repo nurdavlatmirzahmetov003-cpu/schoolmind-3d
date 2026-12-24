@@ -1,0 +1,50 @@
+{
+  "name": "Ayala AI — Сезімге қамқор, білімге серік",
+  "short_name": "Ayala AI",
+  "description": "Информатиканы оқытуда эмоционалды ЖИ қолданатын қамқор көмекші",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "lang": "kk",
+  "background_color": "#E8F6FF",
+  "theme_color": "#2F9BEA",
+  "categories": [
+    "education",
+    "health",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-any-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-any-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

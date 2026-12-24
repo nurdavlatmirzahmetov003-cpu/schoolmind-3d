@@ -1,0 +1,14 @@
+import { NodeIO } from '@gltf-transform/core';
+import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
+import { weld, simplify, prune, dedup, getBounds } from '@gltf-transform/functions';
+import { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+await MeshoptSimplifier.ready; await MeshoptEncoder.ready; await MeshoptDecoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+const [src, out, ratio] = process.argv.slice(2);
+const doc = await io.read(src);
+const tri = () => doc.getRoot().listMeshes().reduce((s, m) => s + m.listPrimitives().reduce((a, p) => a + (p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3, 0), 0);
+const b = getBounds(doc.getRoot().getDefaultScene() ?? doc.getRoot().listScenes()[0]);
+console.log('in', Math.round(tri()), 'tris; bounds', b.min.map(v => +v.toFixed(2)), b.max.map(v => +v.toFixed(2)), 'meshes', doc.getRoot().listMeshes().length, 'mats', doc.getRoot().listMaterials().map(m => m.getName()));
+if (+ratio < 1) await doc.transform(dedup(), weld(), simplify({ simplifier: MeshoptSimplifier, ratio: +ratio, error: 0.0015 }), prune());
+console.log('out', Math.round(tri()), 'tris');
+await io.write(out, doc);

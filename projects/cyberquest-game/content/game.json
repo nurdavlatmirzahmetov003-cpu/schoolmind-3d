@@ -1,0 +1,1805 @@
+{
+  "version": 1,
+  "tiers": [
+    {
+      "id": 1,
+      "name": "Кіші детектив",
+      "ages": "6–10",
+      "desc": "Дәлел жина, жұмбақ шеш. MASK-ты капитан Арман тұтқындайды.",
+      "combat": false
+    },
+    {
+      "id": 2,
+      "name": "Кибердетектив",
+      "ages": "11–14",
+      "desc": "Өзің терге, шешім қабылда, MASK-қа логикалық тұзақ құр.",
+      "combat": false
+    },
+    {
+      "id": 3,
+      "name": "Кибер-операция",
+      "ages": "15+",
+      "desc": "Тергеу мен экшен: дрондар, мұнаралар және финалдық босс.",
+      "combat": true
+    }
+  ],
+  "heroes": [
+    {
+      "id": "kai",
+      "name": "KAI",
+      "role": "Жетекші детектив",
+      "bio": "Байсалды, байқағыш. Команданы біріктіреді, ұсақ детальді жібермейді.",
+      "stats": {
+        "hp": 110,
+        "armor": 20,
+        "speed": 100,
+        "power": 60
+      },
+      "active": {
+        "name": "Қалқан",
+        "desc": "6 секунд бойы командаға қорғаныс береді.",
+        "cooldown": 30
+      },
+      "passive": {
+        "name": "Байқағыш",
+        "desc": "Дәлел тапқанда +10% ұпай."
+      }
+    },
+    {
+      "id": "aiko",
+      "name": "AIKO",
+      "role": "Талдаушы-хакер",
+      "bio": "Ақылды, сәл ирониялы. Кез келген жалған белгіні бірден көреді.",
+      "stats": {
+        "hp": 90,
+        "armor": 10,
+        "speed": 105,
+        "power": 85
+      },
+      "active": {
+        "name": "Сканер",
+        "desc": "Жалған белгілер мен жасырын заттарды жарықтандырады.",
+        "cooldown": 20
+      },
+      "passive": {
+        "name": "Суық ақыл",
+        "desc": "Хакерлік тапсырманың уақыты +20%."
+      }
+    },
+    {
+      "id": "ren",
+      "name": "REN",
+      "role": "Жылдам барлаушы",
+      "bio": "Қызу, күлкішіл. Бірінші болып жетеді, соңғы болып шаршайды.",
+      "stats": {
+        "hp": 100,
+        "armor": 15,
+        "speed": 118,
+        "power": 65
+      },
+      "active": {
+        "name": "Рывок",
+        "desc": "Қысқа қашықтыққа жылдам секіреді.",
+        "cooldown": 8
+      },
+      "passive": {
+        "name": "Желаяқ",
+        "desc": "Жүгіру жылдамдығы +8%."
+      }
+    },
+    {
+      "id": "yuna",
+      "name": "YUNA",
+      "role": "Инженер",
+      "bio": "Сабырлы, тапқыр. Сынған нәрсені жөндейді, жөнделгенді жақсартады.",
+      "stats": {
+        "hp": 95,
+        "armor": 25,
+        "speed": 98,
+        "power": 75
+      },
+      "active": {
+        "name": "Импульс торы",
+        "desc": "Роботтарды 4 секундқа тоқтатады.",
+        "cooldown": 25
+      },
+      "passive": {
+        "name": "Шебер қол",
+        "desc": "Жабдықты 2 есе жылдам жөндейді."
+      }
+    }
+  ],
+  "companions": [
+    {
+      "id": "ayu",
+      "name": "PIXEL",
+      "kind": "Ұшатын көмекші-робот",
+      "trait": "Ақылды, бірақ әлсіз",
+      "price": 0,
+      "currency": "gold",
+      "desc": "Экран-беті бар ұшатын робот. Жауапты айтпайды, бірақ жолды көрсетеді.",
+      "stats": {
+        "hp": 40,
+        "speed": 70,
+        "power": 20,
+        "intellect": 100
+      },
+      "skill": {
+        "name": "Кеңес",
+        "desc": "V батырмасымен мақсатқа жол көрсетеді, жасырын затты табады, құлыпты бұзады."
+      },
+      "emotions": [
+        "Қуанышты",
+        "Ашулы",
+        "Мұңды",
+        "Таңғалған",
+        "Ұйқылы"
+      ],
+      "color": "#6ee7ff",
+      "ready": true,
+      "skins": [
+        {
+          "id": "default",
+          "name": "Классика",
+          "tint": "#ffffff",
+          "glow": "#67f3ff",
+          "price": 0,
+          "currency": "gold"
+        },
+        {
+          "id": "sakura",
+          "name": "Сакура",
+          "tint": "#ffb3d4",
+          "glow": "#ff7eb6",
+          "price": 900,
+          "currency": "gold"
+        },
+        {
+          "id": "midnight",
+          "name": "Түнгі аспан",
+          "tint": "#6d77ad",
+          "glow": "#a78bfa",
+          "price": 25,
+          "currency": "diamonds"
+        }
+      ]
+    },
+    {
+      "id": "barys",
+      "name": "FROST",
+      "kind": "Қорғаныс мех-роботы",
+      "trait": "Күшті, бірақ баяу",
+      "price": 4500,
+      "currency": "gold",
+      "desc": "Үлкен, мықты мех-робот. Қорғаныс қабырғасын жасайды, ауыр затты көтереді.",
+      "stats": {
+        "hp": 100,
+        "speed": 35,
+        "power": 95,
+        "intellect": 40
+      },
+      "skill": {
+        "name": "Қорған",
+        "desc": "Қорғаныс қабырғасын қояды және дрондарды соғып түсіреді."
+      },
+      "emotions": [
+        "Сабырлы",
+        "Ашулы",
+        "Мақтаншақ"
+      ],
+      "color": "#e2e8f0",
+      "ready": true,
+      "skins": [
+        {
+          "id": "default",
+          "name": "Қар барысы",
+          "tint": "#ffffff",
+          "glow": "#7df9ff",
+          "price": 0,
+          "currency": "gold"
+        },
+        {
+          "id": "glacier",
+          "name": "Мұзарт",
+          "tint": "#b3d8ff",
+          "glow": "#38bdf8",
+          "price": 1200,
+          "currency": "gold"
+        },
+        {
+          "id": "aurora",
+          "name": "Алтын таң",
+          "tint": "#ffd88a",
+          "glow": "#fbbf24",
+          "price": 35,
+          "currency": "diamonds"
+        }
+      ]
+    },
+    {
+      "id": "kyran",
+      "name": "BOLT",
+      "kind": "Жылдам барлаушы дрон",
+      "trait": "Жылдам, бірақ қорғанысы аз",
+      "price": 3800,
+      "currency": "gold",
+      "desc": "Жылдам дрон. Биіктен барлайды, жауларды белгілейді, затты алып келеді.",
+      "stats": {
+        "hp": 50,
+        "speed": 100,
+        "power": 55,
+        "intellect": 65
+      },
+      "skill": {
+        "name": "Қырағы көз",
+        "desc": "Биіктен барлап, жауларды картада белгілейді."
+      },
+      "emotions": [
+        "Қырағы",
+        "Ашулы",
+        "Қуанышты"
+      ],
+      "color": "#fbbf24",
+      "ready": true,
+      "skins": [
+        {
+          "id": "default",
+          "name": "Алтын бүркіт",
+          "tint": "#ffffff",
+          "glow": "#67e8f9",
+          "price": 0,
+          "currency": "gold"
+        },
+        {
+          "id": "storm",
+          "name": "Найзағай",
+          "tint": "#7d8cb3",
+          "glow": "#a5f3fc",
+          "price": 1100,
+          "currency": "gold"
+        },
+        {
+          "id": "phoenix",
+          "name": "Феникс",
+          "tint": "#ff9466",
+          "glow": "#ff6a3d",
+          "price": 35,
+          "currency": "diamonds"
+        }
+      ]
+    },
+    {
+      "id": "tulki",
+      "name": "SHADOW",
+      "kind": "Жасырын сфера-робот",
+      "trait": "Айлакер, жекпе-жекте әлсіз",
+      "price": 120,
+      "currency": "diamonds",
+      "desc": "Қараңғыда көзі жарқыраған жасырын робот. Көрінбей жүреді, жауды алдайды, камераны сөндіреді.",
+      "stats": {
+        "hp": 55,
+        "speed": 85,
+        "power": 45,
+        "intellect": 80
+      },
+      "skill": {
+        "name": "Көлеңке",
+        "desc": "Көрінбейтін болып, күзет камераларын сөндіреді."
+      },
+      "emotions": [
+        "Қу",
+        "Ашулы",
+        "Ойнақы"
+      ],
+      "color": "#c084fc",
+      "ready": true,
+      "skins": [
+        {
+          "id": "default",
+          "name": "Түнгі көлеңке",
+          "tint": "#ffffff",
+          "glow": "#c084fc",
+          "price": 0,
+          "currency": "gold"
+        },
+        {
+          "id": "neon",
+          "name": "Неон",
+          "tint": "#7a9fa0",
+          "glow": "#2dd4bf",
+          "price": 1000,
+          "currency": "gold"
+        },
+        {
+          "id": "ember",
+          "name": "Шоқ",
+          "tint": "#a0786a",
+          "glow": "#fb7185",
+          "price": 30,
+          "currency": "diamonds"
+        }
+      ]
+    }
+  ],
+  "petItems": [
+    {
+      "id": "snack_cookie",
+      "kind": "food",
+      "name": "Энергия печеньесі",
+      "desc": "+40 XP. Барлық серік жақсы көреді.",
+      "xp": 40,
+      "price": 120,
+      "currency": "gold",
+      "icon": "cookie"
+    },
+    {
+      "id": "snack_berry",
+      "kind": "food",
+      "name": "Алатау бүлдіргені",
+      "desc": "+60 XP. Тәтті әрі пайдалы.",
+      "xp": 60,
+      "price": 180,
+      "currency": "gold",
+      "icon": "cherry"
+    },
+    {
+      "id": "snack_fish",
+      "kind": "food",
+      "name": "Кибер-балық",
+      "desc": "+90 XP. FROST пен SHADOW-тың сүйікті асы.",
+      "xp": 90,
+      "price": 260,
+      "currency": "gold",
+      "icon": "fish"
+    },
+    {
+      "id": "snack_battery",
+      "kind": "food",
+      "name": "Алтын батарея",
+      "desc": "+250 XP. PIXEL пен BOLT-ты бірден қуаттайды.",
+      "xp": 250,
+      "price": 15,
+      "currency": "diamonds",
+      "icon": "battery-charging"
+    },
+    {
+      "id": "toy_ball",
+      "kind": "toy",
+      "name": "Неон доп",
+      "desc": "Ойнаса +15 XP (әр ойыншықпен күніне 3 рет).",
+      "xp": 15,
+      "price": 300,
+      "currency": "gold",
+      "icon": "circle-dot"
+    },
+    {
+      "id": "toy_yarn",
+      "kind": "toy",
+      "name": "Жарық жіп шумақ",
+      "desc": "Ойнаса +15 XP. Мысықтар жынды болады!",
+      "xp": 15,
+      "price": 350,
+      "currency": "gold",
+      "icon": "spline"
+    },
+    {
+      "id": "toy_laser",
+      "kind": "toy",
+      "name": "Лазер нүкте",
+      "desc": "Ойнаса +20 XP. Қызыл нүктені қуу — нағыз жаттығу.",
+      "xp": 20,
+      "price": 450,
+      "currency": "gold",
+      "icon": "crosshair"
+    },
+    {
+      "id": "toy_disc",
+      "kind": "toy",
+      "name": "Ұшатын диск",
+      "desc": "Ойнаса +20 XP. BOLT аспанда ұстап алады.",
+      "xp": 20,
+      "price": 500,
+      "currency": "gold",
+      "icon": "disc-3"
+    },
+    {
+      "id": "toy_mouse",
+      "kind": "toy",
+      "name": "Голо-тышқан",
+      "desc": "Ойнаса +30 XP. Голограмма тышқан қашып жүреді.",
+      "xp": 30,
+      "price": 20,
+      "currency": "diamonds",
+      "icon": "mouse"
+    }
+  ],
+  "emotes": [
+    {
+      "id": "wave",
+      "name": "Сәлем",
+      "clip": "wave",
+      "category": "Сәлемдесу",
+      "price": 0,
+      "currency": "gold",
+      "icon": "hand"
+    },
+    {
+      "id": "bow",
+      "name": "Иілу",
+      "clip": "bow",
+      "category": "Сәлемдесу",
+      "price": 0,
+      "currency": "gold",
+      "icon": "user-round-check"
+    },
+    {
+      "id": "respond",
+      "name": "Қол көтеру",
+      "clip": "respond",
+      "category": "Сезім",
+      "price": 0,
+      "currency": "gold",
+      "icon": "hand"
+    },
+    {
+      "id": "byebye",
+      "name": "Қош бол",
+      "clip": "byebye",
+      "category": "Сәлемдесу",
+      "price": 300,
+      "currency": "gold",
+      "icon": "hand-heart"
+    },
+    {
+      "id": "call",
+      "name": "Бері кел",
+      "clip": "call",
+      "category": "Команда",
+      "price": 350,
+      "currency": "gold",
+      "icon": "megaphone"
+    },
+    {
+      "id": "guide",
+      "name": "Мына жаққа",
+      "clip": "guide",
+      "category": "Команда",
+      "price": 350,
+      "currency": "gold",
+      "icon": "signpost"
+    },
+    {
+      "id": "bow_proud",
+      "name": "Мақтаншақ иілу",
+      "clip": "bow_proud",
+      "category": "Мінез",
+      "price": 500,
+      "currency": "gold",
+      "icon": "crown"
+    },
+    {
+      "id": "dance",
+      "name": "Би",
+      "clip": "dance",
+      "category": "Би",
+      "price": 900,
+      "currency": "gold",
+      "icon": "music"
+    },
+    {
+      "id": "dance2",
+      "name": "Кибер-би",
+      "clip": "dance2",
+      "category": "Би",
+      "price": 40,
+      "currency": "diamonds",
+      "icon": "disc-3"
+    },
+    {
+      "id": "punch",
+      "name": "Жаттығу соққысы",
+      "clip": "punch",
+      "category": "Мінез",
+      "price": 600,
+      "currency": "gold",
+      "icon": "zap"
+    },
+    {
+      "id": "kick",
+      "name": "Жаттығу тепкісі",
+      "clip": "kick",
+      "category": "Мінез",
+      "price": 700,
+      "currency": "gold",
+      "icon": "flame"
+    }
+  ],
+  "items": [
+    {
+      "id": "medkit",
+      "name": "Аптечка",
+      "type": "consumable",
+      "desc": "Денсаулықты 50-ге қалпына келтіреді.",
+      "price": 120,
+      "currency": "gold",
+      "icon": "cross"
+    },
+    {
+      "id": "energy",
+      "name": "Энергия сусыны",
+      "type": "consumable",
+      "desc": "Қабілеттің қуатын толтырады.",
+      "price": 90,
+      "currency": "gold",
+      "icon": "battery-charging"
+    },
+    {
+      "id": "emp",
+      "name": "ЭМИ гранатасы",
+      "type": "consumable",
+      "desc": "Жақын жердегі роботтарды сөндіреді. Тек 3-деңгейде.",
+      "price": 260,
+      "currency": "gold",
+      "icon": "radio-tower",
+      "tier": 3
+    },
+    {
+      "id": "scanner",
+      "name": "Сканер",
+      "type": "tool",
+      "desc": "Жасырын белгілер мен сандық іздерді көрсетеді.",
+      "price": 0,
+      "currency": "gold",
+      "icon": "scan-search"
+    },
+    {
+      "id": "flashlight",
+      "name": "Фонарь",
+      "type": "tool",
+      "desc": "Қараңғы жерді жарықтандырады.",
+      "price": 0,
+      "currency": "gold",
+      "icon": "flashlight"
+    },
+    {
+      "id": "decoder",
+      "name": "Декодер",
+      "type": "tool",
+      "desc": "Шифрланған хабарды ашуға көмектеседі.",
+      "price": 800,
+      "currency": "gold",
+      "icon": "binary"
+    },
+    {
+      "id": "lockpick",
+      "name": "Электронды кілт",
+      "type": "tool",
+      "desc": "Қарапайым электронды құлыпты ашады.",
+      "price": 650,
+      "currency": "gold",
+      "icon": "key-round"
+    },
+    {
+      "id": "compass",
+      "name": "Компас",
+      "type": "tool",
+      "desc": "Мақсатқа дейінгі бағыт пен қашықтықты көрсетеді.",
+      "price": 300,
+      "currency": "gold",
+      "icon": "compass"
+    },
+    {
+      "id": "backpack",
+      "name": "Рюкзак кеңейту (+4 орын)",
+      "type": "upgrade",
+      "desc": "Рюкзакқа 4 орын қосады.",
+      "price": 25,
+      "currency": "diamonds",
+      "icon": "backpack"
+    },
+    {
+      "id": "vest1",
+      "name": "Жеңіл жилет L1",
+      "type": "armor",
+      "desc": "Жеңіл қорғаныс жилеті: кеуде пластинасы, 3 қалта. Броня +10.",
+      "price": 400,
+      "currency": "gold",
+      "icon": "shield",
+      "armor": 10
+    },
+    {
+      "id": "vest2",
+      "name": "Тактикалық жилет L2",
+      "type": "armor",
+      "desc": "Кеуде мен іш пластиналары, иық жастықтары. Броня +20.",
+      "price": 1400,
+      "currency": "gold",
+      "icon": "shield",
+      "armor": 20,
+      "tier": 3
+    },
+    {
+      "id": "vest3",
+      "name": "Кибер-жилет L3",
+      "type": "armor",
+      "desc": "Металл пластиналар, энергия өзегі, мойын қорғанысы. Броня +35.",
+      "price": 60,
+      "currency": "diamonds",
+      "icon": "shield",
+      "armor": 35,
+      "tier": 3
+    },
+    {
+      "id": "helmet1",
+      "name": "Дулыға L1",
+      "type": "armor",
+      "desc": "Мөлдір көзілдірікті жеңіл дулыға. Броня +5.",
+      "price": 300,
+      "currency": "gold",
+      "icon": "hard-hat",
+      "armor": 5
+    },
+    {
+      "id": "helmet2",
+      "name": "Сенсорлы дулыға L2",
+      "type": "armor",
+      "desc": "HUD экраны мен сенсоры бар дулыға. Броня +10.",
+      "price": 1100,
+      "currency": "gold",
+      "icon": "hard-hat",
+      "armor": 10,
+      "tier": 3
+    },
+    {
+      "id": "helmet3",
+      "name": "Кибер-дулыға L3",
+      "type": "armor",
+      "desc": "Жарқырайтын жотасы бар қара дулыға. Броня +18.",
+      "price": 45,
+      "currency": "diamonds",
+      "icon": "hard-hat",
+      "armor": 18,
+      "tier": 3
+    },
+    {
+      "id": "shield_cell",
+      "name": "Қалқан ұяшығы",
+      "type": "consumable",
+      "desc": "Энергия қалқанын 40 бірлікке толтырады.",
+      "price": 180,
+      "currency": "gold",
+      "icon": "battery-charging",
+      "tier": 3
+    }
+  ],
+  "weapons": [
+    {
+      "id": "pistol",
+      "name": "Импульс тапаншасы",
+      "class": "Тапанша",
+      "stats": {
+        "damage": 38,
+        "rate": 55,
+        "range": 45,
+        "accuracy": 70,
+        "mobility": 92,
+        "magazine": 30,
+        "reload": 80,
+        "pierce": 20
+      },
+      "skins": [
+        {
+          "id": "neon",
+          "name": "Неон",
+          "glow": "#f472b6",
+          "accent": "#2a1030",
+          "price": 300,
+          "currency": "gold"
+        },
+        {
+          "id": "gold",
+          "name": "Алтын",
+          "glow": "#fbbf24",
+          "accent": "#e3b341",
+          "price": 30,
+          "currency": "diamonds"
+        },
+        {
+          "id": "toxic",
+          "name": "Улы жасыл",
+          "glow": "#4ade80",
+          "accent": "#1f2a22",
+          "price": 500,
+          "currency": "gold"
+        }
+      ]
+    },
+    {
+      "id": "smg",
+      "name": "Пульс автоматы",
+      "class": "Автомат",
+      "stats": {
+        "damage": 30,
+        "rate": 88,
+        "range": 50,
+        "accuracy": 55,
+        "mobility": 80,
+        "magazine": 60,
+        "reload": 62,
+        "pierce": 25
+      },
+      "skins": [
+        {
+          "id": "neon",
+          "name": "Неон",
+          "glow": "#f472b6",
+          "accent": "#2a1030",
+          "price": 300,
+          "currency": "gold"
+        },
+        {
+          "id": "gold",
+          "name": "Алтын",
+          "glow": "#fbbf24",
+          "accent": "#e3b341",
+          "price": 30,
+          "currency": "diamonds"
+        },
+        {
+          "id": "toxic",
+          "name": "Улы жасыл",
+          "glow": "#4ade80",
+          "accent": "#1f2a22",
+          "price": 500,
+          "currency": "gold"
+        }
+      ]
+    },
+    {
+      "id": "rifle",
+      "name": "Доға винтовкасы",
+      "class": "Винтовка",
+      "stats": {
+        "damage": 55,
+        "rate": 62,
+        "range": 78,
+        "accuracy": 72,
+        "mobility": 64,
+        "magazine": 55,
+        "reload": 55,
+        "pierce": 50
+      },
+      "skins": [
+        {
+          "id": "neon",
+          "name": "Неон",
+          "glow": "#f472b6",
+          "accent": "#2a1030",
+          "price": 300,
+          "currency": "gold"
+        },
+        {
+          "id": "gold",
+          "name": "Алтын",
+          "glow": "#fbbf24",
+          "accent": "#e3b341",
+          "price": 30,
+          "currency": "diamonds"
+        },
+        {
+          "id": "toxic",
+          "name": "Улы жасыл",
+          "glow": "#4ade80",
+          "accent": "#1f2a22",
+          "price": 500,
+          "currency": "gold"
+        }
+      ]
+    },
+    {
+      "id": "scatter",
+      "name": "Шашыратқыш",
+      "class": "Шашпа",
+      "stats": {
+        "damage": 90,
+        "rate": 22,
+        "range": 22,
+        "accuracy": 40,
+        "mobility": 70,
+        "magazine": 18,
+        "reload": 40,
+        "pierce": 35
+      },
+      "skins": [
+        {
+          "id": "neon",
+          "name": "Неон",
+          "glow": "#f472b6",
+          "accent": "#2a1030",
+          "price": 300,
+          "currency": "gold"
+        },
+        {
+          "id": "gold",
+          "name": "Алтын",
+          "glow": "#fbbf24",
+          "accent": "#e3b341",
+          "price": 30,
+          "currency": "diamonds"
+        },
+        {
+          "id": "toxic",
+          "name": "Улы жасыл",
+          "glow": "#4ade80",
+          "accent": "#1f2a22",
+          "price": 500,
+          "currency": "gold"
+        }
+      ]
+    },
+    {
+      "id": "rail",
+      "name": "Рельс мергені",
+      "class": "Мерген",
+      "stats": {
+        "damage": 98,
+        "rate": 12,
+        "range": 100,
+        "accuracy": 96,
+        "mobility": 40,
+        "magazine": 12,
+        "reload": 30,
+        "pierce": 90
+      },
+      "skins": [
+        {
+          "id": "neon",
+          "name": "Неон",
+          "glow": "#f472b6",
+          "accent": "#2a1030",
+          "price": 300,
+          "currency": "gold"
+        },
+        {
+          "id": "gold",
+          "name": "Алтын",
+          "glow": "#fbbf24",
+          "accent": "#e3b341",
+          "price": 30,
+          "currency": "diamonds"
+        },
+        {
+          "id": "toxic",
+          "name": "Улы жасыл",
+          "glow": "#4ade80",
+          "accent": "#1f2a22",
+          "price": 500,
+          "currency": "gold"
+        }
+      ]
+    },
+    {
+      "id": "emp_launcher",
+      "name": "ЭМИ лақтырғышы",
+      "class": "Арнайы",
+      "stats": {
+        "damage": 75,
+        "rate": 15,
+        "range": 55,
+        "accuracy": 60,
+        "mobility": 50,
+        "magazine": 10,
+        "reload": 28,
+        "pierce": 100
+      },
+      "skins": [
+        {
+          "id": "neon",
+          "name": "Неон",
+          "glow": "#f472b6",
+          "accent": "#2a1030",
+          "price": 300,
+          "currency": "gold"
+        },
+        {
+          "id": "gold",
+          "name": "Алтын",
+          "glow": "#fbbf24",
+          "accent": "#e3b341",
+          "price": 30,
+          "currency": "diamonds"
+        },
+        {
+          "id": "toxic",
+          "name": "Улы жасыл",
+          "glow": "#4ade80",
+          "accent": "#1f2a22",
+          "price": 500,
+          "currency": "gold"
+        }
+      ]
+    },
+    {
+      "id": "baton",
+      "name": "Есеңгіреткіш таяқ",
+      "class": "Жақын шайқас",
+      "stats": {
+        "damage": 60,
+        "rate": 45,
+        "range": 5,
+        "accuracy": 100,
+        "mobility": 100,
+        "magazine": 100,
+        "reload": 100,
+        "pierce": 15
+      },
+      "skins": [
+        {
+          "id": "neon",
+          "name": "Неон",
+          "glow": "#f472b6",
+          "accent": "#2a1030",
+          "price": 300,
+          "currency": "gold"
+        },
+        {
+          "id": "gold",
+          "name": "Алтын",
+          "glow": "#fbbf24",
+          "accent": "#e3b341",
+          "price": 30,
+          "currency": "diamonds"
+        },
+        {
+          "id": "toxic",
+          "name": "Улы жасыл",
+          "glow": "#4ade80",
+          "accent": "#1f2a22",
+          "price": 500,
+          "currency": "gold"
+        }
+      ]
+    }
+  ],
+  "missions": {
+    "daily": [
+      {
+        "id": "d_login",
+        "name": "Ойынға кір",
+        "stat": "login",
+        "goal": 1,
+        "reward": {
+          "gold": 100,
+          "passXp": 60
+        }
+      },
+      {
+        "id": "d_emote",
+        "name": "Лоббиде 3 эмоция көрсет",
+        "stat": "emotesPlayed",
+        "goal": 3,
+        "reward": {
+          "gold": 120,
+          "passXp": 60
+        }
+      },
+      {
+        "id": "d_codex",
+        "name": "Кибер-кітаптан 1 ереже оқы",
+        "stat": "codexOpened",
+        "goal": 1,
+        "reward": {
+          "gold": 150,
+          "diamonds": 2,
+          "passXp": 80
+        }
+      },
+      {
+        "id": "d_play",
+        "name": "Сынақ алаңында 2 минут ойна",
+        "stat": "playSeconds",
+        "goal": 120,
+        "reward": {
+          "gold": 200,
+          "passXp": 120
+        }
+      },
+      {
+        "id": "d_shop",
+        "name": "Дүкеннен 1 зат сатып ал",
+        "stat": "purchases",
+        "goal": 1,
+        "reward": {
+          "tokens": 2,
+          "passXp": 60
+        }
+      }
+    ],
+    "weekly": [
+      {
+        "id": "w_codex",
+        "name": "Кибер-кітаптан 5 ереже оқы",
+        "stat": "codexOpened",
+        "goal": 5,
+        "reward": {
+          "gold": 600,
+          "diamonds": 10,
+          "passXp": 300
+        }
+      },
+      {
+        "id": "w_play",
+        "name": "Аптада 20 минут ойна",
+        "stat": "playSeconds",
+        "goal": 1200,
+        "reward": {
+          "gold": 800,
+          "tokens": 5,
+          "passXp": 400
+        }
+      },
+      {
+        "id": "w_emote",
+        "name": "20 эмоция көрсет",
+        "stat": "emotesPlayed",
+        "goal": 20,
+        "reward": {
+          "gold": 400,
+          "passXp": 200
+        }
+      }
+    ],
+    "season": [
+      {
+        "id": "s_chapters3",
+        "name": "3 бөлімді аяқта",
+        "stat": "chaptersCleared",
+        "goal": 3,
+        "reward": {
+          "gold": 1000,
+          "diamonds": 15,
+          "passXp": 400
+        }
+      },
+      {
+        "id": "s_chapters10",
+        "name": "10 бөлімді аяқта",
+        "stat": "chaptersCleared",
+        "goal": 10,
+        "reward": {
+          "gold": 3000,
+          "diamonds": 40,
+          "passXp": 1000
+        }
+      },
+      {
+        "id": "s_codex10",
+        "name": "Кибер-кітапты 10 рет аш",
+        "stat": "codexOpened",
+        "goal": 10,
+        "reward": {
+          "gold": 800,
+          "tokens": 6,
+          "passXp": 400
+        }
+      },
+      {
+        "id": "s_clean3",
+        "name": "3 бөлімді қатесіз өт",
+        "stat": "noMistakeChapters",
+        "goal": 3,
+        "reward": {
+          "diamonds": 25,
+          "passXp": 500
+        }
+      },
+      {
+        "id": "s_nohint3",
+        "name": "3 бөлімді кеңессіз өт",
+        "stat": "noHintChapters",
+        "goal": 3,
+        "reward": {
+          "gold": 900,
+          "tokens": 4,
+          "passXp": 400
+        }
+      },
+      {
+        "id": "s_play60",
+        "name": "Маусымда 60 минут ойна",
+        "stat": "playSeconds",
+        "goal": 3600,
+        "reward": {
+          "gold": 1500,
+          "tokens": 8,
+          "passXp": 600
+        }
+      },
+      {
+        "id": "s_range3",
+        "name": "Полигонда 3 жаттығу",
+        "stat": "rangeRuns",
+        "goal": 3,
+        "reward": {
+          "gold": 700,
+          "diamonds": 10,
+          "passXp": 300
+        }
+      },
+      {
+        "id": "s_pet10",
+        "name": "Серігіңді 10 рет тамақтандыр",
+        "stat": "petFed",
+        "goal": 10,
+        "reward": {
+          "gold": 600,
+          "tokens": 3,
+          "passXp": 250
+        }
+      }
+    ]
+  },
+  "pass": {
+    "name": "Кибер-пас · 1-маусым (50 деңгей)",
+    "xpPerLevel": 200,
+    "levels": [
+      {
+        "level": 1,
+        "reward": {
+          "gold": 200
+        }
+      },
+      {
+        "level": 2,
+        "reward": {
+          "tokens": 2
+        }
+      },
+      {
+        "level": 3,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 4,
+        "reward": {
+          "gold": 300
+        }
+      },
+      {
+        "level": 5,
+        "reward": {
+          "emote": "byebye"
+        }
+      },
+      {
+        "level": 6,
+        "reward": {
+          "gold": 400
+        }
+      },
+      {
+        "level": 7,
+        "reward": {
+          "diamonds": 8
+        }
+      },
+      {
+        "level": 8,
+        "reward": {
+          "tokens": 4
+        }
+      },
+      {
+        "level": 9,
+        "reward": {
+          "gold": 600
+        }
+      },
+      {
+        "level": 10,
+        "reward": {
+          "emote": "dance"
+        }
+      },
+      {
+        "level": 11,
+        "reward": {
+          "gold": 310
+        }
+      },
+      {
+        "level": 12,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 13,
+        "reward": {
+          "gold": 330
+        }
+      },
+      {
+        "level": 14,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 15,
+        "reward": {
+          "emote": "byebye"
+        }
+      },
+      {
+        "level": 16,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 17,
+        "reward": {
+          "gold": 370
+        }
+      },
+      {
+        "level": 18,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 19,
+        "reward": {
+          "gold": 390
+        }
+      },
+      {
+        "level": 20,
+        "reward": {
+          "diamonds": 30,
+          "tokens": 3
+        }
+      },
+      {
+        "level": 21,
+        "reward": {
+          "gold": 410
+        }
+      },
+      {
+        "level": 22,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 23,
+        "reward": {
+          "gold": 430
+        }
+      },
+      {
+        "level": 24,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 25,
+        "reward": {
+          "emote": "guide"
+        }
+      },
+      {
+        "level": 26,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 27,
+        "reward": {
+          "gold": 470
+        }
+      },
+      {
+        "level": 28,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 29,
+        "reward": {
+          "gold": 490
+        }
+      },
+      {
+        "level": 30,
+        "reward": {
+          "diamonds": 35,
+          "tokens": 3
+        }
+      },
+      {
+        "level": 31,
+        "reward": {
+          "gold": 510
+        }
+      },
+      {
+        "level": 32,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 33,
+        "reward": {
+          "gold": 530
+        }
+      },
+      {
+        "level": 34,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 35,
+        "reward": {
+          "emote": "dance"
+        }
+      },
+      {
+        "level": 36,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 37,
+        "reward": {
+          "gold": 570
+        }
+      },
+      {
+        "level": 38,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 39,
+        "reward": {
+          "gold": 590
+        }
+      },
+      {
+        "level": 40,
+        "reward": {
+          "diamonds": 40,
+          "tokens": 3
+        }
+      },
+      {
+        "level": 41,
+        "reward": {
+          "gold": 610
+        }
+      },
+      {
+        "level": 42,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 43,
+        "reward": {
+          "gold": 630
+        }
+      },
+      {
+        "level": 44,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 45,
+        "reward": {
+          "emote": "punch"
+        }
+      },
+      {
+        "level": 46,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 47,
+        "reward": {
+          "gold": 670
+        }
+      },
+      {
+        "level": 48,
+        "reward": {
+          "diamonds": 5
+        }
+      },
+      {
+        "level": 49,
+        "reward": {
+          "gold": 690
+        }
+      },
+      {
+        "level": 50,
+        "reward": {
+          "diamonds": 45,
+          "tokens": 3
+        }
+      }
+    ]
+  },
+  "wheel": {
+    "name": "Джекпот дөңгелегі",
+    "cost": 2,
+    "note": "Тек ойында табылған жетонмен айналады. Нақты ақша жоқ. Ықтималдықтар ашық көрсетілген.",
+    "slots": [
+      {
+        "label": "100 алтын",
+        "reward": {
+          "gold": 100
+        },
+        "odds": 30
+      },
+      {
+        "label": "250 алтын",
+        "reward": {
+          "gold": 250
+        },
+        "odds": 24
+      },
+      {
+        "label": "500 алтын",
+        "reward": {
+          "gold": 500
+        },
+        "odds": 14
+      },
+      {
+        "label": "3 алмаз",
+        "reward": {
+          "diamonds": 3
+        },
+        "odds": 12
+      },
+      {
+        "label": "8 алмаз",
+        "reward": {
+          "diamonds": 8
+        },
+        "odds": 8
+      },
+      {
+        "label": "Аптечка ×2",
+        "reward": {
+          "item": "medkit",
+          "count": 2
+        },
+        "odds": 7
+      },
+      {
+        "label": "1 жетон",
+        "reward": {
+          "tokens": 1
+        },
+        "odds": 4
+      },
+      {
+        "label": "25 алмаз",
+        "reward": {
+          "diamonds": 25
+        },
+        "odds": 1
+      }
+    ],
+    "tier1Track": [
+      {
+        "gold": 150
+      },
+      {
+        "diamonds": 3
+      },
+      {
+        "gold": 250
+      },
+      {
+        "item": "medkit",
+        "count": 2
+      },
+      {
+        "diamonds": 8
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "launch",
+      "name": "Қаланы қорға!",
+      "desc": "Ойынның ашылу мерекесі: миссиялардан алтын екі есе.",
+      "tag": "Мереке",
+      "schedule": {
+        "from": "2026-11-01",
+        "until": "2026-12-31"
+      },
+      "bonus": {
+        "missionGold": 2
+      },
+      "color": "#f472b6"
+    },
+    {
+      "id": "towerrush",
+      "name": "Мұнара жарысы",
+      "desc": "Әр демалыс күні: бөлімдерден алтын +50%. Апталық рейтингте достарыңмен жарыс!",
+      "tag": "Демалыс",
+      "schedule": {
+        "weekdays": [
+          6,
+          0
+        ]
+      },
+      "bonus": {
+        "chapterGold": 1.5
+      },
+      "color": "#fb923c"
+    },
+    {
+      "id": "safeweek",
+      "name": "Қауіпсіз интернет апталығы",
+      "desc": "Әр айдың алғашқы 7 күні: миссиялардан жетон екі есе. Кибер-кітапты оқы!",
+      "tag": "Ай сайын",
+      "schedule": {
+        "monthDays": [
+          1,
+          7
+        ]
+      },
+      "bonus": {
+        "missionTokens": 2
+      },
+      "color": "#5eead4"
+    },
+    {
+      "id": "codexday",
+      "name": "Білім күні",
+      "desc": "Әр сәрсенбі: Кибер-кітап миссияларынан Кибер-пас XP екі есе.",
+      "tag": "Сәрсенбі",
+      "schedule": {
+        "weekdays": [
+          3
+        ]
+      },
+      "bonus": {
+        "missionPassXp": 2
+      },
+      "color": "#c084fc"
+    }
+  ],
+  "mail": [
+    {
+      "id": "welcome",
+      "title": "Қош келдің, детектив!",
+      "body": "Алматы 2040 сені күтіп тұр. Лоббиде кейіпкеріңді таңда, PIXEL-мен таныс және СТАРТ батырмасын бас. Сыйлыққа 300 алтын қоса берілді.",
+      "reward": {
+        "gold": 300
+      }
+    },
+    {
+      "id": "m2",
+      "title": "Жаңарту: 10 бөлім, рейтинг, жетістіктер",
+      "body": "Енді барлық 10 сюжеттік бөлім ойналады. Жаңа: 49 жетістік, қала рейтингі, достар, маусымдық миссиялар, 50 деңгейлі Кибер-пас және мұғалімге арналған сынып беті.",
+      "reward": {
+        "diamonds": 5
+      }
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "title": "Сөнген қала",
+      "place": "Неон гараж → Орталық көше",
+      "topic": "Күмәнді SMS (смишинг)",
+      "evidence": "Мираның білезігі"
+    },
+    {
+      "id": 2,
+      "title": "Бір хаттың құпиясы",
+      "place": "Kira Mall",
+      "topic": "Фишинг хат",
+      "evidence": "Жалған хаттың шапкасы"
+    },
+    {
+      "id": 3,
+      "title": "Құлып пен кілт",
+      "place": "Цифрлық орталық",
+      "topic": "Күшті құпиясөз",
+      "evidence": "MASK-тың құпиясөз сөздігі"
+    },
+    {
+      "id": 4,
+      "title": "Алты таңбалы код",
+      "place": "Банк бөлімі",
+      "topic": "SMS-код және 2FA",
+      "evidence": "Кіру журналы"
+    },
+    {
+      "id": 5,
+      "title": "Тегін алмаз",
+      "place": "Ойын залы",
+      "topic": "Ойындағы алаяқтық, жалған сайт, QR",
+      "evidence": "Жалған сайттың тіркеу дерегі"
+    },
+    {
+      "id": 6,
+      "title": "Жалған жаңғырық",
+      "place": "Метро басқару бөлмесі",
+      "topic": "Дипфейк дауыс",
+      "evidence": "Жалған дауыстың бастапқы файлы"
+    },
+    {
+      "id": 7,
+      "title": "Ізсіз із",
+      "place": "Шие саябағы",
+      "topic": "Жеке деректер және қоғамдық Wi-Fi",
+      "evidence": "«Көз» дронының жазбасы"
+    },
+    {
+      "id": 8,
+      "title": "Улы жаңарту",
+      "place": "Робот шеберханасы",
+      "topic": "Зиянды қосымша және рұқсаттар",
+      "evidence": "Зиянды жаңартудың қолтаңбасы"
+    },
+    {
+      "id": 9,
+      "title": "Жалған дос",
+      "place": "Мектеп ауласы",
+      "topic": "Кибербуллинг және бейтаныс адамдар",
+      "evidence": "Бот-желінің басқару жазбасы"
+    },
+    {
+      "id": 10,
+      "title": "Бетперденің ар жағында",
+      "place": "MASK мұнарасы",
+      "topic": "Дәлел және дұрыс хабарлау",
+      "evidence": "MASK-тың бетпердесі мен күнделігі"
+    }
+  ],
+  "codex": [
+    {
+      "id": "sms",
+      "chapter": 1,
+      "title": "Күмәнді SMS келсе",
+      "steps": [
+        "Бейтаныс сілтемені баспа.",
+        "Жіберушіні ресми қосымша не сайт арқылы өзің тексер.",
+        "Ақша не код сұраса, ересекке көрсет.",
+        "Хабарламаны жой және «спам» деп белгіле."
+      ]
+    },
+    {
+      "id": "phishing",
+      "chapter": 2,
+      "title": "Фишинг хатты қалай тануға болады",
+      "steps": [
+        "Жіберушінің толық мекенжайын тексер.",
+        "Сілтеменің үстіне апарып (баспай) нақты адресін қара.",
+        "Күтпеген тіркемені ашпа.",
+        "Банкке оның ресми нөмірі арқылы өзің хабарлас.",
+        "Жалған хатты «фишинг» деп белгіле."
+      ]
+    },
+    {
+      "id": "password",
+      "chapter": 3,
+      "title": "Күшті құпиясөз",
+      "steps": [
+        "Ұзын құпиясөз-фраза қолдан: кемінде 12 таңба, бірнеше сөз.",
+        "Әр сайтқа басқа құпиясөз қой.",
+        "Құпиясөз менеджерін қолдан.",
+        "Құпиясөзді ешкімге айтпа, стикерге жазба.",
+        "Деректер ағып кетсе, құпиясөзді бірден ауыстыр."
+      ]
+    },
+    {
+      "id": "code",
+      "chapter": 4,
+      "title": "SMS-код — сенің кілтің",
+      "steps": [
+        "SMS-кодты ешқашан ешкімге айтпа, тіпті «банк қызметкеріне» де.",
+        "Екі сатылы растауды (2FA) қос.",
+        "Аккаунт ұрланса: қалпына келтір → құпиясөзді ауыстыр → барлық сессиядан шық → достарыңа ескерт.",
+        "Досың ақша не код сұраса, оған қоңырау шалып тексер."
+      ]
+    },
+    {
+      "id": "gamescam",
+      "chapter": 5,
+      "title": "«Тегін алмаз» деген — тұзақ",
+      "steps": [
+        "Тегін алмаз, скин не ақша уәдесі көбіне алаяқтық.",
+        "Ойынға тек ресми қосымша арқылы кір.",
+        "Белгісіз QR-кодты сканерлеме, сканерлесең адресін тексер.",
+        "Құлып белгісі (HTTPS) сайттың адал екенін білдірмейді.",
+        "Алданып қалсаң, құпиясөзді ауыстыр және ата-анаңа айт."
+      ]
+    },
+    {
+      "id": "voice",
+      "chapter": 6,
+      "title": "Таныс дауыс та жалған болуы мүмкін",
+      "steps": [
+        "Ақша не дерек сұраса, қоңырауды тоқтат.",
+        "Сол адамға өзіңе белгілі нөмірі арқылы қайта қоңырау шал.",
+        "Отбасыңмен «құпия сөз» келісіп ал.",
+        "Ресми жаңалықты тек ресми көзден тексер."
+      ]
+    },
+    {
+      "id": "privacy",
+      "chapter": 7,
+      "title": "Жеке деректеріңді қорға",
+      "steps": [
+        "Мекенжайыңды, мектебіңді, телефоныңды жарияламас бұрын ойлан.",
+        "Геолокацияны өшір, суретті кейін жарияла.",
+        "Профильді тек достарға ғана аш.",
+        "Қоғамдық Wi-Fi арқылы банкке не аккаунтқа кірме.",
+        "Күдікті желіге қосылма, мобильді интернетті қолдан."
+      ]
+    },
+    {
+      "id": "malware",
+      "chapter": 8,
+      "title": "Қосымшаны қауіпсіз орнат",
+      "steps": [
+        "Қосымшаны тек ресми дүкеннен орнат.",
+        "Рұқсаттарды тексер: ойынға контактілер мен SMS қажет емес.",
+        "Жаңартуды тек баптаулардан орнат, хабарламадағы сілтемеден емес.",
+        "Телефон біртүрлі жұмыс істесе, интернетті өшіріп, ересекке айт."
+      ]
+    },
+    {
+      "id": "stranger",
+      "chapter": 9,
+      "title": "Онлайндағы бейтаныс адам және буллинг",
+      "steps": [
+        "Біреу сурет, мекенжай не кездесу сұраса, сенімді ересекке айт.",
+        "Мазақтайтын хабарға жауап берме, скриншот сақта.",
+        "Бұғатта және платформаға хабарла.",
+        "Досыңды мазақтаса, оның жанында бол және ересектерге айт."
+      ]
+    },
+    {
+      "id": "incident",
+      "chapter": 10,
+      "title": "Бірдеңе болып қалса: жоспар",
+      "steps": [
+        "Тоқта, сабыр сақта.",
+        "Дәлелді сақта: скриншот, хат, нөмір, уақыт.",
+        "Құпиясөздерді ауыстыр, сессиялардан шық.",
+        "Банкке не платформаға оның ресми арнасы арқылы хабарлас.",
+        "Ата-анаңа не мұғаліміңе айт.",
+        "Полицияға хабарла."
+      ]
+    }
+  ]
+}

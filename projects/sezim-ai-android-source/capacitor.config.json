@@ -1,0 +1,9 @@
+{
+  "appId": "kz.ayala.ai",
+  "appName": "Ayala AI",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

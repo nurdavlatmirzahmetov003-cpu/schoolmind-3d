@@ -1,0 +1,3004 @@
+{
+ "version": 1,
+ "coordinateSystem": {
+  "up": "+Y",
+  "forward": "+Z",
+  "unit": "meter"
+ },
+ "animationNote": "MASK uses five authored prototype clips through AnimationMixer. Original hero rigs use smooth procedural locomotion blending; no unrelated source clip is relabelled walk or run.",
+ "assets": [
+  {
+   "id": "aiko",
+   "url": "/story/assets/aiko.glb",
+   "bytes": 1558368,
+   "sourceFile": "genshin_impact_-_arlecchino.glb",
+   "title": "Genshin impact - Arlecchino",
+   "author": "X9_YT (https://sketchfab.com/X9_YT)",
+   "license": "CC-BY-NC-4.0 (http://creativecommons.org/licenses/by-nc/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/genshin-impact-arlecchino-69cb7d3a1b8a4fb48b0125229b952916",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Verified +Z from Blender rendered front view.",
+    "targetMeasure": "height",
+    "target": 1.78,
+    "scale": 0.025269844446964482,
+    "translationBlender": [
+     0.02630206197500229,
+     -0.16284391283988953,
+     -0.0005990995559841394
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.4866063594818115,
+     -1.1698583790575867e-7,
+     -0.3418393135070801
+    ],
+    "max": [
+     0.4866064190864563,
+     1.7799997329711914,
+     0.3418358266353607
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression",
+    "KHR_materials_clearcoat"
+   ],
+   "skinned": true,
+   "jointCount": 179,
+   "rigNames": [
+    "Object_4"
+   ],
+   "boneMap": {
+    "hips": "_rootJoint",
+    "spine": "ValveBipedBip01_Spine_028",
+    "chest": "ValveBipedBip01_Spine2_030",
+    "head": "ValveBipedBip01_Head1_037",
+    "leftUpperArm": "ValveBipedBip01_L_UpperArm_057",
+    "leftLowerArm": "ValveBipedBip01_L_Forearm_061",
+    "leftHand": "ValveBipedBip01_L_Hand_071",
+    "rightUpperArm": "ValveBipedBip01_R_UpperArm_086",
+    "rightLowerArm": "ValveBipedBip01_R_Forearm_090",
+    "rightHand": "ValveBipedBip01_R_Hand_0100",
+    "leftUpperLeg": "ValveBipedBip01_L_Thigh_0116",
+    "leftLowerLeg": "ValveBipedBip01_L_Calf_0117",
+    "leftFoot": "ValveBipedBip01_L_Foot_0119",
+    "rightUpperLeg": "ValveBipedBip01_R_Thigh_0121",
+    "rightLowerLeg": "ValveBipedBip01_R_Calf_0122",
+    "rightFoot": "ValveBipedBip01_R_Foot_0124"
+   },
+   "jointRest": {
+    "hips": {
+     "gltfName": "_rootJoint",
+     "threeName": "_rootJoint",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "spine": {
+     "gltfName": "ValveBiped.Bip01_Spine_028",
+     "threeName": "ValveBipedBip01_Spine_028",
+     "translation": [
+      -0.40139898657798767,
+      3.9189414978027344,
+      2.066818952560425
+     ],
+     "rotation": [
+      0.5069498419761658,
+      0.4929525852203369,
+      0.506948709487915,
+      0.49295297265052795
+     ],
+     "scale": [
+      0.9999997615814209,
+      0.9999997615814209,
+      1
+     ],
+     "matrix": null
+    },
+    "chest": {
+     "gltfName": "ValveBiped.Bip01_Spine2_030",
+     "threeName": "ValveBipedBip01_Spine2_030",
+     "translation": [
+      2.370453119277954,
+      0.44135546684265137,
+      -0.000001550796127958165
+     ],
+     "rotation": [
+      3.958922789593089e-8,
+      -8.223071290558437e-8,
+      -0.006314365658909082,
+      0.999980092048645
+     ],
+     "scale": [
+      0.9999998211860657,
+      0.9999998807907104,
+      1
+     ],
+     "matrix": null
+    },
+    "head": {
+     "gltfName": "ValveBiped.Bip01_Head1_037",
+     "threeName": "ValveBipedBip01_Head1_037",
+     "translation": [
+      2.914416551589966,
+      0.5486660003662109,
+      8.994337576950784e-7
+     ],
+     "rotation": [
+      2.8826036668760935e-8,
+      -2.2969375734760433e-8,
+      0.054908256977796555,
+      0.9984914064407349
+     ],
+     "scale": [
+      0.9999998211860657,
+      0.9999997019767761,
+      1
+     ],
+     "matrix": null
+    },
+    "leftUpperArm": {
+     "gltfName": "ValveBiped.Bip01_L_UpperArm_057",
+     "threeName": "ValveBipedBip01_L_UpperArm_057",
+     "translation": [
+      3.986863851547241,
+      -0.5428817272186279,
+      -0.02437707781791687
+     ],
+     "rotation": [
+      -0.6067034006118774,
+      0.32483163475990295,
+      -0.17302384972572327,
+      0.7045978903770447
+     ],
+     "scale": [
+      1.000000238418579,
+      1.0000001192092896,
+      1.000000238418579
+     ],
+     "matrix": null
+    },
+    "leftLowerArm": {
+     "gltfName": "ValveBiped.Bip01_L_Forearm_061",
+     "threeName": "ValveBipedBip01_L_Forearm_061",
+     "translation": [
+      9.188809394836426,
+      -0.000036597251892089844,
+      -0.000013759010471403599
+     ],
+     "rotation": [
+      -0.0002582720771897584,
+      -0.007834887132048607,
+      -0.08976218849420547,
+      0.995932400226593
+     ],
+     "scale": [
+      1,
+      0.9999995827674866,
+      1.0000001192092896
+     ],
+     "matrix": null
+    },
+    "leftHand": {
+     "gltfName": "ValveBiped.Bip01_L_Hand_071",
+     "threeName": "ValveBipedBip01_L_Hand_071",
+     "translation": [
+      8.338183403015137,
+      -0.00004344619810581207,
+      0.000004968693247064948
+     ],
+     "rotation": [
+      0.6826751232147217,
+      0.015545154921710491,
+      -0.01359254214912653,
+      0.7304303050041199
+     ],
+     "scale": [
+      1.0000003576278687,
+      1,
+      0.9999998211860657
+     ],
+     "matrix": null
+    },
+    "rightUpperArm": {
+     "gltfName": "ValveBiped.Bip01_R_UpperArm_086",
+     "threeName": "ValveBipedBip01_R_UpperArm_086",
+     "translation": [
+      3.925685167312622,
+      -0.8621148467063904,
+      0.19014772772789001
+     ],
+     "rotation": [
+      0.6379095911979675,
+      -0.3021033704280853,
+      -0.18084383010864258,
+      0.6849091649055481
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999998211860657,
+      0.9999998807907104
+     ],
+     "matrix": null
+    },
+    "rightLowerArm": {
+     "gltfName": "ValveBiped.Bip01_R_Forearm_090",
+     "threeName": "ValveBipedBip01_R_Forearm_090",
+     "translation": [
+      8.989459037780762,
+      -0.000017642974853515625,
+      0.000011629075743258
+     ],
+     "rotation": [
+      0.0003684740513563156,
+      -0.0076201497577130795,
+      -0.08046822994947433,
+      0.9967280030250549
+     ],
+     "scale": [
+      0.9999998807907104,
+      0.9999997615814209,
+      1.0000001192092896
+     ],
+     "matrix": null
+    },
+    "rightHand": {
+     "gltfName": "ValveBiped.Bip01_R_Hand_0100",
+     "threeName": "ValveBipedBip01_R_Hand_0100",
+     "translation": [
+      8.338167190551758,
+      0.000012168660759925842,
+      -0.000011033567716367543
+     ],
+     "rotation": [
+      -0.6795815229415894,
+      -0.010913455858826637,
+      -0.009202924557030201,
+      0.7334610819816589
+     ],
+     "scale": [
+      0.9999997615814209,
+      1,
+      0.9999998211860657
+     ],
+     "matrix": null
+    },
+    "leftUpperLeg": {
+     "gltfName": "ValveBiped.Bip01_L_Thigh_0116",
+     "threeName": "ValveBipedBip01_L_Thigh_0116",
+     "translation": [
+      3.0930514335632324,
+      -0.06575778871774673,
+      0.9596716165542603
+     ],
+     "rotation": [
+      -0.48255932331085205,
+      0.5168707370758057,
+      -0.5117899775505066,
+      0.487905889749527
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999998807907104,
+      1.0000001192092896
+     ],
+     "matrix": null
+    },
+    "leftLowerLeg": {
+     "gltfName": "ValveBiped.Bip01_L_Calf_0117",
+     "threeName": "ValveBipedBip01_L_Calf_0117",
+     "translation": [
+      16.953289031982422,
+      -0.000017342506907880306,
+      0.000003831744834315032
+     ],
+     "rotation": [
+      -0.0001331265812041238,
+      0.0019649637397378683,
+      0.04235376790165901,
+      0.9991007447242737
+     ],
+     "scale": [
+      0.9999998211860657,
+      0.9999997615814209,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "leftFoot": {
+     "gltfName": "ValveBiped.Bip01_L_Foot_0119",
+     "threeName": "ValveBipedBip01_L_Foot_0119",
+     "translation": [
+      17.77228546142578,
+      0.04656733572483063,
+      -0.002650067675858736
+     ],
+     "rotation": [
+      -0.060694511979818344,
+      -0.07055981457233429,
+      -0.5502070784568787,
+      0.8298251032829285
+     ],
+     "scale": [
+      0.9999998211860657,
+      0.9999998211860657,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "rightUpperLeg": {
+     "gltfName": "ValveBiped.Bip01_R_Thigh_0121",
+     "threeName": "ValveBipedBip01_R_Thigh_0121",
+     "translation": [
+      -3.895845890045166,
+      -0.0657653957605362,
+      0.9596826434135437
+     ],
+     "rotation": [
+      -0.5117940902709961,
+      0.4879016578197479,
+      -0.4825645089149475,
+      0.5168657898902893
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999997615814209,
+      0.9999998807907104
+     ],
+     "matrix": null
+    },
+    "rightLowerLeg": {
+     "gltfName": "ValveBiped.Bip01_R_Calf_0122",
+     "threeName": "ValveBipedBip01_R_Calf_0122",
+     "translation": [
+      16.953344345092773,
+      0.00002882140688598156,
+      -4.340727173257619e-7
+     ],
+     "rotation": [
+      0.0001332368265138939,
+      -0.001965621253475547,
+      0.042367830872535706,
+      0.9991001486778259
+     ],
+     "scale": [
+      1,
+      0.9999999403953552,
+      1.000000238418579
+     ],
+     "matrix": null
+    },
+    "rightFoot": {
+     "gltfName": "ValveBiped.Bip01_R_Foot_0124",
+     "threeName": "ValveBipedBip01_R_Foot_0124",
+     "translation": [
+      17.77220344543457,
+      0.046656519174575806,
+      0.002660278230905533
+     ],
+     "rotation": [
+      0.06551121175289154,
+      0.0673472136259079,
+      -0.5510389804840088,
+      0.8291735053062439
+     ],
+     "scale": [
+      0.9999998807907104,
+      1,
+      1.0000001192092896
+     ],
+     "matrix": null
+    }
+   },
+   "clips": [],
+   "limitations": [
+    "Source contains a skeletal rig but no locomotion animation; runtime gait must be procedural or retargeted. Extreme cloth collisions are not solved by this conversion."
+   ],
+   "sha256": "2bc60f1faa5ba24c0de7917776ed2d95f0111fa14ff64ec7fb7f8a53c0a0fdb0",
+   "processing": {
+    "geometry": [
+     {
+      "method": "Original source geometry, skinning and bind matrices retained exactly. Normalized through an added glTF scene-root node."
+     }
+    ],
+    "compression": {
+     "tool": "glTF Transform 4.5.1",
+     "method": "Draco edgebreaker",
+     "skinJointOrderAndInverseBindMatrices": "exactly preserved",
+     "clipNamesAndChannelCounts": "exactly preserved",
+     "nodeTransformTolerance": 0.000001,
+     "bytesBefore": 3048268,
+     "bytesAfter": 1558368
+    },
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "aircraft",
+   "url": "/story/assets/aircraft.glb",
+   "bytes": 1917800,
+   "sourceFile": "uav_skat_e-_static.glb",
+   "title": "UAV_SKAT_E- Static",
+   "author": "space88engineer (https://sketchfab.com/space88engineer)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/uav-skat-e-static-ee07053918874bbeb9f7d5e79ed38689",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Original UAV orientation preserved after source presentation geometry removal.",
+    "targetMeasure": "length",
+    "target": 6,
+    "scale": 5.899930698890901,
+    "translationBlender": [
+     0.014313573949038982,
+     -0.3665904104709625,
+     0.23040924966335297
+    ]
+   },
+   "bounds": {
+    "min": [
+     -2.9856667518615723,
+     3.5390257835388184e-8,
+     -2.604203701019287
+    ],
+    "max": [
+     2.9856667518615723,
+     1.2638301849365234,
+     2.604203939437866
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression",
+    "KHR_materials_emissive_strength",
+    "KHR_materials_specular"
+   ],
+   "skinned": false,
+   "jointCount": 0,
+   "rigNames": [],
+   "boneMap": {},
+   "jointRest": {},
+   "clips": [],
+   "limitations": [
+    "Source technical presentation frame removed; extracted static UAV is moved by the game as a single object."
+   ],
+   "sha256": "62b7b905a7b6af8eab2a9abc9680a3cd1dad4793ac0f1ac7c591203d4b07153a",
+   "processing": {
+    "geometry": [
+     {
+      "method": "Blender decimate",
+      "ratio": 0.4143954607758758
+     }
+    ],
+    "compression": null,
+    "originCorrectionGltf": [
+     -0.01429438591003418,
+     -0.4359052777290344,
+     -0.35178518295288086
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   },
+   "removedPresentationObjects": [
+    "s.0265_11 - Default_0",
+    "s.0245_06 - Default_0",
+    "s.0244_Mirrored_07 - Default_0",
+    "s.0243_Mirrored_08 - Default_0",
+    "s.0242_09 - Default_0",
+    "s.0241_Mirrored_10 - Default_0",
+    "s.0231_05 - Default_0",
+    "s.0264_11 - Default_0",
+    "s.0252_Mirrored_08 - Default_0",
+    "s.0251_06 - Default_0",
+    "s.0249_10 - Default_0",
+    "s.0248_Mirrored_09 - Default_0",
+    "s.0247_Mirrored_07 - Default_0",
+    "Plane020_15 - Default_0",
+    "Plane021_15 - Default_0",
+    "Plane022_15 - Default_0",
+    "Plane023_15 - Default_0",
+    "Plane024_15 - Default_0",
+    "Plane025_15 - Default_0",
+    "Plane026_15 - Default_0",
+    "Plane027_15 - Default_0",
+    "Plane028_15 - Default_0",
+    "Plane029_15 - Default_0",
+    "Plane030_15 - Default_0",
+    "Plane031_15 - Default_0",
+    "Plane032_15 - Default_0",
+    "Plane033_15 - Default_0",
+    "Plane034_15 - Default_0",
+    "Plane035_15 - Default_0",
+    "Plane036_15 - Default_0",
+    "Plane037_15 - Default_0",
+    "Plane038_04 - Default_0",
+    "Object002_15 - Default_0",
+    "Object003_15 - Default_0"
+   ]
+  },
+  {
+   "id": "drone",
+   "url": "/story/assets/drone.glb",
+   "bytes": 243472,
+   "sourceFile": "drone_white.glb",
+   "title": "drone white",
+   "author": "victory_mirosya (https://sketchfab.com/victory_mirosya)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/drone-white-13bf95cfb3b84bfbad9e49c0131fc173",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Preserved original source facing; no directional locomotion required.",
+    "targetMeasure": "length",
+    "target": 1,
+    "scale": 0.12578950888365253,
+    "translationBlender": [
+     -0.0004435903101693839,
+     0.0001909348793560639,
+     0.007152452599257231
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.4017568528652191,
+     0.02271057851612568,
+     -0.31036490201950073
+    ],
+    "max": [
+     0.40086978673934937,
+     0.1652161031961441,
+     0.28338852524757385
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression",
+    "KHR_materials_specular"
+   ],
+   "skinned": false,
+   "jointCount": 0,
+   "rigNames": [],
+   "boneMap": {},
+   "jointRest": {},
+   "clips": [
+    {
+     "name": "Animation",
+     "duration": 0.2916666666666667,
+     "channels": 6
+    }
+   ],
+   "limitations": [],
+   "sha256": "2adbaab77de7407c590a86a71593ee597a4200fb54a8dbe1a87fe75d255a942f",
+   "processing": {
+    "geometry": [
+     {
+      "method": "Blender decimate",
+      "ratio": 0.408606895649971
+     }
+    ],
+    "compression": null,
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "hovercar",
+   "url": "/story/assets/hovercar.glb",
+   "bytes": 5104348,
+   "sourceFile": "free_cyberpunk_hovercar.glb",
+   "title": "(FREE) Cyberpunk Hovercar",
+   "author": "Karol Miklas (https://sketchfab.com/karolmiklas)",
+   "license": "CC-BY-SA-4.0 (http://creativecommons.org/licenses/by-sa/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/free-cyberpunk-hovercar-3205b1075bb44ffc826bce0c2a04d74c",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Verified +Z from Blender rendered front view.",
+    "targetMeasure": "length",
+    "target": 4.5,
+    "scale": 0.4084549080113598,
+    "translationBlender": [
+     0,
+     0.3664495348930359,
+     0.3183327615261078
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.9612811207771301,
+     0.04430577903985977,
+     -2.249999761581421
+    ],
+    "max": [
+     0.9613134264945984,
+     1.1880559921264648,
+     2.249999523162842
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression",
+    "KHR_materials_specular",
+    "KHR_materials_ior"
+   ],
+   "skinned": false,
+   "jointCount": 0,
+   "rigNames": [],
+   "boneMap": {},
+   "jointRest": {},
+   "clips": [
+    {
+     "name": "Take 01",
+     "duration": 50,
+     "channels": 88
+    }
+   ],
+   "limitations": [],
+   "sha256": "7c11b03ed9cc631bb225959ad96993f3c9c248ca9a508f0dad55045f10d2971f",
+   "processing": {
+    "geometry": [],
+    "compression": null,
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "jacket",
+   "url": "/story/assets/jacket.glb",
+   "bytes": 2075880,
+   "sourceFile": "cyberpunk_2077_-_vs_jacket.glb",
+   "title": "Cyberpunk 2077 - V's Jacket",
+   "author": "Andromeda (https://sketchfab.com/div.andromeda)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/cyberpunk-2077-vs-jacket-d8caad07019141a0963aa66abb0efbf7",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Preserved original source facing; no directional locomotion required.",
+    "targetMeasure": "height",
+    "target": 0.7,
+    "scale": 0.10662823805594616,
+    "translationBlender": [
+     0.0008529640617780387,
+     0.024269385263323784,
+     0.3832027316093445
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.5020316243171692,
+     1.787534813502134e-7,
+     -0.16317065060138702
+    ],
+    "max": [
+     0.5020315647125244,
+     0.700019121170044,
+     0.16318219900131226
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression"
+   ],
+   "skinned": false,
+   "jointCount": 0,
+   "rigNames": [],
+   "boneMap": {},
+   "jointRest": {},
+   "clips": [],
+   "limitations": [
+    "Standalone accessory, not automatically fitted or skinned to every character. Use an equipment socket or display pedestal."
+   ],
+   "sha256": "f5469e6c1e418a230e290a6dbc50136d0be4f67f575c7a851fde313299e1b350",
+   "processing": {
+    "geometry": [],
+    "compression": null,
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "kai",
+   "url": "/story/assets/kai.glb",
+   "bytes": 2910420,
+   "sourceFile": "xiangli_yao_wuthering_waves.glb",
+   "title": "Xiangli Yao wuthering waves",
+   "author": "Chía Lucía (https://sketchfab.com/Lucy19mlp)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/xiangli-yao-wuthering-waves-f0d9fc7b5bd647ceb06d3248453baa05",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Verified +Z from Blender rendered front view.",
+    "targetMeasure": "height",
+    "target": 1.82,
+    "scale": 1.0476294639012622,
+    "translationBlender": [
+     0.0010323172900825739,
+     -0.09477624297142029,
+     -0.001469757524318993
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.6740671992301941,
+     0.000001918903762998525,
+     -0.22925889492034912
+    ],
+    "max": [
+     0.6740672588348389,
+     1.8200000524520874,
+     0.22926214337348938
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression"
+   ],
+   "skinned": true,
+   "jointCount": 613,
+   "rigNames": [
+    "Object_4"
+   ],
+   "boneMap": {
+    "hips": "Hips_07",
+    "spine": "Spine_022",
+    "chest": "Chest_036",
+    "head": "Head_060",
+    "leftUpperArm": "Left_arm_039",
+    "leftLowerArm": "Left_elbow_041",
+    "leftHand": "Left_wrist_043",
+    "rightUpperArm": "Right_arm_096",
+    "rightLowerArm": "Right_elbow_098",
+    "rightHand": "Right_wrist_0100",
+    "leftUpperLeg": "Left_leg_012",
+    "leftLowerLeg": "Left_knee_013",
+    "leftFoot": "Left_ankle_014",
+    "rightUpperLeg": "Right_leg_08",
+    "rightLowerLeg": "Right_knee_09",
+    "rightFoot": "Right_ankle_010"
+   },
+   "jointRest": {
+    "hips": {
+     "gltfName": "Hips_07",
+     "threeName": "Hips_07",
+     "translation": [
+      0,
+      0.0010378408478572965,
+      0.9563764929771423
+     ],
+     "rotation": [
+      0.7071067094802856,
+      0,
+      0,
+      0.7071068286895752
+     ],
+     "scale": [
+      1,
+      0.9999999403953552,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "spine": {
+     "gltfName": "Spine_022",
+     "threeName": "Spine_022",
+     "translation": [
+      0.000003170437594235409,
+      0.029652297496795654,
+      -0.0007182838162407279
+     ],
+     "rotation": [
+      0.020629631355404854,
+      7.658481138150819e-8,
+      7.658481138150819e-8,
+      0.9997872114181519
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "chest": {
+     "gltfName": "Chest_036",
+     "threeName": "Chest_036",
+     "translation": [
+      2.072858151791479e-8,
+      0.2784759998321533,
+      -0.0062746889889240265
+     ],
+     "rotation": [
+      0.9997166991233826,
+      -6.897236914937821e-8,
+      7.615008712491544e-8,
+      0.023806428536772728
+     ],
+     "scale": [
+      1,
+      0.9999999403953552,
+      0.999886691570282
+     ],
+     "matrix": null
+    },
+    "head": {
+     "gltfName": "Head_060",
+     "threeName": "Head_060",
+     "translation": [
+      2.531308496145357e-14,
+      0.10216125100851059,
+      -1.1175870895385742e-8
+     ],
+     "rotation": [
+      -0.13165056705474854,
+      1.885610458884912e-7,
+      1.880894302530578e-7,
+      0.9912961721420288
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "leftUpperArm": {
+     "gltfName": "Left arm_039",
+     "threeName": "Left_arm_039",
+     "translation": [
+      1.862645149230957e-9,
+      0.12658491730690002,
+      8.66129994392395e-8
+     ],
+     "rotation": [
+      -0.26994988322257996,
+      -0.2201199233531952,
+      -0.00942619051784277,
+      0.9373288750648499
+     ],
+     "scale": [
+      0.9999999403953552,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "leftLowerArm": {
+     "gltfName": "Left elbow_041",
+     "threeName": "Left_elbow_041",
+     "translation": [
+      4.470348358154297e-8,
+      0.2314082235097885,
+      3.91155481338501e-8
+     ],
+     "rotation": [
+      0.008577847853302956,
+      0.009472462348639965,
+      -0.0037185095716267824,
+      0.9999114274978638
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "leftHand": {
+     "gltfName": "Left wrist_043",
+     "threeName": "Left_wrist_043",
+     "translation": [
+      -5.587935447692871e-8,
+      0.23189905285835266,
+      9.12696123123169e-8
+     ],
+     "rotation": [
+      -0.028007321059703827,
+      -0.03342767432332039,
+      0.016204020008444786,
+      0.9989172220230103
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "rightUpperArm": {
+     "gltfName": "Right arm_096",
+     "threeName": "Right_arm_096",
+     "translation": [
+      -1.862645149230957e-9,
+      0.1265849620103836,
+      1.5925616025924683e-7
+     ],
+     "rotation": [
+      -0.26994794607162476,
+      0.2201184779405594,
+      0.009422517381608486,
+      0.9373298287391663
+     ],
+     "scale": [
+      1,
+      1,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "rightLowerArm": {
+     "gltfName": "Right elbow_098",
+     "threeName": "Right_elbow_098",
+     "translation": [
+      2.60770320892334e-8,
+      0.23140785098075867,
+      2.2351741790771484e-8
+     ],
+     "rotation": [
+      0.00857539288699627,
+      -0.009472047910094261,
+      0.003721305401995778,
+      0.9999115467071533
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999999403953552,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "rightHand": {
+     "gltfName": "Right wrist_0100",
+     "threeName": "Right_wrist_0100",
+     "translation": [
+      1.4901161193847656e-8,
+      0.23189936578273773,
+      1.2293457984924316e-7
+     ],
+     "rotation": [
+      -0.027933815494179726,
+      0.033406179398298264,
+      -0.016271354630589485,
+      0.998918890953064
+     ],
+     "scale": [
+      1.0000001192092896,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "leftUpperLeg": {
+     "gltfName": "Left leg_012",
+     "threeName": "Left_leg_012",
+     "translation": [
+      0.07315348088741302,
+      -0.014604805037379265,
+      -0.01143082045018673
+     ],
+     "rotation": [
+      0.9998719096183777,
+      0.008721940219402313,
+      0.007671610917896032,
+      -0.011013071984052658
+     ],
+     "scale": [
+      1.0000165700912476,
+      1.0000001192092896,
+      1.0000331401824951
+     ],
+     "matrix": null
+    },
+    "leftLowerLeg": {
+     "gltfName": "Left knee_013",
+     "threeName": "Left_knee_013",
+     "translation": [
+      1.557054929435253e-8,
+      0.4083380103111267,
+      0
+     ],
+     "rotation": [
+      0.0774509385228157,
+      0.0005917560774832964,
+      0.0005959246191196144,
+      0.9969959259033203
+     ],
+     "scale": [
+      1,
+      1,
+      0.9999998807907104
+     ],
+     "matrix": null
+    },
+    "leftFoot": {
+     "gltfName": "Left ankle_014",
+     "threeName": "Left_ankle_014",
+     "translation": [
+      -1.6298145055770874e-9,
+      0.427545428276062,
+      -1.0477378964424133e-9
+     ],
+     "rotation": [
+      -0.5134046077728271,
+      -0.01019798219203949,
+      0.0035485283005982637,
+      0.8580787181854248
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999999403953552,
+      0.9999998807907104
+     ],
+     "matrix": null
+    },
+    "rightUpperLeg": {
+     "gltfName": "Right leg_08",
+     "threeName": "Right_leg_08",
+     "translation": [
+      -0.07315348088741302,
+      -0.014604805037379265,
+      -0.01143082045018673
+     ],
+     "rotation": [
+      0.9998719096183777,
+      -0.008721940219402313,
+      -0.007671610917896032,
+      -0.011013071984052658
+     ],
+     "scale": [
+      1.0000165700912476,
+      1.0000001192092896,
+      1.0000331401824951
+     ],
+     "matrix": null
+    },
+    "rightLowerLeg": {
+     "gltfName": "Right knee_09",
+     "threeName": "Right_knee_09",
+     "translation": [
+      -1.557054929435253e-8,
+      0.4083380103111267,
+      0
+     ],
+     "rotation": [
+      0.0774509385228157,
+      -0.0005917560774832964,
+      -0.0005959246191196144,
+      0.9969959259033203
+     ],
+     "scale": [
+      1,
+      1,
+      0.9999998807907104
+     ],
+     "matrix": null
+    },
+    "rightFoot": {
+     "gltfName": "Right ankle_010",
+     "threeName": "Right_ankle_010",
+     "translation": [
+      1.6298145055770874e-9,
+      0.427545428276062,
+      -1.0477378964424133e-9
+     ],
+     "rotation": [
+      -0.5134046077728271,
+      0.01019798219203949,
+      -0.0035485283005982637,
+      0.8580787181854248
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999999403953552,
+      0.9999998807907104
+     ],
+     "matrix": null
+    }
+   },
+   "clips": [],
+   "limitations": [
+    "Source contains a skeletal rig but no locomotion animation; runtime gait must be procedural or retargeted. Extreme cloth collisions are not solved by this conversion."
+   ],
+   "sha256": "b49fef78805bf950a500d1a394e56ba0701d6fe243500fac1a0dcf920ff8a7ca",
+   "processing": {
+    "geometry": [
+     {
+      "method": "Original source geometry, skinning and bind matrices retained exactly. Normalized through an added glTF scene-root node."
+     }
+    ],
+    "compression": {
+     "tool": "glTF Transform 4.5.1",
+     "method": "Draco edgebreaker",
+     "skinJointOrderAndInverseBindMatrices": "exactly preserved",
+     "clipNamesAndChannelCounts": "exactly preserved",
+     "nodeTransformTolerance": 0.000001,
+     "bytesBefore": 9248972,
+     "bytesAfter": 2910420
+    },
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "mask",
+   "url": "/story/assets/mask.glb",
+   "bytes": 7632536,
+   "sourceFile": "xxx_-_beyond_fear.glb",
+   "title": "XXX - Beyond Fear",
+   "author": "Sam Naot (https://sketchfab.com/wanderingnote_jp)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/xxx-beyond-fear-cf6990bd9b6442db932092fd82a123a4",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Verified +Z from Blender rendered front view.",
+    "targetMeasure": "height",
+    "target": 1.9,
+    "scale": 1.0006779570777866,
+    "translationBlender": [
+     0.0005053427303209901,
+     -0.00016314414096996188,
+     0.9510146975517273
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.6185327172279358,
+     0.000014901161193847656,
+     -0.4322091341018677
+    ],
+    "max": [
+     0.618057131767273,
+     1.8998901844024658,
+     0.43232837319374084
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression"
+   ],
+   "skinned": true,
+   "jointCount": 27,
+   "rigNames": [
+    "CQMASKRig"
+   ],
+   "boneMap": {
+    "hips": "CQHips",
+    "spine": "CQSpine",
+    "chest": "CQChest",
+    "neck": "CQNeck",
+    "head": "CQHead",
+    "leftUpperArm": "CQLeftUpperArm",
+    "leftLowerArm": "CQLeftLowerArm",
+    "leftHand": "CQLeftHand",
+    "leftUpperLeg": "CQLeftUpperLeg",
+    "leftLowerLeg": "CQLeftLowerLeg",
+    "leftFoot": "CQLeftFoot",
+    "leftShoulder": "CQLeftShoulder",
+    "rightUpperArm": "CQRightUpperArm",
+    "rightLowerArm": "CQRightLowerArm",
+    "rightHand": "CQRightHand",
+    "rightUpperLeg": "CQRightUpperLeg",
+    "rightLowerLeg": "CQRightLowerLeg",
+    "rightFoot": "CQRightFoot",
+    "rightShoulder": "CQRightShoulder"
+   },
+   "jointRest": [],
+   "clips": [
+    {
+     "name": "CQMASK_Idle",
+     "seconds": 3
+    },
+    {
+     "name": "CQMASK_Walk",
+     "seconds": 1.2
+    },
+    {
+     "name": "CQMASK_Run",
+     "seconds": 0.8
+    },
+    {
+     "name": "CQMASK_Threat",
+     "seconds": 2
+    },
+    {
+     "name": "CQMASK_Hit",
+     "seconds": 0.6
+    }
+   ],
+   "limitations": [
+    "Prototype anatomical skinning, not manually weight-painted production rig.",
+    "The original static long coat cannot guarantee zero self-intersection in extreme crouches/somersaults.",
+    "Fingers and face remain rigid within the hand/head bones.",
+    "Walking clips are in-place; navigation/root movement must come from the game controller."
+   ],
+   "sha256": "5ac235b40367e5cce0dfb44b262f22fbff2f4f087fbcaa6a6aea24286e20b10c",
+   "processing": {
+    "geometry": [
+     {
+      "method": "Blender decimate",
+      "ratio": 0.2376534102274145
+     }
+    ],
+    "compression": null,
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "v3Rig": true,
+    "poseSamples": 25,
+    "neutralMaxErrorMeters": 1.3838839248572819e-7,
+    "finitePoseBounds": true
+   },
+   "rigProvenance": "CyberQuest V3 / 27-joint anatomical skin with separate coat panels, original geometry and materials retained."
+  },
+  {
+   "id": "mech",
+   "url": "/story/assets/mech.glb",
+   "bytes": 3414332,
+   "sourceFile": "walker_mech.glb",
+   "title": "Walker mech",
+   "author": "Kai Xiang (https://sketchfab.com/kirikom9000)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/walker-mech-89bb80c437b74370b6c753d1e0a89c7f",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Preserved original source facing; no directional locomotion required.",
+    "targetMeasure": "height",
+    "target": 3.5,
+    "scale": 1.0633631276531446,
+    "translationBlender": [
+     0,
+     -0.41880446672439575,
+     0.013777186162769794
+    ]
+   },
+   "bounds": {
+    "min": [
+     -1.3407374620437622,
+     -0.00000251084566116333,
+     -2.4896676540374756
+    ],
+    "max": [
+     1.3407678604125977,
+     3.5000195503234863,
+     2.4896697998046875
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression"
+   ],
+   "skinned": true,
+   "jointCount": 105,
+   "rigNames": [
+    "Object_5"
+   ],
+   "boneMap": {},
+   "jointRest": {},
+   "clips": [
+    {
+     "name": "Mesh_Mech_Full_Config",
+     "duration": 2,
+     "channels": 326
+    }
+   ],
+   "limitations": [],
+   "sha256": "c85d553eb3fe5053e48c9ef360960b8e98e9e1da4895a326645b1d060614239d",
+   "processing": {
+    "geometry": [],
+    "compression": null,
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "player-car",
+   "url": "/story/assets/player-car.glb",
+   "bytes": 2868556,
+   "sourceFile": "free_concept_car_011__-_public_domain_cc0.glb",
+   "title": "FREE Concept Car 011  - public domain (CC0)",
+   "author": "Unity Fan youtube channel (https://sketchfab.com/unityfan777)",
+   "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+   "sourceUrl": "https://sketchfab.com/3d-models/free-concept-car-011-public-domain-cc0-099f72bca4494ef9af317e8d76cd99af",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Verified +Z from Blender rendered front view.",
+    "targetMeasure": "length",
+    "target": 4.5,
+    "scale": 1.032523811206642,
+    "translationBlender": [
+     6.15432185213649e-8,
+     -2.2909114360809326,
+     0.051496654748916626
+    ]
+   },
+   "bounds": {
+    "min": [
+     -1.0640809535980225,
+     -3.331151465779669e-10,
+     -2.249995708465576
+    ],
+    "max": [
+     1.0640809535980225,
+     1.3026199340820312,
+     2.249995708465576
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression",
+    "KHR_materials_clearcoat",
+    "KHR_materials_emissive_strength",
+    "KHR_materials_specular",
+    "KHR_texture_transform"
+   ],
+   "skinned": true,
+   "jointCount": 4,
+   "rigNames": [
+    "Object_369"
+   ],
+   "boneMap": {},
+   "jointRest": {},
+   "clips": [],
+   "limitations": [
+    "Source door showcase animations are omitted from the runtime asset to retain the assembled drivable form. Original clips remain in the source and editable Blender copy."
+   ],
+   "sha256": "ca0e3e014c9ea1853c982d8c1860a0d18f2bfc0fd8e5d288be8bb5dc604a240c",
+   "processing": {
+    "geometry": [
+     {
+      "method": "Original source geometry, skinning and bind matrices retained exactly. Normalized through an added glTF scene-root node."
+     }
+    ],
+    "compression": {
+     "tool": "glTF Transform 4.5.1",
+     "method": "Draco edgebreaker",
+     "skinJointOrderAndInverseBindMatrices": "exactly preserved",
+     "clipNamesAndChannelCounts": "exactly preserved",
+     "nodeTransformTolerance": 0.000001,
+     "bytesBefore": 13041868,
+     "bytesAfter": 2868460
+    },
+    "originCorrectionGltf": [
+     -1.1920928955078125e-7,
+     -0.04048854112625122,
+     -0.0000040531158447265625
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "ren",
+   "url": "/story/assets/ren.glb",
+   "bytes": 1185032,
+   "sourceFile": "aalto_wuthering_waves.glb",
+   "title": "Aalto wuthering waves",
+   "author": "ilyakardailskiy (https://sketchfab.com/ilyakardailskiy)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/aalto-wuthering-waves-ee84fe4b92d242368a6a70fda7ed2701",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Verified +Z from Blender rendered front view.",
+    "targetMeasure": "height",
+    "target": 1.82,
+    "scale": 0.45013388381954533,
+    "translationBlender": [
+     -0.0000033805888506321935,
+     -0.03963745757937431,
+     0.00349640054628253
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.7139825820922852,
+     -1.0603260136576864e-7,
+     -0.24851404130458832
+    ],
+    "max": [
+     0.7139844298362732,
+     1.8200005292892456,
+     0.24854055047035217
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression"
+   ],
+   "skinned": true,
+   "jointCount": 19,
+   "rigNames": [
+    "REN_PrototypeRig"
+   ],
+   "boneMap": {
+    "hips": "CQHips",
+    "spine": "CQSpine",
+    "chest": "CQChest",
+    "head": "CQHead",
+    "leftUpperArm": "CQLeftUpperArm",
+    "leftLowerArm": "CQLeftLowerArm",
+    "leftHand": "CQLeftHand",
+    "rightUpperArm": "CQRightUpperArm",
+    "rightLowerArm": "CQRightLowerArm",
+    "rightHand": "CQRightHand",
+    "leftUpperLeg": "CQLeftUpperLeg",
+    "leftLowerLeg": "CQLeftLowerLeg",
+    "leftFoot": "CQLeftFoot",
+    "rightUpperLeg": "CQRightUpperLeg",
+    "rightLowerLeg": "CQRightLowerLeg",
+    "rightFoot": "CQRightFoot"
+   },
+   "jointRest": {
+    "hips": {
+     "gltfName": "CQHips",
+     "threeName": "CQHips",
+     "translation": [
+      0,
+      0.9599999785423279,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "spine": {
+     "gltfName": "CQSpine",
+     "threeName": "CQSpine",
+     "translation": [
+      0,
+      0.12000006437301636,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "chest": {
+     "gltfName": "CQChest",
+     "threeName": "CQChest",
+     "translation": [
+      0,
+      0.2099999189376831,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "head": {
+     "gltfName": "CQHead",
+     "threeName": "CQHead",
+     "translation": [
+      0,
+      0.07999992370605469,
+      0
+     ],
+     "rotation": [
+      0,
+      0,
+      0,
+      1
+     ],
+     "scale": [
+      1,
+      0.9999999403953552,
+      1
+     ],
+     "matrix": null
+    },
+    "leftUpperArm": {
+     "gltfName": "CQLeftUpperArm",
+     "threeName": "CQLeftUpperArm",
+     "translation": [
+      -7.105427357601002e-15,
+      0.1900000125169754,
+      0
+     ],
+     "rotation": [
+      -0.31234753131866455,
+      -0.31234756112098694,
+      0.1095656305551529,
+      0.8904343843460083
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "leftLowerArm": {
+     "gltfName": "CQLeftLowerArm",
+     "threeName": "CQLeftLowerArm",
+     "translation": [
+      2.9178313099009756e-8,
+      0.32015639543533325,
+      4.520268959140594e-8
+     ],
+     "rotation": [
+      0.026815349236130714,
+      0.033444587141275406,
+      -0.020018255338072777,
+      0.9988802075386047
+     ],
+     "scale": [
+      1.0000001192092896,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "leftHand": {
+     "gltfName": "CQLeftHand",
+     "threeName": "CQLeftHand",
+     "translation": [
+      5.980545836337114e-8,
+      0.28017860651016235,
+      1.1906958974350346e-7
+     ],
+     "rotation": [
+      -0.06802137196063995,
+      -0.08833228051662445,
+      0.056899406015872955,
+      0.9921355843544006
+     ],
+     "scale": [
+      1.0000001192092896,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "rightUpperArm": {
+     "gltfName": "CQRightUpperArm",
+     "threeName": "CQRightUpperArm",
+     "translation": [
+      7.105427357601002e-15,
+      0.1900000125169754,
+      0
+     ],
+     "rotation": [
+      -0.31234753131866455,
+      0.31234756112098694,
+      -0.1095656305551529,
+      0.8904343843460083
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "rightLowerArm": {
+     "gltfName": "CQRightLowerArm",
+     "threeName": "CQRightLowerArm",
+     "translation": [
+      -2.9178313099009756e-8,
+      0.32015639543533325,
+      4.520268959140594e-8
+     ],
+     "rotation": [
+      0.026815349236130714,
+      -0.033444587141275406,
+      0.020018255338072777,
+      0.9988802075386047
+     ],
+     "scale": [
+      1.0000001192092896,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "rightHand": {
+     "gltfName": "CQRightHand",
+     "threeName": "CQRightHand",
+     "translation": [
+      -5.980545836337114e-8,
+      0.28017860651016235,
+      1.1906958974350346e-7
+     ],
+     "rotation": [
+      -0.06802137196063995,
+      0.08833228051662445,
+      -0.056899406015872955,
+      0.9921355843544006
+     ],
+     "scale": [
+      1.0000001192092896,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "leftUpperLeg": {
+     "gltfName": "CQLeftUpperLeg",
+     "threeName": "CQLeftUpperLeg",
+     "translation": [
+      0.10999999940395355,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.9999662041664124,
+      -0.005813563708215952,
+      -0.005813543684780598,
+      0.00003379855115781538
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "leftLowerLeg": {
+     "gltfName": "CQLeftLowerLeg",
+     "threeName": "CQLeftLowerLeg",
+     "translation": [
+      -5.122274160385132e-9,
+      0.430029034614563,
+      0
+     ],
+     "rotation": [
+      0.0000016283477179968031,
+      0.00013842042244505137,
+      -0.00013839082384947687,
+      1
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999998807907104,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "leftFoot": {
+     "gltfName": "CQLeftFoot",
+     "threeName": "CQLeftFoot",
+     "translation": [
+      2.4447388558002103e-9,
+      0.42002981901168823,
+      2.5852386204006095e-11
+     ],
+     "rotation": [
+      -0.5584104061126709,
+      -0.008261146955192089,
+      0.001613994245417416,
+      0.8295221328735352
+     ],
+     "scale": [
+      0.9999999403953552,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "rightUpperLeg": {
+     "gltfName": "CQRightUpperLeg",
+     "threeName": "CQRightUpperLeg",
+     "translation": [
+      -0.10999999940395355,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.9999662041664124,
+      0.005813563708215952,
+      0.005813543684780598,
+      0.00003379855115781538
+     ],
+     "scale": [
+      1,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "rightLowerLeg": {
+     "gltfName": "CQRightLowerLeg",
+     "threeName": "CQRightLowerLeg",
+     "translation": [
+      5.122274160385132e-9,
+      0.430029034614563,
+      0
+     ],
+     "rotation": [
+      0.0000016283477179968031,
+      -0.00013842042244505137,
+      0.00013839082384947687,
+      1
+     ],
+     "scale": [
+      0.9999999403953552,
+      0.9999998807907104,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "rightFoot": {
+     "gltfName": "CQRightFoot",
+     "threeName": "CQRightFoot",
+     "translation": [
+      -2.4447388558002103e-9,
+      0.42002981901168823,
+      2.5852386204006095e-11
+     ],
+     "rotation": [
+      -0.5584104061126709,
+      0.008261146955192089,
+      -0.001613994245417416,
+      0.8295221328735352
+     ],
+     "scale": [
+      0.9999999403953552,
+      1,
+      1
+     ],
+     "matrix": null
+    }
+   },
+   "clips": [],
+   "limitations": [
+    "Supplied REN was a static mesh. Added a 19-bone prototype deformation rig using deterministic anatomy-based vertex weights; no authored locomotion clips. Long coat collision and extreme poses require manual weight-paint refinement."
+   ],
+   "sha256": "2b57fc7c18f979edc7dd60aa0425fe5abd2399a94a9d67705a7b2b53292ad356",
+   "processing": {
+    "geometry": [],
+    "compression": null,
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "traffic",
+   "url": "/story/assets/traffic.glb",
+   "bytes": 718216,
+   "sourceFile": "generic_passenger_car_pack.glb",
+   "title": "Generic passenger car pack",
+   "author": "Comrade1280 (https://sketchfab.com/comrade1280)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Verified +Z after 180-degree correction.",
+    "targetMeasure": "length",
+    "target": 4.4,
+    "scale": 1.0093883332144635,
+    "translationBlender": [
+     0.002099340781569481,
+     -6.755072593688965,
+     -0.0026263988111168146
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.9798754453659058,
+     -8.446241395176912e-7,
+     -2.1999971866607666
+    ],
+    "max": [
+     0.9798867702484131,
+     1.3548078536987305,
+     2.200000286102295
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression"
+   ],
+   "skinned": false,
+   "jointCount": 0,
+   "rigNames": [],
+   "boneMap": {},
+   "jointRest": {},
+   "clips": [],
+   "limitations": [],
+   "sha256": "7dfdf47ae9b3eb3fbf4d9c00c4091d6c726b57d3705f0cdf2a58e14315efb44a",
+   "processing": {
+    "geometry": [],
+    "compression": null,
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   },
+   "extractedObjects": [
+    "Sedan Body_Body_0",
+    "Sedan Body_Glass_0",
+    "Sedan Body_Optics_0",
+    "Wheel_A_Wheel_0",
+    "Wheel_A001_Wheel_0",
+    "Wheel_A002_Wheel_0",
+    "Wheel_A003_Wheel_0"
+   ]
+  },
+  {
+   "id": "weapon",
+   "url": "/story/assets/weapon.glb",
+   "bytes": 6913804,
+   "sourceFile": "sci_fi_weapon._gameready_gun__rifle..glb",
+   "title": "Sci Fi Weapon. Gameready Gun / Rifle.",
+   "author": "gbarzu (https://sketchfab.com/gbarzu)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/sci-fi-weapon-gameready-gun-rifle-eca46c628f49410081eb73391c62b4ca",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Preserved original source facing; no directional locomotion required.",
+    "targetMeasure": "length",
+    "target": 0.8,
+    "scale": 0.05589645166550091,
+    "translationBlender": [
+     0.0009733410552144051,
+     0.049581464380025864,
+     0.12629945576190948
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.04575100541114807,
+     -0.000012649004929699004,
+     -0.3999998867511749
+    ],
+    "max": [
+     0.0457531213760376,
+     0.20056438446044922,
+     0.399999737739563
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression"
+   ],
+   "skinned": false,
+   "jointCount": 0,
+   "rigNames": [],
+   "boneMap": {},
+   "jointRest": {},
+   "clips": [
+    {
+     "name": "Action",
+     "duration": 15,
+     "channels": 1
+    },
+    {
+     "name": "Empty.001Action",
+     "duration": 10,
+     "channels": 1
+    }
+   ],
+   "limitations": [
+    "Standalone accessory, not automatically fitted or skinned to every character. Use an equipment socket or display pedestal."
+   ],
+   "sha256": "09006f5e1332eb404075be2b8a9331d9b40661900c342b5c28a0cc41ea521b90",
+   "processing": {
+    "geometry": [],
+    "compression": null,
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "yuna",
+   "url": "/story/assets/yuna.glb",
+   "bytes": 14087040,
+   "sourceFile": "lilly.glb",
+   "title": "Lilly",
+   "author": "Vasian-Digital3D (https://sketchfab.com/Vasian-Digital3D)",
+   "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+   "sourceUrl": "https://sketchfab.com/3d-models/lilly-b950d136b444476b8e5a281e7278d75c",
+   "forward": "+Z",
+   "up": "+Y",
+   "groundY": 0,
+   "normalization": {
+    "axis": "Y_UP",
+    "forward": "Verified +Z from Blender rendered front view.",
+    "targetMeasure": "height",
+    "target": 1.72,
+    "scale": 0.4203541037036968,
+    "translationBlender": [
+     -0.03573426231741905,
+     -0.0026554728392511606,
+     0.007700959220528603
+    ]
+   },
+   "bounds": {
+    "min": [
+     -0.2824605107307434,
+     -0.000008983537554740906,
+     -0.3215213418006897
+    ],
+    "max": [
+     0.2824636995792389,
+     1.7200002670288086,
+     0.3215165138244629
+    ]
+   },
+   "extensions": [
+    "KHR_draco_mesh_compression",
+    "KHR_materials_clearcoat"
+   ],
+   "skinned": true,
+   "jointCount": 173,
+   "rigNames": [
+    "Object_4"
+   ],
+   "boneMap": {
+    "hips": "Bip001_Pelvis_05",
+    "spine": "Bip001_Spine_06",
+    "chest": "Bip001_Spine2_08",
+    "head": "Bip001_Head_010",
+    "leftUpperArm": "Bip001_L_UpperArm_071",
+    "leftLowerArm": "Bip001_L_Forearm_072",
+    "leftHand": "Bip001_L_Hand_073",
+    "rightUpperArm": "Bip001_R_UpperArm_040",
+    "rightLowerArm": "Bip001_R_Forearm_041",
+    "rightHand": "Bip001_R_Hand_042",
+    "leftUpperLeg": "Bip001_L_Thigh_0135",
+    "leftLowerLeg": "Bip001_L_Calf_0136",
+    "leftFoot": "Bip001_L_Foot_0137",
+    "rightUpperLeg": "Bip001_R_Thigh_0153",
+    "rightLowerLeg": "Bip001_R_Calf_0154",
+    "rightFoot": "Bip001_R_Foot_0155"
+   },
+   "jointRest": {
+    "hips": {
+     "gltfName": "Bip001_Pelvis_05",
+     "threeName": "Bip001_Pelvis_05",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.5,
+      0.5,
+      0.5,
+      -0.5
+     ],
+     "scale": [
+      0.9999998807907104,
+      0.9999998807907104,
+      0.9999998807907104
+     ],
+     "matrix": null
+    },
+    "spine": {
+     "gltfName": "Bip001_Spine_06",
+     "threeName": "Bip001_Spine_06",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.01352307852357626,
+      -3.2613618827781465e-7,
+      4.2303752943503707e-16,
+      0.9999085664749146
+     ],
+     "scale": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1.0000001192092896
+     ],
+     "matrix": null
+    },
+    "chest": {
+     "gltfName": "Bip001_Spine2_08",
+     "threeName": "Bip001_Spine2_08",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.05343812704086304,
+      -1.5998608660083846e-7,
+      3.7677343688895444e-16,
+      0.9985711574554443
+     ],
+     "scale": [
+      0.9999999403953552,
+      1,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "head": {
+     "gltfName": "Bip001_Head_010",
+     "threeName": "Bip001_Head_010",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.031074542552232742,
+      0.00006213586311787367,
+      -0.000018858234398066998,
+      0.9995170831680298
+     ],
+     "scale": [
+      0.9999998807907104,
+      0.9999998807907104,
+      0.9999998211860657
+     ],
+     "matrix": null
+    },
+    "leftUpperArm": {
+     "gltfName": "Bip001_L_UpperArm_071",
+     "threeName": "Bip001_L_UpperArm_071",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.05308094993233681,
+      0.09509819000959396,
+      0.49540790915489197,
+      0.8618060946464539
+     ],
+     "scale": [
+      1,
+      1.0000001192092896,
+      0.9999998807907104
+     ],
+     "matrix": null
+    },
+    "leftLowerArm": {
+     "gltfName": "Bip001_L_Forearm_072",
+     "threeName": "Bip001_L_Forearm_072",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.2003864049911499,
+      -8.833958986542712e-8,
+      3.757891775535427e-8,
+      0.979716956615448
+     ],
+     "scale": [
+      1,
+      1.000000238418579,
+      1.0000001192092896
+     ],
+     "matrix": null
+    },
+    "leftHand": {
+     "gltfName": "Bip001_L_Hand_073",
+     "threeName": "Bip001_L_Hand_073",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.14804038405418396,
+      -0.3442562222480774,
+      0.1428775191307068,
+      0.9160555005073547
+     ],
+     "scale": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1
+     ],
+     "matrix": null
+    },
+    "rightUpperArm": {
+     "gltfName": "Bip001_R_UpperArm_040",
+     "threeName": "Bip001_R_UpperArm_040",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.05308090150356293,
+      -0.09509792178869247,
+      -0.4954078793525696,
+      0.8618061542510986
+     ],
+     "scale": [
+      1.0000001192092896,
+      0.9999998807907104,
+      0.9999997615814209
+     ],
+     "matrix": null
+    },
+    "rightLowerArm": {
+     "gltfName": "Bip001_R_Forearm_041",
+     "threeName": "Bip001_R_Forearm_041",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.20038630068302155,
+      1.914024636562317e-7,
+      -4.744851142172253e-15,
+      0.979716956615448
+     ],
+     "scale": [
+      1,
+      0.9999997615814209,
+      0.9999997615814209
+     ],
+     "matrix": null
+    },
+    "rightHand": {
+     "gltfName": "Bip001_R_Hand_042",
+     "threeName": "Bip001_R_Hand_042",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.14804083108901978,
+      0.34425613284111023,
+      -0.14287783205509186,
+      0.91605544090271
+     ],
+     "scale": [
+      0.9999997019767761,
+      0.9999997615814209,
+      1
+     ],
+     "matrix": null
+    },
+    "leftUpperLeg": {
+     "gltfName": "Bip001_L_Thigh_0135",
+     "threeName": "Bip001_L_Thigh_0135",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.038838859647512436,
+      0.03764572739601135,
+      0.997815728187561,
+      -0.03792281448841095
+     ],
+     "scale": [
+      1,
+      1.0000001192092896,
+      0.9999999403953552
+     ],
+     "matrix": null
+    },
+    "leftLowerLeg": {
+     "gltfName": "Bip001_L_Calf_0136",
+     "threeName": "Bip001_L_Calf_0136",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.02868366241455078,
+      8.461812939231095e-8,
+      2.6331686761514833e-17,
+      0.9995885491371155
+     ],
+     "scale": [
+      1.0000001192092896,
+      1.0000001192092896,
+      1.0000001192092896
+     ],
+     "matrix": null
+    },
+    "leftFoot": {
+     "gltfName": "Bip001_L_Foot_0137",
+     "threeName": "Bip001_L_Foot_0137",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.04888651520013809,
+      -0.1237705647945404,
+      -0.040893763303756714,
+      0.9902619123458862
+     ],
+     "scale": [
+      1.0000001192092896,
+      1,
+      1.0000001192092896
+     ],
+     "matrix": null
+    },
+    "rightUpperLeg": {
+     "gltfName": "Bip001_R_Thigh_0153",
+     "threeName": "Bip001_R_Thigh_0153",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.038834068924188614,
+      0.03764576464891434,
+      0.9978159070014954,
+      0.03792301565408707
+     ],
+     "scale": [
+      1.000000238418579,
+      1.000000238418579,
+      1.000000238418579
+     ],
+     "matrix": null
+    },
+    "rightLowerLeg": {
+     "gltfName": "Bip001_R_Calf_0154",
+     "threeName": "Bip001_R_Calf_0154",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      -0.02868373692035675,
+      9.672510969949144e-8,
+      -1.3778089382944665e-16,
+      0.9995885491371155
+     ],
+     "scale": [
+      0.9999999403953552,
+      1,
+      1
+     ],
+     "matrix": null
+    },
+    "rightFoot": {
+     "gltfName": "Bip001_R_Foot_0155",
+     "threeName": "Bip001_R_Foot_0155",
+     "translation": [
+      0,
+      0,
+      0
+     ],
+     "rotation": [
+      0.048886511474847794,
+      0.12377065420150757,
+      0.04089390113949776,
+      0.9902619123458862
+     ],
+     "scale": [
+      0.9999998807907104,
+      0.9999998807907104,
+      0.9999997019767761
+     ],
+     "matrix": null
+    }
+   },
+   "clips": [
+    {
+     "name": "Motion",
+     "duration": 20.116666793823242,
+     "channels": 683
+    }
+   ],
+   "limitations": [
+    "Original Motion clip preserved; not classified as locomotion."
+   ],
+   "sha256": "31cc29201bfa992fae32bff305fcbfc299b665ae9b60099e1400522741f5872f",
+   "processing": {
+    "geometry": [
+     {
+      "method": "Original source geometry, skinning and bind matrices retained exactly. Normalized through an added glTF scene-root node."
+     }
+    ],
+    "compression": {
+     "tool": "glTF Transform 4.5.1",
+     "method": "Draco edgebreaker",
+     "skinJointOrderAndInverseBindMatrices": "exactly preserved",
+     "clipNamesAndChannelCounts": "exactly preserved",
+     "nodeTransformTolerance": 0.000001,
+     "animationResampleTolerance": 0.00001,
+     "bytesBefore": 30331728,
+     "bytesAfter": 14087040
+    },
+    "originCorrectionGltf": [
+     0,
+     0,
+     0
+    ]
+   },
+   "validation": {
+    "reimportedInBlender": true,
+    "finiteCoordinates": true
+   }
+  },
+  {
+   "id": "citizen-commuter",
+   "name": "Mika / commuter",
+   "url": "/story/assets/citizen-commuter.glb",
+   "source": "CyberQuest original civilian geometry and clean 17-bone rig",
+   "sourceFile": "citizen-commuter.blend",
+   "license": "Original CyberQuest project asset",
+   "author": "CyberQuest",
+   "boneMap": {
+    "hips": "Hip_08",
+    "spine": "Spine_075",
+    "chest": "Chest_076",
+    "head": "Head_078",
+    "leftUpperArm": "Arm_L_0277",
+    "leftLowerArm": "Elbow_L_0278",
+    "leftHand": "Wrist_L_0288",
+    "rightUpperArm": "Arm_R_0331",
+    "rightLowerArm": "Elbow_R_0332",
+    "rightHand": "Wrist_R_0342",
+    "leftUpperLeg": "Thigh_L_049",
+    "leftLowerLeg": "Knee_L_050",
+    "leftFoot": "Ankle_L_051",
+    "rightUpperLeg": "Thigh_R_061",
+    "rightLowerLeg": "Knee_R_062",
+    "rightFoot": "Ankle_R_063"
+   },
+   "bytes": 93196
+  },
+  {
+   "id": "citizen-courier",
+   "name": "Daichi / courier",
+   "url": "/story/assets/citizen-courier.glb",
+   "source": "CyberQuest original civilian geometry and clean 17-bone rig",
+   "sourceFile": "citizen-courier.blend",
+   "license": "Original CyberQuest project asset",
+   "author": "CyberQuest",
+   "boneMap": {
+    "hips": "Hip_08",
+    "spine": "Spine_075",
+    "chest": "Chest_076",
+    "head": "Head_078",
+    "leftUpperArm": "Arm_L_0277",
+    "leftLowerArm": "Elbow_L_0278",
+    "leftHand": "Wrist_L_0288",
+    "rightUpperArm": "Arm_R_0331",
+    "rightLowerArm": "Elbow_R_0332",
+    "rightHand": "Wrist_R_0342",
+    "leftUpperLeg": "Thigh_L_049",
+    "leftLowerLeg": "Knee_L_050",
+    "leftFoot": "Ankle_L_051",
+    "rightUpperLeg": "Thigh_R_061",
+    "rightLowerLeg": "Knee_R_062",
+    "rightFoot": "Ankle_R_063"
+   },
+   "bytes": 81440
+  },
+  {
+   "id": "citizen-engineer",
+   "name": "Ken / engineer",
+   "url": "/story/assets/citizen-engineer.glb",
+   "source": "CyberQuest original civilian geometry and clean 17-bone rig",
+   "sourceFile": "citizen-engineer.blend",
+   "license": "Original CyberQuest project asset",
+   "author": "CyberQuest",
+   "boneMap": {
+    "hips": "Hip_08",
+    "spine": "Spine_075",
+    "chest": "Chest_076",
+    "head": "Head_078",
+    "leftUpperArm": "Arm_L_0277",
+    "leftLowerArm": "Elbow_L_0278",
+    "leftHand": "Wrist_L_0288",
+    "rightUpperArm": "Arm_R_0331",
+    "rightLowerArm": "Elbow_R_0332",
+    "rightHand": "Wrist_R_0342",
+    "leftUpperLeg": "Thigh_L_049",
+    "leftLowerLeg": "Knee_L_050",
+    "leftFoot": "Ankle_L_051",
+    "rightUpperLeg": "Thigh_R_061",
+    "rightLowerLeg": "Knee_R_062",
+    "rightFoot": "Ankle_R_063"
+   },
+   "bytes": 81544
+  },
+  {
+   "id": "citizen-student",
+   "name": "Hana / student",
+   "url": "/story/assets/citizen-student.glb",
+   "source": "CyberQuest original civilian geometry and clean 17-bone rig",
+   "sourceFile": "citizen-student.blend",
+   "license": "Original CyberQuest project asset",
+   "author": "CyberQuest",
+   "boneMap": {
+    "hips": "Hip_08",
+    "spine": "Spine_075",
+    "chest": "Chest_076",
+    "head": "Head_078",
+    "leftUpperArm": "Arm_L_0277",
+    "leftLowerArm": "Elbow_L_0278",
+    "leftHand": "Wrist_L_0288",
+    "rightUpperArm": "Arm_R_0331",
+    "rightLowerArm": "Elbow_R_0332",
+    "rightHand": "Wrist_R_0342",
+    "leftUpperLeg": "Thigh_L_049",
+    "leftLowerLeg": "Knee_L_050",
+    "leftFoot": "Ankle_L_051",
+    "rightUpperLeg": "Thigh_R_061",
+    "rightLowerLeg": "Knee_R_062",
+    "rightFoot": "Ankle_R_063"
+   },
+   "bytes": 88480
+  },
+  {
+   "id": "citizen-analyst",
+   "name": "Sora / analyst",
+   "url": "/story/assets/citizen-analyst.glb",
+   "source": "CyberQuest original civilian geometry and clean 17-bone rig",
+   "sourceFile": "citizen-analyst.blend",
+   "license": "Original CyberQuest project asset",
+   "author": "CyberQuest",
+   "boneMap": {
+    "hips": "Hip_08",
+    "spine": "Spine_075",
+    "chest": "Chest_076",
+    "head": "Head_078",
+    "leftUpperArm": "Arm_L_0277",
+    "leftLowerArm": "Elbow_L_0278",
+    "leftHand": "Wrist_L_0288",
+    "rightUpperArm": "Arm_R_0331",
+    "rightLowerArm": "Elbow_R_0332",
+    "rightHand": "Wrist_R_0342",
+    "leftUpperLeg": "Thigh_L_049",
+    "leftLowerLeg": "Knee_L_050",
+    "leftFoot": "Ankle_L_051",
+    "rightUpperLeg": "Thigh_R_061",
+    "rightLowerLeg": "Knee_R_062",
+    "rightFoot": "Ankle_R_063"
+   },
+   "bytes": 85816
+  },
+  {
+   "id": "citizen-barista",
+   "name": "Emi / barista",
+   "url": "/story/assets/citizen-barista.glb",
+   "source": "CyberQuest original civilian geometry and clean 17-bone rig",
+   "sourceFile": "citizen-barista.blend",
+   "license": "Original CyberQuest project asset",
+   "author": "CyberQuest",
+   "boneMap": {
+    "hips": "Hip_08",
+    "spine": "Spine_075",
+    "chest": "Chest_076",
+    "head": "Head_078",
+    "leftUpperArm": "Arm_L_0277",
+    "leftLowerArm": "Elbow_L_0278",
+    "leftHand": "Wrist_L_0288",
+    "rightUpperArm": "Arm_R_0331",
+    "rightLowerArm": "Elbow_R_0332",
+    "rightHand": "Wrist_R_0342",
+    "leftUpperLeg": "Thigh_L_049",
+    "leftLowerLeg": "Knee_L_050",
+    "leftFoot": "Ankle_L_051",
+    "rightUpperLeg": "Thigh_R_061",
+    "rightLowerLeg": "Knee_R_062",
+    "rightFoot": "Ankle_R_063"
+   },
+   "bytes": 94792
+  },
+  {
+   "id": "citizen",
+   "name": "Mika / commuter",
+   "url": "/story/assets/citizen.glb",
+   "source": "CyberQuest original civilian geometry and clean 17-bone rig",
+   "sourceFile": "citizen-commuter.blend",
+   "license": "Original CyberQuest project asset",
+   "author": "CyberQuest",
+   "boneMap": {
+    "hips": "Hip_08",
+    "spine": "Spine_075",
+    "chest": "Chest_076",
+    "head": "Head_078",
+    "leftUpperArm": "Arm_L_0277",
+    "leftLowerArm": "Elbow_L_0278",
+    "leftHand": "Wrist_L_0288",
+    "rightUpperArm": "Arm_R_0331",
+    "rightLowerArm": "Elbow_R_0332",
+    "rightHand": "Wrist_R_0342",
+    "leftUpperLeg": "Thigh_L_049",
+    "leftLowerLeg": "Knee_L_050",
+    "leftFoot": "Ankle_L_051",
+    "rightUpperLeg": "Thigh_R_061",
+    "rightLowerLeg": "Knee_R_062",
+    "rightFoot": "Ankle_R_063"
+   },
+   "bytes": 93196
+  },
+  {
+   "id": "arman",
+   "name": "Captain Arman / cyber police",
+   "file": "arman.glb",
+   "bones": 53,
+   "source": "MPFB2 (MakeHuman CC0 assets), tools/blender/arman.py",
+   "boneMap": {
+    "hips": "pelvis",
+    "spine": "spine_01",
+    "chest": "spine_03",
+    "neck": "neck_01",
+    "head": "head",
+    "leftUpperArm": "upperarm_l",
+    "leftLowerArm": "lowerarm_l",
+    "leftHand": "hand_l",
+    "rightUpperArm": "upperarm_r",
+    "rightLowerArm": "lowerarm_r",
+    "rightHand": "hand_r",
+    "leftUpperLeg": "thigh_l",
+    "leftLowerLeg": "calf_l",
+    "leftFoot": "foot_l",
+    "rightUpperLeg": "thigh_r",
+    "rightLowerLeg": "calf_r",
+    "rightFoot": "foot_r"
+   }
+  },
+  {
+   "id": "damir",
+   "name": "Damir Seitqali — the man behind MASK (Male Rover, Wuthering Waves fan model)",
+   "file": "damir.glb",
+   "source": "Sketchfab: Male Rover1_02 wuthering waves by Great anime fan (@ilyakardailskiy), CC BY 4.0 — https://sketchfab.com/3d-models/male-rover1-02-wuthering-waves-9990a963a5da4cceaee55d062a8d5439; rigged with tools/blender/autorig.py",
+   "boneMap": {
+    "hips": "CQHips",
+    "spine": "CQSpine",
+    "chest": "CQChest",
+    "head": "CQHead",
+    "leftUpperArm": "CQLeftUpperArm",
+    "leftLowerArm": "CQLeftLowerArm",
+    "leftHand": "CQLeftHand",
+    "rightUpperArm": "CQRightUpperArm",
+    "rightLowerArm": "CQRightLowerArm",
+    "rightHand": "CQRightHand",
+    "leftUpperLeg": "CQLeftUpperLeg",
+    "leftLowerLeg": "CQLeftLowerLeg",
+    "leftFoot": "CQLeftFoot",
+    "rightUpperLeg": "CQRightUpperLeg",
+    "rightLowerLeg": "CQRightLowerLeg",
+    "rightFoot": "CQRightFoot"
+   },
+   "license": "CC BY 4.0",
+   "author": "ilyakardailskiy"
+  },
+  {
+   "id": "rp-eric",
+   "name": "Eric — Renderpeople scan",
+   "file": "rp-eric.glb",
+   "source": "Sketchfab (renderpeople), CC BY 4.0 — assets-src/sketchfab/rp-eric",
+   "license": "CC BY 4.0",
+   "author": "renderpeople",
+   "boneMap": {
+    "hips": "hip_02",
+    "spine": "spine_01_03",
+    "chest": "spine_03_05",
+    "head": "head_07",
+    "leftUpperArm": "upperarm_l_024",
+    "leftLowerArm": "lowerarm_l_025",
+    "leftHand": "hand_l_026",
+    "rightUpperArm": "upperarm_r_049",
+    "rightLowerArm": "lowerarm_r_050",
+    "rightHand": "hand_r_051",
+    "leftUpperLeg": "upperleg_l_074",
+    "leftLowerLeg": "lowerleg_l_075",
+    "leftFoot": "foot_l_076",
+    "rightUpperLeg": "upperleg_r_081",
+    "rightLowerLeg": "lowerleg_r_082",
+    "rightFoot": "foot_r_083",
+    "neck": "neck_06"
+   }
+  },
+  {
+   "id": "rp-carla",
+   "name": "Carla — Renderpeople scan",
+   "file": "rp-carla.glb",
+   "source": "Sketchfab (renderpeople), CC BY 4.0 — assets-src/sketchfab/rp-carla",
+   "license": "CC BY 4.0",
+   "author": "renderpeople",
+   "boneMap": {
+    "hips": "hip_02",
+    "spine": "spine_01_03",
+    "chest": "spine_03_05",
+    "head": "head_07",
+    "leftUpperArm": "upperarm_l_024",
+    "leftLowerArm": "lowerarm_l_025",
+    "leftHand": "hand_l_026",
+    "rightUpperArm": "upperarm_r_049",
+    "rightLowerArm": "lowerarm_r_050",
+    "rightHand": "hand_r_051",
+    "leftUpperLeg": "upperleg_l_074",
+    "leftLowerLeg": "lowerleg_l_075",
+    "leftFoot": "foot_l_076",
+    "rightUpperLeg": "upperleg_r_081",
+    "rightLowerLeg": "lowerleg_r_082",
+    "rightFoot": "foot_r_083",
+    "neck": "neck_06"
+   }
+  },
+  {
+   "id": "rp-claudia",
+   "name": "Claudia — Renderpeople scan",
+   "file": "rp-claudia.glb",
+   "source": "Sketchfab (renderpeople), CC BY 4.0 — assets-src/sketchfab/rp-claudia",
+   "license": "CC BY 4.0",
+   "author": "renderpeople",
+   "boneMap": {
+    "hips": "hip_02",
+    "spine": "spine_01_03",
+    "chest": "spine_03_05",
+    "head": "head_07",
+    "leftUpperArm": "upperarm_l_024",
+    "leftLowerArm": "lowerarm_l_025",
+    "leftHand": "hand_l_026",
+    "rightUpperArm": "upperarm_r_049",
+    "rightLowerArm": "lowerarm_r_050",
+    "rightHand": "hand_r_051",
+    "leftUpperLeg": "upperleg_l_074",
+    "leftLowerLeg": "lowerleg_l_075",
+    "leftFoot": "foot_l_076",
+    "rightUpperLeg": "upperleg_r_081",
+    "rightLowerLeg": "lowerleg_r_082",
+    "rightFoot": "foot_r_083",
+    "neck": "neck_06"
+   }
+  },
+  {
+   "id": "rp-nathan",
+   "name": "Nathan — Renderpeople scan",
+   "file": "rp-nathan.glb",
+   "source": "Sketchfab (renderpeople), CC BY 4.0 — assets-src/sketchfab/rp-nathan",
+   "license": "CC BY 4.0",
+   "author": "renderpeople",
+   "boneMap": {
+    "hips": "rp_nathan_animated_003_walking_hip_02",
+    "spine": "rp_nathan_animated_003_walking_spine_01_03",
+    "chest": "rp_nathan_animated_003_walking_spine_03_05",
+    "head": "rp_nathan_animated_003_walking_head_07",
+    "leftUpperArm": "rp_nathan_animated_003_walking_upperarm_l_024",
+    "leftLowerArm": "rp_nathan_animated_003_walking_lowerarm_l_025",
+    "leftHand": "rp_nathan_animated_003_walking_hand_l_026",
+    "rightUpperArm": "rp_nathan_animated_003_walking_upperarm_r_049",
+    "rightLowerArm": "rp_nathan_animated_003_walking_lowerarm_r_050",
+    "rightHand": "rp_nathan_animated_003_walking_hand_r_051",
+    "leftUpperLeg": "rp_nathan_animated_003_walking_upperleg_l_074",
+    "leftLowerLeg": "rp_nathan_animated_003_walking_lowerleg_l_075",
+    "leftFoot": "rp_nathan_animated_003_walking_foot_l_076",
+    "rightUpperLeg": "rp_nathan_animated_003_walking_upperleg_r_081",
+    "rightLowerLeg": "rp_nathan_animated_003_walking_lowerleg_r_082",
+    "rightFoot": "rp_nathan_animated_003_walking_foot_r_083",
+    "neck": "rp_nathan_animated_003_walking_neck_06"
+   }
+  },
+  {
+   "id": "rp-sophia",
+   "name": "Sophia — Renderpeople scan",
+   "file": "rp-sophia.glb",
+   "source": "Sketchfab (renderpeople), CC BY 4.0 — assets-src/sketchfab/rp-sophia",
+   "license": "CC BY 4.0",
+   "author": "renderpeople",
+   "boneMap": {
+    "hips": "rp_sophia_animated_003_idling_hip_02",
+    "spine": "rp_sophia_animated_003_idling_spine_01_03",
+    "chest": "rp_sophia_animated_003_idling_spine_03_05",
+    "head": "rp_sophia_animated_003_idling_head_07",
+    "leftUpperArm": "rp_sophia_animated_003_idling_upperarm_l_024",
+    "leftLowerArm": "rp_sophia_animated_003_idling_lowerarm_l_025",
+    "leftHand": "rp_sophia_animated_003_idling_hand_l_026",
+    "rightUpperArm": "rp_sophia_animated_003_idling_upperarm_r_049",
+    "rightLowerArm": "rp_sophia_animated_003_idling_lowerarm_r_050",
+    "rightHand": "rp_sophia_animated_003_idling_hand_r_051",
+    "leftUpperLeg": "rp_sophia_animated_003_idling_upperleg_l_074",
+    "leftLowerLeg": "rp_sophia_animated_003_idling_lowerleg_l_075",
+    "leftFoot": "rp_sophia_animated_003_idling_foot_l_076",
+    "rightUpperLeg": "rp_sophia_animated_003_idling_upperleg_r_081",
+    "rightLowerLeg": "rp_sophia_animated_003_idling_lowerleg_r_082",
+    "rightFoot": "rp_sophia_animated_003_idling_foot_r_083",
+    "neck": "rp_sophia_animated_003_idling_neck_06"
+   }
+  },
+  {
+   "id": "rp-manuel",
+   "name": "Manuel — Renderpeople scan",
+   "file": "rp-manuel.glb",
+   "source": "Sketchfab (renderpeople), CC BY 4.0 — assets-src/sketchfab/rp-manuel",
+   "license": "CC BY 4.0",
+   "author": "renderpeople",
+   "boneMap": {
+    "hips": "rp_manuel_animated_001_dancing_hip_02",
+    "spine": "rp_manuel_animated_001_dancing_spine_01_03",
+    "chest": "rp_manuel_animated_001_dancing_spine_03_05",
+    "head": "rp_manuel_animated_001_dancing_head_07",
+    "leftUpperArm": "rp_manuel_animated_001_dancing_upperarm_l_024",
+    "leftLowerArm": "rp_manuel_animated_001_dancing_lowerarm_l_025",
+    "leftHand": "rp_manuel_animated_001_dancing_hand_l_026",
+    "rightUpperArm": "rp_manuel_animated_001_dancing_upperarm_r_049",
+    "rightLowerArm": "rp_manuel_animated_001_dancing_lowerarm_r_050",
+    "rightHand": "rp_manuel_animated_001_dancing_hand_r_051",
+    "leftUpperLeg": "rp_manuel_animated_001_dancing_upperleg_l_074",
+    "leftLowerLeg": "rp_manuel_animated_001_dancing_lowerleg_l_075",
+    "leftFoot": "rp_manuel_animated_001_dancing_foot_l_076",
+    "rightUpperLeg": "rp_manuel_animated_001_dancing_upperleg_r_081",
+    "rightLowerLeg": "rp_manuel_animated_001_dancing_lowerleg_r_082",
+    "rightFoot": "rp_manuel_animated_001_dancing_foot_r_083",
+    "neck": "rp_manuel_animated_001_dancing_neck_06"
+   }
+  },
+  {
+   "id": "scifi-male",
+   "name": "Character Male (Sci-fi)",
+   "file": "scifi-male.glb",
+   "source": "Sketchfab (martinezequielgorno), CC BY 4.0 — assets-src/sketchfab/scifi-male",
+   "license": "CC BY 4.0",
+   "author": "martinezequielgorno",
+   "boneMap": {
+    "hips": "Hips_66",
+    "spine": "Spine_55",
+    "chest": "Spine2_53",
+    "head": "Head_3",
+    "leftUpperArm": "LeftArm_27",
+    "leftLowerArm": "LeftForeArm_26",
+    "leftHand": "LeftHand_25",
+    "rightUpperArm": "RightArm_51",
+    "rightLowerArm": "RightForeArm_50",
+    "rightHand": "RightHand_49",
+    "leftUpperLeg": "LeftUpLeg_60",
+    "leftLowerLeg": "LeftLeg_59",
+    "leftFoot": "LeftFoot_58",
+    "rightUpperLeg": "RightUpLeg_65",
+    "rightLowerLeg": "RightLeg_64",
+    "rightFoot": "RightFoot_63",
+    "neck": "Neck_4"
+   }
+  },
+  {
+   "id": "face-male",
+   "name": "Rigged human male with face blend shapes",
+   "file": "face-male.glb",
+   "source": "Sketchfab (mikealger), CC BY 4.0 — assets-src/sketchfab/face-male",
+   "license": "CC BY 4.0",
+   "author": "mikealger",
+   "boneMap": {
+    "hips": "mixamorig_Hips_01",
+    "spine": "mixamorig_Spine_02",
+    "chest": "mixamorig_Spine2_04",
+    "head": "mixamorig_Head_06",
+    "leftUpperArm": "mixamorig_LeftArm_011",
+    "leftLowerArm": "mixamorig_LeftForeArm_012",
+    "leftHand": "mixamorig_LeftHand_013",
+    "rightUpperArm": "mixamorig_RightArm_035",
+    "rightLowerArm": "mixamorig_RightForeArm_036",
+    "rightHand": "mixamorig_RightHand_037",
+    "leftUpperLeg": "mixamorig_LeftUpLeg_062",
+    "leftLowerLeg": "mixamorig_LeftLeg_063",
+    "leftFoot": "mixamorig_LeftFoot_064",
+    "rightUpperLeg": "mixamorig_RightUpLeg_058",
+    "rightLowerLeg": "mixamorig_RightLeg_00",
+    "rightFoot": "mixamorig_RightFoot_059",
+    "neck": "mixamorig_Neck_05"
+   }
+  },
+  {
+   "id": "robot-police",
+   "name": "Robot Police Unit",
+   "file": "robot-police.glb",
+   "source": "Sketchfab (jungle_jim), CC BY 4.0 — assets-src/sketchfab/robot-police-unit",
+   "license": "CC BY 4.0",
+   "author": "jungle_jim",
+   "boneMap": {
+    "hips": "CC_Base_Pelvis_03",
+    "spine": "CC_Base_Spine01_034",
+    "chest": "CC_Base_Spine02_035",
+    "head": "CC_Base_Head_038",
+    "leftUpperArm": "CC_Base_L_Upperarm_050",
+    "leftLowerArm": "CC_Base_L_Forearm_051",
+    "leftHand": "CC_Base_L_Hand_055",
+    "rightUpperArm": "CC_Base_R_Upperarm_074",
+    "rightLowerArm": "CC_Base_R_Forearm_077",
+    "rightHand": "CC_Base_R_Hand_081",
+    "leftUpperLeg": "CC_Base_L_Thigh_04",
+    "leftLowerLeg": "CC_Base_L_Calf_05",
+    "leftFoot": "CC_Base_L_Foot_06",
+    "rightUpperLeg": "CC_Base_R_Thigh_019",
+    "rightLowerLeg": "CC_Base_R_Calf_022",
+    "rightFoot": "CC_Base_R_Foot_023"
+   }
+  },
+  {
+   "id": "robot-ob",
+   "name": "Sci-fi O.B. Robot Unit",
+   "file": "robot-ob.glb",
+   "source": "Sketchfab (jungle_jim), CC BY 4.0 — assets-src/sketchfab/robot-ob-unit",
+   "license": "CC BY 4.0",
+   "author": "jungle_jim",
+   "boneMap": {
+    "hips": "CC_Base_Pelvis_013",
+    "spine": "CC_Base_Spine01_029",
+    "chest": "CC_Base_Spine02_030",
+    "head": "CC_Base_Head_033",
+    "leftUpperArm": "CC_Base_L_Upperarm_046",
+    "leftLowerArm": "CC_Base_L_Forearm_047",
+    "leftHand": "CC_Base_L_Hand_051",
+    "rightUpperArm": "CC_Base_R_Upperarm_062",
+    "rightLowerArm": "CC_Base_R_Forearm_065",
+    "rightHand": "CC_Base_R_Hand_070",
+    "leftUpperLeg": "CC_Base_L_Thigh_024",
+    "leftLowerLeg": "CC_Base_L_Calf_035",
+    "leftFoot": "CC_Base_L_Foot_045",
+    "rightUpperLeg": "CC_Base_R_Thigh_011",
+    "rightLowerLeg": "CC_Base_R_Calf_015",
+    "rightFoot": "CC_Base_R_Foot_016"
+   }
+  },
+  {
+   "id": "mira",
+   "name": "Mira — «СЕНІМ» network engineer (Zani, Wuthering Waves fan model)",
+   "file": "mira.glb",
+   "source": "Sketchfab: Zani wuthering waves by Chía Lucía (@Lucy19mlp), CC BY 4.0 — https://sketchfab.com/3d-models/zani-wuthering-waves-4d9e356644ba4fa2a0f26da81982a7fc; its own rig (393 joints), scaled with tools/pipeline/sketchfab-prep.mjs",
+   "license": "CC BY 4.0",
+   "author": "Lucy19mlp",
+   "boneMap": {
+    "hips": "Hips_04",
+    "spine": "Spine_05",
+    "chest": "Chest_09",
+    "neck": "Neck_010",
+    "head": "Head_011",
+    "leftUpperArm": "Left_arm_0160",
+    "leftLowerArm": "Left_elbow_0162",
+    "leftHand": "Left_wrist_0164",
+    "rightUpperArm": "Right_arm_069",
+    "rightLowerArm": "Right_elbow_071",
+    "rightHand": "Right_wrist_073",
+    "leftUpperLeg": "Left_leg_0299",
+    "leftLowerLeg": "Left_knee_0280",
+    "leftFoot": "Left_ankle_0301",
+    "rightUpperLeg": "Right_leg_0292",
+    "rightLowerLeg": "Right_knee_0293",
+    "rightFoot": "Right_ankle_0294"
+   }
+  }
+ ],
+ "validation": {
+  "assetCount": 20,
+  "totalBytes": 51248268,
+  "glbHeaderAndImageChecks": "passed",
+  "issues": []
+ },
+ "roleMap": "/story/assets/roles.json"
+}
