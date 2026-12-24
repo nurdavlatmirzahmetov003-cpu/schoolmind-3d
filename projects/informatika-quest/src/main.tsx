@@ -1,0 +1,16 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { HashRouter } from 'react-router-dom'
+import { registerSW } from 'virtual:pwa-register'
+import {Capacitor} from '@capacitor/core'
+import App from './App'
+import './styles.css'
+import './quest-studio.css'
+import './sky-blue.css'
+import './quest-three.css'
+import './quest-rgb.css'
+import './unity.css'
+import './classroom.css'
+import {MotionConfig} from 'framer-motion'
+if(!Capacitor.isNativePlatform())registerSW({immediate:true,onRegisteredSW(_url,registration){void registration?.update();window.addEventListener('online',()=>void registration?.update())}})
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><MotionConfig reducedMotion="user"><HashRouter><App/></HashRouter></MotionConfig></React.StrictMode>)

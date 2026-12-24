@@ -1,0 +1,16 @@
+{
+  "seconds": 18,
+  "videos": 8,
+  "narration": {
+    "password": true,
+    "phishing": true,
+    "privacy": true,
+    "social": true,
+    "bullying": true,
+    "device": true,
+    "shopping": true,
+    "deepfake": true
+  },
+  "author": "CyberSafe educational animations, generated for this project",
+  "voice": "kk-KZ-DauletNeural when available"
+}

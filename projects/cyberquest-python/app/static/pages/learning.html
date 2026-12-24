@@ -1,0 +1,50 @@
+<section class="learning-page" id="learning-page" aria-labelledby="learning-title">
+  <header class="lp-hero">
+    <img src="/static/assets/learning/reference/atlas-v4-banner.webp" alt="" fetchpriority="high">
+    <div class="lp-hero-copy">
+      <p class="lp-hero-kicker">CYBERQUEST · CYBER ACADEMY</p>
+      <div class="lp-hero-name">
+        <button class="lp-hero-emblem" id="lp-introduction" type="button" aria-label="Оқу жолымен танысу" title="Оқу жолымен танысу"><i data-icon="book"></i></button>
+        <h1 id="learning-title">Оқу жолы</h1>
+      </div>
+      <p class="lp-hero-summary">
+        Киберқауіпсіздік бойынша <em>интерактивті оқу маршруты</em>
+        <span class="lp-hero-chevron" aria-hidden="true">❯❯</span>
+      </p>
+    </div>
+  </header>
+  <div class="lp-shell"><div class="lp-main">
+    <section class="lp-age-path" aria-labelledby="lp-age-title">
+      <div class="lp-age-heading">
+        <h2 id="lp-age-title"><i data-icon="layers"></i> Сынып деңгейін таңдаңыз</h2>
+        <div class="lp-lesson-filters" id="lp-grade-options" hidden></div>
+      </div>
+      <div id="lp-track-options" role="group" aria-label="Сынып санатын таңдау"></div>
+    </section>
+    <div class="lp-tabs" role="tablist" aria-label="Оқу жолы бөлімдері">
+      <button role="tab" id="lp-tab-map" aria-controls="lp-panel" aria-selected="true" tabindex="0" data-lp-tab="map"><i data-icon="book"></i><span>Оқу картасы</span></button>
+      <button role="tab" id="lp-tab-modules" aria-controls="lp-panel" aria-selected="false" tabindex="-1" data-lp-tab="modules"><i data-icon="layers"></i><span>Модульдер</span></button>
+      <button role="tab" id="lp-tab-lessons" aria-controls="lp-panel" aria-selected="false" tabindex="-1" data-lp-tab="lessons"><i data-icon="play-circle"></i><span>Сабақтар</span></button>
+      <button role="tab" id="lp-tab-practice" aria-controls="lp-panel" aria-selected="false" tabindex="-1" data-lp-tab="practice"><i data-icon="code"></i><span>Практика</span></button>
+    </div>
+    <div id="lp-panel" role="tabpanel" aria-labelledby="lp-tab-map" tabindex="0"><p class="lp-loading" role="status">Академия картасы жүктелуде…</p></div>
+  </div><aside class="lp-insights" aria-label="Жеке оқу барысы">
+    <section class="lp-glass lp-total" id="lp-total" aria-label="Жалпы прогресс"></section>
+    <section class="lp-glass lp-achievements" aria-labelledby="lp-achievements-title">
+      <header><h2 id="lp-achievements-title"><i data-icon="trophy"></i> Жетістіктер</h2><a href="/achievements">Барлығы <i data-icon="arrow"></i></a></header>
+      <div class="lp-achievement-badges" id="lp-achievement-badges" aria-live="polite"></div>
+    </section>
+    <section class="lp-glass lp-level-rank" id="lp-level-rank" aria-label="Деңгей және рейтинг"></section>
+    <details class="lp-glass lp-coach">
+      <summary id="lp-coach-title"><i data-icon="robot"></i> NEXO көмегі</summary>
+      <div class="lp-coach-intro"><p>Сәлем! Мен NEXO. Оқу жолы бойынша сұрақтарыңа жауап беріп, тапсырмаларды түсінуге көмектесемін.</p><img src="/static/assets/learning/reference/coach.webp" alt="" width="270" height="270"></div>
+      <div class="lp-coach-questions">
+        <button type="button" data-action="assistant" data-lp-context="module" data-nexo-draft="Ағымдағы модуль не туралы?">Модуль туралы</button>
+        <button type="button" data-action="assistant" data-nexo-draft="Сабақ жоспары қандай?">Сабақ жоспары</button>
+        <button type="button" data-action="assistant" data-nexo-draft="Тапсырманы неден бастаймын?">Тапсырмаға көмек</button>
+        <button type="button" data-action="assistant" data-nexo-draft="Осы сабақтың негізгі ұғымдарын қысқаша түсіндір.">Қысқаша қайталау</button>
+      </div>
+      <button class="lp-coach-ask" type="button" data-action="assistant" data-lp-context><i data-icon="robot"></i> Сұрақ қою <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+    </details>
+  </aside></div>
+</section>

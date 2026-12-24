@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_world_title">Сенің QalamFlow\nәлемің ✨</string>
+    <string name="stats_world_subtitle">Әр ой — өзіңе бір қадам жақын.</string>
+    <string name="stats_week_caption">Осы аптада сақтаған ойларың</string>
+    <string name="mood_distribution">Көңіл күйіңнің реңктері</string>
+    <string name="mood_distribution_subtitle">Жазбаларыңда белгіленген сезімдер</string>
+    <string name="no_mood_stats">Алғашқы сезіміңді жазбаңа белгіле ✨</string>
+    <string name="profile_space_caption">Сенің жеке QalamFlow кеңістігің</string>
+    <string name="profile_settings_caption">Өзіңе ыңғайлы етіп ретте</string>
+    <string name="profile_privacy_caption">Ойларың сенің қасыңда</string>
+    <string name="stats_category_subtitle">Ойларыңның қай бағытта жүргені</string>
+    <string name="editor_eyebrow">ӨЗІҢЕ АРНАЛҒАН СӘТ</string>
+    <string name="editor_paper_hint">Ойыңды еркін жаз. Мұнда бәрі өзің үшін.</string>
+    <string name="editor_mood_hint">Бүгінгі көңіл күйің қандай?</string>
+    <string name="editor_color_hint">Ойыңа жарасатын реңк</string>
+    <string name="saving_thought">Ойың сақталып жатыр…</string>
+    <string name="save_success">Ойың сақталды ✨</string>
+    <string name="detail_eyebrow">СЕНІҢ ЖЕКЕ БЕТІҢ</string>
+    <string name="detail_footer">Әр ойыңның өз орны бар.</string>
+    <string name="daily_label">БҮГІНГІ КІШКЕНТАЙ ОЙ</string>
+    <string name="favorites_heading">Жүрекке жақын ойлар ❤️</string>
+    <string name="fab_thought">Жаңа ой</string>
+    <string name="quiet_space">ЖЕКЕ КЕҢІСТІК</string>
+    <string name="undo">Қайтару</string>
+    <string-array name="daily_messages">
+        <item>Кейбір ойлар жоғалмас үшін жазылады.</item><item>Бір кішкентай ой үлкен идеяға айналуы мүмкін.</item>
+        <item>Өзіңе уақыт бөлуді ұмытпа ✨</item><item>Бүгінгі сезіміңді бір сөзбен жазып көр.</item>
+        <item>Жақсы сәттерді есіңде ғана қалдырма.</item><item>Асықпа. Әр ойыңның өз уақыты бар.</item>
+        <item>Бүгін өзіңе бір жылы сөз жаз.</item><item>Жаңа бастама кейде бір сөйлемнен басталады.</item>
+    </string-array>
+</resources>

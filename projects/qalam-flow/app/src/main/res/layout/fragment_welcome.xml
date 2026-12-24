@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_ambient">
+    <androidx.core.widget.NestedScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true" android:clipToPadding="false">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center_horizontal" android:paddingHorizontal="24dp" android:paddingTop="22dp" android:paddingBottom="20dp">
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="44dp" android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_app" android:importantForAccessibility="no" android:contentDescription="@null" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="9dp" android:text="@string/app_name" android:textStyle="bold" android:textSize="21sp" android:textColor="@color/ink" />
+            </LinearLayout>
+            <FrameLayout android:id="@+id/welcomeScene" android:layout_width="match_parent" android:layout_height="270dp" android:layout_marginTop="14dp" android:clipChildren="false" android:importantForAccessibility="noHideDescendants">
+                <View android:id="@+id/welcomeGlow" android:layout_width="300dp" android:layout_height="264dp" android:layout_gravity="center" android:background="@drawable/welcome_circle" />
+                <ImageView android:id="@+id/welcomeIllustration" android:layout_width="match_parent" android:layout_height="250dp" android:paddingHorizontal="4dp" android:layout_gravity="center" android:src="@drawable/illustration_reverie" android:scaleType="fitCenter" android:contentDescription="@null" />
+                <ImageView android:id="@+id/welcomeSparkle" android:layout_width="28dp" android:layout_height="28dp" android:layout_gravity="top|end" android:layout_marginEnd="22dp" android:layout_marginTop="24dp" android:src="@drawable/auth_sparkle" android:contentDescription="@null" />
+                <TextView android:id="@+id/welcomeBadge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|center_horizontal" android:background="@drawable/auth_visual_badge" android:paddingHorizontal="15dp" android:paddingVertical="8dp" android:rotation="-4" android:text="@string/welcome_badge" android:textSize="12sp" android:textColor="@color/primary_dark" />
+            </FrameLayout>
+            <TextView android:id="@+id/welcomeEyebrow" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="27dp" android:text="@string/welcome_eyebrow" android:textSize="11sp" android:letterSpacing="0.08" android:textColor="@color/primary_dark" android:gravity="center" />
+            <TextView android:id="@+id/welcomeTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:textSize="31sp" android:textStyle="bold" android:textColor="@color/ink" android:lineSpacingExtra="2dp" android:gravity="center" />
+            <TextView android:id="@+id/welcomeDescription" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="@string/welcome_description" android:textSize="15sp" android:textColor="@color/muted" android:lineSpacingExtra="7dp" android:gravity="center" />
+            <TextView android:id="@+id/welcomeKindWords" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="19dp" android:text="@string/welcome_kind_words" android:textSize="14sp" android:textColor="@color/primary_dark" android:gravity="center" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="24dp" android:paddingEnd="24dp" android:paddingTop="10dp" android:paddingBottom="24dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/welcomeContinue" android:layout_width="match_parent" android:layout_height="58dp" android:text="@string/welcome_continue" android:textSize="14sp" app:cornerRadius="21dp" />
+    </LinearLayout>
+</LinearLayout>

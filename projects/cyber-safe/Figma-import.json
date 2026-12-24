@@ -1,0 +1,18 @@
+{
+  "instructions": "Imported source and preview/publish configuration into https://www.figma.com/design/CgJm50ynkCC9SwwNdsCUi9?node-id=6-3&autoplay-code-preview=6-3. No Code agent ran. Open the file to start the preview. Dependency installation, preview readiness, and publishing have not been verified. Edit the imported app in Figma.",
+  "status": "imported",
+  "fileKey": "CgJm50ynkCC9SwwNdsCUi9",
+  "fileUrl": "https://www.figma.com/design/CgJm50ynkCC9SwwNdsCUi9?node-id=6-3&autoplay-code-preview=6-3",
+  "makeUrl": "https://www.figma.com/design/CgJm50ynkCC9SwwNdsCUi9?node-id=6-3&autoplay-code-preview=6-3",
+  "nodeId": "6:3",
+  "makeNodeId": "6:3",
+  "importReceipt": {
+    "seedId": "4c48c1544ae54bb00231d7951e4cc783151e697dd21849ee3022e2eab3ea7985",
+    "gitRef": "main",
+    "status": "imported",
+    "repairContextAvailable": false
+  },
+  "preview": {
+    "status": "not_verified"
+  }
+}

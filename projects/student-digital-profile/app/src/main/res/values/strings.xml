@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Qadam · Студент</string>
+    <string name="default_name">Demo Student</string>
+    <string name="default_group">GROUP-01</string>
+    <string name="default_phone">+70000000000</string>
+    <string name="default_email">student@example.com</string>
+    <string name="default_course">1</string>
+    <string name="default_specialty">Computer Science</string>
+    <string name="default_about">Demo profile</string>
+    <string name="study_daytime">Күндізгі оқу</string>
+    <string name="study_evening">Кешкі оқу</string>
+    <string name="study_online">Онлайн оқу</string>
+    <string name="profile_result_placeholder">Профиль нәтижесі осында шығады.</string>
+    <string name="profile_ready_message">Профиль сәтті дайындалды.</string>
+    <string name="gallery_not_found">Галерея қолданбасы табылмады.</string>
+    <string name="audio_picker_not_found">Аудио таңдауға арналған қолданба табылмады.</string>
+    <string name="audio_not_selected">Аудио файл таңдалмаған.</string>
+    <string name="audio_selected">Таңдалған аудио: %1$s</string>
+    <string name="audio_unknown_name">Атауы белгісіз аудио файл</string>
+    <string name="audio_selected_toast">Музыка/дауыс файлы қосылды.</string>
+    <string name="copied_message">Профиль мәтіні көшірілді.</string>
+    <string name="no_skills_selected">дағдылар таңдалмады</string>
+    <string name="character_count">Таңба саны: %1$d</string>
+    <string name="readiness_score">Дайындық: %1$d%%</string>
+    <string name="form_problem_count">Толтырылмаған немесе қате өрістер: %1$d</string>
+    <string name="error_required_name">Аты-жөніңізді енгізіңіз</string>
+    <string name="error_required_group">Тобыңызды енгізіңіз</string>
+    <string name="error_required_course">Курсты таңдаңыз</string>
+    <string name="error_required_specialty">Мамандықты таңдаңыз</string>
+    <string name="error_required_contact">Телефон немесе почта енгізіңіз</string>
+    <string name="error_invalid_phone">Телефон нөмірін дұрыс енгізіңіз</string>
+    <string name="error_invalid_email">Электрондық поштаны дұрыс енгізіңіз</string>
+</resources>

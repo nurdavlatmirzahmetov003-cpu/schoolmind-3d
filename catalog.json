@@ -62,70 +62,80 @@
     "slug": "qalam-flow-ios",
     "type": "Other repository",
     "description": "The QalamFlow journal as a web app and a SwiftUI project",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/qalam-flow-ios"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/qalam-flow-ios",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/qalam-flow-ios"
   },
   {
     "title": "smart-student",
     "slug": "smart-student",
     "type": "Other repository",
     "description": "A desktop study planner for students",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/smart-student"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/smart-student",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/smart-student"
   },
   {
     "title": "cyber-logic-quest",
     "slug": "cyber-logic-quest",
     "type": "Other repository",
     "description": "An offline Android game about logic gates and truth tables",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyber-logic-quest"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyber-logic-quest",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/cyber-logic-quest"
   },
   {
     "title": "qalam-flow",
     "slug": "qalam-flow",
     "type": "Other repository",
     "description": "An offline personal journal for Android in Kazakh",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/qalam-flow"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/qalam-flow",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/qalam-flow"
   },
   {
     "title": "sapar-kazakhstan",
     "slug": "sapar-kazakhstan",
     "type": "Other repository",
     "description": "An offline Android travel guide to 32 places in Kazakhstan",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/sapar-kazakhstan"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/sapar-kazakhstan",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/sapar-kazakhstan"
   },
   {
     "title": "cyber-safe",
     "slug": "cyber-safe",
     "type": "Other repository",
     "description": "A digital safety academy for school students, on Android and the web",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyber-safe"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyber-safe",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/cyber-safe"
   },
   {
     "title": "cyberquest-python",
     "slug": "cyberquest-python",
     "type": "Other repository",
     "description": "A Kazakh-language cybersecurity learning platform built with FastAPI",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyberquest-python"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/cyberquest-python",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/cyberquest-python"
   },
   {
     "title": "3d-model-quest",
     "slug": "3d-model-quest",
     "type": "Other repository",
     "description": "A browser game that teaches 3D modelling to school students",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/3d-model-quest"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/3d-model-quest",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/3d-model-quest"
   },
   {
     "title": "nova-ai-assistant",
     "slug": "nova-ai-assistant",
     "type": "Other repository",
     "description": "A voice-driven AI assistant for Windows 11 with a 3D character",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/nova-ai-assistant"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/nova-ai-assistant",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/nova-ai-assistant"
   },
   {
     "title": "guess-the-number",
     "slug": "guess-the-number",
     "type": "Other repository",
     "description": "A small command-line game in Python",
-    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/guess-the-number"
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/guess-the-number",
+    "collection_url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/guess-the-number"
   },
   {
     "title": "virtual-informatics-lab-3d",
@@ -175,5 +185,152 @@
     "type": "Additional source snapshot",
     "description": "Recovered educational source. See project README for rebuild instructions and current validation limits.",
     "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/colab-perceptron"
+  },
+  {
+    "title": "algobot",
+    "slug": "algobot",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/algobot"
+  },
+  {
+    "title": "arduino-tasks",
+    "slug": "arduino-tasks",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/arduino-tasks"
+  },
+  {
+    "title": "city-racer-90fps",
+    "slug": "city-racer-90fps",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/city-racer-90fps"
+  },
+  {
+    "title": "city-rider-3d",
+    "slug": "city-rider-3d",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/city-rider-3d"
+  },
+  {
+    "title": "cpu-arena",
+    "slug": "cpu-arena",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/cpu-arena"
+  },
+  {
+    "title": "hardware-quest",
+    "slug": "hardware-quest",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/hardware-quest"
+  },
+  {
+    "title": "informatika-quest",
+    "slug": "informatika-quest",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/informatika-quest"
+  },
+  {
+    "title": "kosmos",
+    "slug": "kosmos",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/kosmos"
+  },
+  {
+    "title": "logic-systems-10",
+    "slug": "logic-systems-10",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/logic-systems-10"
+  },
+  {
+    "title": "mars-2099",
+    "slug": "mars-2099",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/mars-2099"
+  },
+  {
+    "title": "navika-arcade",
+    "slug": "navika-arcade",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/navika-arcade"
+  },
+  {
+    "title": "qadam-desk",
+    "slug": "qadam-desk",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/qadam-desk"
+  },
+  {
+    "title": "qbit-lab",
+    "slug": "qbit-lab",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/qbit-lab"
+  },
+  {
+    "title": "sanau",
+    "slug": "sanau",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/sanau"
+  },
+  {
+    "title": "service-platform",
+    "slug": "service-platform",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/service-platform"
+  },
+  {
+    "title": "smart-home-lab",
+    "slug": "smart-home-lab",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/smart-home-lab"
+  },
+  {
+    "title": "student-digital-profile",
+    "slug": "student-digital-profile",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/student-digital-profile"
+  },
+  {
+    "title": "techmarket-kz",
+    "slug": "techmarket-kz",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/techmarket-kz"
+  },
+  {
+    "title": "technoverse",
+    "slug": "technoverse",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/technoverse"
+  },
+  {
+    "title": "testing-platform",
+    "slug": "testing-platform",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/testing-platform"
+  },
+  {
+    "title": "x1c-interactive",
+    "slug": "x1c-interactive",
+    "type": "Migrated source snapshot",
+    "description": "Source prepared in the concurrent migration and mirrored here. Individual README documents validation and limitations.",
+    "url": "https://github.com/nurdavlatmirzahmetov003-cpu/schoolmind-3d/tree/codex-project-collection/projects/x1c-interactive"
   }
 ]

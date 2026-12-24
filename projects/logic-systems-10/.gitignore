@@ -1,0 +1,21 @@
+.sites-runtime/
+*.tar.gz
+__pycache__/
+
+# secrets and local data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+*.pem
+*.key
+*.jks
+*.keystore
+local.properties
+google-services.json
+*credentials*.json
+__pycache__/
+.venv/
+node_modules/
+*.log

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "Spaceship",
+    "file": "cool_alien_spaceship_by_jungle_jim.glb",
+    "originalBytes": 72886048,
+    "optimizedBytes": 4395252,
+    "sha256": "a903d6e5cd39aa11d09fe2b33ee969a8e8cb256dd61700cf116a982baf4aa08e",
+    "attribution": {
+      "author": "Jungle Jim (https://sketchfab.com/jungle_jim)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/cool-alien-spaceship-by-jungle-jim-62918957e1fd4667b679259c95822c5e",
+      "title": "Cool Alien Spaceship by Jungle Jim"
+    },
+    "animations": []
+  },
+  {
+    "id": "Artillery",
+    "file": "pelter_-_artillery_mech.glb",
+    "originalBytes": 75854976,
+    "optimizedBytes": 4189496,
+    "sha256": "37a5b9cf4492991cba244efa3c0721c585fb0d7467903a036f08ab3c1ce8c677",
+    "attribution": {
+      "author": "Lagst (https://sketchfab.com/Lagst)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/pelter-artillery-mech-47e36fe71fd942a68eccfba2b2865f87",
+      "title": "Pelter - Artillery Mech"
+    },
+    "animations": [
+      {
+        "name": "Pelter|Action",
+        "duration": 20.83333396911621,
+        "channels": 121
+      }
+    ]
+  },
+  {
+    "id": "Police",
+    "file": "robot_police_unit_animated.glb",
+    "originalBytes": 59673200,
+    "optimizedBytes": 4888552,
+    "sha256": "b6d553f7707fa039cb7f3a811f189c781f4355d7a6ca32fd052527a771299af3",
+    "attribution": {
+      "author": "Jungle Jim (https://sketchfab.com/jungle_jim)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/robot-police-unit-animated-36bc284bf5b84a6597db8f6db053c095",
+      "title": "Robot Police Unit (animated)"
+    },
+    "animations": [
+      {
+        "name": "3903460652032_TempMotion",
+        "duration": 1.399999976158142,
+        "channels": 399
+      }
+    ]
+  },
+  {
+    "id": "Walker",
+    "file": "walker_mech.glb",
+    "originalBytes": 13914000,
+    "optimizedBytes": 5588612,
+    "sha256": "56de530640f39c4ebb12e9606a0e1478d58c1c0e8f25fbedf2f6e8c335b8640b",
+    "attribution": {
+      "author": "Kai Xiang (https://sketchfab.com/kirikom9000)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/walker-mech-89bb80c437b74370b6c753d1e0a89c7f",
+      "title": "Walker mech"
+    },
+    "animations": [
+      {
+        "name": "Mesh_Mech_Full_Config",
+        "duration": 2.0,
+        "channels": 55
+      }
+    ]
+  },
+  {
+    "id": "Car",
+    "file": "free_concept_car_011__-_public_domain_cc0.glb",
+    "originalBytes": 13062180,
+    "optimizedBytes": 12345052,
+    "sha256": "870dd4a851a33748024c71a0e724f5cccd7e6080fac18764f21298e9667dfd1a",
+    "attribution": {
+      "author": "Unity Fan youtube channel (https://sketchfab.com/unityfan777)",
+      "license": "SKETCHFAB Standard (https://sketchfab.com/licenses)",
+      "source": "https://sketchfab.com/3d-models/free-concept-car-011-public-domain-cc0-099f72bca4494ef9af317e8d76cd99af",
+      "title": "FREE Concept Car 011  - public domain (CC0)"
+    },
+    "animations": []
+  },
+  {
+    "id": "Hovercar",
+    "file": "free_cyberpunk_hovercar.glb",
+    "originalBytes": 24011472,
+    "optimizedBytes": 6532912,
+    "sha256": "8c3b3563551d1fc208563ebac2451d498890070bc1e190a5654c12fb2ce11220",
+    "attribution": {
+      "author": "Karol Miklas (https://sketchfab.com/karolmiklas)",
+      "license": "CC-BY-SA-4.0 (http://creativecommons.org/licenses/by-sa/4.0/)",
+      "source": "https://sketchfab.com/3d-models/free-cyberpunk-hovercar-3205b1075bb44ffc826bce0c2a04d74c",
+      "title": "(FREE) Cyberpunk Hovercar"
+    },
+    "animations": [
+      {
+        "name": "Take 01",
+        "duration": 50.0,
+        "channels": 88
+      }
+    ]
+  }
+]

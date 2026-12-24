@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c20"><meta name="description" content="CyberQuest — киберқауіпсіздікті үйренуге арналған ойын түріндегі академия. Жеке оқу жолыңыз, миссиялар мен жетістіктер.">
+  <title>Басты бет · CyberQuest</title>
+  <link rel="icon" href="/static/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/fonts.css?v=1">
+  <link rel="stylesheet" href="/static/css/dashboard.css?v=4">
+  <link rel="stylesheet" href="/static/css/statistics.css">
+  <link rel="stylesheet" href="/static/css/labs.css">
+  <link rel="stylesheet" href="/static/css/preferences.css?v=4">
+  <link rel="stylesheet" href="/static/css/themes.css?v=3">
+  <link rel="stylesheet" href="/static/css/nexo.css?v=12">
+  <link rel="stylesheet" href="/static/css/motion.css?v=1">
+  <link rel="stylesheet" href="/static/css/home.css?v=3">
+  <link rel="stylesheet" href="/static/css/home-reference.css?v=26">
+  <link rel="stylesheet" href="/static/css/typography.css?v=4">
+  <link rel="stylesheet" href="/static/css/sidebar.css?v=2">
+  <link rel="stylesheet" href="/static/css/platform-fullscreen.css?v=2">
+  <script src="/static/js/platform-fullscreen.js?v=3" type="module"></script>
+  <script src="/static/js/preferences.js?v=5" type="module"></script>
+  <script src="/static/js/dashboard.js?v=156" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Негізгі мазмұнға өту</a>
+<div class="sidebar-scrim" id="sidebar-scrim"></div>
+<aside class="sidebar" id="sidebar" aria-label="Негізгі мәзір">
+  <a class="brand" href="/" aria-label="CyberQuest — басты бет"><span class="brand-shield"><i data-icon="shield"></i><span>✦</span></span><span><b>Cyber<span>Quest</span></b><small>CYBER ACADEMY</small></span></a>
+  <nav class="nav-list">
+    <a href="/" class="nav-item active" aria-current="page" data-page="dashboard"><i data-icon="home"></i><span>Басты бет</span></a>
+    <a class="nav-item" href="/learning-path" data-page="learning"><i data-icon="route"></i><span>Оқу жолы</span></a>
+    <a class="nav-item" href="/labs" data-page="labs"><i data-icon="flask-conical"></i><span>Виртуалды зертханалар</span></a>
+    <a class="nav-item" href="/missions" data-page="missions"><i data-icon="target"></i><span>Миссиялар</span></a>
+    <a class="nav-item" href="/achievements" data-page="achievements"><i data-icon="trophy"></i><span>Жетістіктер</span></a>
+    <a class="nav-item" href="/leaderboard" data-page="leaderboard"><i data-icon="ranking"></i><span>Көшбасшылар</span></a>
+    <a class="nav-item" href="/statistics" data-page="statistics"><i data-icon="chart"></i><span>Статистика</span></a>
+    <a class="nav-item" href="/settings" data-page="settings"><i data-icon="gear"></i><span>Баптаулар</span></a>
+  </nav>
+  <div class="sidebar-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+  <button class="nexo-card" data-action="nexo-page"><span class="online-dot"></span><img src="/static/assets/nexo.webp" alt="" width="150" height="170"><span class="nexo-copy"><strong>NEXO</strong><small>Сенің кибер<br>тәлімгерің</small><span>Сөйлесейік <i data-icon="arrow"></i></span></span></button>
+  <div class="sidebar-foot"><span class="online-dot"></span> Академияға қосылдыңыз <span>v1.0</span></div>
+</aside>
+<div class="workspace">
+  <header class="topbar">
+    <button class="icon-button mobile-menu" id="menu-button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="sidebar"><i data-icon="menu"></i></button>
+    <div class="header-actions">
+      <button class="icon-button home-search-toggle" type="button" data-action="home-search" aria-label="Іздеу" title="Іздеу"><i data-icon="search"></i></button>
+      <button class="icon-button" id="platform-fullscreen" type="button" aria-label="Толық экран" title="Толық экран" aria-pressed="false" hidden>
+        <svg class="platform-screen-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>
+        <svg class="platform-screen-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4V4m12 4h-4V4M8 20v-4H4m12 4v-4h4"/></svg>
+      </button>
+      <button class="icon-button notification" data-action="notifications" aria-label="Хабарландырулар"><i data-icon="bell"></i><span class="notification-dot" id="notification-dot"></span></button>
+      <button class="pill xp-pill" data-action="stats" aria-label="Тәжірибе ұпайлары"><span class="crystal"></span><strong id="xp">0 XP</strong></button>
+      <button class="pill streak-pill" data-action="streak" aria-label="Оқу сериясы"><i data-icon="fire"></i><strong id="streak-count">0</strong></button>
+      <button class="profile" data-action="profile" aria-label="Аянның профилі"><span class="avatar"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="av" x2="1" y2="1"><stop stop-color="#8361fa"/><stop offset="1" stop-color="#29c9ed"/></linearGradient></defs><circle cx="32" cy="32" r="32" fill="url(#av)"/><path d="M12 64V52Q14 44 26 43h12q13 1 15 13v8" fill="#1c2549"/><path d="M27 36h11v12l-6 6-6-6" fill="#d69787"/><ellipse cx="32" cy="28" rx="13" ry="17" fill="#e9b09c"/><path d="M19 31Q12 9 30 9q22-3 16 24l-4-12-8-4-10 7-2 11" fill="#171a37"/><path d="M24 29h5m6 0h5" stroke="#22223e" stroke-width="2"/><path d="M29 37q3 2 6-1" stroke="#b26763" fill="none"/></svg></span><i data-icon="chevron"></i></button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="cq-home">
+      <div class="home-stage">
+        <div class="home-mast">
+          <section class="home-billboard" aria-labelledby="home-title">
+            <div class="home-scenery home-hero-world" aria-hidden="true">
+              <img src="/static/assets/home/dashboard-academy-gate.webp" alt="" width="2172" height="724" fetchpriority="high">
+              <div class="home-hero-petals"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="home-academy home-hero-world" aria-hidden="true">
+              <div class="home-hero-flow"><span></span><span></span><span></span></div>
+              <svg class="home-hero-orbit" viewBox="0 0 1920 640" preserveAspectRatio="none">
+                <path pathLength="100" d="M1397 93 C1605 102 1608 139 1428 184 C1307 214 1144 215 1043 258 C995 279 1001 293 1071 292"/>
+              </svg>
+            </div>
+            <div class="home-brand-copy">
+              <h1 id="home-title">Cyber<span>Quest</span></h1>
+              <span class="home-brand-subtitle">CYBER ACADEMY</span>
+              <p class="home-blurb">Киберқауіпсіздікті тәжірибе арқылы үйрететін жаңа буын академиясы.</p>
+              <a class="button primary home-cta" href="/learning-path"><i data-icon="play"></i> Академияны бастау <i data-icon="arrow"></i></a>
+            </div>
+          </section>
+          <aside class="home-status" aria-label="Бүгінгі оқу және маусым">
+            <section class="home-frame home-today" aria-labelledby="home-today-title">
+              <svg class="home-frame-trim" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M20 2H360L398 24V176L380 198H20L2 180V18Z M25 8H354L391 29V172L375 191H25L9 175V22Z"/><path class="home-trim-circuit" d="M284 11h36l8 9h30l27 24v18m-5-22h-20l-10-10h-16m-66-17 8 11h30m-273 150h19l10 10h33m254-25h22l8-10v-26"/></svg>
+              <h2 id="home-today-title">Бүгінгі статус <svg class="home-pulse" viewBox="0 0 86 24" aria-hidden="true"><path pathLength="100" d="M0 13h24l5-8 5 13 7-9 5 13 7-21 6 17 4-7h23"/></svg></h2>
+              <ul>
+                <li><a href="/learning-path" data-home-check="lesson"><span class="home-check" aria-hidden="true"><i data-icon="check"></i></span> Сабақ оқу <small>—</small></a></li>
+                <li><a href="/labs" data-home-check="lab"><span class="home-check" aria-hidden="true"><i data-icon="check"></i></span> Зертханаға кіру <small>—</small></a></li>
+                <li><button data-action="mission" data-home-check="mission"><span class="home-check" aria-hidden="true"><i data-icon="check"></i></span> Миссия орындау <small>—</small></button></li>
+              </ul>
+            </section>
+            <section class="home-frame home-season" aria-labelledby="home-season-label">
+              <svg class="home-frame-trim" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M20 2H360L398 24V176L380 198H20L2 180V18Z M25 8H354L391 29V172L375 191H25L9 175V22Z"/><path class="home-trim-circuit" d="M284 11h36l8 9h30l27 24v18m-5-22h-20l-10-10h-16m-66-17 8 11h30m-273 150h19l10 10h33m254-25h22l8-10v-26"/></svg>
+              <h2 id="home-season-label"><i data-icon="calendar" aria-hidden="true"></i><span id="home-season-caption">Ағымдағы маусым</span></h2>
+              <a class="home-season-link" href="/leaderboard" aria-label="Маусым мен көшбасшыларды көру">
+                <img src="/static/assets/statistics/reference/rank.webp" alt="" width="80" height="80">
+                <span><strong id="home-season-title">Жүктелуде…</strong><small id="home-season-dates"></small></span>
+                <i data-icon="arrow"></i>
+              </a>
+            </section>
+          </aside>
+        </div>
+
+        <nav class="home-portals" aria-label="Академия бөлімдері">
+          <a class="home-portal" href="/learning-path"><span class="home-portal-content"><span class="home-portal-emblem" aria-hidden="true"><i data-icon="book"></i><span class="home-book-pages"><span></span><span></span></span></span><strong>Оқу жолы</strong></span><span class="home-portal-pedestal" aria-hidden="true"><span class="home-holo-sparks"></span><span class="home-holo-orbit"></span></span></a>
+          <a class="home-portal home-portal--blue" href="/labs"><span class="home-portal-content"><span class="home-portal-emblem" aria-hidden="true"><i data-icon="flask-conical"></i><span class="home-flask-liquid"><span></span><span></span><span></span></span></span><strong>Виртуалды<br>зертханалар</strong></span><span class="home-portal-pedestal" aria-hidden="true"><span class="home-holo-sparks"></span><span class="home-holo-orbit"></span></span></a>
+          <button class="home-portal home-portal--gold" data-action="mission"><span class="home-portal-content"><span class="home-portal-emblem" aria-hidden="true"><i data-icon="target"></i><span class="home-target-wave"></span></span><strong>Миссиялар</strong></span><span class="home-portal-pedestal" aria-hidden="true"><span class="home-holo-sparks"></span><span class="home-holo-orbit"></span></span></button>
+          <a class="home-portal" href="/achievements"><span class="home-portal-content"><span class="home-portal-emblem" aria-hidden="true"><i data-icon="trophy"></i><span class="home-trophy-star">☆</span></span><strong>Жетістіктер</strong></span><span class="home-portal-pedestal" aria-hidden="true"><span class="home-holo-sparks"></span><span class="home-holo-orbit"></span></span></a>
+          <a class="home-portal home-portal--blue" href="/leaderboard"><span class="home-portal-content"><span class="home-portal-emblem" aria-hidden="true"><i data-icon="crown"></i><span class="home-crown-jewel"></span></span><strong>Көшбасшылар</strong></span><span class="home-portal-pedestal" aria-hidden="true"><span class="home-holo-sparks"></span><span class="home-holo-orbit"></span></span></a>
+          <a class="home-portal home-portal--violet" href="/statistics"><span class="home-portal-content"><span class="home-portal-emblem" aria-hidden="true"><i data-icon="chart"></i><span class="home-chart-signal"></span></span><strong>Статистика</strong></span><span class="home-portal-pedestal" aria-hidden="true"><span class="home-holo-sparks"></span><span class="home-holo-orbit"></span></span></a>
+          <span class="home-glass-reflections" aria-hidden="true"></span>
+        </nav>
+
+        <div class="home-summary">
+          <section class="home-frame home-progress" aria-labelledby="progress-title">
+            <span class="home-glass-reflections" aria-hidden="true"></span>
+              <svg class="home-frame-trim" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M15 2H385L398 15V184L385 198H15L2 184V15Z M20 8H379L391 21V179L379 191H20L9 179V21Z"/><path class="home-trim-circuit" d="M283 10h21l-24 24h-20zm26 0h17l-24 24h-17zm25 0h20l-15 15h-20zm30 0h12l13 13v18M12 164v12l12 13h28m253 0h46l11-8h18"/></svg>
+            <h2 id="progress-title"><i data-icon="shield"></i> Сенің прогресің</h2>
+            <div class="home-progress-body">
+              <div class="progress-ring" id="overall-ring" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Жалпы ілгерілеу">
+                <img class="home-progress-art" src="/static/assets/home/dashboard-glass-progress.webp" width="512" height="512" alt="" decoding="async">
+                <svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="progress-gradient" x2="100%" y2="100%"><stop stop-color="#6bedff"/><stop offset=".46" stop-color="#8766ff"/><stop offset="1" stop-color="#ff5cf3"/></linearGradient></defs><circle class="ring-track" cx="80" cy="80" r="66"/><circle class="ring-value" cx="80" cy="80" r="66"/></svg>
+                <span class="home-progress-base" aria-hidden="true"><span class="home-progress-beam"></span></span><div class="ring-label"><strong id="overall">—</strong></div>
+              </div>
+              <dl class="home-metrics">
+                <div><dt><i data-icon="book"></i> Модульдер</dt><dd><span id="module-count">—</span> / <span id="module-total">—</span></dd></div>
+                <div><dt><i data-icon="flask-conical"></i> Зертханалар</dt><dd><span id="lab-count">—</span> / <span id="lab-total">—</span></dd></div>
+                <div><dt><i data-icon="target"></i> Миссиялар</dt><dd id="home-mission-count">—</dd></div>
+                <div><dt><i data-icon="trophy"></i> Жетістіктер</dt><dd id="achievement-count">—</dd></div>
+              </dl>
+            </div>
+          </section>
+          <section class="home-frame home-mission" aria-labelledby="mission-title">
+            <span class="home-glass-reflections" aria-hidden="true"></span>
+              <svg class="home-frame-trim" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M15 2H385L398 15V184L385 198H15L2 184V15Z M20 8H379L391 21V179L379 191H20L9 179V21Z"/><path class="home-trim-circuit" d="M283 10h21l-24 24h-20zm26 0h17l-24 24h-17zm25 0h20l-15 15h-20zm30 0h12l13 13v18M12 164v12l12 13h28m253 0h46l11-8h18"/></svg>
+            <h2 id="mission-title"><i data-icon="target"></i> Қазіргі миссия</h2>
+            <div class="home-mission-body">
+              <img src="/static/assets/home/mission-hood-v3.webp" alt="">
+              <div><h3>Жалған хаттың ізі</h3><p><span class="reward">+150 XP</span><span class="timer" aria-label="Миссияның жаңаруына қалған уақыт"><i data-icon="timer"></i><span id="countdown">--:--:--</span></span></p></div>
+              <button class="home-play" data-action="mission" id="mission-button" aria-label="Миссияны бастау"><i data-icon="play"></i></button>
+            </div>
+          </section>
+          <section class="home-frame home-event" aria-labelledby="home-event-title">
+            <span class="home-glass-reflections" aria-hidden="true"></span>
+              <svg class="home-frame-trim" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M15 2H385L398 15V184L385 198H15L2 184V15Z M20 8H379L391 21V179L379 191H20L9 179V21Z"/><path class="home-trim-circuit" d="M283 10h21l-24 24h-20zm26 0h17l-24 24h-17zm25 0h20l-15 15h-20zm30 0h12l13 13v18M12 164v12l12 13h28m253 0h46l11-8h18"/></svg>
+            <h2 id="home-event-title"><i data-icon="calendar"></i> Жақындағы іс-шара</h2>
+            <div class="home-event-body">
+              <div class="home-event-art" aria-hidden="true"><img src="/static/assets/achievements/reference/trophy.webp" alt="" width="135" height="110" decoding="async"><span></span></div>
+              <h3>Әзірге іс-шара жоспарланбаған</h3>
+              <p>Академияның ағымдағы маусымын көр.</p>
+              <a class="button primary home-cta" href="/leaderboard">Маусымды көру <i data-icon="arrow"></i></a>
+            </div>
+          </section>
+        </div>
+        <div class="home-floor" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="nexo-floating">
+  <a class="nexo-launcher nexo-floating-link" href="/nexo" aria-label="NEXO көмекшісін ашу" title="NEXO көмекшісін ашу">
+    <span class="nexo-floating-avatar"><img src="/static/assets/nexo/avatar-reference.webp" alt="" width="30" height="30"></span>
+    <span id="nexo-floating-label">NEXO</span>
+  </a>
+  <button type="button" class="nexo-floating-toggle" aria-controls="nexo-floating-label" aria-expanded="true" aria-label="NEXO батырмасын жинау" title="NEXO батырмасын жинау"><span aria-hidden="true"></span></button>
+</div>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-header"><span class="eyebrow">CYBERQUEST ACADEMY</span><button type="button" class="nexo-task-launcher" data-action="assistant" aria-haspopup="dialog" aria-expanded="false" hidden><i data-icon="robot"></i> NEXO көмегі</button><button class="icon-button" id="close-modal" aria-label="Терезені жабу"><i data-icon="close"></i></button></div><div id="modal-content"></div></dialog>
+<div class="cq-sr-only" id="platform-fullscreen-status" role="status"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

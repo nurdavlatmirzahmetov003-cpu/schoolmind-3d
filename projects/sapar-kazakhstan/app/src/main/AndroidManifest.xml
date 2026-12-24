@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+    <application android:allowBackup="false" android:label="Sapar • Қазақстанды таны" android:icon="@drawable/ic_sapar" android:theme="@style/AppTheme" android:supportsRtl="true">
+        <activity android:name=".BookingActivity" android:exported="false" android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity android:name=".DetailActivity" android:exported="false" />
+        <activity android:name=".PromoActivity" android:exported="false" />
+        <activity android:name=".MainActivity" android:exported="false" android:windowSoftInputMode="stateAlwaysHidden|adjustResize" />
+        <activity android:name=".WelcomeActivity" android:exported="true" android:theme="@style/WelcomeTheme">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+    </application>
+</manifest>

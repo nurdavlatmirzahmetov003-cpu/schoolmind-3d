@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.Stage3TestingPlatform" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/stage_background</item>
+        <item name="android:statusBarColor">@color/stage_background</item>
+        <item name="colorPrimary">@color/stage_forest</item>
+        <item name="colorPrimaryVariant">@color/stage_forest</item>
+        <item name="colorOnPrimary">@color/stage_surface</item>
+        <item name="colorSecondary">@color/stage_coral</item>
+        <item name="colorOnSecondary">@color/stage_surface</item>
+    </style>
+</resources>

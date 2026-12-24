@@ -1,0 +1,5 @@
+import { Link } from 'react-router-dom'
+import BadgeCard from '../components/BadgeCard'
+import { badges } from '../data/tasks'
+import { useAppStore } from '../store/useAppStore'
+export default function AchievementsPage(){const results=useAppStore(s=>s.results);const done=Object.keys(results).length;return <><div className="page-head"><div><h1>Жетістіктер</h1><p>Әр тапсырма — жаңа шеберлік пен бірегей бейдж.</p></div><span className="status-pill">{done} / 4 БЕЙДЖ</span></div><section className="badge-grid">{badges.map(b=><BadgeCard key={b.taskId} badge={b} result={results[b.taskId]}/>)}</section><article className="certificate-teaser card"><div className="cup">{done===4?'🏆':'🔒'}</div><span className="eyebrow">1 МАРАПАТ</span><h2>{done===4?'Мақтау қағазы ашылды!':'Финалдық марапат'}</h2><p>{done===4?'Сіз барлық төрт тапсырманы сәтті аяқтадыңыз. Еңбегіңіздің нәтижесін көріңіз.':`Мақтау қағазын ашу үшін тағы ${4-done} тапсырманы аяқтаңыз.`}</p><Link to={done===4?'/certificate':'/tasks'} className="primary" style={{display:'inline-block',textDecoration:'none',marginTop:12}}>{done===4?'Мақтау қағазын көру':'Тапсырмаларға өту'}</Link></article></>}

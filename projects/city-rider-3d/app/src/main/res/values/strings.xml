@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name">KazakhCity 3D</string>
+    <string name="play_game">ОЙНАУ</string>
+    <string name="select_mode">ОЙЫН РЕЖИМІН ТАҢДАҢЫЗ</string>
+    <string name="mode_free_roam">Еркін қала</string>
+    <string name="mode_race">Уақытқа жарыс</string>
+    <string name="mode_drift">Дрифт шайқасы</string>
+    <string name="mode_police">Полициядан қашу</string>
+    <string name="mode_taxi">Қалалық такси</string>
+
+    <string name="desc_free_roam">Қалада емін-еркін аралаңыз, адамдармен сөйлесіңіз</string>
+    <string name="desc_race">10 чекпоинттан өтіп, рекорд орнатыңыз</string>
+    <string name="desc_drift">Бұрылыстарда сырғанап, дрифт ұпайын жинаңыз</string>
+    <string name="desc_police">Полиция патрулінен құтылыңыз!</string>
+    <string name="desc_taxi">Жолаушыларды уақытында жеткізіңіз</string>
+
+    <string name="target_fps_title">Экран жылдамдығы:</string>
+    <string name="fps_90">90 FPS</string>
+    <string name="fps_60">60 FPS</string>
+    <string name="fps_120">120 FPS</string>
+
+    <string name="car_select_title">Көлік таңдаңыз:</string>
+    <string name="car_nexia">Nexia Classic</string>
+    <string name="car_cobalt">Cobalt Sport</string>
+    <string name="car_camry">Camry V6</string>
+    <string name="car_kia">Kia K5</string>
+    <string name="car_police">Полиция UAZ</string>
+
+    <string name="car_color_title">Көлік түсі:</string>
+    <string name="color_red">Қызыл</string>
+    <string name="color_blue">Неон көк</string>
+    <string name="color_gold">Алтын</string>
+    <string name="color_black">Қара</string>
+    <string name="color_green">Жасыл</string>
+    <string name="color_white">Ақ</string>
+    <string name="color_silver">Күміс</string>
+
+    <string name="hud_exit_car">ТҮСУ</string>
+    <string name="hud_enter_car">МІНЕР</string>
+    <string name="hud_nos">NOS</string>
+    <string name="hud_horn">СИГНАЛ</string>
+    <string name="hud_lights">ЖАРЫҚ</string>
+    <string name="hud_cam">КАМ</string>
+    <string name="hud_jump">СЕКІРУ</string>
+    <string name="hud_sprint">ЖҮГ</string>
+    <string name="hud_shoot">АТУ</string>
+    <string name="hud_weapon">ҚАРУ</string>
+    <string name="hud_brake">Р</string>
+    <string name="hud_gas">ГАЗ</string>
+
+    <string name="race_finished">ЖАРЫС АЯҚТАЛДЫ!</string>
+    <string name="best_time">Үздік: %s</string>
+    <string name="current_time">Уақыт: %s</string>
+    <string name="checkpoint_text">Чекпоинт: %1$d / %2$d</string>
+    <string name="drift_score_text">Дрифт: %d</string>
+    <string name="police_escaped">Полициядан құтылдыңыз!</string>
+    <string name="police_busted">ҰСТАЛДЫҢЫЗ!</string>
+    <string name="back_to_menu">БАС МӘЗІР</string>
+    <string name="restart_game">ҚАЙТА БАСТАУ</string>
+    <string name="game_paused">ОЙЫН ТОҚТАТЫЛДЫ</string>
+    <string name="resume_game">ЖАЛҒАСТЫРУ</string>
+    <string name="mission_title">ТАПСЫРМА</string>
+    <string name="mission_complete">ТАПСЫРМА ОРЫНДАЛДЫ!</string>
+    <string name="cash_reward">+%d теңге</string>
+    <string name="wanted_level">ІЗДЕУ</string>
+    <string name="stars">★★★★★</string>
+    <string name="km_h">км/сағ</string>
+    <string name="gear_park">P</string>
+    <string name="gear_reverse">R</string>
+    <string name="gear_neutral">N</string>
+    <string name="gear_drive">D</string>
+</resources>

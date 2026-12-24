@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='utf-8'?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_ambient" android:fillViewport="true" android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="22dp" android:paddingTop="28dp" android:paddingBottom="30dp">
+        <TextView android:id="@+id/heading" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stats_world_title" android:textSize="28sp" android:textColor="@color/ink" android:fontFamily="@font/qalam_sans" android:textStyle="bold" android:lineSpacingExtra="2dp" android:accessibilityHeading="true" />
+        <TextView android:id="@+id/subtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stats_world_subtitle" android:textSize="14sp" android:textColor="@color/muted" android:layout_marginTop="8dp" android:lineSpacingExtra="3dp" />
+        <com.google.android.material.card.MaterialCardView android:id="@+id/weekCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" app:cardCornerRadius="28dp" app:cardBackgroundColor="@color/pastel_lavender" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="#E5E0F4">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:background="@drawable/stats_header_bg" android:padding="22dp" android:clipChildren="false">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1.1" android:orientation="vertical">
+                    <TextView android:id="@+id/heroTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/week_notes" android:textSize="14sp" android:textColor="@color/primary_dark" android:textStyle="bold" />
+                    <TextView android:id="@+id/weekCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stat_number" android:textSize="46sp" android:textColor="@color/primary_dark" android:fontFamily="@font/qalam_sans" android:textStyle="bold" android:layout_marginTop="5dp" />
+                    <TextView android:id="@+id/heroSubtitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stats_week_caption" android:textSize="13sp" android:textColor="@color/muted" android:lineSpacingExtra="3dp" android:layout_marginTop="4dp" />
+                </LinearLayout>
+                <ImageView android:id="@+id/heroArtwork" android:layout_width="0dp" android:layout_height="150dp" android:layout_weight="1" android:layout_marginStart="6dp" android:src="@drawable/stats_growth" android:scaleType="fitCenter" android:importantForAccessibility="no" android:contentDescription="@null" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:layout_marginTop="18dp">
+            <com.google.android.material.card.MaterialCardView android:id="@+id/totalCard" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginEnd="7dp" app:cardCornerRadius="22dp" app:cardBackgroundColor="@color/pastel_blue" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="#DCE8F5">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="134dp" android:orientation="vertical" android:padding="13dp">
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_quill" app:tint="@color/primary_dark" android:importantForAccessibility="no" android:contentDescription="@null" />
+                    <TextView android:id="@+id/totalCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stat_number" android:textSize="27sp" android:textColor="@color/ink" android:fontFamily="@font/qalam_sans" android:textStyle="bold" android:layout_marginTop="8dp" />
+                    <TextView android:id="@+id/totalCountLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/all_notes" android:textSize="13sp" android:textColor="@color/muted" android:layout_marginTop="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@+id/favoriteCard" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginHorizontal="3dp" app:cardCornerRadius="22dp" app:cardBackgroundColor="@color/pastel_pink" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="#F1DEE8">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="134dp" android:orientation="vertical" android:padding="13dp">
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_heart" app:tint="@color/primary_dark" android:importantForAccessibility="no" android:contentDescription="@null" />
+                    <TextView android:id="@+id/favoriteCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stat_number" android:textSize="27sp" android:textColor="@color/ink" android:fontFamily="@font/qalam_sans" android:textStyle="bold" android:layout_marginTop="8dp" />
+                    <TextView android:id="@+id/favoriteCountLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/favorites" android:textSize="13sp" android:textColor="@color/muted" android:layout_marginTop="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView android:id="@+id/pinnedCard" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:layout_marginStart="7dp" app:cardCornerRadius="22dp" app:cardBackgroundColor="@color/pastel_mint" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="#D9EBE5">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="134dp" android:orientation="vertical" android:padding="13dp">
+                    <ImageView android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_pin" app:tint="@color/secondary" android:importantForAccessibility="no" android:contentDescription="@null" />
+                    <TextView android:id="@+id/pinnedCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stat_number" android:textSize="27sp" android:textColor="@color/ink" android:fontFamily="@font/qalam_sans" android:textStyle="bold" android:layout_marginTop="8dp" />
+                    <TextView android:id="@+id/pinnedCountLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/pinned" android:textSize="13sp" android:textColor="@color/muted" android:layout_marginTop="3dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/insightCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" app:cardCornerRadius="26dp" app:cardBackgroundColor="@color/surface" app:cardElevation="1dp" app:strokeWidth="1dp" app:strokeColor="@color/line">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false" android:padding="20dp">
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/topMoodLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/top_mood" android:textSize="13sp" android:textColor="@color/muted" />
+                    <TextView android:id="@+id/topMood" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_data" android:textSize="19sp" android:textColor="@color/ink" android:textStyle="bold" android:layout_marginTop="10dp" android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+                <View android:layout_width="1dp" android:layout_height="74dp" android:background="@color/line" android:layout_marginHorizontal="16dp" android:importantForAccessibility="no" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                    <TextView android:id="@+id/topCategoryLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/top_category" android:textSize="13sp" android:textColor="@color/muted" />
+                    <TextView android:id="@+id/topCategory" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_data" android:textSize="19sp" android:textColor="@color/primary_dark" android:textStyle="bold" android:layout_marginTop="10dp" android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/categoryCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" app:cardCornerRadius="26dp" app:cardBackgroundColor="@color/surface" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="@color/line">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+                <TextView android:id="@+id/distributionLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/category_distribution" android:textSize="17sp" android:textColor="@color/ink" android:textStyle="bold" android:accessibilityHeading="true" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/stats_category_subtitle" android:textSize="13sp" android:textColor="@color/muted" android:layout_marginTop="6dp" />
+                <LinearLayout android:id="@+id/categoryBars" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="14dp" />
+                <TextView android:id="@+id/noStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_stats" android:textSize="14sp" android:textColor="@color/muted" android:layout_marginTop="18dp" android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView android:id="@+id/moodCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="18dp" app:cardCornerRadius="26dp" app:cardBackgroundColor="@color/surface" app:cardElevation="0dp" app:strokeWidth="1dp" app:strokeColor="@color/line">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="22dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mood_distribution" android:textSize="17sp" android:textColor="@color/ink" android:textStyle="bold" android:accessibilityHeading="true" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/mood_distribution_subtitle" android:textSize="13sp" android:textColor="@color/muted" android:layout_marginTop="6dp" />
+                <LinearLayout android:id="@+id/moodBars" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="14dp" />
+                <TextView android:id="@+id/noMoodStats" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/no_mood_stats" android:textSize="14sp" android:textColor="@color/muted" android:layout_marginTop="18dp" android:lineSpacingExtra="4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

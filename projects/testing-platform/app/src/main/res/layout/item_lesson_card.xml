@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/stage_surface"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/stage_line"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/lesson_accent"
+            android:layout_width="6dp"
+            android:layout_height="match_parent"
+            tools:background="@color/stage_forest" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/lesson_number"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_badge"
+                android:gravity="center"
+                android:minWidth="54dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/stage_forest"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="16." />
+
+            <TextView
+                android:id="@+id/lesson_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:includeFontPadding="false"
+                android:textColor="@color/stage_ink"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Android қосымшасын тестілеу" />
+
+            <TextView
+                android:id="@+id/lesson_answer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/stage_muted"
+                android:textSize="15sp"
+                tools:text="Unit test логиканы бөлек тексереді..." />
+
+            <TextView
+                android:id="@+id/lesson_methods"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/stage_coral"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="Әдістер: Unit test | Instrumentation test | UI test" />
+
+            <TextView
+                android:id="@+id/lesson_code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_code_pill"
+                android:lineSpacingExtra="3dp"
+                android:padding="12dp"
+                android:textColor="@color/stage_ink"
+                android:textSize="13sp"
+                tools:text="Код орны: LessonRepositoryTest.java" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

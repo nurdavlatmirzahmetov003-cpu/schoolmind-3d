@@ -1,0 +1,13 @@
+<resources>
+    <style name="Theme.Stage2ServicePlatform" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/stage2_background</item>
+        <item name="android:statusBarColor">@color/stage2_background</item>
+        <item name="colorPrimary">@color/stage2_teal</item>
+        <item name="colorPrimaryVariant">@color/stage2_teal</item>
+        <item name="colorOnPrimary">@color/stage2_surface</item>
+        <item name="colorSecondary">@color/stage2_berry</item>
+        <item name="colorOnSecondary">@color/stage2_surface</item>
+    </style>
+</resources>

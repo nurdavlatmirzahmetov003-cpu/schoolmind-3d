@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.TechMarketKZ" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:statusBarColor">@color/tm_bg</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+        <item name="colorPrimary">@color/tm_red</item>
+        <item name="colorPrimaryVariant">@color/tm_red</item>
+        <item name="colorSecondary">@color/tm_yellow</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

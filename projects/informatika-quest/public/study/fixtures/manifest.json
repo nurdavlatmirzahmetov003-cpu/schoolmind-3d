@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "created": "2026-10-29",
+  "files": [
+    {
+      "name": "blank.png",
+      "bytes": 5148,
+      "sha256": "e1270dcabf714690ebf7e989f7102602b044bd10f8e76b7f14bf3f3ff650bced"
+    },
+    {
+      "name": "book-kazakh.png",
+      "bytes": 65405,
+      "sha256": "d0073d1d63f29ce76f376c46fccf4ab9a4af08eaa111615fd72a635b8bd64853"
+    },
+    {
+      "name": "broken.pdf",
+      "bytes": 24,
+      "sha256": "6fa4beb8a38d8d852698f7cc3604dac3991a60fc06011f31e132055ed9296442"
+    },
+    {
+      "name": "captions-en.srt",
+      "bytes": 302,
+      "sha256": "019318f462587cebeb2c585602921dd40debee32134ea0023ece0ff84b663550"
+    },
+    {
+      "name": "captions-en.vtt",
+      "bytes": 302,
+      "sha256": "eff0ac153183651ed5791a268dbe3d62738e6c135b10b206b811d211f551a794"
+    },
+    {
+      "name": "captions-kk.srt",
+      "bytes": 443,
+      "sha256": "732e10014e82d4f4815229c2449f97251e5a5df73abb4fdacba6f7bdae112c51"
+    },
+    {
+      "name": "captions-kk.vtt",
+      "bytes": 443,
+      "sha256": "37e21a8a828d9aae8ca8148238fbf18a64751ac7216a47460aad08b367470ba5"
+    },
+    {
+      "name": "captions-ru.srt",
+      "bytes": 448,
+      "sha256": "48d16ff22870827c6048e3553c9e3e5548a2588701393a8bf0e2d559348ea9ac"
+    },
+    {
+      "name": "captions-ru.vtt",
+      "bytes": 448,
+      "sha256": "baba244db8e22185803fedeb0afc9e2c68a65cd36535f010686689de7b963095"
+    },
+    {
+      "name": "empty.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "invalid-captions.srt",
+      "bytes": 52,
+      "sha256": "416e85bb1b977a7bab474b7b38f5326da9a7e2c8ba22fa522fdc5872a8db7ed4"
+    },
+    {
+      "name": "lecture-long.pdf",
+      "bytes": 11035,
+      "sha256": "c5b99ba90989dffc4c85533144c5089f874495e2bc3c85ec914b177748c081fa"
+    },
+    {
+      "name": "lecture.docx",
+      "bytes": 10215,
+      "sha256": "8ad89dcc58f4b7ffa17428211875056322768ba204407f0bef5742d124a1e9bc"
+    },
+    {
+      "name": "lecture.html",
+      "bytes": 1854,
+      "sha256": "03fc7093d4573e2aaab46a15252fe5cfcf38780617c7dfba1bfc316ddd05f817"
+    },
+    {
+      "name": "lecture.md",
+      "bytes": 1486,
+      "sha256": "9f43c3816a9e2dca77b3f6a77fd6e56772a0757ef43ba8c6f21ac7d105976d2e"
+    },
+    {
+      "name": "lecture.pdf",
+      "bytes": 9855,
+      "sha256": "ca76dba4e4d100983694fe2289acc02df6547e0ce243de2ae8ebb4f53e929a94"
+    },
+    {
+      "name": "lecture.txt",
+      "bytes": 1417,
+      "sha256": "4365e16871e521215f936a2d1e88986e6087b6c9f18acd2961817454bf63ceb2"
+    },
+    {
+      "name": "scanned-pages.pdf",
+      "bytes": 314225,
+      "sha256": "821dbd5111b5b2b36fe9b8820f1e96067e4426893b305d1f9e7b2f2dbdc3f393"
+    },
+    {
+      "name": "studio-project.json",
+      "bytes": 424293,
+      "sha256": "4221db6337ae5dbad0d1988a21fc0b88715de741da95fa498e365451ca5501a2"
+    },
+    {
+      "name": "voice-text-kk.txt",
+      "bytes": 217,
+      "sha256": "c4f709a480eb3410dbceb49a5e94c9a5252aedeb08c50afdec3e8602e69b496a"
+    }
+  ]
+}

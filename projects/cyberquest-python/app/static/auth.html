@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07061b">
+  <title>Кіру · CyberQuest</title>
+  <link rel="icon" href="/static/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/static/assets/auth/academy-gate.webp">
+  <link rel="stylesheet" href="/static/css/fonts.css?v=1">
+  <link rel="stylesheet" href="/static/css/auth.css?v=2">
+  <script src="/static/js/auth.js?v=2" type="module"></script>
+</head>
+<body>
+  <img class="auth-scenery" src="/static/assets/auth/academy-gate.webp" alt="" width="1672" height="941" fetchpriority="high">
+  <div class="auth-atmosphere" aria-hidden="true"></div>
+  <main class="auth-screen">
+    <div class="auth-brand" aria-label="CyberQuest Cyber Academy">
+      <svg class="auth-crest" viewBox="0 0 80 92" aria-hidden="true"><defs><linearGradient id="crest" x2="1" y2="1"><stop stop-color="#65ecff"/><stop offset=".5" stop-color="#b540ff"/><stop offset="1" stop-color="#ff76f1"/></linearGradient></defs><path d="M40 4C50 12 63 16 73 17L68 53C65 68 51 80 40 87 26 78 14 68 11 53L6 17C20 14 30 10 40 4Z" fill="#20104e" stroke="url(#crest)" stroke-width="3"/><path d="m40 23 6 14 16 2-12 11 3 16-13-8-14 8 3-16-12-11 17-2Z" fill="#a142ff55" stroke="#f8deff" stroke-width="2"/></svg>
+      <div><p class="auth-wordmark">Cyber<span>Quest</span></p><p class="auth-academy">CYBER ACADEMY</p></div>
+    </div>
+    <section class="auth-panel" aria-labelledby="auth-title">
+      <div class="auth-orbit" aria-hidden="true"></div>
+      <svg class="auth-circuits" viewBox="0 0 500 650" preserveAspectRatio="none" aria-hidden="true"><path d="M20 65V28l12-12h79m-90 19 12-11h48M480 530v89l-16 15h-74m84-39v20l-12 11h-31M425 14h36l25 27v78M14 470v124l19 29h39"/><path d="M41 9h36m-67 73v28m480 68v25m-77 432h26m-80 0h16"/></svg>
+      <h1 id="auth-title">Академияға кіру</h1>
+      <div class="auth-tabs" role="tablist" aria-label="Есептік жазба">
+        <button class="auth-tab" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="login-form" tabindex="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v16h-6M3 12h13m-5-5 5 5-5 5"/></svg>Кіру</button>
+        <button class="auth-tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="register-form" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2M20 6v6m-3-3h6"/></svg>Тіркелу</button>
+      </div>
+      <form id="login-form" class="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <div class="auth-control"><label class="auth-label" for="login-email">E-mail</label>
+        <div class="auth-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><input id="login-email" name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" placeholder="aty@example.com" required></div></div>
+        <div class="auth-control"><label class="auth-label" for="login-password">Құпиясөз</label>
+        <div class="auth-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></svg><input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required><button class="auth-reveal" type="button" data-reveal="login-password" aria-label="Құпиясөзді көрсету" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <label class="auth-remember"><input name="remember" type="checkbox">Мені есте сақтау</label>
+        <p class="auth-error" role="alert" hidden></p>
+        <button class="auth-submit" type="submit"><span>Кіру</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      </form>
+      <form id="register-form" class="auth-form" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+        <div class="auth-control auth-control--half"><label class="auth-label" for="register-name">Атыңыз</label>
+        <div class="auth-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></svg><input id="register-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="60" required></div></div>
+        <div class="auth-control auth-control--half"><label class="auth-label" for="register-email">E-mail</label>
+        <div class="auth-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg><input id="register-email" name="email" type="email" autocomplete="username" inputmode="email" maxlength="254" placeholder="aty@example.com" required></div></div>
+        <div class="auth-control"><label class="auth-label" for="register-password">Құпиясөз</label>
+        <div class="auth-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></svg><input id="register-password" name="password" type="password" autocomplete="new-password" minlength="15" maxlength="128" aria-describedby="password-help" required><button class="auth-reveal" type="button" data-reveal="register-password" aria-label="Құпиясөзді көрсету" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <p class="auth-hint" id="password-help">Кемінде 15 таңба. Ұзын сөз тіркесін қолдануға болады.</p>
+        <div class="auth-control"><label class="auth-label" for="register-confirm">Құпиясөзді қайталау</label>
+        <div class="auth-field"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M8 10V6a4 4 0 0 1 8 0v4m-4 5v3"/></svg><input id="register-confirm" name="confirm" type="password" autocomplete="new-password" minlength="15" maxlength="128" required><button class="auth-reveal" type="button" data-reveal="register-confirm" aria-label="Құпиясөзді көрсету" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c5-9 15-9 20 0-5 9-15 9-20 0Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <p class="auth-legacy" id="legacy-note" hidden>Алғашқы есептік жазба осы құрылғыдағы оқу прогресін сақтайды.</p>
+        <p class="auth-error" role="alert" hidden></p>
+        <button class="auth-submit" type="submit"><span>Тіркелу</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+      </form>
+      <div class="auth-divider"><span>немесе</span></div>
+      <button class="auth-demo" id="demo-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8Z"/></svg><span>Демо режим</span></button>
+      <p class="auth-error" id="demo-error" role="alert" hidden></p>
+    </section>
+  </main>
+</body>
+</html>

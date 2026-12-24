@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/nav_graph" app:startDestination="@id/splashFragment">
+    <fragment android:id="@+id/splashFragment" android:name="kz.qalamflow.ui.auth.SplashFragment"/>
+    <fragment android:id="@+id/authFragment" android:name="kz.qalamflow.ui.auth.AuthFragment"/>
+    <fragment android:id="@+id/welcomeFragment" android:name="kz.qalamflow.ui.auth.WelcomeFragment"/>
+    <fragment android:id="@+id/homeFragment" android:name="kz.qalamflow.ui.home.HomeFragment"/>
+    <fragment android:id="@+id/favoritesFragment" android:name="kz.qalamflow.ui.favorite.FavoritesFragment"/>
+    <fragment android:id="@+id/statisticsFragment" android:name="kz.qalamflow.ui.statistics.StatisticsFragment"/>
+    <fragment android:id="@+id/profileFragment" android:name="kz.qalamflow.ui.profile.ProfileFragment"/>
+    <fragment android:id="@+id/detailFragment" android:name="kz.qalamflow.ui.note.DetailFragment">
+        <argument android:name="noteId" app:argType="long"/>
+    </fragment>
+    <fragment android:id="@+id/editorFragment" android:name="kz.qalamflow.ui.note.EditorFragment">
+        <argument android:name="noteId" app:argType="long" android:defaultValue="0L"/>
+    </fragment>
+</navigation>

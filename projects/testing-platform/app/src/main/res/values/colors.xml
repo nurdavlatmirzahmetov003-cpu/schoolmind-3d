@@ -1,0 +1,11 @@
+<resources>
+    <color name="stage_background">#F7F8F3</color>
+    <color name="stage_surface">#FFFFFF</color>
+    <color name="stage_ink">#15201D</color>
+    <color name="stage_muted">#60716B</color>
+    <color name="stage_forest">#1E6F5C</color>
+    <color name="stage_coral">#C96B4A</color>
+    <color name="stage_mustard">#C79A2B</color>
+    <color name="stage_line">#D9E0D8</color>
+    <color name="stage_code_bg">#EEF2ED</color>
+</resources>

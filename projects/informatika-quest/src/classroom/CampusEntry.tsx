@@ -1,0 +1,4 @@
+import {Link} from 'react-router-dom'
+import {GraduationCap,QrCode,ShieldCheck,BookOpen} from 'lucide-react'
+import {useSession} from '../auth/session'
+export default function CampusEntry(){const user=useSession(s=>s.user),teacher=user?.role==='teacher'||user?.kind==='demo';return <section className="campus-entry" aria-label="Сабақ және QR тіркеу"><div><GraduationCap size={24}/><span><b>Сабақ платформасы</b><small>7.1.0 · {user?.kind==='demo'?'Демо үлгі':user?.role==='teacher'?'Мұғалім':user?.role==='student'?'Студент':'Сыныпқа қосылыңыз'}</small></span></div><nav><Link to="/classroom?tab=lessons"><BookOpen size={17}/>Сабақтар</Link><Link to={teacher?'/classroom?tab=scan':'/classroom?tab=qr'}><QrCode size={17}/>{teacher?'QR қатысу':'Менің QR кодым'}</Link>{teacher&&<Link to="/admin"><ShieldCheck size={17}/>Мұғалім панелі</Link>}<Link to="/classroom?tab=guide">Қалай тіркелемін?</Link></nav></section>}

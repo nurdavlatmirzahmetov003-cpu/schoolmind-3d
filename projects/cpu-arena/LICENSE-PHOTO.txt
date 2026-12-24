@@ -1,0 +1,8 @@
+Embedded photograph: Intel CPU Core i7 12700K Alder Lake top.jpg
+Author: Eric Gaba (Wikimedia Commons user: Sting)
+Source: https://commons.wikimedia.org/wiki/File:Intel_CPU_Core_i7_12700K_Alder_Lake_top.jpg
+License selected: Creative Commons Attribution-ShareAlike 4.0 International
+License URL: https://creativecommons.org/licenses/by-sa/4.0/
+Change: proportional resizing to 419 x 500 pixels and JPEG recompression.
+The embedded and standalone resized photograph is distributed under CC BY-SA 4.0.
+All other CPU Arena illustrations are original educational SVG schematics.

@@ -1,0 +1,26 @@
+{
+  "voice": "ISSAI Iseke",
+  "language": "kk-KZ",
+  "sampleRate": 16000,
+  "parts": [
+    {
+      "url": "voice-kk-0.bin",
+      "bytes": 12582912,
+      "sha256": "9e1cd80da224ceb1ad284620638673e942df696f969ff3e223e88ef2161449cb"
+    },
+    {
+      "url": "voice-kk-1.bin",
+      "bytes": 12582912,
+      "sha256": "cf8991f2b587c15104120207bd7e91bf1378334ed79d307d9a21d7ef82d769a0"
+    },
+    {
+      "url": "voice-kk-2.bin",
+      "bytes": 2964967,
+      "sha256": "aff069f97db355da4b997b64280e0a27f76731802ccdefd8b4042233ff884e93"
+    }
+  ],
+  "sha256": "dcf526e1c089823c9f896f8f7fddd9b05d538752e139c8a2b4cf4fba41c9715c",
+  "source": "https://huggingface.co/rhasspy/piper-voices/resolve/main/kk/kk_KZ/iseke/x_low/",
+  "bytes": 28130791,
+  "config": "voice.json"
+}

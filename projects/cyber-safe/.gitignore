@@ -1,0 +1,27 @@
+delivery/
+verification/
+.gradle/
+android/.gradle/
+android/app/build/
+android/local.properties
+*.log
+node_modules/
+design-preview/
+
+# secrets and local data
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite*
+*.pem
+*.key
+*.jks
+*.keystore
+local.properties
+google-services.json
+*credentials*.json
+__pycache__/
+.venv/
+node_modules/
+*.log

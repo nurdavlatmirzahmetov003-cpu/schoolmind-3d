@@ -1,0 +1,5 @@
+customtkinter>=5.2,<6
+cryptography>=42
+reportlab>=4.2,<5
+matplotlib>=3.7,<4
+numpy>=1.23,<3

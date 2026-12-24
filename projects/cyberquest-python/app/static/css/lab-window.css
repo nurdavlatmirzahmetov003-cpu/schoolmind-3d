@@ -1,0 +1,50 @@
+.lab-window-controls {
+  display:inline-flex;align-items:center;justify-content:flex-end;gap:3px;flex:none;
+}
+.lab-window-controls>button {
+  display:grid!important;place-items:center;width:clamp(27px,2.65vw,46px)!important;height:clamp(31px,2.35vw,40px)!important;
+  min-height:0!important;min-width:0!important;margin:0!important;padding:0!important;border:1px solid transparent!important;
+  border-radius:7px!important;background:transparent!important;box-shadow:none!important;color:#fbf1ff!important;cursor:pointer;
+}
+.lab-window-controls>button svg {
+  width:clamp(16px,1.37vw,24px)!important;height:clamp(16px,1.37vw,24px)!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;
+}
+.lab-window-controls>button:not(:disabled):hover,.lab-window-controls>button[aria-pressed=true] {
+  border-color:#b16edd8c!important;background:#52247caa!important;
+}
+.lab-window-controls>button[data-lab-window=close]:hover {border-color:#ea91bd!important;background:#742a55!important}
+.lab-window-controls>button:disabled {opacity:.46;cursor:default}
+.lab-window-controls>button:focus-visible {outline:2px solid #9ef7ff;outline-offset:1px}
+.lab-window-controls.is-overlaid {
+  position:absolute;z-index:5;top:10px;right:12px;padding:2px 4px;
+  border:1px solid #ba83e879;border-radius:10px;background:#100c24da;
+}
+.lab-window-full #sidebar,.lab-window-full .workspace>.topbar,.lab-window-full .nexo-floating {display:none!important}
+.lab-window-full .workspace {margin:0!important;padding:0!important;max-width:none!important;min-width:0;width:100%}
+.lab-window-full :is(#main,.lab-detail-page,#lab-detail-root) {margin:0!important;padding:0!important;min-height:0;max-width:none!important}
+.lab-window-full {background:#100b26}
+.lab-window-full .lab-window-fit {
+  min-height:0!important;zoom:var(--lab-window-zoom,1);
+}
+.lab-window-full .lab01-os.lab-window-fit {height:auto;overflow:visible}
+.lab-window-full .lab01-os.lab-window-fit .lab01-computer {height:auto;min-height:0;grid-template-rows:auto auto auto auto}
+.lab-window-full .lab01-os.lab-window-fit .lab01-desktop {overflow:visible}
+.lab-window-full .lab01-os.lab-window-fit #lab01-scenario {min-height:0}
+.cqd-top:has(.lab-window-controls) .cqd-back {margin-left:auto}
+.lab-detail-heading:has(>.lab-window-controls) {flex-wrap:wrap}
+.lab-detail-heading>.lab-window-controls {margin-left:auto}
+@media (max-width:720px) {
+  .lab-window-controls.is-overlaid {top:auto;bottom:59px}
+  .cqd-top:has(.lab-window-controls) {flex-wrap:wrap}
+  .cqd-top .lab-window-controls {margin-left:auto}
+  .lab01-os-head:has(.lab-window-controls) {flex-wrap:wrap!important;gap:5px 8px}
+  .lab01-os-head .lab-window-controls {margin-left:auto}
+}
+@media (max-width:650px) {
+  .cqs .cqs-profile:has(>.lab-window-controls),.cqm .cqm-system>div:has(>.lab-window-controls) {
+    display:flex;grid-column:1/-1;justify-content:flex-end;
+  }
+  .cqs-profile:has(>.lab-window-controls)>:not(.lab-window-controls),
+  .cqm-system>div:has(>.lab-window-controls)>:not(.lab-window-controls) {display:none}
+}

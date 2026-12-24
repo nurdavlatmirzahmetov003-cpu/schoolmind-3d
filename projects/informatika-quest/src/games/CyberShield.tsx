@@ -1,0 +1,4 @@
+import { useRef } from 'react'
+import { useFrame } from '@react-three/fiber'
+import type { Mesh } from 'three'
+export default function ShieldScene({energy}:{energy:number}){const ref=useRef<Mesh>(null);useFrame((s)=>{if(ref.current){ref.current.rotation.y=Math.sin(s.clock.elapsedTime)*.35;ref.current.rotation.z=Math.sin(s.clock.elapsedTime*.7)*.08}});return <><ambientLight intensity={1}/><pointLight position={[2,3,4]} intensity={20} color="#3ab3ef"/><mesh ref={ref} rotation={[0,0,Math.PI]}><coneGeometry args={[1.45,1.9,6,1,true]}/><meshPhysicalMaterial color={energy>50?'#22a8eb':'#ff526c'} emissive={energy>50?'#0a567c':'#134f7a'} emissiveIntensity={1} transmission={.25} roughness={.2} metalness={.35} transparent opacity={.85} side={2}/></mesh><mesh position={[0,0,.35]}><torusGeometry args={[.52,.1,16,6]}/><meshStandardMaterial color="#51f1ae" emissive="#0a804f"/></mesh></>}

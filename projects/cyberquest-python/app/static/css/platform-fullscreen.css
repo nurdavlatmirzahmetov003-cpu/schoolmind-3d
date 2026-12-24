@@ -1,0 +1,51 @@
+#platform-fullscreen {
+  flex: none;
+}
+#platform-fullscreen[hidden] {
+  display: none;
+}
+#platform-fullscreen svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#platform-fullscreen[aria-pressed="false"] .platform-screen-exit,
+#platform-fullscreen[aria-pressed="true"] .platform-screen-enter {
+  display: none;
+}
+#platform-fullscreen[aria-pressed="true"] {
+  color: var(--cyan);
+  background: var(--cq-surface-2, #242140);
+}
+#platform-fullscreen-status:not(.cq-sr-only) {
+  position: fixed;
+  z-index: 100;
+  right: 12px;
+  top: 60px;
+  max-width: min(330px, calc(100vw - 24px));
+  padding: 10px 13px;
+  border: 1px solid var(--cq-stroke);
+  border-radius: 10px;
+  background: var(--cq-surface-solid);
+  color: var(--text);
+  font-size: 13px;
+}
+@media (min-width: 960px) {
+  .platform-fullscreen:not([data-cq-scaled="true"]) #main {
+    zoom: var(--platform-fit, 1);
+  }
+  .platform-fullscreen:not([data-cq-scaled="true"]) .learning-page .lp-map {
+    min-height: 0;
+    height: clamp(450px, 71vh, 750px);
+    aspect-ratio: auto;
+  }
+}
+html[data-cq-layout="mobile"] #platform-fullscreen {
+  width: 30px;
+  height: 32px;
+}
+

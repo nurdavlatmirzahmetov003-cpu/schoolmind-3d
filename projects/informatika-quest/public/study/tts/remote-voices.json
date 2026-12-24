@@ -1,0 +1,16 @@
+{
+  "ru": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/ru/ru_RU/dmitri/medium/ru_RU-dmitri-medium.onnx",
+    "sha256": "f073356ebc4bd0f80c5af58df2953a5988bd5bdab1eb38635ce960b071fbefcb",
+    "bytes": 63201294,
+    "config": "voice-ru.json",
+    "name": "ru_RU-dmitri-medium"
+  },
+  "en": {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/ljspeech/medium/en_US-ljspeech-medium.onnx",
+    "sha256": "6f52a751e2349abe7a76735eb09dc1875298c77ea2342ffd2fef79ff81b87f22",
+    "bytes": 63531379,
+    "config": "voice-en.json",
+    "name": "en_US-ljspeech-medium"
+  }
+}

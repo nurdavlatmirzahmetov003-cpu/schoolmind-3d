@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Техно-Академия 3D — Компьютердің Құрылғылары</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%9A%99%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800;900&family=Nunito:wght@600;700;800;900&family=Roboto+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="world-1">
+  <!-- КІРУ ЖӘНЕ ОНБОРДИНГ ЭКРАНЫ -->
+  <section id="authView" class="auth-shell"></section>
+
+  <!-- НЕГІЗГІ ҚОСЫМША ҚАҢҚАСЫ -->
+  <div id="appShell" class="app-shell" hidden>
+    <!-- СОЛ ЖАҚ НАВИГАЦИЯ ПАНЕЛІ (ДЕСКТОП) / ТӨМЕНГІ ДОК (МОБИЛЬДІ) -->
+    <aside id="sideRail" class="side-rail" aria-label="Негізгі мәзір">
+      <div class="brand-box">
+        <div class="brand-logo">⚙️</div>
+        <div>
+          <b>ТЕХНО-АКАДЕМИЯ</b>
+          <small>3D Hardware Quest</small>
+        </div>
+      </div>
+      <nav id="mainNav" class="nav-list">
+        <button class="nav-btn on" data-tab="map"><span class="ni">🗺️</span><span class="nt">Экспедиция</span></button>
+        <button class="nav-btn" data-tab="modes"><span class="ni">🎮</span><span class="nt">Ойындар (8)</span></button>
+        <button class="nav-btn" data-tab="top10"><span class="ni">🚀</span><span class="nt">Топ-10 Қызмет</span><span class="nbadge new">TOP</span></button>
+        <button class="nav-btn" data-tab="atlas"><span class="ni">📸</span><span class="nt">Фото-Атлас</span></button>
+        <button class="nav-btn" data-tab="quests"><span class="ni">📜</span><span class="nt">Квесттер</span><span class="nbadge" id="questDot" hidden>0</span></button>
+        <button class="nav-btn" data-tab="shop"><span class="ni">🛒</span><span class="nt">Дүкен & Жеңілдік</span></button>
+        <button class="nav-btn" data-tab="bag"><span class="ni">🎒</span><span class="nt">Рюкзак</span></button>
+        <button class="nav-btn" data-tab="chars"><span class="ni">🤖</span><span class="nt">3D Персонаждар</span></button>
+        <button class="nav-btn" data-tab="ach"><span class="ni">🏅</span><span class="nt">Жетістіктер</span></button>
+        <button class="nav-btn" data-tab="leaders"><span class="ni">🏆</span><span class="nt">Лидерлер</span></button>
+        <button class="nav-btn" data-tab="certs"><span class="ni">🎓</span><span class="nt">Мақтау қағазы</span></button>
+      </nav>
+      <div class="rail-foot">
+        <div class="streak-mini" id="railStreak"></div>
+      </div>
+    </aside>
+
+    <!-- ОҢ ЖАҚ ЖҰМЫС АЛАҢЫ -->
+    <div class="workspace">
+      <header id="topHud" class="top-hud">
+        <div class="hud-user">
+          <div class="hud-ava" id="hudAva"></div>
+          <div class="hud-meta">
+            <b id="hudName">Оқушы</b>
+            <small id="hudRank">Бит-шәкірт</small>
+          </div>
+        </div>
+
+        <div class="hud-xp">
+          <div class="lvl-pill" id="hudLvl">1</div>
+          <div class="xp-track-wrap">
+            <div class="xp-bar"><i id="hudXpFill"></i></div>
+            <small id="hudXpText">0 / 150 XP</small>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <span class="hchip coin" title="Кремний тиындары">🪙 <b id="hudCoins">0</b></span>
+          <span class="hchip gem" title="Квантум-чиптер">💎 <b id="hudGems">0</b></span>
+          <span class="hchip energy" title="Экспедиция энергиясы">🔋 <b id="hudEnergy">10</b></span>
+          <span class="hchip fire" title="Қатесіз серия">🔥 <b id="hudStreak">0</b></span>
+          <span class="hchip star" title="Жұлдыздар">⭐ <b id="hudStars">0</b></span>
+          <span class="hchip demo-pill" id="demoPill" hidden>ДЕМО</span>
+          <button class="icon-btn" id="hudBagBtn" title="Рюкзак" aria-label="Рюкзак">🎒 <b id="hudBagN">0</b></button>
+          <a class="icon-btn" href="HardwareQuest-3D-Final.zip" download="HardwareQuest-3D-Final.zip" title="Финалдық жобаны ZIP архивпен жүктеу" style="text-decoration:none">📦 ZIP</a>
+          <button class="icon-btn teach-toggle" id="hudTeachBtn" hidden aria-label="Мұғалім жауаптары">👁 Жауаптар</button>
+          <button class="icon-btn" id="hudSoundBtn" title="Дыбыс" aria-label="Дыбысты қосу немесе өшіру">🔊</button>
+          <button class="icon-btn danger" id="hudLogoutBtn" title="Шығу" aria-label="Шығу">⏏</button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content"></main>
+    </div>
+  </div>
+
+  <!-- ОЙЫН АРЕНАСЫ (8 ГЕЙМИФИКАЦИЯЛЫҚ РЕЖИМ) -->
+  <section id="playArena" class="play-arena" hidden></section>
+
+  <!-- AURA-9 ГОЛО-ОРАКУЛ (КӨМЕКШІ FAB) -->
+  <button id="mentorFab" class="mentor-fab" hidden aria-label="AURA-9 Оракул көмекшісі">
+    <span class="mfab-ava" id="mentorFabAva"></span>
+    <span class="mfab-txt">AURA-9 Оракул</span>
+  </button>
+
+  <!-- МОДАЛДАР, ХАБАРЛАМАЛАР, ЭФФЕКТТЕР -->
+  <div id="modalHost"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="fxFlash" class="fx-flash"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <script src="js/audio-fx.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/chars3d.js"></script>
+  <script src="js/engine3d.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/modes.js"></script>
+  <script src="js/services.js"></script>
+</body>
+</html>

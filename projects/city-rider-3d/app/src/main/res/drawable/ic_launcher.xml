@@ -1,0 +1,21 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+  <path
+      android:fillColor="#FF0A0E17"
+      android:pathData="M0,0h108v108h-108z"/>
+  <!-- Glowing circle background -->
+  <path
+      android:fillColor="#FF00E5FF"
+      android:pathData="M54,14 A40,40 0 1 1 53.9,14 Z"/>
+  <!-- Dark car silhouette -->
+  <path
+      android:fillColor="#FF0A0E17"
+      android:pathData="M28,64 L34,44 L74,44 L80,64 L84,68 L84,76 L78,76 L78,72 L30,72 L30,76 L24,76 L24,68 Z"/>
+  <!-- Headlights -->
+  <path
+      android:fillColor="#FFFFD600"
+      android:pathData="M30,62 A4,4 0 1 1 29.9,62 Z M78,62 A4,4 0 1 1 77.9,62 Z"/>
+</vector>

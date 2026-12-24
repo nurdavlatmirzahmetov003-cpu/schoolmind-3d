@@ -1,0 +1,269 @@
+{
+  "batchcomplete": "",
+  "query": {
+    "redirects": [
+      {
+        "from": "Sauran",
+        "to": "Sawran (Kazakhstan)"
+      },
+      {
+        "from": "Tamgaly",
+        "to": "Tanbaly"
+      }
+    ],
+    "pages": {
+      "-1": {
+        "ns": 0,
+        "title": "Babaji Khatun Mausoleum",
+        "missing": ""
+      },
+      "3985960": {
+        "pageid": 3985960,
+        "ns": 0,
+        "title": "Aisha Bibi",
+        "thumbnail": {
+          "source": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Aisha_bibi.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "width": 1037,
+          "height": 1268
+        },
+        "pageimage": "Aisha_bibi.png"
+      },
+      "46348552": {
+        "pageid": 46348552,
+        "ns": 0,
+        "title": "Aktau",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Aktau_panorama_at_day.jpg/1280px-Aktau_panorama_at_day.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 667
+        },
+        "pageimage": "Aktau_panorama_at_day.jpg"
+      },
+      "82924536": {
+        "pageid": 82924536,
+        "ns": 0,
+        "title": "Akyrtas"
+      },
+      "159577": {
+        "pageid": 159577,
+        "ns": 0,
+        "title": "Almaty",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Almaty_K%C3%B6k_T%C3%B6be.jpg/1280px-Almaty_K%C3%B6k_T%C3%B6be.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 667
+        },
+        "pageimage": "Almaty_Kök_Töbe.jpg"
+      },
+      "15043445": {
+        "pageid": 15043445,
+        "ns": 0,
+        "title": "Altyn-Emel National Park",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Altynemel_landscape.jpg/1280px-Altynemel_landscape.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 750
+        },
+        "pageimage": "Altynemel_landscape.jpg"
+      },
+      "31729645": {
+        "pageid": 31729645,
+        "ns": 0,
+        "title": "Arystan Bab Mausoleum",
+        "thumbnail": {
+          "source": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Aristanbab.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "width": 972,
+          "height": 547
+        },
+        "pageimage": "Aristanbab.jpg"
+      },
+      "56602": {
+        "pageid": 56602,
+        "ns": 0,
+        "title": "Astana",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Astana_Esil_view.jpg/1280px-Astana_Esil_view.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 667
+        },
+        "pageimage": "Astana_Esil_view.jpg"
+      },
+      "159582": {
+        "pageid": 159582,
+        "ns": 0,
+        "title": "Atyrau",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/%D0%A3%D1%80%D0%B0%D0%BB_%D1%80%D0%B5%D0%BA%D0%B0.jpg/1280px-%D0%A3%D1%80%D0%B0%D0%BB_%D1%80%D0%B5%D0%BA%D0%B0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 570
+        },
+        "pageimage": "Урал_река.jpg"
+      },
+      "51265659": {
+        "pageid": 51265659,
+        "ns": 0,
+        "title": "Big Almaty Lake",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Big_Almaty_Lake_%282511_m%29_and_snowy_peak_of_Soviets_%284317_m%29_in_September%2C_2%2C_2017.jpg/1280px-Big_Almaty_Lake_%282511_m%29_and_snowy_peak_of_Soviets_%284317_m%29_in_September%2C_2%2C_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 750
+        },
+        "pageimage": "Big_Almaty_Lake_(2511_m)_and_snowy_peak_of_Soviets_(4317_m)_in_September,_2,_2017.jpg"
+      },
+      "267899": {
+        "pageid": 267899,
+        "ns": 0,
+        "title": "Karaganda",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/%D0%93._%D0%9A%D0%B0%D1%80%D0%B0%D0%B3%D0%B0%D0%BD%D0%B4%D0%B0._%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B_%D0%B3%D0%BE%D1%80%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82_%D0%91-%D0%96%D0%B8%D1%80%D0%B0%D1%83_%28%D1%80%D0%B0%D0%BD%D0%B5%D0%B5_%D0%BF%D1%80.%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%29.jpg/1280px-%D0%93._%D0%9A%D0%B0%D1%80%D0%B0%D0%B3%D0%B0%D0%BD%D0%B4%D0%B0._%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D1%8B_%D0%B3%D0%BE%D1%80%D0%BD%D1%8F%D0%BA%D0%BE%D0%B2_%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82_%D0%91-%D0%96%D0%B8%D1%80%D0%B0%D1%83_%28%D1%80%D0%B0%D0%BD%D0%B5%D0%B5_%D0%BF%D1%80.%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 667
+        },
+        "pageimage": "Г._Караганда._Дворец_культуры_горняков_проспект_Б-Жирау_(ранее_пр.Советский).jpg"
+      },
+      "54251314": {
+        "pageid": 54251314,
+        "ns": 0,
+        "title": "Katon-Karagay National Park",
+        "thumbnail": {
+          "source": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Kazakhstan_Altay.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "width": 1200,
+          "height": 629
+        },
+        "pageimage": "Kazakhstan_Altay.jpg"
+      },
+      "54346286": {
+        "pageid": 54346286,
+        "ns": 0,
+        "title": "Kolsay Lakes National Park",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Kolsay_Lake.jpeg/1280px-Kolsay_Lake.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 682
+        },
+        "pageimage": "Kolsay_Lake.jpeg"
+      },
+      "8039701": {
+        "pageid": 8039701,
+        "ns": 0,
+        "title": "Lake Kaindy",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Kaindy_lake_south-east_Kazakhstan.jpg/1280px-Kaindy_lake_south-east_Kazakhstan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 750
+        },
+        "pageimage": "Kaindy_lake_south-east_Kazakhstan.jpg"
+      },
+      "2152262": {
+        "pageid": 2152262,
+        "ns": 0,
+        "title": "Mausoleum of Khoja Ahmed Yasawi",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/%D0%9C%D0%B0%D1%83%D0%B7%D0%BE%D0%BB%D0%B5%D1%98_%D0%A5%D0%BE%D0%B4%D0%B6%D0%B5_%D0%90%D1%85%D0%BC%D0%B5%D0%B4%D0%B0_%D0%88%D0%B0%D1%81%D0%B0%D0%B2%D0%B8%D1%98%D0%B0_%28%D0%B3%D1%80%D0%B0%D0%B4_%D0%A2%D1%83%D1%80%D0%BA%D0%B5%D1%81%D1%82%D0%B0%D0%BD%2C_%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%29.jpg/1280px-%D0%9C%D0%B0%D1%83%D0%B7%D0%BE%D0%BB%D0%B5%D1%98_%D0%A5%D0%BE%D0%B4%D0%B6%D0%B5_%D0%90%D1%85%D0%BC%D0%B5%D0%B4%D0%B0_%D0%88%D0%B0%D1%81%D0%B0%D0%B2%D0%B8%D1%98%D0%B0_%28%D0%B3%D1%80%D0%B0%D0%B4_%D0%A2%D1%83%D1%80%D0%BA%D0%B5%D1%81%D1%82%D0%B0%D0%BD%2C_%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 640
+        },
+        "pageimage": "Маузолеј_Ходже_Ахмеда_Јасавија_(град_Туркестан,_Казахстан).jpg"
+      },
+      "2877533": {
+        "pageid": 2877533,
+        "ns": 0,
+        "title": "Medeu",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/%D0%9C%D0%B5%D0%B4%D0%B5%D1%83%2C_%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_2023_%D0%B6%D1%8B%D0%BB%D2%93%D1%8B_%D2%9B%D0%B0%D2%A3%D1%82%D0%B0%D1%80_%281%29.jpg/1280px-%D0%9C%D0%B5%D0%B4%D0%B5%D1%83%2C_%D0%90%D0%BB%D0%BC%D0%B0%D1%82%D1%8B%2C_2023_%D0%B6%D1%8B%D0%BB%D2%93%D1%8B_%D2%9B%D0%B0%D2%A3%D1%82%D0%B0%D1%80_%281%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 749
+        },
+        "pageimage": "Медеу,_Алматы,_2023_жылғы_қаңтар_(1).jpg"
+      },
+      "3276083": {
+        "pageid": 3276083,
+        "ns": 0,
+        "title": "Otrar",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%89%D0%B5_%D0%9E%D1%82%D1%8B%D1%80%D0%B0%D1%80_%D1%81_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B0.jpg/1280px-%D0%93%D0%BE%D1%80%D0%BE%D0%B4%D0%B8%D1%89%D0%B5_%D0%9E%D1%82%D1%8B%D1%80%D0%B0%D1%80_%D1%81_%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B0.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 749
+        },
+        "pageimage": "Городище_Отырар_с_воздуха.jpg"
+      },
+      "54393421": {
+        "pageid": 54393421,
+        "ns": 0,
+        "title": "Sayram-Ugam National Park",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/%D0%A0%D0%B5%D0%BA%D0%B0_%D0%A3%D0%B3%D0%B0%D0%BC_%D0%B2%D1%8B%D1%88%D0%B5_%D0%BB%D0%B5%D1%81%D1%85%D0%BE%D0%B7%D0%B0_-_panoramio.jpg/1280px-%D0%A0%D0%B5%D0%BA%D0%B0_%D0%A3%D0%B3%D0%B0%D0%BC_%D0%B2%D1%8B%D1%88%D0%B5_%D0%BB%D0%B5%D1%81%D1%85%D0%BE%D0%B7%D0%B0_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 750
+        },
+        "pageimage": "Река_Угам_выше_лесхоза_-_panoramio.jpg"
+      },
+      "13628217": {
+        "pageid": 13628217,
+        "ns": 0,
+        "title": "Shymbulak",
+        "thumbnail": {
+          "source": "https://upload.wikimedia.org/wikipedia/commons/5/56/Shimbulak1.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "width": 1280,
+          "height": 960
+        },
+        "pageimage": "Shimbulak1.JPG"
+      },
+      "47777157": {
+        "pageid": 47777157,
+        "ns": 0,
+        "title": "Shymkent",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Shymkent_independence_square_in_2023.jpg/1280px-Shymkent_independence_square_in_2023.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 750
+        },
+        "pageimage": "Shymkent_independence_square_in_2023.jpg"
+      },
+      "753572": {
+        "pageid": 753572,
+        "ns": 0,
+        "title": "Taraz",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Karakhan_Mausoleum.JPG/1280px-Karakhan_Mausoleum.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 750
+        },
+        "pageimage": "Karakhan_Mausoleum.JPG"
+      },
+      "1532640": {
+        "pageid": 1532640,
+        "ns": 0,
+        "title": "Turkistan (city)",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan%2C_Kazakhstan.jpg/1280px-Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan%2C_Kazakhstan.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 639
+        },
+        "pageimage": "Mausoleum_of_Khoja_Ahmed_Yasawi_in_Hazrat-e_Turkestan,_Kazakhstan.jpg"
+      },
+      "46979902": {
+        "pageid": 46979902,
+        "ns": 0,
+        "title": "Sawran (Kazakhstan)",
+        "thumbnail": {
+          "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Sawran%2C_Kazakhstan_03.jpg/1280px-Sawran%2C_Kazakhstan_03.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "width": 1000,
+          "height": 563
+        },
+        "pageimage": "Sawran,_Kazakhstan_03.jpg"
+      },
+      "8943100": {
+        "pageid": 8943100,
+        "ns": 0,
+        "title": "Tanbaly",
+        "thumbnail": {
+          "source": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Tanbaly.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "width": 600,
+          "height": 450
+        },
+        "pageimage": "Tanbaly.jpg"
+      }
+    }
+  }
+}

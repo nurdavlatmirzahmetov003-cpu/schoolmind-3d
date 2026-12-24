@@ -1,0 +1,676 @@
+<script>
+'use strict';
+/* ====================== ОЙЫН РЕЖИМІНІҢ ҚАҢҚАСЫ ====================== */
+let G = null, PENDING_GRAND = false;
+const MODE_FN = {};
+const statBox = (ic, v) => `<span class="stat">${ic} <b>${v}</b></span>`;
+const heartsBox = n => `<span class="stat">${n > 0 ? '❤️'.repeat(n) : '💔'}</span>`;
+function later(fn, ms){ const g = G; const t = setTimeout(() => { if(G === g && !g.ended) fn(); }, ms); if(g) g.timers.push(t); return t; }
+function stats(h){ const s = $('#pstats'); if(s) s.innerHTML = h; }
+function startMode(id){
+  const m = MODES.find(x => x.id === id);
+  closeModal('res');
+  G = {id, m, correct:0, wrong:0, helped:false, mist:[], timers:[], raf:0, ended:false, done:false, paused:false};
+  $('#main').hidden = true; const pl = $('#play'); pl.hidden = false; pl.style.setProperty('--mc', m.col);
+  pl.innerHTML = `<div class="pbar"><button class="ibtn" id="pQuit">← Карта</button><div class="ptitle">${m.ic} ${m.n}</div><div class="pstats" id="pstats"></div></div><div class="pbody" id="pbody"></div>`;
+  if(P.demo) $('.pstats', pl).insertAdjacentHTML('beforebegin', '<button class="ibtn teachBtn">👁 Жауаптар</button>');
+  if(P.boost && P.boost.clock && ['speed','meteor','boss'].includes(id)){ G.bonusTime = 15; delete P.boost.clock; saveP(); toast('⏱️', 'Уақыт сағаты іске қосылды', '+15 секунд'); }
+  $('#pQuit').onclick = quitMode; pl.scrollTop = 0;
+  setCtx(null); ac();
+  MODE_FN[id]();
+}
+function quitMode(){
+  if(G && !G.ended){
+    G.paused = true;
+    confirmBox('Станциядан шығасың ба? Бұл ойынның нәтижесі сақталмайды.', () => { stopG(); LANDBONUS = 1; backToMain(); }, () => { if(G) G.paused = false; });
+  } else backToMain();
+}
+function stopG(){
+  if(!G) return; G.ended = true;
+  G.timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+  cancelAnimationFrame(G.raf);
+  document.removeEventListener('keydown', bossKey);
+  $$('.count').forEach(c => c.remove());
+}
+function backToMain(){
+  setCtx(null); G = null;
+  $('#play').hidden = true; $('#play').innerHTML = ''; $('#main').hidden = false;
+  showView(VIEW); window.scrollTo(0,0); showLevelUps();
+}
+function good(el, q){
+  G.correct++; P.streak++; P.stats.correct++;
+  track('correct'); if(q && q.tag === 'hex') track('hexOk');
+  award('first'); if(P.streak === 5) track('streak5');
+  if(P.streak >= 5) award('streak5'); if(P.streak >= 10) award('streak10');
+  sfx.good(); if(el) burstEl(el, {n:36});
+}
+function bad(el, title, why, right){
+  G.wrong++; P.streak = 0; P.stats.wrong++;
+  G.mist.push({title, why, right});
+  sfx.bad(); flash(); if(el) shake(el);
+}
+function renderOpts(box, q, onPick){
+  box.innerHTML = q.opts.map((o,i) => `<button class="opt ${teachOn() && o.ok ? 'teach' : ''}" data-i="${i}"><span class="L">${'ABCD'[i]}</span><span>${optLabel(o,q)}</span></button>`).join('');
+  $$('.opt', box).forEach(b => b.onclick = () => onPick(q.opts[+b.dataset.i], b));
+}
+function markOpts(box, q, chosen){
+  $$('.opt', box).forEach(b => { b.disabled = true; const o = q.opts[+b.dataset.i]; if(o.ok) b.classList.add('right'); else if(o === chosen) b.classList.add('wrong'); });
+}
+function greedySteps(n, b){
+  let rem = n; const rows = [];
+  for(let k=b-1;k>=0;k--){ const w = 2**k; if(w <= rem){ rows.push(`${rem} ≥ ${w} → шам <b>жанады (1)</b>, қалды ${rem - w}`); rem -= w; } else rows.push(`${rem} < ${w} → шам сөнеді (0)`); }
+  return `<ol class="steps">${rows.map(r => `<li>${r}</li>`).join('')}</ol>`;
+}
+
+/* ====================== 1. БИТ-ШАМДАР ====================== */
+MODE_FN.bits = () => {
+  const sizes = [4,4,5,6,6,7,8,8], types = ['build','build','read','build','build','read','build','build'], used = new Set();
+  G.rounds = sizes.map((b,i) => { let n, g = 0; do { n = rnd(2**(b-1), 2**b - 1); } while(used.has(n) && g++ < 20); used.add(n); return {b, n, t:types[i]}; });
+  G.r = 0; bitsRound();
+};
+function bitsStats(){ stats(statBox('🎯', `${G.r + 1}/8`) + statBox('✅', G.correct) + statBox('❌', G.wrong)); }
+function bitsRound(){
+  const R = G.rounds[G.r]; G.answered = false;
+  G.on = R.t === 'build' ? Array(R.b).fill(0) : toB(R.n,2).padStart(R.b,'0').split('').map(Number);
+  bitsStats();
+  $('#pbody').innerHTML = `<div class="qcard"><span class="qtag">${R.t === 'build' ? '🔧 Құрастыр' : '👁️ Оқы'} · ${R.b} бит</span><h3>${R.t === 'build' ? `Шамдарды жағып, ${nb(R.n,10)} санын құрастыр` : 'Жанып тұрған шамдар қандай ондық санды көрсетеді?'}</h3></div>
+    <div class="lamps" style="--n:${R.b}" id="lamps"></div><div class="sumline" id="sumline"></div>
+    ${R.t === 'build' ? '<div class="act"><button class="btn cyan big" id="bCheck">Тексеру ✓</button></div>' : '<div class="opts" id="opts"></div>'}<div id="fbx"></div>`;
+  drawLamps();
+  if(R.t === 'build'){
+    $('#bCheck').onclick = bitsCheck;
+    setCtx({ans:nb(toB(R.n,2).padStart(R.b,'0'),2), hint:`Ең үлкен салмақтан баста: ол ${R.n} санына сыя ма? Сыйса, шамды жақ та, қалғанын келесі салмақпен тексер.`, steps:greedySteps(R.n, R.b),
+      reveal:() => { if(G.answered) return; G.on = toB(R.n,2).padStart(R.b,'0').split('').map(Number); G.helped = true; bitsResolve(false, true); }});
+  } else {
+    const q = GEN.b2d(R.n, R.n);
+    renderOpts($('#opts'), q, (o, b) => {
+      if(G.answered) return; markOpts($('#opts'), q, o);
+      if(o.ok){ good(b, q); track('lampOk'); bitsResolve(true); }
+      else { bad(b, `${toB(R.n,2)}₂ → ?₁₀`, o.why, String(R.n)); bitsResolve(false, false, o.why); }
+    });
+    setCtx({ans:qAns(q), hint:q.hint, steps:q.steps, reveal:() => { if(G.answered) return; markOpts($('#opts'), q, null); G.helped = true; bitsResolve(false, true); }});
+  }
+}
+function drawLamps(){
+  const R = G.rounds[G.r], box = $('#lamps'); if(!box) return;
+  box.innerHTML = G.on.map((v,k) => `<button class="lamp ${v ? 'on' : ''}" data-k="${k}" ${R.t === 'read' || G.answered ? 'disabled' : ''}><span class="bulb"></span><span class="bv">${v}</span><span class="bw">${2**(R.b-1-k)}</span></button>`).join('');
+  $$('.lamp', box).forEach(l => l.onclick = () => {
+    if(G.answered) return; const k = +l.dataset.k; G.on[k] ^= 1; sfx.lamp(k); drawLamps();
+    if(G.on[k]) burstEl($$('.lamp .bulb', box)[k], {n:10, colors:['#ffd84d','#fff'], speed:3});
+  });
+  const terms = G.on.map((v,k) => v ? 2**(R.b-1-k) : 0).filter(Boolean), sum = terms.reduce((a,c) => a + c, 0);
+  G.sum = sum;
+  $('#sumline').innerHTML = R.t === 'build' && !G.answered ? (terms.length ? `${terms.join(' + ')} = <b>${sum}</b> · ${nb(G.on.join(''),2)}` : 'Шамды басып жақ 👆') : `${nb(G.on.join(''),2)} = <b>${G.answered ? sum : '?'}</b>`;
+}
+function bitsCheck(){
+  if(G.answered) return; const R = G.rounds[G.r];
+  if(G.sum === R.n){ good($('#bCheck'), {tag:'bin'}); track('lampOk'); bitsResolve(true); }
+  else {
+    const why = `Сенің шамдарың ${G.sum} санын көрсетіп тұр, ал керегі ${R.n}. ${G.sum < R.n ? `Тағы ${R.n - G.sum} жетпейді.` : `${G.sum - R.n} артық.`} Ең үлкен салмақтан бастап, санға сыйғанын ғана жақ.`;
+    bad($('#lamps'), `${R.n}₁₀ → шамдар`, why, toB(R.n,2) + '₂');
+    G.on = toB(R.n,2).padStart(R.b,'0').split('').map(Number);
+    bitsResolve(false, false, why);
+  }
+}
+function bitsResolve(ok, helped, why){
+  G.answered = true; setCtx(null); const R = G.rounds[G.r]; drawLamps(); const bc = $('#bCheck'); if(bc) bc.hidden = true;
+  $('#fbx').innerHTML = `<div class="fb ${ok || helped ? 'ok' : 'bad'}"><h4>${ok ? '✅ Тамаша! Шамдар жанды!' : helped ? '🦉 Профессор Байт көмектесті' : '❌ Қате, бірақ бұл да сабақ!'}</h4>
+    ${!ok && why ? `<p><b>Неге қате:</b> ${why}</p>` : ''}<p>${nb(toB(R.n,2).padStart(R.b,'0'),2)} = ${nb(R.n,10)}</p>${greedySteps(R.n, R.b)}
+    <div class="act"><button class="btn" id="bNext">${G.r < 7 ? 'Келесі раунд ➜' : 'Нәтиже 🏁'}</button></div></div>`;
+  bitsStats();
+  $('#bNext').onclick = () => { sfx.click(); if(G.r < 7){ G.r++; bitsRound(); $('#play').scrollTop = 0; } else endMode({stars:G.wrong <= 1 ? 3 : G.wrong <= 3 ? 2 : 1, score:`${G.correct}/8`, label:'Дұрыс раунд'}); };
+  setTimeout(() => { const n = $('#bNext'); if(n) n.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'nearest'}); }, 80);
+}
+
+/* ====================== 2. ЖЫЛДАМ АУДАРУ ====================== */
+MODE_FN.speed = () => {
+  G.max = 60 + extraTime(); G.time = G.max; G.score = 0; G.combo = 0; G.mult = 1; G.reading = false;
+  $('#pbody').innerHTML = `<div class="tbar"><i id="tfill"></i></div>
+    <div class="combo"><span class="cm" id="cm">×1</span><div class="bar" style="flex:1"><i id="cfill" style="background:linear-gradient(90deg,#ffd84d,#ff6bd6)"></i></div><span id="cnum">0</span></div>
+    <div class="qcard"><span class="qtag" id="qtag"></span><h3 id="qtext"></h3></div><div class="opts" id="opts"></div>
+    <div class="strip" id="strip">Дұрыс жауап: +ұпай, +2 сек. Қате: −3 сек, комбо нөлге түседі.</div>`;
+  speedQ(); speedHud();
+  G.timers.push(setInterval(() => {
+    if(G.paused || G.ended || G.reading) return;
+    G.time -= .1;
+    if(G.time <= 0){ G.time = 0; speedHud(); speedEnd(); return; }
+    speedHud();
+  }, 100));
+};
+function speedHud(){ const f = $('#tfill'); if(f) f.style.width = clamp(G.time/G.max*100, 0, 100) + '%'; stats(statBox('⏱️', Math.ceil(G.time) + ' с') + statBox('⭐', G.score) + statBox('🔥', '×' + G.mult)); }
+function speedQ(){
+  if(!G || G.ended) return;
+  const lv = G.correct < 5 ? 1 : G.correct < 12 ? 2 : 3, q = genQ(lv);
+  G.q = q; G.locked = false; G.reading = false;
+  $('#qtag').textContent = `${lv}-деңгей сұрағы`; $('#qtext').innerHTML = q.html;
+  renderOpts($('#opts'), q, speedPick);
+  setCtx({ans:qAns(q), hint:q.hint, steps:q.steps, reveal:() => {
+    if(G.locked) return; markOpts($('#opts'), q, null); G.locked = true; G.helped = true; G.reading = true;
+    const s = $('#strip'); s.className = 'strip ok'; s.innerHTML = '🦉 Жауап көрсетілді. Бұл сұрақ ұпай бермейді.';
+    G.timers.push(setTimeout(speedQ, 1500)); }});
+}
+function speedPick(o, b){
+  if(G.locked || G.ended) return; G.locked = true; const q = G.q, s = $('#strip'); markOpts($('#opts'), q, o);
+  if(o.ok){
+    good(b, q); G.combo++;
+    const st = comboStep(); G.mult = G.combo >= st*3 ? 4 : G.combo >= st*2 ? 3 : G.combo >= st ? 2 : 1;
+    const pts = Math.round(10*G.mult*(q.tag === 'hex' ? hexMul() : 1));
+    G.score += pts; G.time = Math.min(G.max + 20, G.time + 2); popPts(b, '+' + pts);
+    s.className = 'strip ok'; s.innerHTML = `✅ +${pts} ұпай, +2 сек`;
+    const cm = $('#cm'); cm.textContent = '×' + G.mult; cm.classList.remove('hot'); void cm.offsetWidth; cm.classList.add('hot');
+    G.timers.push(setTimeout(speedQ, 380));
+  } else {
+    bad(b, q.short, o.why, q.ab ? nb(q.ans, q.ab) : esc(q.ans));
+    G.combo = 0; G.mult = 1; G.time = Math.max(0, G.time - 3); G.reading = true; $('#cm').textContent = '×1';
+    s.className = 'strip bad'; s.innerHTML = `❌ −3 сек. ${o.why}`;
+    G.timers.push(setTimeout(speedQ, 2600));
+  }
+  $('#cfill').style.width = Math.min(100, G.combo/(comboStep()*3)*100) + '%'; $('#cnum').textContent = G.combo; speedHud();
+}
+function speedEnd(){
+  if(G.done) return; const s = G.score;
+  if(s >= 300) award('speed300');
+  endMode({stars:s >= 500 ? 3 : s >= 300 ? 2 : s >= 120 ? 1 : 0, score:s, label:'Ұпай', best:['speed', s, 'max']});
+}
+
+/* ====================== 3. РОБОТПЕН ЖАРЫС ====================== */
+const TAUNTS = ['Біп-боп! Қуып жет!','Мен жылдамырақпын! 🤖','1010… тез ойлан!','Мәре жақын!','Байттарым қызып тұр!'];
+MODE_FN.race = () => {
+  stats('');
+  $('#pbody').innerHTML = `<div class="qcard"><span class="qtag">Қарсыласты таңда</span><h3>Кіммен жарысасың, ${esc(P.name)}?</h3></div>
+    <div class="rivals">${RIVALS.map(r => `<button class="rival" data-r="${r.id}" style="--c:${r.col}">${robotSVG(r)}<span><b>${r.n}</b><br><span class="chip" style="--c:${r.col}">${r.lvl}</span><br><small class="muted">Бір қадам ≈ ${r.t} сек</small></span></button>`).join('')}</div>
+    <p class="note">Турбо-ботты жеңсең, «Турбо-жеңімпаз» жетістігін аласың!</p>`;
+  $$('.rival').forEach(b => b.onclick = () => { sfx.click(); raceStart(RIVALS.find(r => r.id === b.dataset.r)); });
+};
+async function raceStart(rv){
+  const g = G; g.rv = rv; g.me = 0; g.op = 0; g.N = 10;
+  $('#pbody').innerHTML = `<div class="track"><div class="lane"><div class="runner" id="rMe" style="--p:0"><span class="nm">${esc(P.name)}</span>${myBot()}</div></div>
+    <div class="lane"><div class="runner" id="rOp" style="--p:0"><span class="nm">${rv.n}</span>${robotSVG(rv)}</div></div><div class="finish"></div><div class="ticks">${[...Array(11)].map((_,i) => `<span>${i}</span>`).join('')}</div></div>
+    <div class="qcard"><span class="qtag">Дұрыс жауап = 1 қадам алға</span><h3 id="qtext">Дайындал…</h3></div><div class="opts" id="opts"></div>
+    <div class="strip" id="strip">Қате жауап роботыңды 1,5 секундқа тоқтатады.</div>`;
+  raceStats();
+  const cd = document.createElement('div'); cd.className = 'count'; document.body.appendChild(cd);
+  for(const t of ['3','2','1','СТАРТ!']){
+    if(g.ended){ cd.remove(); return; }
+    cd.innerHTML = `<span>${t}</span>`; tone(t === 'СТАРТ!' ? 880 : 440, .2, 'square', .08);
+    await sleep(RM ? 150 : 800);
+  }
+  cd.remove(); if(g.ended) return;
+  g.t0 = performance.now(); raceQ(); rivalTick();
+}
+function raceStats(){ stats(statBox('🤖', `${G.me}/10`) + statBox('👾', `${G.op}/10`) + statBox('✅', G.correct)); }
+function moveRunner(id, p){ const r = $('#' + id); if(!r) return; r.style.setProperty('--p', p); r.classList.remove('jump'); void r.offsetWidth; r.classList.add('jump'); }
+function rivalTick(){
+  const g = G, t = g.rv.t*1000*(.8 + Math.random()*.4);
+  g.timers.push(setTimeout(() => {
+    if(g.ended) return;
+    if(g.paused){ rivalTick(); return; }
+    g.op++; moveRunner('rOp', g.op); raceStats();
+    if(Math.random() < .35){ const r = $('#rOp'); const b = document.createElement('span'); b.className = 'bub'; b.textContent = pick(TAUNTS); r.appendChild(b); setTimeout(() => b.remove(), 1600); }
+    if(g.op >= g.N) raceEnd(false); else rivalTick();
+  }, t));
+}
+function raceQ(){
+  if(!G || G.ended) return;
+  const rq = G.rv.q, lv = rq === 1 ? (G.me < 5 ? 1 : 2) : rq === 2 ? 2 : (G.me < 4 ? 2 : 3);
+  const q = genQ(lv); G.q = q; G.locked = false;
+  $('#qtext').innerHTML = q.html;
+  renderOpts($('#opts'), q, racePick);
+  setCtx({ans:qAns(q), hint:q.hint, steps:q.steps, reveal:() => { if(G.locked) return; G.locked = true; G.helped = true; markOpts($('#opts'), q, null); G.timers.push(setTimeout(raceQ, 1200)); }});
+}
+function racePick(o, b){
+  if(G.locked || G.ended) return; G.locked = true; const q = G.q, s = $('#strip'); markOpts($('#opts'), q, o);
+  if(o.ok){
+    good(b, q); G.me++; moveRunner('rMe', G.me); burstEl($('#rMe'), {n:20, colors:['#7ef9ff','#fff'], speed:4});
+    s.className = 'strip ok'; s.innerHTML = '✅ Алға! 🚀'; raceStats();
+    if(G.me >= G.N) return raceEnd(true);
+    G.timers.push(setTimeout(raceQ, 320));
+  } else {
+    bad(b, q.short, o.why, q.ab ? nb(q.ans, q.ab) : esc(q.ans));
+    const r = $('#rMe'); r.classList.add('dizzy'); setTimeout(() => r.classList.remove('dizzy'), 1500);
+    s.className = 'strip bad'; s.innerHTML = `💫 Роботың тоқтап қалды! ${o.why}`;
+    G.timers.push(setTimeout(raceQ, 1600));
+  }
+}
+function raceEnd(win){
+  if(G.done) return; const g = G, time = Math.round((performance.now() - g.t0)/100)/10, margin = g.me - g.op;
+  g.timers.forEach(t => clearTimeout(t));
+  if(win){ track('raceWin'); award('racewin'); if(g.rv.id === 'fast') award('racefast'); sfx.win(); burstEl($('#rMe'), {n:90}); }
+  else { sfx.lose(); burstEl($('#rOp'), {n:40, colors:['#ff4d6d','#ffb3c1']}); }
+  const stars = win ? (g.rv.id === 'fast' ? 3 : g.rv.id === 'mid' ? (margin >= 2 ? 3 : 2) : (margin >= 4 ? 3 : 2)) : (g.me >= 5 ? 1 : 0);
+  later(() => endMode({stars, score:win ? `🏆 ${time} с` : `${g.me}/10`, label:win ? 'Жеңіс уақыты' : 'Қадам', best:win ? ['race', time, 'min'] : null, extra:win ? `${g.rv.n} жеңілді! Айырма: ${margin} қадам.` : `${g.rv.n} мәреге бірінші жетті. Қайта көр!`}), 900);
+}
+
+/* ====================== 4. МЕТЕОР ЖАҢБЫРЫ ====================== */
+MODE_FN.meteor = () => {
+  Object.assign(G, {time:60 + extraTime(), lives:3 + extraLife(), score:0, combo:0, mult:1, el:0, met:[], spawn:.4, nextT:15, lastSec:-1});
+  $('#pbody').innerHTML = `<div class="mtarget" id="mt"></div><div class="sky" id="sky"><div class="ground"></div><div class="cannon" id="cannon">${myBot()}</div></div>
+    <div class="strip" id="strip">Мақсатқа тең метеорды бас! Қате метеор өмірді алады. 2-лік метеор — 15 ұпай, 8/16-лық — 12, ондық — 5.</div>`;
+  newTarget(true); meteorStats(); G.last = performance.now(); G.raf = requestAnimationFrame(meteorLoop);
+};
+function meteorStats(){ stats(statBox('⏱️', Math.ceil(G.time) + ' с') + statBox('⭐', G.score) + heartsBox(G.lives) + statBox('🔥', '×' + G.mult)); }
+function newTarget(first){
+  const v = rnd(3, G.el < 25 ? 31 : 63); G.target = v; G.tb = first ? 10 : pick([10,2,16,8]);
+  const mt = $('#mt'); mt.innerHTML = `🎯 Мақсат: ${nb(toB(v, G.tb), G.tb)}. Осы мәнге тең метеорларды ат!`;
+  mt.classList.remove('newt'); void mt.offsetWidth; mt.classList.add('newt');
+  if(!first){ sfx.unlock(); toast('🎯', 'Жаңа мақсат!', `${toB(v, G.tb)} (${BS[G.tb]})`, 'cy'); }
+  setCtx({ans:`мәні ${v}₁₀ = ${[2,8,16].map(b => toB(v,b) + '<sub>' + b + '</sub>').join(' = ')} (дұрыс метеорлар жасыл жанады)`, hint:'Мақсатты ондыққа аудар. Сосын әр метеордағы санды ондыққа аударып салыстыр. Кішкентай сан — жүйенің негізі: 2, 8, 10 немесе 16.',
+    steps:`<p>Мақсат ${nb(toB(v, G.tb), G.tb)} мына жазулардың бәріне тең:</p><div class="convrow">${[2,8,10,16].map(b => `<div><small>${BN[b]}</small><b>${toB(v,b)}<sub>${b}</sub></b></div>`).join('')}</div>`,
+    reveal:() => { G.helped = true; G.met.forEach(m => { if(m.ok) m.el.classList.add('glow'); }); toast('🦉', 'Дұрыс метеорлар жасыл жанды!', '', 'vi'); }});
+}
+function meteorLoop(now){
+  if(!G || G.ended) return;
+  const dt = Math.min(.05, (now - G.last)/1000); G.last = now;
+  if(!G.paused){
+    G.el += dt; G.time -= dt; G.spawn -= dt;
+    if(G.spawn <= 0){ spawnMeteor(); G.spawn = Math.max(.5, 1.1 - G.el*.01); }
+    if(G.el >= G.nextT && G.time > 4){ G.nextT += 15; newTarget(false); }
+    const sky = $('#sky'), H = sky.clientHeight;
+    for(const m of G.met){
+      m.y += m.vy*dt; m.el.style.transform = `translate(${m.x}px,${m.y}px) rotate(${m.r}deg)`;
+      if(m.y > H - 70){ m.dead = true; m.el.remove(); if(m.ok){ G.combo = 0; G.mult = 1; } }
+    }
+    G.met = G.met.filter(m => !m.dead);
+    if(G.time <= 0){ G.time = 0; meteorStats(); return meteorEnd(); }
+    if(Math.ceil(G.time) !== G.lastSec){ G.lastSec = Math.ceil(G.time); meteorStats(); }
+  }
+  G.raf = requestAnimationFrame(meteorLoop);
+}
+function spawnMeteor(){
+  const sky = $('#sky'), W = sky.clientWidth, ok = Math.random() < .42; let v = G.target, g = 0;
+  if(!ok){ do { v = pick([G.target + rnd(1,6), G.target - rnd(1,6), G.target ^ (1 << rnd(0,4)), rnd(1,63)]); } while((v <= 0 || v === G.target) && g++ < 20); if(v === G.target) v = G.target + 1; }
+  const b = pick([2,2,8,10,16,16]), el = document.createElement('div');
+  el.className = 'meteor' + (ok && teachOn() ? ' glow' : ''); el.innerHTML = `${toB(v,b)}<sub>${b}</sub>`; sky.appendChild(el);
+  const w = el.offsetWidth, m = {el, ok, v, b, x:rnd(4, Math.max(5, W - w - 4)), y:-50, vy:42 + G.el*1.1 + rnd(0,24), r:rnd(-8,8)};
+  el.style.transform = `translate(${m.x}px,${m.y}px)`;
+  el.addEventListener('pointerdown', e => { e.preventDefault(); hitMeteor(m); });
+  G.met.push(m);
+}
+function laserTo(el){
+  const sky = $('#sky'), sr = sky.getBoundingClientRect(), c = $('#cannon').getBoundingClientRect(), r = el.getBoundingClientRect();
+  const x1 = c.left + c.width/2 - sr.left, y1 = c.top - sr.top + 8, x2 = r.left + r.width/2 - sr.left, y2 = r.top + r.height/2 - sr.top;
+  const b = document.createElement('div'); b.className = 'beamL';
+  b.style.left = x1 + 'px'; b.style.top = y1 + 'px'; b.style.width = Math.hypot(x2-x1, y2-y1) + 'px'; b.style.transform = `rotate(${Math.atan2(y2-y1, x2-x1)}rad)`;
+  sky.appendChild(b); setTimeout(() => b.remove(), 360); sfx.laser();
+}
+function hitMeteor(m){
+  if(m.dead || G.ended || G.paused) return; laserTo(m.el); m.dead = true;
+  const s = $('#strip');
+  if(m.ok){
+    G.combo++; const st = comboStep(); G.mult = G.combo >= st*3 ? 4 : G.combo >= st*2 ? 3 : G.combo >= st ? 2 : 1;
+    const pts = Math.round((m.b === 10 ? 5 : m.b === 2 ? 15 : 12)*G.mult*(m.b === 16 ? hexMul() : 1));
+    G.score += pts; track('meteorHit'); good(null, {tag:m.b === 16 ? 'hex' : 'bin'});
+    burstEl(m.el, {n:40, colors:['#ffd84d','#ff8a3d','#fff']}); popPts(m.el, '+' + pts); sfx.pop(); m.el.remove();
+    s.className = 'strip ok'; s.innerHTML = `✅ ${nb(toB(m.v,m.b), m.b)} = ${m.v}₁₀ · +${pts}`;
+  } else {
+    G.lives--; G.combo = 0; G.mult = 1;
+    const why = `${nb(toB(m.v,m.b), m.b)} = ${m.v}₁₀, ал мақсат — ${G.target}₁₀. Алдымен ондыққа аударып, сосын ат.`;
+    bad(null, `${toB(m.v,m.b)} (${BS[m.b]}) ≠ ${G.target}`, why, `${G.target}₁₀`);
+    m.el.classList.add('bad'); setTimeout(() => m.el.remove(), 400);
+    s.className = 'strip bad'; s.innerHTML = '❌ ' + why; shake($('#sky'));
+    if(G.lives <= 0){ meteorStats(); return meteorEnd(); }
+  }
+  meteorStats();
+}
+function meteorEnd(){
+  if(G.done) return; const s = G.score;
+  G.met.forEach(m => m.el.remove());
+  if(s >= 400) award('meteor400');
+  endMode({stars:s >= 450 ? 3 : s >= 250 ? 2 : s >= 100 ? 1 : 0, score:s, label:'Ұпай', best:['meteor', s, 'max'], extra:G.lives <= 0 ? 'Қалқан бітті. Келесі жолы асықпай аудар!' : ''});
+}
+
+/* ====================== 5. ЖАДЫ КАРТАЛАРЫ ====================== */
+MODE_FN.memory = () => {
+  const vals = new Set(); while(vals.size < 6) vals.add(rnd(5,63));
+  const cards = []; [...vals].forEach(v => shuffle([2,8,10,16]).slice(0,2).forEach(b => cards.push({v, b})));
+  Object.assign(G, {cards:shuffle(cards), open:[], moves:0, found:0, t0:performance.now(), busy:false, miss:0});
+  $('#pbody').innerHTML = `<div class="qcard"><span class="qtag">Жұбын тап</span><h3>Мәні бірдей екі картаны аудар!</h3></div>
+    <div class="mem" id="mem">${G.cards.map((c,i) => `<button class="mc" data-i="${i}" aria-label="Карта"><div class="mi"><div class="mf">${teachOn() ? '=' + c.v : '0101'}</div><div class="mb">${nb(toB(c.v,c.b), c.b)}</div></div></button>`).join('')}</div>
+    <div class="strip" id="strip">Аз жүріспен аяқтасаң, көп жұлдыз аласың: 9 жүріс немесе одан аз = 3★.</div>`;
+  $$('.mc').forEach(b => b.onclick = () => memFlip(+b.dataset.i));
+  memStats(); G.timers.push(setInterval(() => { if(!G.paused) memStats(); }, 1000));
+  memCtx();
+};
+function memStats(){ stats(statBox('🔁', G.moves + ' жүріс') + statBox('🧩', `${G.found}/6`) + statBox('⏱️', Math.round((performance.now() - G.t0)/1000) + ' с')); }
+function memCtx(){
+  const open = G.open.map(k => G.cards[k]);
+  setCtx({ans:'карталардың сыртында ондық мәні жазылған: бірдей сандар жұп болады', hint:'Әр картадағы санды ондыққа аудар. Екілік: салмақтарды қос. 16-лық: бірінші цифр·16 + екінші цифр. 8-дік: бірінші цифр·8 + екінші цифр.',
+    steps:open.length ? open.map(c => expSteps(toB(c.v,c.b), c.b)).join('') : '<p>Алдымен бір картаны аш, сосын мен оны ондыққа аударып көрсетемін.</p>',
+    reveal:() => {
+      const left = G.cards.map((c,i) => ({c,i})).filter(x => !x.c.done);
+      if(!left.length || G.busy) return;
+      const first = left[0], pair = left.find(x => x.i !== first.i && x.c.v === first.c.v);
+      G.helped = true; G.open.forEach(k => $(`.mc[data-i="${k}"]`).classList.remove('open')); G.open = [];
+      [first.i, pair.i].forEach(k => { G.cards[k].done = true; $(`.mc[data-i="${k}"]`).classList.add('done'); });
+      G.found++; G.moves++; memStats(); memCtx(); if(G.found === 6) later(memEnd, 700);
+    }});
+}
+function memFlip(i){
+  if(G.busy || G.ended) return;
+  const c = G.cards[i], el = $(`.mc[data-i="${i}"]`);
+  if(c.done || G.open.includes(i)) return;
+  G.open.push(i); el.classList.add('open'); sfx.flip(); memCtx();
+  if(G.open.length < 2) return;
+  G.moves++; G.busy = true;
+  const [a, b] = G.open.map(k => G.cards[k]), s = $('#strip');
+  if(a.v === b.v){
+    later(() => {
+      G.open.forEach(k => { G.cards[k].done = true; const e = $(`.mc[data-i="${k}"]`); e.classList.add('done'); burstEl(e, {n:24}); });
+      good(null, {tag:(a.b === 16 || b.b === 16) ? 'hex' : 'bin'}); track('pair'); G.found++;
+      s.className = 'strip ok'; s.innerHTML = `✅ ${nb(toB(a.v,a.b), a.b)} = ${nb(toB(b.v,b.b), b.b)} = ${a.v}₁₀`;
+      G.open = []; G.busy = false; memStats(); memCtx();
+      if(G.found === 6) later(memEnd, 700);
+    }, 450);
+  } else {
+    G.miss++;
+    const why = `${nb(toB(a.v,a.b), a.b)} = ${a.v}₁₀, ал ${nb(toB(b.v,b.b), b.b)} = ${b.v}₁₀. Мәндері тең емес.`;
+    if(G.mist.length < 6) G.mist.push({title:`${toB(a.v,a.b)} (${BS[a.b]}) ≠ ${toB(b.v,b.b)} (${BS[b.b]})`, why, right:'Тең мәнді карталарды жұпта'});
+    s.className = 'strip bad'; s.innerHTML = '❌ ' + why; tone(200,.15,'triangle',.06);
+    G.open.forEach(k => $(`.mc[data-i="${k}"]`).classList.add('nope'));
+    later(() => { G.open.forEach(k => $(`.mc[data-i="${k}"]`).classList.remove('open','nope')); G.open = []; G.busy = false; memCtx(); }, 1200);
+  }
+}
+function memEnd(){
+  if(G.done) return; const mv = G.moves;
+  G.wrong = Math.max(0, mv - 6);
+  if(mv <= 9) award('memory9');
+  endMode({stars:mv <= 9 ? 3 : mv <= 13 ? 2 : 1, score:mv + ' жүріс', label:'Жүріс', best:['memory', mv, 'min'], extra:`Уақыт: ${Math.round((performance.now() - G.t0)/1000)} сек.`});
+}
+
+/* ====================== 6. СЕЙФ-КВЕСТ ====================== */
+const COLORS = [{c:'FF0000', n:'қызыл'},{c:'00FF00', n:'жасыл'},{c:'0000FF', n:'көк'},{c:'FFFF00', n:'сары'},{c:'FF00FF', n:'қызғылт-күлгін'},{c:'00FFFF', n:'көгілдір'},{c:'FFFFFF', n:'ақ'},{c:'000000', n:'қара'},{c:'FF8000', n:'қызғылт сары'}];
+const ALPHA = ['А','Б','Д','Е','Й','И','К','Л','Н','О','Р','С','Т','Ы','Ж'];
+const WORDS = ['БИТ','КОД','БАЙТ','САН','ТОР','ЖОЛ','ДИСК','ОЙЫН'];
+const rgbTxt = c => `R = ${c.slice(0,2)}₁₆ = ${parseInt(c.slice(0,2),16)}, G = ${c.slice(2,4)}₁₆ = ${parseInt(c.slice(2,4),16)}, B = ${c.slice(4)}₁₆ = ${parseInt(c.slice(4),16)}`;
+const wcodes = w => w.split('').map(ch => (ALPHA.indexOf(ch) + 1).toString(2).padStart(4,'0'));
+MODE_FN.vault = () => {
+  G.lives = 3 + extraLife(); G.li = 0;
+  G.locks = [lockOct(), lockHex(), lockBin(), lockMsg(), lockSort()];
+  $('#pbody').innerHTML = `<div class="vault"><div class="vdoorw"><div class="vdoor" id="vdoor"><div class="vlights">${G.locks.map((_,i) => `<i id="vl${i}"></i>`).join('')}</div><div class="vwheel" id="vwheel"></div></div><div class="treasure" id="treasure" hidden>💎🔑👑</div><p class="note" style="text-align:center">Әр шам — бір құлып. Бәрі жасыл жанса, есік ашылады!</p></div><div class="card" id="vpanel"></div></div>`;
+  vaultLock();
+};
+function vaultStats(){ stats(statBox('🔐', `${G.li}/5`) + heartsBox(G.lives) + statBox('✅', G.correct)); }
+function vaultLock(){
+  const L = G.locks[G.li]; G.answered = false; vaultStats();
+  $('#vpanel').innerHTML = `<span class="qtag">🔐 ${G.li + 1}-құлып / 5 · ${L.name}</span><h3 style="font-family:var(--f-b);font-weight:900;margin:4px 0 12px;font-size:1.15rem">${L.task}</h3><div id="lbody"></div><div id="lfb" style="margin-top:12px"></div>`;
+  L.render($('#lbody'));
+  setCtx({ans:L.right, hint:L.hint, steps:L.steps, reveal:() => { if(G.answered) return; G.helped = true; L.reveal(); }});
+}
+function lockSolved(tag){
+  if(G.answered) return; G.answered = true; setCtx(null);
+  good($('#vpanel'), {tag:tag || 'bin'}); track('lock');
+  $('#vl' + G.li).classList.add('ok'); const w = $('#vwheel'); w.style.transform = `rotate(${(G.li + 1)*72}deg)`; sfx.unlock();
+  $('#lfb').innerHTML = `<div class="fb ok"><h4>🔓 Құлып ашылды!</h4></div>`;
+  G.li++; vaultStats();
+  later(() => {
+    if(G.li < 5){ vaultLock(); return; }
+    $('#vdoor').classList.add('open'); $('#treasure').hidden = false; sfx.win(); confettiRain(); award('vault');
+    later(() => endMode({stars:G.lives >= 3 ? 3 : G.lives === 2 ? 2 : 1, score:'5/5 құлып', label:'Сейф', extra:'Сейф ашылды! Вирус ядросының кілті сенде.'}), 1700);
+  }, 1000);
+}
+function lockFail(why){
+  const L = G.locks[G.li];
+  G.lives--; bad($('#vpanel'), L.name, why, L.right); vaultStats();
+  if(G.lives <= 0){
+    G.answered = true; setCtx(null);
+    $('#lfb').innerHTML = `<div class="fb bad"><h4>🚨 ДАБЫЛ! Өмір бітті.</h4><p>${why}</p><p><b>Дұрыс жауап:</b> ${L.right}</p></div>`;
+    for(let i=0;i<3;i++) setTimeout(() => flash('#ff4d6d'), i*300);
+    later(() => endMode({stars:0, score:`${G.li}/5 құлып`, label:'Сейф', extra:'Дабыл қосылды. Шешу жолдарын оқып, қайта көр!'}), 1600);
+    return;
+  }
+  $('#lfb').innerHTML = `<div class="fb bad"><h4>❌ Құлып ашылмады (−1 ❤️)</h4><p><b>Неге:</b> ${why}</p><div class="act"><button class="btn ghost" id="lRetry">↻ Қайта көру</button></div></div>`;
+  $('#lRetry').onclick = () => { sfx.click(); $('#lfb').innerHTML = ''; L.render($('#lbody')); };
+}
+function lockOct(){
+  const n = rnd(64, 511), ans = toB(n,8).padStart(3,'0');
+  const L = {name:'Сегіздік дискілер', task:`Сейф коды — ${nb(n,10)} санының <b>сегіздік</b> жазуы. Дискілерді бұра!`, hint:`${n}-ді 8-ге бөле бер, қалдықтарды төменнен жоғары оқы. Әр диск 0-ден 7-ге дейін.`, steps:divSteps(n,8), right:nb(ans,8), d:[0,0,0]};
+  L.render = box => {
+    box.innerHTML = `<div class="dials">${L.d.map((v,i) => `<div class="dial"><button data-up="${i}" aria-label="Көбейту">▲</button><div class="dv" id="dv${i}">${v}</div><button data-dn="${i}" aria-label="Азайту">▼</button></div>`).join('')}</div><div class="act" style="margin-top:14px"><button class="btn cyan" id="lGo">🔓 Ашу</button></div>`;
+    $$('[data-up]', box).forEach(b => b.onclick = () => { const i = +b.dataset.up; L.d[i] = (L.d[i] + 1) % 8; $('#dv' + i).textContent = L.d[i]; sfx.tick(); });
+    $$('[data-dn]', box).forEach(b => b.onclick = () => { const i = +b.dataset.dn; L.d[i] = (L.d[i] + 7) % 8; $('#dv' + i).textContent = L.d[i]; sfx.tick(); });
+    $('#lGo').onclick = () => {
+      if(G.answered) return; const s = L.d.join('');
+      if(s === ans) lockSolved('oct');
+      else { const v = parseInt(s,8); lockFail(`Сенің кодың ${nb(s,8)} = ${v}₁₀, ал керегі ${n}₁₀ (${v < n ? 'код кіші' : 'код үлкен'}). 8-ге бөлу әдісімен қайта есепте.`); }
+    };
+  };
+  L.reveal = () => { L.d = ans.split('').map(Number); L.render($('#lbody')); toast('🦉', 'Дискілер орнатылды', '«Ашу» батырмасын бас', 'vi'); };
+  return L;
+}
+function lockHex(){
+  const t = pick(COLORS), opts = shuffle([t, ...shuffle(COLORS.filter(x => x !== t)).slice(0,3)]);
+  const L = {name:'HEX түс құлпы', task:`Лазер торы тек өз түсіне сөнеді. Түс коды: <span class="nb" style="color:var(--gold)">#${t.c}</span>. Қай түс?`,
+    hint:'Код 3 бөліктен тұрады: R (қызыл), G (жасыл), B (көк). FF = 255 — толық жарық, 00 — мүлде жоқ.', steps:`<p>#${t.c}: ${rgbTxt(t.c)} → <b>${t.n}</b></p>`, right:`#${t.c} — ${t.n}`};
+  L.render = box => {
+    box.innerHTML = `<div class="swatches">${opts.map((o,i) => `<button class="sw" data-i="${i}" style="background:#${o.c};${teachOn() && o === t ? 'outline:5px dashed #35e08a;outline-offset:3px' : ''}" aria-label="Түс ${i+1}"></button>`).join('')}</div>`;
+    $$('.sw', box).forEach(b => b.onclick = () => {
+      if(G.answered) return; const o = opts[+b.dataset.i];
+      $$('.sw', box).forEach((x,i) => x.innerHTML = `<span>#${opts[i].c}</span>`);
+      if(o === t){ b.style.outline = '4px solid #35e08a'; lockSolved('hex'); }
+      else lockFail(`Бұл түстің коды #${o.c} (${o.n}): ${rgbTxt(o.c)}. Ал #${t.c} — ${rgbTxt(t.c)}.`);
+    });
+  };
+  L.reveal = () => { $$('.sw').forEach((b,i) => { if(opts[i] === t){ b.style.outline = '5px solid #35e08a'; b.innerHTML = '<span>✓ осы</span>'; } }); };
+  return L;
+}
+function lockBin(){
+  const n = rnd(20,63), ans = toB(n,2);
+  const L = {name:'Екілік пернетақта', task:`Пернетақтаға ${nb(n,10)} санының <b>екілік</b> кодын тер.`, hint:`${n}-ді 2-ге бөле бер, немесе 32, 16, 8, 4, 2, 1 салмақтарынан құрастыр.`, steps:divSteps(n,2), right:nb(ans,2), inp:''};
+  L.render = box => {
+    box.innerHTML = `<div class="ansbox" id="lAns"></div><div class="keypad" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px"><button class="key" data-b="0">0</button><button class="key" data-b="1">1</button><button class="key wide" data-b="BS">⌫ Өшіру</button><button class="key fire" style="grid-column:1/-1" data-b="OK">🔓 Енгізу</button></div>`;
+    const draw = () => { $('#lAns').innerHTML = `${esc(L.inp)}<span class="cur"></span><sub>2</sub>`; };
+    draw();
+    $$('[data-b]', box).forEach(b => b.onclick = () => {
+      if(G.answered) return; const k = b.dataset.b;
+      if(k === 'BS') L.inp = L.inp.slice(0,-1);
+      else if(k === 'OK'){
+        if(!L.inp){ shake($('#lAns')); return; }
+        const v = norm(L.inp);
+        if(v === ans) return lockSolved('bin');
+        lockFail(v === rev(ans) ? 'Биттер кері ретпен жазылды: қалдықтарды төменнен жоғары оқу керек.' : `Сенің кодың ${nb(v,2)} = ${parseInt(v,2)}₁₀, ал керегі ${n}₁₀.`);
+        L.inp = ''; return;
+      } else if(L.inp.length < 10) L.inp += k;
+      sfx.tick(); draw();
+    });
+  };
+  L.reveal = () => { L.inp = ans; $('#lAns').innerHTML = `${ans}<sub>2</sub>`; toast('🦉', 'Код терілді', '«Енгізу» батырмасын бас', 'vi'); };
+  return L;
+}
+function lockMsg(){
+  const w = pick(WORDS), opts = shuffle([w, ...shuffle(WORDS.filter(x => x !== w)).slice(0,3)]);
+  const dec = w.split('').map(ch => `${(ALPHA.indexOf(ch)+1).toString(2).padStart(4,'0')}₂ = ${ALPHA.indexOf(ch)+1} → ${ch}`);
+  const L = {name:'Құпия хабарлама', task:'Вирустың құпия хабарламасын шеш! Әр 4 бит — бір әріптің нөмірі.',
+    hint:'Әр 4 биттік кодты ондыққа аудар (8-4-2-1 салмақтары), сосын кестеден сол нөмірдегі әріпті тап.', steps:`<ol class="steps">${dec.map(d => `<li>${d}</li>`).join('')}</ol>`, right:`«${w}»`};
+  L.render = box => {
+    box.innerHTML = `<div class="codes">${wcodes(w).map(c => `<span>${c}</span>`).join('')}</div>
+      <div class="ltab" style="margin:12px 0">${ALPHA.map((a,i) => `<span><b>${i+1}</b>=${a}</span>`).join('')}</div>
+      <div class="opts" id="mOpts">${opts.map((o,i) => `<button class="opt ${teachOn() && o === w ? 'teach' : ''}" data-i="${i}"><span class="L">${'ABCD'[i]}</span><span>${o}</span></button>`).join('')}</div>`;
+    $$('#mOpts .opt').forEach(b => b.onclick = () => {
+      if(G.answered) return; const o = opts[+b.dataset.i];
+      if(o === w){ b.classList.add('right'); lockSolved('bin'); }
+      else { b.classList.add('wrong'); lockFail(`«${o}» сөзінің коды басқа: ${wcodes(o).join(' ')}. Мына кодтарды аудар: ${dec.join('; ')}.`); }
+    });
+  };
+  L.reveal = () => { $$('#mOpts .opt').forEach((b,i) => { if(opts[i] === w) b.classList.add('right'); }); };
+  return L;
+}
+function lockSort(){
+  const vals = new Set(); while(vals.size < 4) vals.add(rnd(5,60));
+  const bases = shuffle([2,8,10,16]), items = [...vals].map((v,i) => ({v, b:bases[i]})), sorted = [...items].sort((a,b) => a.v - b.v);
+  const L = {name:'Сұрыптау тақтасы', task:'Сандарды <b>өсу ретімен</b> бас: ең кішісінен бастап ең үлкеніне дейін.',
+    hint:'Әр санды ондыққа аудар, сосын салыстыр.', steps:`<ol class="steps">${sorted.map(x => `<li>${toB(x.v,x.b)}<sub>${x.b}</sub> = ${x.v}</li>`).join('')}</ol>`,
+    right:sorted.map(x => nb(toB(x.v,x.b), x.b)).join(' < '), order:[]};
+  L.render = box => {
+    L.order = [];
+    box.innerHTML = `<div class="sortc">${items.map((x,i) => `<button data-i="${i}">${nb(toB(x.v,x.b), x.b)}</button>`).join('')}</div><p class="note" style="margin-top:8px">Қате бассаң, батырманы қайта басып алып таста.</p>`;
+    const draw = () => $$('.sortc button', box).forEach((b,i) => { const k = L.order.indexOf(i); b.classList.toggle('sel', k >= 0); const o = $('.ord', b); if(o) o.remove(); if(k >= 0) b.insertAdjacentHTML('beforeend', `<span class="ord">${k+1}</span>`); });
+    $$('.sortc button', box).forEach(b => b.onclick = () => {
+      if(G.answered) return; const i = +b.dataset.i, k = L.order.indexOf(i);
+      if(k >= 0) L.order.splice(k, 1); else L.order.push(i);
+      sfx.tick(); draw();
+      if(L.order.length === 4){
+        const ok = L.order.every((idx, p) => items[idx].v === sorted[p].v);
+        if(ok) lockSolved(items.some(x => x.b === 16) ? 'hex' : 'bin');
+        else lockFail(`Ретің: ${L.order.map(idx => `${toB(items[idx].v, items[idx].b)}₍${items[idx].b}₎=${items[idx].v}`).join(', ')}. Дұрысы: ${sorted.map(x => `${x.v}`).join(' < ')}.`);
+      }
+    });
+    L.draw = draw;
+  };
+  L.reveal = () => { L.order = sorted.map(s => items.indexOf(s)); L.draw(); lockSolved('bin'); };
+  return L;
+}
+
+/* ====================== 7. ВИРУС-БАСТЫҚ ====================== */
+const PHN = {1:'1-ФАЗА · ЕКІЛІК ҚАЛҚАН', 2:'2-ФАЗА · 8 ЖӘНЕ 16 ҚАЛҚАНЫ', 3:'3-ФАЗА · АРАЛАС ЯДРО'};
+MODE_FN.boss = () => {
+  Object.assign(G, {hp:100, lives:3 + extraLife(), inp:'', phase:1, wait:false});
+  $('#pbody').innerHTML = `<div class="arena" id="arena"><span class="phase" id="phase">${PHN[1]}</span><div class="mebot">${myBot()}</div><div class="beam"></div><div class="zap"></div>
+      <div class="bossv" id="boss">${virusSVG()}<div class="hpb"><i id="hpf" style="width:100%"></i></div><small id="hpt">ВИРУС HP 100</small></div></div>
+    <div class="tbar" title="Шабуыл таймері"><i id="atk"></i></div>
+    <div class="qcard"><span class="qtag" id="qtag"></span><h3 id="qtext"></h3></div>
+    <div class="ansbox" id="ans"></div><div class="keypad" id="kp"></div><div id="bfb"></div>`;
+  document.addEventListener('keydown', bossKey);
+  bossQ(); bossStats();
+  G.timers.push(setInterval(() => {
+    if(!G || G.paused || G.ended || G.wait) return;
+    G.atk -= .1; const a = $('#atk'); if(a) a.style.width = clamp(G.atk/G.atkMax*100, 0, 100) + '%';
+    if(G.atk <= 0) bossHit(true);
+  }, 100));
+};
+function bossStats(){ stats(heartsBox(G.lives) + statBox('☠️', G.hp + ' HP') + statBox('✅', G.correct)); }
+function bossQ(){
+  if(!G || G.ended) return;
+  const ph = G.hp > 66 ? 1 : G.hp > 33 ? 2 : 3;
+  if(ph !== G.phase){ G.phase = ph; $('#phase').textContent = PHN[ph]; toast('☠️', 'Вирус фазасы өзгерді!', PHN[ph]); $('#arena').style.setProperty('--bossc', ph === 2 ? '#c56bff77' : '#ff8a3d77'); sfx.boom(); }
+  const q = genQ(ph, true);
+  Object.assign(G, {q, inp:'', wait:false, qhelp:false, atkMax:25 + extraTime(), qt:performance.now()}); G.atk = G.atkMax;
+  $('#qtag').textContent = `Жауапты ${BN[q.ab]} жүйеде тер`; $('#qtext').innerHTML = q.html; $('#bfb').innerHTML = '';
+  drawAns(); drawKeys();
+  setCtx({ans:qAns(q), hint:q.hint, steps:q.steps, reveal:() => { if(G.wait) return; G.inp = q.ans; G.qhelp = true; G.helped = true; drawAns(); toast('🦉', 'Жауап терілді', '«АТУ» батырмасын бас', 'vi'); }});
+}
+function drawAns(){ const a = $('#ans'); if(a) a.innerHTML = `${esc(G.inp)}<span class="cur"></span><sub>${G.q.ab}</sub>`; }
+const keysFor = ab => ab === 2 ? '01' : ab === 8 ? '01234567' : ab === 10 ? '0123456789' : '0123456789ABCDEF';
+function drawKeys(){
+  const ok = keysFor(G.q.ab);
+  $('#kp').innerHTML = [...'0123456789ABCDEF'].map(c => `<button class="key" data-k="${c}" ${ok.includes(c) ? '' : 'disabled'}>${c}</button>`).join('') + '<button class="key wide" data-k="BS">⌫ Өшіру</button><button class="key wide fire" style="grid-column:1/-1" data-k="OK">🔫 АТУ</button>';
+  $$('#kp .key').forEach(b => b.onclick = () => bossInput(b.dataset.k));
+}
+function bossKey(e){
+  if(!G || G.ended || G.paused || G.id !== 'boss' || $('#m-help') || $('#m-confirm')) return;
+  const k = e.key.toUpperCase();
+  if(k === 'BACKSPACE'){ e.preventDefault(); bossInput('BS'); }
+  else if(k === 'ENTER'){ e.preventDefault(); bossInput('OK'); }
+  else if(k.length === 1) bossInput(k);
+}
+function bossInput(k){
+  if(G.wait || G.ended) return;
+  if(k === 'BS') G.inp = G.inp.slice(0,-1);
+  else if(k === 'OK') return bossFire();
+  else if(keysFor(G.q.ab).includes(k) && G.inp.length < 12) G.inp += k;
+  else return;
+  sfx.tick(); drawAns();
+}
+function bossFire(){
+  if(!G.inp){ shake($('#ans')); return; }
+  if(norm(G.inp) !== norm(G.q.ans)) return bossHit(false);
+  G.wait = true;
+  const fast = (performance.now() - G.qt)/1000 < 6, dmg = G.qhelp ? 6 : 12 + (fast ? 6 : 0);
+  if(!G.qhelp) good($('#ans'), G.q);
+  G.hp = Math.max(0, G.hp - dmg);
+  const ar = $('#arena'); ar.classList.remove('fire'); void ar.offsetWidth; ar.classList.add('fire'); sfx.laser();
+  later(() => {
+    const bv = $('#boss'); bv.classList.remove('hit'); void bv.offsetWidth; bv.classList.add('hit');
+    $('#hpf').style.width = G.hp + '%'; $('#hpt').textContent = 'ВИРУС HP ' + G.hp; sfx.boom();
+    burstEl($('#boss svg'), {n:40, colors:['#ff4d6d','#ffd84d','#fff']});
+    if(fast && !G.qhelp){ const c = document.createElement('div'); c.className = 'crit'; c.textContent = `КРИТ! −${dmg}`; ar.appendChild(c); setTimeout(() => c.remove(), 1000); }
+    bossStats();
+    if(G.hp <= 0) return bossWin();
+    G.timers.push(setTimeout(bossQ, 700));
+  }, 330);
+}
+function bossHit(timeout){
+  if(G.wait) return; G.wait = true;
+  const q = G.q, inp = norm(G.inp), d = q.opts.find(o => !o.ok && norm(o.v) === inp);
+  const why = timeout ? 'Уақыт бітті! Вирус бірінші соққы берді.' : d ? d.why : `Сенің жауабың ${nb(inp || '—', q.ab)}, ал дұрысы ${nb(q.ans, q.ab)}.`;
+  G.lives--; bad($('#ans'), q.short, why, nb(q.ans, q.ab));
+  const ar = $('#arena'); ar.classList.remove('zapd'); void ar.offsetWidth; ar.classList.add('zapd');
+  bossStats();
+  $('#bfb').innerHTML = `<div class="fb bad"><h4>💥 Вирус соққы берді! −1 ❤️</h4><p><b>Неге:</b> ${why}</p><p><b>Дұрыс жауап:</b> ${nb(q.ans, q.ab)}</p>${q.steps}<div class="act"><button class="btn" id="bNext">${G.lives > 0 ? 'Келесі шабуыл ➜' : 'Нәтиже 🏁'}</button></div></div>`;
+  $('#bNext').onclick = () => { sfx.click(); if(G.lives > 0) bossQ(); else endMode({stars:0, score:`${100 - G.hp}% зақым`, label:'Вирусқа зақым', extra:'Вирус бұл жолы жеңді. Шешу жолдарын оқып, қайта шабуыл жаса!'}); };
+  setTimeout(() => { const b = $('#bNext'); if(b) b.scrollIntoView({behavior:RM ? 'auto' : 'smooth', block:'nearest'}); }, 80);
+}
+function bossWin(){
+  $('#boss').classList.add('dead'); sfx.boom(); burstEl($('#boss'), {n:160, colors:['#ff4d6d','#ffd84d','#c2185b','#fff'], speed:11}); award('boss'); fireworks(2500);
+  const st = G.lives >= 3 ? 3 : G.lives === 2 ? 2 : 1;
+  later(() => endMode({stars:st, score:'Вирус жойылды!', label:'Шайқас', extra:'ГЛИТЧ ядросы жарылды! Кибер-қала құтқарылды!'}), 1500);
+}
+
+/* ====================== НӘТИЖЕ, ДЕҢГЕЙ, СЕРТИФИКАТ ====================== */
+function endMode(r){
+  if(!G || G.done) return; G.done = true; stopG(); setCtx(null);
+  const m = G.m, id = m.id, tot = G.correct + G.wrong, acc = tot ? Math.round(G.correct/tot*100) : 0;
+  let xp = Math.round((m.xp*(r.stars ? .5 + .25*r.stars : .25) + G.correct*4)*xpMul());
+  let coins = Math.round((G.correct*3 + r.stars*10)*coinMul());
+  const boostTxt = [];
+  if(P.boost && P.boost.xp2){ xp *= 2; delete P.boost.xp2; boostTxt.push('🧪 XP ×2'); }
+  if(P.boost && P.boost.coin2){ coins *= 2; delete P.boost.coin2; boostTxt.push('🧲 тиын ×2'); }
+  if(LANDBONUS > 1){ xp = Math.round(xp*LANDBONUS); LANDBONUS = 1; boostTxt.push('🎯 станцияға дәл түсу: XP ×1,5'); }
+  const rollsWon = 2 + r.stars; P.rolls = (P.rolls || 0) + rollsWon;
+  const evTxt = r.stars === 3 && Math.random() < .5 ? giveEvidence() : '';
+  P.coins += coins; addXP(xp); P.stats.games++;
+  const prev = P.stars[id] || 0; if(r.stars > prev) P.stars[id] = r.stars;
+  let newBest = false;
+  if(r.best){ const [k, v, mode] = r.best, old = P.best[k]; if(old == null || (mode === 'max' ? v > old : v < old)){ P.best[k] = v; newBest = old != null; } }
+  if(r.stars >= 1){
+    const c = P.certs[id]; if(!c || r.stars > (c.stars || 0)) P.certs[id] = {date:Date.now(), stars:r.stars, robot:P.robot};
+    if(!G.helped) track('noHelp');
+  }
+  if(id === 'bits' && r.stars === 3) award('lamp3');
+  if(MODES.every(x => (P.stars[x.id] || 0) >= 1)){ award('allmodes'); if(!P.certs.grand){ P.certs.grand = {date:Date.now(), stars:3, robot:P.robot}; PENDING_GRAND = true; } }
+  if(MODES.every(x => (P.stars[x.id] || 0) === 3)) award('allstars');
+  saveP(); updateHUD();
+  const lv = lvlOf(P.xp), a = LEVELS[lv-1], b = LEVELS[lv] ?? (a + 1000);
+  const sh = openModal('res', `${hbHTML('results')}<div class="res">
+    <h2 class="m-title" style="padding:0">${r.stars ? '🎉 Станция қалпына келді!' : '😵 Бұл жолы болмады'}</h2>
+    <div class="bigstars">${[1,2,3].map(i => `<span class="${i <= r.stars ? 'on' : ''}" style="animation-delay:${.2 + i*.35}s">★</span>`).join('')}</div>
+    ${r.extra ? `<p class="m-sub" style="margin:0">${r.extra}</p>` : ''}
+    <div class="rgrid"><div class="rbox"><small>${r.label || 'Нәтиже'}</small><b>${r.score}</b>${newBest ? '<small style="color:var(--gold)">🏆 жаңа рекорд!</small>' : ''}</div><div class="rbox"><small>Дәлдік</small><b>${acc}%</b></div><div class="rbox"><small>Тәжірибе</small><b>+${xp} XP</b></div><div class="rbox"><small>Бит-тиын</small><b>+${coins} 🪙</b></div></div>
+    <div class="verdict ${acc >= 80 ? 'ok' : 'no'}">${acc >= 80 ? '✅ Оқу мақсатына жеттің: дәлдік 80% немесе одан жоғары!' : '📚 Дәлдік 80%-дан төмен. Төмендегі қателер талдауын оқып, қайта ойна!'}</div>
+    <p class="note" style="margin:0">🎲 +${rollsWon} жүріс картаға${boostTxt.length ? ' · ' + boostTxt.join(' · ') : ''}${evTxt ? ' · ' + evTxt : ''}</p>
+    <div style="width:100%"><div class="lbl" style="text-align:left">${lv}-деңгей · ${TITLES[lv-1]}</div><div class="bar"><i id="resXp" style="width:0"></i></div></div>
+    ${G.mist.length ? `<div class="mists"><div class="lbl" style="text-align:left">Қателер талдауы</div>${G.mist.slice(0,8).map(x => `<div class="mist"><b>${esc(x.title)}</b><p><b>Неге:</b> ${x.why}</p><p><b>Дұрысы:</b> ${x.right}</p></div>`).join('')}</div>` : '<p style="margin:0;font-weight:900;color:var(--good)">🌟 Бірде-бір қате жоқ!</p>'}
+    <div class="act">${r.stars >= 1 ? '<button class="btn vi" id="rCert">🎓 Мақтау қағазы</button>' : ''}<button class="btn cyan" id="rAgain">↻ Қайта ойнау</button><button class="btn ghost" id="rMap">🗺️ Картаға</button></div>
+  </div>`, {closable:false});
+  setTimeout(() => { const x = $('#resXp'); if(x) x.style.width = clamp((P.xp - a)/(b - a)*100, 0, 100) + '%'; }, 300);
+  if(r.stars){ [1,2,3].slice(0, r.stars).forEach(i => setTimeout(() => tone(600 + i*200, .2, 'triangle', .12), 200 + i*350)); setTimeout(() => { confettiRain(); fireworks(2200); }, 500); }
+  else sfx.lose();
+  const cert = $('#rCert', sh); if(cert) cert.onclick = () => openCert(id);
+  $('#rAgain', sh).onclick = () => { sfx.click(); closeModal('res'); G = null; startMode(id); };
+  $('#rMap', sh).onclick = () => { sfx.click(); closeModal('res'); backToMain(); };
+}
+function showLevelUps(){
+  if(!P) return;
+  if(LVQUEUE.length){
+    const lv = LVQUEUE.shift(), newR = ROBOTS.filter(r => r.lvl === lv);
+    const sh = openModal('lvl', `<div class="lvup"><div class="lbl">Жаңа деңгей!</div><div class="lvnum">${lv}</div><h2>${TITLES[lv-1]}</h2>
+      <div class="ava" style="width:110px;height:130px">${myBot()}</div>
+      ${newR.length ? `<p class="m-sub">🔓 Гаражда жаңа робот ашылды: <b>${newR.map(r => r.n).join(', ')}</b></p>` : '<p class="m-sub">Тамаша! Келесі деңгейге қарай алға!</p>'}
+      <button class="btn big" data-close>Ура! 🎉</button></div>`, {cls:'top', narrow:true, onClose:showLevelUps});
+    sfx.lvl(); fireworks(3000); confettiRain(); updateHUD();
+    return;
+  }
+  if(PENDING_GRAND){ PENDING_GRAND = false; setTimeout(() => { openCert('grand'); toast('👑', 'Бас мақтау қағазы!', 'Санау жүйелерінің шебері'); }, 300); }
+}
+
+/* ====================== ІСКЕ ҚОСУ ====================== */
+document.addEventListener('DOMContentLoaded', () => {
+  fxInit();
+  $$('#tabs .tab').forEach(t => t.onclick = () => { sfx.click(); showView(t.dataset.v); });
+  $('#btnSound').onclick = () => { SND.on = !SND.on; $('#btnSound').textContent = SND.on ? '🔊' : '🔇'; if(SND.on) sfx.click(); };
+  $('#btnOut').onclick = logout;
+  $('#helperFab').onclick = () => openHelper();
+  renderAuth();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {useGame} from './store.jsx';
+import {missions} from './data.js';
+import {level,unlocked} from './state.js';
+import {Button,Icon,PageHeading} from './components/UI.jsx';
+import {Intro,ProfileForm,Accessibility,BonusChest,SecretRoom} from './components/Overlays.jsx';
+import {Home,Games,Achievements,Shop,Results,Final} from './pages/Dashboard.jsx';
+import {Lessons,MissionMap,ChallengeZone,BossBattle} from './pages/Learning.jsx';
+import Workbench from './components/Workbench.jsx';
+import GameSession from './games/GameSession.jsx';
+import ChatStudio from './chat/ChatStudio.jsx';
+import CyberLab from './pages/CyberLab.jsx';
+import JoytekaGame from './joyteka/JoytekaGame.jsx';
+import SevenMissions from './seven/SevenMissions.jsx';
+import WelcomeTour from './components/WelcomeTour.jsx';
+const nav=[['home','House','Басты база'],['lessons','Globe2','3D сабақ'],['lab','FlaskConical','Зертхана'],['games','Gamepad2','Ойындар'],['missions','Map','Миссиялар'],['chats','MessagesSquare','Үш серік · Чат'],['cyber','Bot','Киберзертхана'],['joyteka','Puzzle','Joyteka Game'],['seven','ListChecks','7 мәселе'],['achievements','Trophy','Жетістіктер'],['shop','ShoppingBag','Bonus дүкені'],['results','ChartNoAxesCombined','Нәтижем']];
+const pageHashes = { joyteka: '#joyteka', cyber: '#cyber-lab', seven: '#7-masele' };
+const linkedPage = () => location.hash.startsWith(pageHashes.seven + '/') ? 'seven' : Object.keys(pageHashes).find(page => pageHashes[page] === location.hash);
+export default function App(){
+ const {state,dispatch,toast,sound,enterGuest,exitGuest}=useGame();const [page,setPage]=useState(()=>linkedPage()||'home'),[lesson,setLesson]=useState(null),[game,setGame]=useState(null),[gameKey,setGameKey]=useState(0),[overlay,setOverlay]=useState(null),[menu,setMenu]=useState(false),[secretClicks,setSecretClicks]=useState(0),[profilePending,setProfilePending]=useState(null);
+ const [intro,setIntro]=useState(()=>{try{return !state.guest&&!linkedPage()&&!state.profile&&!sessionStorage.getItem('quest-intro-seen');}catch{return !linkedPage()&&!state.profile;}});
+ const tourKey='quest-welcome-tour-v1-'+(state.guest?'guest':'learner');
+ const [tour,setTour]=useState(false),tourSeen=useRef(false);
+ useEffect(()=>{if(tourSeen.current)return;try{if(!intro&&!overlay&&state.profile&&!sessionStorage.getItem(tourKey))setTour(true);}catch{if(!intro&&!overlay&&state.profile)setTour(true);}},[intro,overlay,!!state.profile,tourKey]);
+ const closeTour=()=>{tourSeen.current=true;setTour(false);try{sessionStorage.setItem(tourKey,'1');}catch{}};
+ const guestLogin=()=>{dismissIntro();enterGuest();};
+ const dismissIntro=()=>{setIntro(false);try{sessionStorage.setItem('quest-intro-seen','1');}catch{}};
+ const go=p=>{sound('click');setMenu(false);if(p==='assistant')p='chats';if(['profile','accessibility'].includes(p)){setOverlay(p);return;}setGame(null);setPage(p);if(p==='seven'&&linkedPage()==='seven'&&location.hash!==pageHashes.seven)location.hash=pageHashes.seven;else if(pageHashes[p]||linkedPage())history.replaceState(null,'',location.pathname+location.search+(pageHashes[p]||''));if(p!=='lessons')setLesson(null);};
+ const onMission=id=>{const m=missions.find(x=>x.id===id);if(!m)return;if(!unlocked(state,id)){toast('Бұл аймақты ашу үшін алдыңғы миссияны аяқта.','info');return;}if(!state.profile){setProfilePending(id);setOverlay('profile');return;}setMenu(false);setGame(null);if(id.startsWith('lesson-')){setLesson(Number(id.split('-')[1]));setPage('lessons');}else setPage(id==='arena'?'games':id);};
+ const onGame=g=>{sound('click');setGame(g);setGameKey(k=>k+1);setPage('games');};
+ useEffect(()=>{window.scrollTo({top:0,behavior:state.settings.reduced?'instant':'smooth'});},[page,game,lesson]);
+ useEffect(()=>{if(state.profile&&profilePending){const pending=profilePending;setProfilePending(null);onMission(pending);}},[state.profile]);
+ useEffect(()=>{const followHash=()=>{const next=linkedPage();if(next){setPage(next);setGame(null);setIntro(false);}};window.addEventListener('hashchange',followHash);return()=>window.removeEventListener('hashchange',followHash);},[]);
+ const secretTap=()=>{const n=secretClicks+1;setSecretClicks(n);sound('click');if(n>=5){setOverlay('secret');setSecretClicks(0);}else if(n===3)toast('Куб бір құпияны жасырып тұрған сияқты…','info');};
+ const closeOverlay=()=>setOverlay(null);
+ const accessibilityText=state.settings.simple?'1. Нысанды таңда. 2. Бір параметрді өзгерт. 3. Нәтижені тексер.':null;
+ return <div className="app-shell"><a className="skip-link" href="#main">Негізгі мазмұнға өту</a>{menu&&<div className="sidebar-scrim" onClick={()=>setMenu(false)}/>}<aside className={'sidebar '+(menu?'open':'')}><button className="brand" onClick={()=>go('home')} aria-label="3D Model Quest басты бет"><span className="brand-mark"><Icon name="Box" size={28}/></span><span>3D MODEL<span>QUEST<span className="brand-dot">.</span></span></span></button><div className="sidebar-label">СЕНІҢ САЯХАТЫҢ</div><nav aria-label="Негізгі навигация">{nav.map(([id,icon,label])=><button key={id} onClick={()=>{if(id==='lessons')setLesson(null);go(id);}} className={page===id?'active':''}><Icon name={icon} size={20}/><span>{label}</span>{id==='games'&&<small>15</small>}{id==='achievements'&&state.badges.length>0&&<small>{state.badges.length}</small>}</button>)}</nav><div className="sidebar-helper"><div className="helper-avatar"><Icon name="Bot" size={27}/><span/></div><b>Үш серігің қасыңда</b><p>Оқу, қолдау және салауат.</p><button onClick={()=>go('assistant')}>Чаттарды ашу <Icon name="ArrowUpRight" size={15}/></button></div><div className="sidebar-bottom"><button className="accessibility-link tour-link" onClick={()=>{setMenu(false);setTour(true);}}><Icon name="Lightbulb" size={19}/>Қысқа таныстыру</button><button className="guest-entry" onClick={state.guest?exitGuest:guestLogin}><Icon name={state.guest?"ArrowLeft":"Rocket"} size={18}/>{state.guest?"Оқушы режиміне оралу":"Қонақ болып кіру"}</button><button className="accessibility-link" onClick={()=>go('accessibility')}><Icon name="Accessibility" size={19}/>Қолжетімділік</button><button className="sidebar-profile" onClick={()=>go('profile')}><span className={state.inventory.includes('frame')?'orbit-frame':''}>{state.profile?.avatar||'🤖'}</span><div><b>{state.profile?.name||'Зерттеуші'}</b><small>{level(state)} деңгей · {state.profile?.grade||'9–11'} сынып</small></div><Icon name="ChevronsUpDown" size={16}/></button></div></aside>
+ <div className="app-content"><header className="topbar"><div className="breadcrumb"><button className="mobile-menu icon-btn" onClick={()=>setMenu(!menu)} aria-label="Мәзірді ашу"><Icon name="Menu"/></button><Icon name={nav.find(n=>n[0]===page)?.[1]||'Trophy'} size={17}/><span>{nav.find(n=>n[0]===page)?.[2]||({boss:'Boss Battle',challenge:'Challenge Zone',final:'Финал'}[page])}</span><span className="breadcrumb-divider">/</span><span className="breadcrumb-last">Үшөлшемді әлем зертханасы</span></div><div className="topbar-actions">{state.guest&&<span className="guest-mode-pill">ҚОНАҚ</span>}<span className="top-stat xp"><Icon name="Zap" size={16}/>{state.xp} <small>XP</small></span><span className="top-stat coins"><Icon name="Coins" size={17}/>{state.coins}</span>{state.combo>=2&&<span className="combo">🔥 ×{Math.min(state.combo,5)}</span>}<span className="topbar-line"/><button className="icon-btn" onClick={()=>{dispatch({type:'SETTINGS',value:{sound:!state.settings.sound}});}} aria-label={state.settings.sound?'Дыбысты өшіру':'Дыбысты қосу'} aria-pressed={state.settings.sound}><Icon name={state.settings.sound?'Volume2':'VolumeX'} size={19}/></button><button className="icon-btn" onClick={()=>go('accessibility')} aria-label="Баптаулар"><Icon name="Settings2" size={19}/></button><button className="top-avatar" onClick={()=>go('profile')} aria-label="Профиль">{state.profile?.avatar||'🤖'}</button></div></header>
+ <main id="main" className="main-content" key={page+'-'+(game?.id||'')}>
+ {state.guest&&<div className="guest-banner"><span className="guest-banner-icon">🧑‍🚀</span><div><b>Қонақ саяхаты · Барлық мүмкіндік ашық</b><p>Заттар мен деңгейлер ашылды. Ұпайлар — танысуға арналған; әрекеттерің осы қойындыда бөлек сақталады.</p></div><div className="guest-banner-actions"><Button variant="ghost" onClick={()=>setOverlay('secret')}>Құпия бөлме</Button><Button variant="ghost" onClick={()=>go('final')}>Финал үлгісі</Button></div></div>}
+ {page==='home'&&!state.guest&&<div className="entry-welcome"><div><b>Қош келдің! Бәрін еркін зерттеп көр ✨</b><p>Қонақ режимінде барлық зат пен ойын деңгейі ашық.</p></div><div className="button-row"><Button variant="secondary" icon="Rocket" onClick={guestLogin}>Қонақ болып кіру</Button><Button variant="ghost" icon="Lightbulb" onClick={()=>setTour(true)}>Қысқа таныстыру</Button></div></div>}
+ {accessibilityText&&<div className="simple-instructions"><Icon name="ListChecks" size={17}/>{accessibilityText}</div>}
+ {page==='home'&&<Home go={go} onMission={onMission} onGame={onGame} onBonus={()=>setOverlay('bonus')} onSecretTap={secretTap}/>}
+ {page==='lessons'&&<Lessons activeId={lesson} onSelect={id=>id?onMission('lesson-'+id):setLesson(null)} onMission={onMission}/>}
+ {page==='lab'&&<><PageHeading eyebrow="ЕРКІН ШЫҒАРМАШЫЛЫҚ" title="Идеяңды құрастыр" description="Примитив таңда. Параметрлерін өзгерт. Өз әлеміңді жаса."/><div className="card lab-page"><Workbench mode="free" persist/></div>{state.settings.subtitles&&<div className="inline-hint"><Icon name="MousePointer2"/> Камера: сүйреп айналдыр, екі саусақпен жақындат. Нысан: параметрлер панеліндегі X, Y, Z мәндерін өзгерт. Модель осы браузерде автоматты сақталады.</div>}</>}
+ {page==='games'&&(game?<GameSession key={gameKey} game={game} onBack={()=>setGame(null)} onReplay={()=>setGameKey(gameKey+1)}/>:<Games onGame={onGame} onArenaComplete={()=>{dispatch({type:'COMPLETE',id:'arena'});setPage('challenge');}}/>)}
+ {page==='missions'&&<><PageHeading eyebrow="МИССИЯЛАР КАРТАСЫ" title="3D әлеміндегі сенің жолың" description="Әр аяқталған миссия келесі аймақтың есігін ашады."/><div className="card full-map"><MissionMap onMission={onMission}/></div><div className="journey-note"><Icon name="MapPin"/><p>Алты сабақтан кейін бес түрлі ойынды аяқта. Challenge Zone тапсырмаларын шешіп, Boss Battle-ға жет. Финалда жеке мақтау қағазыңды ал.</p></div></>}
+ {page==='achievements'&&<Achievements onChest={setOverlay}/>}{page==='shop'&&<Shop/>}{page==='results'&&<Results/>}
+ {page==='challenge'&&<ChallengeZone onNext={()=>setPage('boss')}/>}
+ {page==='boss'&&<BossBattle onFinish={()=>setPage('final')}/>}
+ {page==='final'&&<Final/>}
+ {page==='chats'&&<ChatStudio onLab={()=>go('lab')}/>}
+ {page==='cyber'&&<CyberLab/>}{page==='joyteka'&&<JoytekaGame/>}
+ {page==='seven'&&<SevenMissions/>}
+ <footer className="footer"><span><Icon name="Box" size={14}/> 3D MODEL QUEST</span><small>Қиялдан — нақты модельге.</small><span className="footer-save"><span className="status-dot"/> {state.guest?'Қонақтың деректері осы қойындыда сақталады':'Прогресс браузерде сақталады'}</span></footer></main>
+ </div><button className="floating-assistant" onClick={()=>go('assistant')} aria-label="Үш серіктің чаттарын ашу"><Icon name="Bot" size={27}/><span>Үш серік</span><i/></button><nav className="bottom-nav" aria-label="Мобильді навигация">{nav.filter(n=>['home','lab','games','chats'].includes(n[0])).map(([id,icon,label])=><button key={id} onClick={()=>go(id)} className={page===id?'active':''}><Icon name={icon} size={21}/><span>{id==='chats'?'Үш чат':label}</span></button>)}</nav>
+ {intro&&<Intro onGuest={guestLogin} onClose={()=>{dismissIntro();setTour(true);}} onStart={()=>{dismissIntro();setProfilePending('lesson-1');setOverlay('profile');}}/>}
+ {tour&&!intro&&!overlay&&<WelcomeTour guest={state.guest} onClose={closeTour} onGo={go}/>}
+ {overlay==='profile'&&<ProfileForm onClose={closeOverlay} initial={!state.profile} onCyber={()=>{closeOverlay();go('cyber');}}/>}{overlay==='accessibility'&&<Accessibility onClose={closeOverlay}/>}{overlay==='bonus'&&<BonusChest onClose={closeOverlay}/>}{overlay?.startsWith('chest-')&&<BonusChest id={overlay} onClose={closeOverlay}/>} {overlay==='secret'&&<SecretRoom onClose={closeOverlay}/>}
+ </div>;
+}

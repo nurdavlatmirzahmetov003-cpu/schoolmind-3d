@@ -1,0 +1,27 @@
+<section class="settings-page" id="settings-page" aria-labelledby="settings-title">
+<header class="settings-hero">
+  <div class="settings-hero-scene" aria-hidden="true">
+    <img class="settings-art-main" src="/static/assets/settings/reference-v6/hero-scene.webp" width="954" height="157" alt="" fetchpriority="high">
+    <img class="settings-art-top" src="/static/assets/settings/reference-v6/hero-top.webp" width="424" height="26" alt="">
+    <img class="settings-art-left" src="/static/assets/settings/reference-v6/hero-left.webp" width="49" height="105" alt="">
+    <img class="settings-art-base" src="/static/assets/settings/reference-v6/hero-base.webp" width="424" height="28" alt="">
+  </div>
+  <div class="settings-hero-copy">
+    <i data-icon="gear"></i>
+    <div><h1 id="settings-title">Баптаулар</h1><p>Платформаның параметрлері мен жұмыс істеуін баптау</p></div>
+  </div>
+</header>
+<div class="settings-stage-decor" aria-hidden="true"></div>
+<form id="settings-form">
+<div class="settings-tabs" role="tablist" aria-label="Баптаулар бөлімдері">
+<button type="button" role="tab" id="settings-tab-general" aria-selected="true" aria-controls="settings-panel" data-settings-tab="general"><i data-icon="sliders"></i>Жалпы</button>
+<button type="button" role="tab" id="settings-tab-design" aria-selected="false" aria-controls="settings-panel" tabindex="-1" data-settings-tab="design"><i data-icon="palette"></i>Көрініс және дизайн</button>
+<button type="button" role="tab" id="settings-tab-access" aria-selected="false" aria-controls="settings-panel" tabindex="-1" data-settings-tab="access"><i data-icon="access"></i>Қолжетімділік</button>
+<button type="button" role="tab" id="settings-tab-learning" aria-selected="false" aria-controls="settings-panel" tabindex="-1" data-settings-tab="learning"><i data-icon="book"></i>Оқу параметрлері</button>
+<button type="button" role="tab" id="settings-tab-audio" aria-selected="false" aria-controls="settings-panel" tabindex="-1" data-settings-tab="audio"><i data-icon="headphones"></i>Дыбыс және медиа</button>
+<button type="button" role="tab" id="settings-tab-language" aria-selected="false" aria-controls="settings-panel" tabindex="-1" data-settings-tab="language"><i data-icon="globe"></i>Тіл және мәтін</button>
+<button type="button" role="tab" id="settings-tab-profile" aria-selected="false" aria-controls="settings-panel" tabindex="-1" data-settings-tab="profile"><i data-icon="user"></i>Профиль</button>
+</div>
+<div id="settings-panel" role="tabpanel" aria-labelledby="settings-tab-general" tabindex="0"><p role="status">Баптаулар жүктелуде…</p></div>
+<footer class="settings-save-area"><div><button type="button" id="settings-reset" class="settings-reset"><i data-icon="route"></i>Әдепкіге қайтару</button><p id="settings-status" role="status" aria-live="polite">Баптаулар жүктелуде…</p></div><div class="settings-save-buttons"><button type="button" class="button outline" id="settings-cancel">Болдырмау</button><button type="submit" class="button primary" id="settings-save"><i data-icon="check"></i>Сақтау</button></div></footer>
+</form></section>

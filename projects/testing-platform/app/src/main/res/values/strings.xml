@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Stage 3 Testing Platform</string>
+    <string name="stage_title">3-ші этап: Android тестілеу платформасы</string>
+    <string name="stage_subtitle">Unit test, UI test, Logcat, Debug және Mock response тақырыптары</string>
+</resources>

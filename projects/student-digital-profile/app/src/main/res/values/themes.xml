@@ -1,0 +1,32 @@
+<resources>
+    <style name="Theme.StudentDigitalProfile" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:statusBarColor">@color/profile_background</item>
+        <item name="android:navigationBarColor">@color/profile_background</item>
+        <item name="colorPrimary">@color/profile_primary</item>
+        <item name="colorPrimaryVariant">@color/profile_primary_dark</item>
+        <item name="colorOnPrimary">@color/profile_on_dark</item>
+        <item name="colorSecondary">@color/profile_accent</item>
+        <item name="colorOnSecondary">@color/profile_on_dark</item>
+        <item name="colorSurface">@color/profile_surface</item>
+        <item name="colorOnSurface">@color/profile_ink</item>
+    </style>
+
+    <style name="ShapeAppearance.StudentDigitalProfile.Avatar" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="Widget.StudentDigitalProfile.TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+        <item name="boxCornerRadiusTopStart">8dp</item>
+        <item name="boxCornerRadiusTopEnd">8dp</item>
+        <item name="boxCornerRadiusBottomStart">8dp</item>
+        <item name="boxCornerRadiusBottomEnd">8dp</item>
+        <item name="boxStrokeColor">@color/profile_primary</item>
+        <item name="hintTextColor">@color/profile_primary</item>
+    </style>
+</resources>

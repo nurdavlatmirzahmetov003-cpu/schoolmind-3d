@@ -1,0 +1,17 @@
+<resources>
+    <string-array name="course_options">
+        <item>Курсты таңдаңыз</item>
+        <item>1-курс</item>
+        <item>2-курс</item>
+        <item>3-курс</item>
+        <item>4-курс</item>
+    </string-array>
+
+    <string-array name="specialty_options">
+        <item>Мамандықты таңдаңыз</item>
+        <item>Информатика пәні педагогі</item>
+        <item>Бағдарламалық қамтамасыз ету</item>
+        <item>Цифрлық білім беру дизайнері</item>
+        <item>Жасанды интеллект құралдары</item>
+    </string-array>
+</resources>

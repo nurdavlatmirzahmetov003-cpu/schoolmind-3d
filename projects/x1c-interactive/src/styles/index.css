@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-graphite: #0b0e13;
+  --bg-elevated: #121720;
+  --porcelain: #f4f6f9;
+  --porcelain-pure: #ffffff;
+  --ink-dark: #11161d;
+  --ink-muted: #4b5563;
+  --signal-cyan: #2ee6d6;
+  --signal-teal: #14b8a6;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-graphite);
+  color: #e7edf4;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-graphite);
+  overflow-x: hidden;
+}
+
+/* Fine technical exhibition grid backdrop */
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Porcelain-white exhibition card on graphite background */
+.porcelain-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f1f4f8 100%);
+  color: var(--ink-dark);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+}
+
+/* Brushed metallic header strip */
+.brushed-metal {
+  background: linear-gradient(135deg, #dfe4ec 0%, #c8d0dc 48%, #e4e9f0 100%);
+  color: #161b22;
+}
+
+/* Graphite glass HUD panel */
+.hud-glass {
+  background: rgba(14, 19, 26, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* Accessible keyboard focus ring */
+:focus-visible {
+  outline: 2px solid var(--signal-cyan);
+  outline-offset: 2px;
+}
+
+/* 3D Scene Hotspot Labels */
+.hotspot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 7px;
+  border-radius: 9999px;
+  background: rgba(11, 15, 21, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #eef4fa;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.hotspot:hover {
+  transform: translateY(-1px) scale(1.03);
+  border-color: var(--signal-cyan);
+  background: rgba(15, 23, 32, 0.95);
+}
+
+.hotspot.is-active {
+  background: #f5f8fc;
+  color: #0d131a;
+  border-color: var(--signal-cyan);
+  box-shadow: 0 0 0 3px rgba(46, 230, 214, 0.28), 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+.hotspot.is-big {
+  font-size: 14px;
+  padding: 6px 13px 6px 10px;
+}
+
+.hotspot-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--signal-cyan);
+  box-shadow: 0 0 8px var(--signal-cyan);
+  flex-shrink: 0;
+}
+
+.hotspot.is-active .hotspot-dot {
+  background: #0d9488;
+}
+
+/* Range slider styling */
+input[type="range"] {
+  accent-color: #2ee6d6;
+}

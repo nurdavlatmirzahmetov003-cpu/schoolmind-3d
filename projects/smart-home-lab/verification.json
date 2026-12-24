@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "checks": {
+    "pir_detected": true,
+    "lamp_timeout": true,
+    "fan_turns_on_and_rotates": true,
+    "fan_holds_at_27": true,
+    "fan_stops_at_25": true,
+    "pump_turns_on_and_rotates": true,
+    "pump_stops_at_60": true,
+    "gas_beacon_and_audio": true,
+    "gas_one_local_notification": true,
+    "gas_alarm_clears": true,
+    "curtains_open_in_daylight": true,
+    "curtains_hold_at_intermediate_light": true,
+    "curtains_close_at_night": true,
+    "visual_evidence_complete": true
+  },
+  "metrics": {
+    "light_timeout_s": 5.05,
+    "pump_start_moisture": 28.4,
+    "pump_stop_moisture": 60.4,
+    "curtain_open_m": 0.78,
+    "notifications": 1
+  },
+  "images": [
+    "sim_01_lamp",
+    "sim_02_fan",
+    "sim_03_pump",
+    "sim_04_alarm",
+    "sim_05_curtain_closed",
+    "sim_05_curtain_open"
+  ]
+}

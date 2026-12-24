@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>NOVA</title>
+  <link rel="icon" href="assets/nova_logo.png" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="css/nova.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/jsm/" } }
+  </script>
+</head>
+<body class="booting" data-accent="cyan">
+
+<!-- ============ BOOT ============ -->
+<div id="boot" class="boot" role="status" aria-live="polite">
+  <canvas id="bootCanvas"></canvas>
+  <div class="boot-core">
+    <div class="boot-rings"><i></i><i></i><i></i></div>
+    <img class="boot-logo" src="assets/nova_logo.png" alt="" />
+  </div>
+  <h1 class="boot-title" aria-label="NOVA"><span>N</span><span>O</span><span>V</span><span>A</span></h1>
+  <p class="boot-sub">PERSONAL AI · VERTEX AI GEMINI</p>
+  <ul id="bootLog" class="boot-log"></ul>
+  <div class="boot-bar"><i id="bootBar"></i></div>
+  <small class="boot-skip" data-i18n="boot.skip">Click to skip</small>
+</div>
+
+<!-- ============ BACKGROUND ============ -->
+<div class="bg" aria-hidden="true">
+  <canvas id="starfield"></canvas>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="grid-floor"></div>
+</div>
+
+<!-- ============ SHELL ============ -->
+<div class="shell" id="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><img src="assets/nova_logo.png" alt="" /></div>
+      <div class="brand-text"><b>NOVA</b><small data-i18n="brand.tag">Personal AI</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <span class="nav-section" data-i18n="nav.section.main">Workspace</span>
+      <button class="nav-link active" data-route="home"><span data-icon="home"></span><span data-i18n="nav.home">Home</span></button>
+      <button class="nav-link" data-route="chat"><span data-icon="bot"></span><span data-i18n="nav.chat">Nova</span><em class="nav-live"></em></button>
+      <button class="nav-link" data-route="features"><span data-icon="wand"></span><span data-i18n="nav.features">Super-powers</span><b class="nav-new" data-i18n="feat.new">NEW</b></button>
+      <button class="nav-link" data-route="apps"><span data-icon="grid"></span><span data-i18n="nav.apps">Apps</span><b class="nav-count" id="navApps">0</b></button>
+      <button class="nav-link" data-route="commands"><span data-icon="zap"></span><span data-i18n="nav.commands">Commands</span></button>
+      <button class="nav-link" data-route="tasks"><span data-icon="list-checks"></span><span data-i18n="nav.tasks">Tasks</span><b class="nav-count" id="navTasks">0</b></button>
+      <button class="nav-link" data-route="memory"><span data-icon="brain"></span><span data-i18n="nav.memory">Memory</span></button>
+      <span class="nav-section" data-i18n="nav.section.system">System</span>
+      <button class="nav-link" data-route="activity"><span data-icon="activity"></span><span data-i18n="nav.activity">Activity</span></button>
+      <button class="nav-link" data-route="settings"><span data-icon="settings"></span><span data-i18n="nav.settings">Settings</span></button>
+    </nav>
+    <div class="side-card">
+      <img src="assets/sticker_wave.png" alt="" class="side-sticker" />
+      <div><b data-i18n="side.hotkey">Talk anywhere</b><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></div>
+    </div>
+    <div class="side-foot"><i class="dot" id="sideDot"></i><span data-i18n="side.engine">Vertex AI · Gemini</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs"><span class="crumb-root">NOVA</span><span class="crumb-sep">/</span><span id="crumb">Home</span></div>
+      <button class="search-trigger" id="paletteBtn"><span data-icon="search"></span><span data-i18n="top.search">Search or run a command</span><kbd>Ctrl K</kbd></button>
+      <div class="top-right">
+        <div class="lang-switch" id="langSwitch" role="radiogroup" aria-label="Language">
+          <button data-lang="en" role="radio">EN</button><button data-lang="ru" role="radio">RU</button><button data-lang="kk" role="radio">KZ</button>
+          <i class="lang-glider"></i>
+        </div>
+        <button class="ai-pill" id="aiPill" data-route-link="settings"><i class="dot"></i><span id="aiPillText" data-i18n="top.ai.checking">Connecting…</span></button>
+        <div class="clock" id="clock">00:00</div>
+      </div>
+    </header>
+
+    <div class="views">
+      <!-- HOME -->
+      <section class="view active" id="view-home">
+        <div class="hero glass">
+          <div class="hero-copy">
+            <span class="kicker"><i class="dot"></i><span data-i18n="home.kicker">Your personal AI · online</span></span>
+            <p class="greeting" id="greeting">Good evening</p>
+            <h1 data-i18n="home.title">Hi, I’m <b>Nova</b>.</h1>
+            <p class="lead" data-i18n="home.sub"></p>
+            <div class="hero-actions">
+              <button class="btn btn-glow" id="heroTalk"><span data-icon="mic"></span><span data-i18n="home.talk">Talk to Nova</span></button>
+              <button class="btn btn-ghost" id="heroType"><span data-icon="chat"></span><span data-i18n="home.type">Type a message</span></button>
+            </div>
+            <div class="try">
+              <span class="try-label" data-i18n="home.try">Try saying</span>
+              <div class="chip-row" id="homeChips"></div>
+            </div>
+          </div>
+          <div class="hero-stage">
+            <div class="stage-orbit o1"></div><div class="stage-orbit o2"></div><div class="stage-floor"></div>
+            <div class="avatar-host" id="heroAvatar"><img class="avatar-fallback" src="assets/sticker_hero.png" alt="Nova" /></div>
+            <div class="stage-state" id="heroState"><i></i><span data-i18n="chat.status.idle">Online · ready</span></div>
+            <div class="stage-hint"><span data-icon="refresh"></span><span data-i18n="home.drag">Drag to rotate 360°</span></div>
+          </div>
+        </div>
+
+        <div class="home-grid">
+          <article class="card specs-card">
+            <header class="card-head"><h3><span class="emoji">💻</span> <span data-i18n="home.specs">This computer</span></h3><span class="tag" id="specModel">—</span></header>
+            <div class="spec-grid" id="specGrid"></div>
+          </article>
+          <article class="card live-card">
+            <header class="card-head"><h3><span class="emoji">⚡</span> <span data-i18n="home.live">Live status</span></h3><span class="tag live-tag"><i class="dot"></i>LIVE</span></header>
+            <div class="gauges" id="gauges"></div>
+            <canvas class="spark" id="spark" height="70"></canvas>
+          </article>
+          <article class="card apps-card">
+            <header class="card-head"><h3><span class="emoji">🚀</span> <span data-i18n="home.apps">Ready to launch</span></h3><button class="link-btn" data-route-link="apps"><span data-i18n="home.allApps">All apps</span><span data-icon="arrow-right"></span></button></header>
+            <div class="quick-apps" id="quickApps"></div>
+          </article>
+          <article class="card activity-card">
+            <header class="card-head"><h3><span class="emoji">🕘</span> <span data-i18n="home.activity">Recent activity</span></h3><button class="link-btn" data-route-link="activity"><span data-icon="arrow-right"></span></button></header>
+            <ul class="timeline compact" id="homeActivity"></ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- CHAT PAGE -->
+      <section class="view" id="view-chat">
+        <div class="page-head">
+          <div><h2 data-i18n="chat.page.title">Talk with <b>Nova</b></h2><p data-i18n="chat.page.sub"></p></div>
+          <button class="btn btn-ghost" data-action="new-chat"><span data-icon="plus"></span><span data-i18n="chat.new">New chat</span></button>
+        </div>
+        <div class="chat-layout">
+          <div class="chat-surface glass" data-surface="page">
+            <div class="messages" data-messages></div>
+            <div class="chip-strip" data-chips></div>
+            <div class="att-list" data-files hidden></div>
+            <form class="composer" data-form>
+              <input type="file" data-file-input hidden multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.csv,.json,.docx,.py,.js,.ts,.html,.css,.xml,.log,image/*" />
+              <button type="button" class="icon-btn attach-btn" data-attach data-i18n-title="chat.attach"><span data-icon="paperclip"></span></button>
+              <button type="button" class="icon-btn mic-btn" data-mic data-i18n-title="chat.mic"><span data-icon="mic"></span></button>
+              <textarea rows="1" data-input data-i18n-ph="chat.placeholder" maxlength="4000"></textarea>
+              <button type="submit" class="icon-btn send-btn" data-i18n-title="chat.send"><span data-icon="arrow-up"></span></button>
+            </form>
+          </div>
+          <aside class="chat-side">
+            <div class="glass side-avatar">
+              <div class="avatar-host" id="chatAvatar"><img class="avatar-fallback" src="assets/sticker_hero.png" alt="" /></div>
+              <div class="stage-state" id="chatState"><i></i><span data-i18n="chat.status.idle">Online · ready</span></div>
+              <div class="side-toggles">
+                <label class="switch-row"><span data-i18n="chat.conversation">Conversation mode</span><input type="checkbox" class="switch" data-toggle="conversation" /></label>
+                <label class="switch-row"><span data-i18n="chat.voiceReplies">Voice replies</span><input type="checkbox" class="switch" data-toggle="voice-replies" /></label>
+              </div>
+            </div>
+            <div class="glass caps">
+              <h4 data-i18n="chat.caps">What Nova can do</h4>
+              <ul>
+                <li><span class="emoji">🚀</span><span data-i18n="chat.cap.apps"></span></li>
+                <li><span class="emoji">🔎</span><span data-i18n="chat.cap.web"></span></li>
+                <li><span class="emoji">🖥️</span><span data-i18n="chat.cap.sys"></span></li>
+                <li><span class="emoji">🎵</span><span data-i18n="chat.cap.media"></span></li>
+                <li><span class="emoji">🛡️</span><span data-i18n="chat.cap.ps"></span></li>
+                <li><span class="emoji">📝</span><span data-i18n="chat.cap.org"></span></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="view" id="view-features">
+        <div class="page-head"><div><h2 data-i18n="feat.title">Nova’s <b>super-powers</b></h2><p data-i18n="feat.sub"></p></div>
+          <img class="head-sticker" src="assets/sticker_hero.png" alt="" /></div>
+        <div class="demo-bar glass">
+          <div class="demo-info"><span class="emoji">🎬</span><div><b data-i18n="feat.demo">Auto demo</b><small data-i18n="feat.demo.d"></small></div></div>
+          <div class="demo-actions"><span class="demo-step" id="demoStep" hidden></span>
+            <button class="btn btn-glow" id="demoBtn"><span data-icon="play"></span><span data-i18n="feat.demo">Auto demo</span></button></div>
+        </div>
+        <h3 class="sub-head">⚡ <span data-i18n="feat.ask">Quick questions</span></h3>
+        <div class="ask-row" id="askRow"></div>
+        <h3 class="sub-head">✨ <span data-i18n="nav.features">Super-powers</span></h3>
+        <div class="feat-grid" id="featGrid"></div>
+      </section>
+
+      <!-- APPS -->
+      <section class="view" id="view-apps">
+        <div class="page-head">
+          <div><h2 data-i18n="apps.title">Everything on <b>this PC</b></h2><p data-i18n="apps.sub"></p></div>
+          <div class="head-actions">
+            <label class="search-field"><span data-icon="search"></span><input id="appSearch" data-i18n-ph="apps.search" /></label>
+            <button class="btn btn-ghost" id="rescanBtn"><span data-icon="refresh"></span><span data-i18n="apps.rescan">Rescan</span></button>
+          </div>
+        </div>
+        <h3 class="section-title"><span class="emoji">🛠️</span> <span data-i18n="apps.system">Windows tools</span></h3>
+        <div class="app-grid" id="sysGrid"></div>
+        <h3 class="section-title"><span class="emoji">📦</span> <span data-i18n="apps.installed">Installed apps</span> <span class="tag" id="appCount"></span></h3>
+        <div class="app-grid" id="appGrid"></div>
+        <h3 class="section-title"><span class="emoji">🌐</span> <span data-i18n="apps.sites">Websites</span></h3>
+        <div class="app-grid" id="siteGrid"></div>
+      </section>
+
+      <!-- COMMANDS -->
+      <section class="view" id="view-commands">
+        <div class="page-head"><div><h2 data-i18n="cmd.title">Command <b>library</b></h2><p data-i18n="cmd.sub"></p></div>
+          <img class="head-sticker" src="assets/sticker_happy.png" alt="" /></div>
+        <div class="cmd-grid" id="cmdGrid"></div>
+      </section>
+
+      <!-- TASKS -->
+      <section class="view" id="view-tasks">
+        <div class="page-head"><div><h2 data-i18n="tasks.title">Tasks &amp; <b>reminders</b></h2><p data-i18n="tasks.sub"></p></div></div>
+        <div class="two-col">
+          <article class="card">
+            <header class="card-head"><h3><span class="emoji">✅</span> <span data-i18n="nav.tasks">Tasks</span></h3><span class="tag" id="taskBadge"></span></header>
+            <form class="inline-form" id="taskForm"><input id="taskInput" maxlength="200" data-i18n-ph="tasks.placeholder" required /><button class="btn btn-glow" type="submit"><span data-icon="plus"></span><span data-i18n="tasks.add">Add</span></button></form>
+            <ul class="task-list" id="taskList"></ul>
+          </article>
+          <div class="stack">
+            <article class="card">
+              <header class="card-head"><h3><span class="emoji">⏰</span> <span data-i18n="tasks.remind">Quick reminder</span></h3></header>
+              <form class="inline-form wrap" id="remForm">
+                <input id="remTitle" maxlength="120" data-i18n-ph="tasks.remind.placeholder" required />
+                <select id="remDelay"><option value="5" data-i18n="tasks.min5"></option><option value="15" data-i18n="tasks.min15"></option><option value="30" data-i18n="tasks.min30"></option><option value="60" data-i18n="tasks.min60"></option><option value="120" data-i18n="tasks.min120"></option></select>
+                <button class="btn btn-ghost" type="submit" data-i18n="tasks.remind.create">Set</button>
+              </form>
+            </article>
+            <article class="card">
+              <header class="card-head"><h3><span class="emoji">🔔</span> <span data-i18n="tasks.pending">Upcoming reminders</span></h3></header>
+              <ul class="rem-list" id="remList"></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMORY -->
+      <section class="view" id="view-memory">
+        <div class="page-head"><div><h2 data-i18n="memory.title">Nova’s <b>memory</b></h2><p data-i18n="memory.sub"></p></div>
+          <img class="head-sticker" src="assets/sticker_think.png" alt="" /></div>
+        <form class="inline-form big" id="noteForm"><input id="noteInput" maxlength="500" data-i18n-ph="memory.placeholder" required /><button class="btn btn-glow" type="submit"><span data-icon="brain"></span><span data-i18n="memory.add">Remember</span></button></form>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <!-- ACTIVITY -->
+      <section class="view" id="view-activity">
+        <div class="page-head"><div><h2 data-i18n="activity.title">Activity <b>log</b></h2><p data-i18n="activity.sub"></p></div>
+          <div class="head-actions">
+            <span class="tag" id="activityCount"></span>
+            <button class="btn btn-ghost" id="activityRefresh"><span data-icon="refresh"></span><span data-i18n="activity.refresh">Refresh</span></button>
+            <button class="btn btn-glow" id="exportBtn"><span data-icon="download"></span><span data-i18n="activity.export">Export report</span></button>
+          </div></div>
+        <article class="card"><ul class="timeline" id="activityList"></ul></article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings">
+        <div class="page-head"><div><h2 data-i18n="settings.title">Make Nova <b>yours</b></h2><p data-i18n="settings.sub"></p></div></div>
+        <div class="settings-grid">
+          <article class="card">
+            <header class="card-head"><h3><span class="emoji">🌍</span> <span data-i18n="settings.language">Language</span></h3></header>
+            <p class="hint" data-i18n="settings.language.hint"></p>
+            <div class="lang-cards" id="langCards">
+              <button data-lang="en"><span class="flag en">EN</span><b>English</b><small>Main · Default</small></button>
+              <button data-lang="ru"><span class="flag ru">RU</span><b>Русский</b><small>Russian</small></button>
+              <button data-lang="kk"><span class="flag kk">KZ</span><b>Қазақша</b><small>Kazakh</small></button>
+            </div>
+          </article>
+          <article class="card">
+            <header class="card-head"><h3><span class="emoji">🎙️</span> <span data-i18n="settings.voice">Nova’s voice</span></h3><button class="btn btn-ghost small" id="voiceTest"><span data-icon="volume"></span><span data-i18n="settings.voice.test">Test voice</span></button></header>
+            <p class="hint" data-i18n="settings.voice.hint"></p>
+            <div class="voice-chips" id="voiceChips"></div>
+            <label class="switch-row"><span><b data-i18n="settings.voiceReplies">Speak every answer</b><small data-i18n="settings.voiceReplies.hint"></small></span><input type="checkbox" class="switch" data-toggle="voice-replies" /></label>
+          </article>
+          <article class="card">
+            <header class="card-head"><h3><span class="emoji">🧠</span> <span data-i18n="settings.ai">AI connection</span></h3><span class="tag" id="aiTag">—</span></header>
+            <div class="rows" id="aiRows"></div>
+            <label class="switch-row"><span><b data-i18n="settings.auto">Smart mode</b><small data-i18n="settings.auto.hint"></small></span><input type="checkbox" class="switch" id="autoSwitch" /></label>
+            <button class="btn btn-ghost wide" id="setupBtn"><span data-icon="key"></span><span data-i18n="settings.ai.reconnect">Connect / change key</span></button>
+            <small class="hint" data-i18n="settings.ai.reconnect.hint"></small>
+          </article>
+          <article class="card">
+            <header class="card-head"><h3><span class="emoji">🎨</span> <span data-i18n="settings.look">Appearance</span></h3></header>
+            <div class="accent-row"><span data-i18n="settings.accent">Accent</span>
+              <button class="swatch cyan" data-accent="cyan"></button><button class="swatch violet" data-accent="violet"></button><button class="swatch emerald" data-accent="emerald"></button><button class="swatch sunset" data-accent="sunset"></button>
+            </div>
+            <label class="switch-row"><span><b data-i18n="settings.motion">Animations</b><small data-i18n="settings.motion.hint"></small></span><input type="checkbox" class="switch" id="motionSwitch" checked /></label>
+            <h4 class="sub-title"><span class="emoji">⌨️</span> <span data-i18n="settings.shortcuts">Shortcuts</span></h4>
+            <ul class="shortcuts">
+              <li><span data-i18n="settings.sc.talk"></span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>N</kbd></span></li>
+              <li><span data-i18n="settings.sc.mic"></span><span><kbd>Ctrl</kbd><kbd>Space</kbd></span></li>
+              <li><span data-i18n="settings.sc.palette"></span><span><kbd>Ctrl</kbd><kbd>K</kbd></span></li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- ============ NOVA CHAT WIDGET (bottom-right) ============ -->
+<div class="nova-widget" id="novaWidget">
+  <section class="nova-panel glass" id="novaPanel" data-surface="widget" aria-label="Nova chat">
+    <header class="panel-head">
+      <div class="panel-avatar" id="widgetAvatar"><img class="avatar-fallback" src="assets/nova_logo.png" alt="" /></div>
+      <div class="panel-title"><b>Nova</b><small data-status><i class="dot"></i><span data-i18n="chat.status.idle">Online · ready</span></small></div>
+      <div class="panel-tools">
+        <button class="icon-btn small" data-toggle-btn="voice-replies" data-i18n-title="chat.voiceReplies"><span data-icon="volume"></span></button>
+        <button class="icon-btn small" data-action="expand" data-i18n-title="chat.expand"><span data-icon="maximize"></span></button>
+        <button class="icon-btn small" data-action="close-widget" data-i18n-title="chat.close"><span data-icon="x"></span></button>
+      </div>
+    </header>
+    <div class="listen-bar" data-listen><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span data-listen-text></span></div>
+    <div class="messages" data-messages></div>
+    <div class="chip-strip" data-chips></div>
+    <div class="att-list" data-files hidden></div>
+    <form class="composer" data-form>
+      <input type="file" data-file-input hidden multiple accept=".pdf,.png,.jpg,.jpeg,.webp,.gif,.txt,.md,.csv,.json,.docx,.py,.js,.ts,.html,.css,.xml,.log,image/*" />
+      <button type="button" class="icon-btn attach-btn" data-attach data-i18n-title="chat.attach"><span data-icon="paperclip"></span></button>
+      <button type="button" class="icon-btn mic-btn" data-mic data-i18n-title="chat.mic"><span data-icon="mic"></span></button>
+      <textarea rows="1" data-input data-i18n-ph="chat.placeholder" maxlength="4000"></textarea>
+      <button type="submit" class="icon-btn send-btn" data-i18n-title="chat.send"><span data-icon="arrow-up"></span></button>
+    </form>
+  </section>
+  <button class="nova-launcher" id="novaLauncher" data-i18n-title="chat.open">
+    <span class="launcher-ring"></span><span class="launcher-ring r2"></span>
+    <img src="assets/nova_logo.png" alt="Nova" />
+    <i class="launcher-badge" id="launcherBadge"></i>
+  </button>
+</div>
+
+<!-- ============ PALETTE / TOASTS ============ -->
+<div class="overlay" id="palette" hidden>
+  <div class="palette glass" role="dialog" aria-modal="true">
+    <label class="palette-input"><span data-icon="search"></span><input id="paletteInput" autocomplete="off" data-i18n-ph="top.search" /><kbd>Esc</kbd></label>
+    <div class="palette-list" id="paletteList"></div>
+    <div class="palette-foot" data-i18n="palette.hint"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

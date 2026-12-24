@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ТехноВерс: Темір мен Код әлемі — Аппараттық және программалық қамтамасыз ету</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Roboto+Mono:wght@500;700&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-blobs" aria-hidden="true"></div>
+
+  <!-- 1. Кіру және Тіркелу экраны -->
+  <section id="authScreen"></section>
+
+  <!-- 2. Негізгі қосымша (HUD + 11 бөлім) -->
+  <div id="mainApp" hidden>
+    <header class="hud">
+      <div class="hud-in">
+        <div class="hud-user">
+          <div class="hud-ava" id="hudAva">🤖</div>
+          <div>
+            <div style="font-weight:900;font-size:.92rem;line-height:1.1" id="hudName">Оқушы</div>
+            <small class="muted" style="font-weight:800;font-size:.76rem" id="hudTitle">🐣 Жаңа бит</small>
+          </div>
+        </div>
+
+        <div class="hud-xp">
+          <div class="lvl-pill" id="hudLvl" title="Деңгей">1</div>
+          <div style="flex:1">
+            <div class="bar"><i id="hudXpBar"></i></div>
+            <small class="muted mono" style="font-size:.72rem" id="hudXpText">0 / 120 XP</small>
+          </div>
+        </div>
+
+        <div class="hud-stats">
+          <span class="stat-pill" title="Техно-тиын">🪙 <b id="hudCoins">0</b></span>
+          <span class="stat-pill" title="Кристалдар">💎 <b id="hudGems">0</b></span>
+          <span class="stat-pill" title="Қақпа кілттері">🔑 <b id="hudKeys">0</b></span>
+          <span class="stat-pill" title="Жұлдыздар">⭐ <b id="hudStars">0</b></span>
+          <span class="stat-pill" title="Қатесіз серия">🔥 <b id="hudStreak">0</b></span>
+          <button class="ibtn teach-toggle" hidden>👁 Жауаптар</button>
+          <button class="ibtn" id="btnMusic" title="Фондық әуен">🎵 Әуен</button>
+          <button class="ibtn" id="btnSound" aria-label="Дыбыс">🔊</button>
+          <button class="ibtn" id="btnLogout" title="Профильден шығу">⏏ Шығу</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" id="navTabs" aria-label="Негізгі мәзір">
+      <button class="ntab on" data-tab="map">🏝️ Аралдар & Қақпалар</button>
+      <button class="ntab" data-tab="hologram">🕹️ 3D Голограмма</button>
+      <button class="ntab" data-tab="arcade_hub">⚡ Режимдер (ТОП-10)</button>
+      <button class="ntab" data-tab="shop">🛒 Дүкен & Жеңілдік</button>
+      <button class="ntab" data-tab="bag">🎒 Рюкзак & Карталар</button>
+      <button class="ntab" data-tab="pet">🐣 Битик</button>
+      <button class="ntab" data-tab="pass">🎟️ Маусым & Квест<span class="ndot" id="passDot" hidden>0</span></button>
+      <button class="ntab" data-tab="leaders">🏆 Лидерлер</button>
+      <button class="ntab" data-tab="ach">🏅 30 Жетістік</button>
+      <button class="ntab" data-tab="certs">🎓 Сертификаттар</button>
+      <button class="ntab" data-tab="library">📚 Техно-Декс</button>
+    </nav>
+
+    <main class="main-view" id="mainView"></main>
+  </div>
+
+  <!-- 3. Ойын / Деңгей экраны -->
+  <section class="play-overlay" id="playOverlay" hidden></section>
+
+  <!-- 4. Профессор Бип көмекші батырмасы -->
+  <button class="mentor-fab" id="mentorFab" hidden>
+    <span class="m-ic">🤖</span>
+    <span>Профессор Бип</span>
+  </button>
+
+  <!-- 5. Модальдар, Тосттар және Салют/Бөлшектер -->
+  <div id="modals"></div>
+  <div class="toasts" id="toasts"></div>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- Скрипттер -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/GLTFLoader.js"></script>
+  <script src="js/robot-model.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/three-stage.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

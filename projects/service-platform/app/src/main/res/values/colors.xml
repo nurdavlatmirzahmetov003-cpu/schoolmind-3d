@@ -1,0 +1,12 @@
+<resources>
+    <color name="stage2_background">#F4F7F7</color>
+    <color name="stage2_surface">#FFFFFF</color>
+    <color name="stage2_ink">#17211F</color>
+    <color name="stage2_muted">#61706D</color>
+    <color name="stage2_teal">#136F63</color>
+    <color name="stage2_berry">#A43E5C</color>
+    <color name="stage2_amber">#B8841E</color>
+    <color name="stage2_blue">#2F638C</color>
+    <color name="stage2_line">#D7E1DF</color>
+    <color name="stage2_code_bg">#ECF2F1</color>
+</resources>

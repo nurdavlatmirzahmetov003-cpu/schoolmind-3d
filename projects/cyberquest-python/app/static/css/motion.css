@@ -1,0 +1,33 @@
+@keyframes cq-panel-arrive {
+  from { opacity: .72; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes cq-control-tap {
+  from { scale: 1; }
+  to { scale: .97; }
+}
+
+@keyframes cq-signal {
+  0%, 100% { opacity: .65; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-cq-animations="on"]:not([data-cq-motion="reduce"]) :is(#modal, #nexo-drawer, #settings-extra-dialog)[open] {
+    animation: cq-panel-arrive 220ms cubic-bezier(.2, .65, .3, 1) backwards;
+  }
+
+  html[data-cq-animations="on"]:not([data-cq-motion="reduce"]) :is(
+    .button, .lab-card-actions a, .nexo-launcher, .nexo-send,
+    .nexo-suggestions button, [role="tab"], .lab-difficulty-tabs button
+  ):not(:disabled):active {
+    animation: cq-control-tap 90ms ease-out both;
+  }
+
+  html[data-cq-animations="on"][data-cq-effects="true"]:not([data-cq-motion="reduce"]) :is(
+    .nexo-card > .online-dot, .stats-sync .online-dot, .lb-live-dot
+  ) {
+    animation: cq-signal 2s ease-in-out 2;
+  }
+}

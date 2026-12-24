@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="kk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ақылды үй зертханасы · Raspberry Pi және GPIO</title>
+<style>
+:root{--ink:#172b3e;--muted:#51667b;--teal:#087a70;--cream:#f6f4ee;--line:#d8e4e5;--paper:#fff;--blue:#102941}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--cream)}
+a{color:var(--teal);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}header,main,footer{max-width:1190px;margin:auto;padding:0 30px}
+.hero{background:var(--blue);color:#f8fafb;padding:35px 0 37px;border-bottom:5px solid #1bb9a6}.eyebrow{letter-spacing:.15em;text-transform:uppercase;color:#85ded4;font-size:.77rem;font-weight:700}.hero h1{font-size:clamp(2rem,5vw,3.7rem);letter-spacing:-.045em;margin:.25rem 0 0;line-height:1.12}.hero p{max-width:780px;color:#d3e5ef;margin:.8rem 0 1.1rem}.nav{display:flex;gap:10px;flex-wrap:wrap}.nav a{color:#f8fafb;border:1px solid #628491;border-radius:6px;padding:5px 13px;text-decoration:none;font-weight:600;font-size:.9rem}
+section{margin:35px 0}h2{font-size:1.75rem;line-height:1.22;margin:0 0 .75rem;letter-spacing:-.025em}h3{font-size:1.05rem;line-height:1.35;margin:.25rem 0 .65rem}.lead{color:var(--muted);max-width:900px}.overview{width:100%;display:block;border:1px solid var(--line);border-radius:12px}.note{background:#e6f4f1;border-left:4px solid var(--teal);padding:12px 16px;border-radius:5px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}.card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#e5ebef}.pad{padding:16px 18px 19px}.card p{margin:.45rem 0}.chain{font-size:.88rem;font-weight:700;color:var(--teal)}.num{display:inline-block;font-weight:700;color:var(--teal);font-size:.82rem;letter-spacing:.12em}.photo{aspect-ratio:1.6;background-image:url('images/six_question_photos.png');background-size:300% 200%;background-repeat:no-repeat}.a{background-position:0 0}.b{background-position:50% 0}.c{background-position:100% 0}.d{background-position:0 100%}.e{background-position:50% 100%}.f{background-position:100% 100%}
+.steps{padding-left:1.4rem}.steps li{padding-left:.35rem;margin:.2rem 0}.evidence{font-size:.90rem;color:var(--muted)}.pair{display:grid;grid-template-columns:1fr 1fr}.pair figure{margin:0}.pair figcaption{font-size:.82rem;padding:3px 8px;color:var(--muted)}.tablebox{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.91rem;background:#fff}th,td{border-bottom:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:#edf5f4}details{margin-top:.75rem}summary{font-weight:650;cursor:pointer}pre{white-space:pre-wrap;background:#eef4f6;padding:11px 12px;border-radius:6px;font-size:.84rem;line-height:1.45}code{font-family:Consolas,monospace}footer{color:var(--muted);font-size:.88rem;padding-bottom:28px}.sources{margin-top:24px}small{color:var(--muted)}
+@media(max-width:720px){.grid{grid-template-columns:1fr}header,main,footer{padding:0 16px}.hero{padding:24px 0}}
+.photo{aspect-ratio:1}
+@media print{body{background:#fff}header,main,footer{padding:0 7mm}.nav{display:none}.card,table,figure{break-inside:avoid}.hero{print-color-adjust:exact}.photo,img{print-color-adjust:exact}}
+</style>
+<div class="hero"><header>
+  <div class="eyebrow">Ашық дәріс · 3D тәжірибе</div>
+  <h1>Ақылды үй зертханасы</h1>
+  <p>Raspberry Pi, сенсорлар және GPIO арқылы басқару. Бес автоматты жүйе мен алты талқылау сұрағы.</p>
+  <nav class="nav" aria-label="Бөлімдер"><a href="#start">Іске қосу</a><a href="#labs">5 тәжірибе</a><a href="#answers">6 фото жауап</a><a href="#check">Тексеру</a></nav>
+</header></div>
+<main>
+<section id="start">
+  <h2>CoppeliaSim-де көрсету</h2>
+  <ol class="steps">
+    <li><a href="Smart_Home_Lab.ttt">Smart_Home_Lab.ttt</a> файлын CoppeliaSim Edu 4.10 арқылы ашыңыз. Архивпен жұмыс істесеңіз, алдымен файлдарды бір бумаға шығарыңыз.</li>
+    <li><strong>Play</strong> басып, панельдегі <strong>Барлығы</strong> батырмасымен бес тәжірибені ретімен көрсетіңіз. Толық көрсетілім шамамен 39 секундқа созылады.</li>
+    <li><strong>01 Шам</strong> мен <strong>05 Перде</strong> арасындағы батырмалардың әрқайсысы өз аймағын жақындатып, жеке сценарийді іске қосады. <strong>Шолу</strong> толық үйге қайтарады.</li>
+    <li>Мәндерді өзіңіз өзгерту үшін температура, ылғал, газ және жарық жүгірткілерін қолданыңыз. <strong>Келуші кірсін</strong> батырмасы PIR тәжірибесін қайталайды.</li>
+    <li>Код сахнадағы <strong>Smart_Home_Lab → Smart_Home_Python</strong> скриптінде. Толық кодтың бөлек көшірмесі де бар. <a href="Smart_Home_Python.py">Python коды</a></li>
+  </ol>
+  <img class="overview" src="images/sim_overview.png" alt="CoppeliaSim ақылды үйінің алты аймағы мен экскурсия роботы">
+  <p class="note">Raspberry Pi мен GPIO басқаруы Python моделінде орындалады. PIR кірісі 3D келуші мен қашықтық сәулесінен есептеледі. DHT22, топырақ, газ және жарық мәндерін виртуалды орта немесе панель береді. Дабыл Windows динамигін қолданады. Газ хабарламасы сахнадағы телефон макеті мен жергілікті журналда көрсетіледі.</p>
+</section>
+
+<section id="labs">
+  <h2>Бес практикалық жұмыс</h2>
+  <p class="lead">Төмендегі суреттер CoppeliaSim тәжірибесі жүріп жатқанда түсірілді. Қозғалатын экскурсия роботы аймақтарды кезекпен көрсетеді.</p>
+  <div class="grid">
+    <article class="card"><img src="images/sim_01_lamp.png" alt="PIR келушіні байқағанда жарық қосылған бөлме"><div class="pad"><span class="num">01</span><h3>Ақылды жарықтандыру</h3><p class="chain">PIR → GPIO кірісі → Pi → GPIO шығысы → реле → шам</p><p>Келуші есіктен өтеді. Сәуле аймағында қозғалыс тіркелгенде шам жанады. Соңғы қозғалыстан кейін 5 секунд өткенде шам сөнеді. Қайта қозғалыс болса, таймер жаңарады.</p></div></article>
+    <article class="card"><img src="images/sim_02_fan.png" alt="Климат аймағындағы DHT22 макеті мен айналатын желдеткіш"><div class="pad"><span class="num">02</span><h3>Температураны реттеу</h3><p class="chain">DHT22 → Pi → реле → желдеткіш</p><p>24°C-та желдеткіш тоқтаулы. 31°C-та қосылады. 27°C-та қосулы күйін сақтайды. 25°C-та өшеді. Қосу шегі 28°C-тан жоғары, өшіру шегі 25°C және одан төмен.</p></div></article>
+    <article class="card"><img src="images/sim_03_pump.png" alt="Сорғы қосылып, өсімдікке су тамшылары түсіп жатыр"><div class="pad"><span class="num">03</span><h3>Өсімдікті автоматты суару</h3><p class="chain">Ылғал сенсоры → ADC → Pi → реле → сорғы</p><p>Топырақ 28%-ға құрғағанда, сорғы іске қосылып, тамшылар көрінеді. Суару кезінде виртуалды ылғал артады. Сорғы 60%-ға жеткенде тоқтайды. Қосу шегі 35%-дан төмен.</p></div></article>
+    <article class="card"><img src="images/sim_04_alarm.png" alt="Газ анықталды, қызыл дабыл жанды және телефонда GAS ескертуі шықты"><div class="pad"><span class="num">04</span><h3>Қауіпсіздік жүйесі</h3><p class="chain">Газ сенсоры → Pi → сирена + хабарлама</p><p>Демо газ индексі 72/100 болғанда сирена дыбысы, қызыл маяк пен телефондағы <strong>GAS!</strong> ескертуі қосылады. Бір оқиғаға бір хабарлама жазылады. Индекс 19/100-ге түскенде дабыл тынады. Демо шектері 55 және 30.</p></div></article>
+    <article class="card" style="grid-column:1/-1"><div class="pair"><figure><img src="images/sim_05_curtain_open.png" alt="Жарық түскенде ашылған перде"><figcaption>720 лк · ашық</figcaption></figure><figure><img src="images/sim_05_curtain_closed.png" alt="Қараңғы түскенде жабылған перде"><figcaption>135 лк · жабық</figcaption></figure></div><div class="pad"><span class="num">05</span><h3>Ақылды перде</h3><p class="chain">Жарық сенсоры → Pi → мотор драйвері → перде</p><p>550 лк-ке жеткенде перде ашылады. 400 лк аралық мәнінде қалпын сақтайды. 220 лк және одан төмен мәнде жабылады. Модельде екі перде сызықтық буындармен жылжиды. Әр жақтың толық жүрісі 0,78 м.</p></div></article>
+  </div>
+</section>
+
+<section id="answers">
+  <h2>Алты сұраққа фото мысалмен жауап</h2>
+  <p class="lead">Фотоиллюстрациялар ImageGen арқылы жасалды. Нақты құрастыруға арналған пиндер мен қорек мәндерін құрылғы құжатынан қараңыз.</p>
+  <div class="grid">
+    <article class="card"><div class="photo a" role="img" aria-label="Бөлмеге кіргенде автоматты жанған төбе шамы"></div><div class="pad"><span class="num">01</span><h3>Адамның қатысуынсыз жүйені қалай құрастырамыз?</h3><p>Өлшенетін өзгерісті, сенсорды, шешім шартын және орындаушы құрылғыны анықтаймыз. Бағдарлама сенсорды қайталап оқиды, мәнді тексереді, шартты бағалайды және шығысты басқарады.</p><p><strong>Мысал.</strong> Қозғалыс → шамды қосу → қозғалыссыз 5 секунд → шамды өшіру.</p></div></article>
+    <article class="card"><div class="photo b" role="img" aria-label="Raspberry Pi, PIR, DHT22, реле, шам және желдеткіш"></div><div class="pad"><span class="num">02</span><h3>Шам мен желдеткіш үшін не қажет?</h3><p>Шамға PIR, Raspberry Pi, 3,3 В логикамен үйлесімді реле модулі, төмен кернеулі шам және тиісті қорек қажет. Желдеткішке DHT22, Pi, үйлесімді реле немесе драйвер және желдеткіштің қорегі қажет. GPIO басқару сигналын береді, жүктеме қуатын қорек көзі береді. <a href="https://www.raspberrypi.com/documentation/computers/raspberry-pi.html#gpio-and-the-40-pin-header">Raspberry Pi GPIO құжаты</a></p></div></article>
+    <article class="card"><div class="photo c" role="img" aria-label="PIR сенсоры, Raspberry Pi және реле арқылы жанған шам"></div><div class="pad"><span class="num">03</span><h3>Сенсор дерегі қалай командаға айналады?</h3><p>PIR қозғалысты 0/1 сигналы түрінде береді. DHT22 температураны цифрлық дерек ретінде береді. Аналогтік топырақ немесе газ модуліне ADC қажет. Python мәнді оқып, шекпен салыстырады. Сәйкес GPIO шығысы реле модулін іске қосады.</p><p><strong>Мысал.</strong> 31°C → <code>T &gt; 28</code> → желдеткіш релесін қосу.</p></div></article>
+    <article class="card"><div class="photo d" role="img" aria-label="Сенсор, Raspberry Pi және айналып тұрған желдеткіш"></div><div class="pad"><span class="num">04</span><h3>Сенсор сезеді, Pi шешеді, актуатор орындайды</h3><p>Сенсор орта туралы өлшем береді. Raspberry Pi сол өлшем мен алдыңғы күйге қарап шешім қабылдайды. Актуатор ортаға әсер етеді. Мысалы, DHT22 31°C көрсетеді, Pi реле арқылы желдеткішті қосады, ал желдеткіш ауаны қозғалтады. 27°C-та қосулы күй сақталып, 25°C-та өшеді.</p></div></article>
+    <article class="card"><div class="photo e" role="img" aria-label="Кедергі алдында тұрған ультрадыбыстық сенсорлы Arduino роботы"></div><div class="pad"><span class="num">05</span><h3>Arduino өз әрекетін қалай өзгертеді?</h3><p>Arduino Uno-ға ультрадыбыстық сенсорды және екі DC моторға арналған TB6612FNG драйверін қосамыз. Arduino IDE-де C++ скетчін жазамыз. <code>setup()</code> пиндерді баптайды. <code>loop()</code> қашықтықты өлшеп, жақын кедергіде дөңгелектерді қарсы бағытта айналдырады. Қашықтық қалпына келгенде робот алға жүреді.</p><details><summary>Arduino алгоритмінің үлгісі</summary><pre><code>setup → TRIG/ECHO, бағыт, PWM, STBY, Serial баптау
+loop → ECHO ұзақтығын оқу, 0 болса STOP
+       қашықтық_см = ұзақтық_мкс × 0.0343 / 2
+       егер d &lt; 20 см → TURN
+       егер d &gt; 26 см → FORWARD
+       аралықта алдыңғы күйді сақтау
+       IN1/IN2 арқылы бағыт, PWM арқылы жылдамдық беру
+       Serial Monitor-ға d және команда жазу</code></pre></details><p class="evidence"><a href="https://docs.arduino.cc/learn/programming/reference">Arduino API</a> · <a href="https://toshiba.semicon-storage.com/info/datasheet_en_20141001.pdf?did=10660">TB6612FNG құжаты</a></p></div></article>
+    <article class="card"><div class="photo f" role="img" aria-label="Мультиметрмен Arduino мотор драйверін тексеру"></div><div class="pad"><span class="num">06</span><h3>Кедергі анықталып, мотор бұрылмаса не істейміз?</h3><ol class="steps"><li>Роботты тірекке қойып, Serial Monitor-да қашықтық пен <code>TURN</code> командасын салыстырыңыз. Қашықтық дұрыс өлшенбесе, сенсордың қорегін, GND, TRIG және ECHO желілерін тексеріңіз. Қашықтық дұрыс, команда қате болса, кодтағы шек пен шартты тексеріңіз.</li><li><code>TURN</code> дұрыс болса, Arduino шығысы мен драйвер кірісіндегі IN1/IN2, PWM және STBY сигналдарын салыстырыңыз. Қорек, ортақ GND және сымдарды тексеріңіз.</li><li>Драйверге сол/оң бағытты беретін қысқа сынақ орындаңыз. Кірістер өзгеріп, OUT1–OUT2 полярлығы өзгермесе, VM қорегін, драйвер күйін және жүктемені тексеріңіз.</li><li>Полярлық өзгеріп, мотор жауап бермесе, қоректі ажыратып, мотор сымын және механикалық тұрып қалуды тексеріңіз. Бір өзгерістен кейін сынақты қайталаңыз.</li></ol><p class="evidence"><a href="https://docs.arduino.cc/language-reference/en/functions/communication/serial/println/">Arduino Serial.println()</a> · <a href="https://toshiba.semicon-storage.com/info/datasheet_en_20141001.pdf?did=10660">Драйвердің басқару кестесі</a></p></div></article>
+  </div>
+</section>
+
+<section id="check">
+  <h2>Симуляцияның өлшемдері</h2>
+  <div class="tablebox"><table><thead><tr><th>Тәжірибе</th><th>Тексерілген нәтиже</th></tr></thead><tbody>
+    <tr><td>Шам</td><td>Қозғалыс тіркелді. Соңғы қозғалыстан шам сөнгенге дейін 5,05 с өлшенді.</td></tr>
+    <tr><td>Желдеткіш</td><td>31°C-та айналды, 27°C-та қосулы қалды, 25°C-та тоқтады.</td></tr>
+    <tr><td>Сорғы</td><td>Құрғақ топырақта айналды. Тоқтағаннан кейінгі алғашқы өлшем 60,4% болды.</td></tr>
+    <tr><td>Газ дабылы</td><td>72/100-де дыбыс пен маяк қосылды, бір жергілікті хабарлама тіркелді, 19/100-де дабыл сөнді.</td></tr>
+    <tr><td>Перде</td><td>720 лк-де 0,78 м ашылды, 400 лк-де қалпын сақтады, 135 лк-де жабылды.</td></tr>
+  </tbody></table></div>
+  <p class="evidence">Шектер осы демонстрацияға таңдалды. Газ көрсеткіші 0–100 аралығындағы модельдік индекс. <a href="verification.json">Толық тексеру журналы</a></p>
+  <p class="evidence">Фотоиллюстрацияның толық парағы мен генерация промпты. <a href="images/six_question_photos.png">Фотолар</a> · <a href="image_prompt.txt">ImageGen промпты</a></p>
+</section>
+</main>
+<footer>Ақылды үй зертханасы · Raspberry Pi және GPIO · CoppeliaSim</footer>
+</html>

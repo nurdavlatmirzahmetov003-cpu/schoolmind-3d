@@ -1,0 +1,69 @@
+<section class="achievement-hall" id="achievement-hall" aria-labelledby="ah-title">
+  <p class="ah-load-status" id="ah-load-status" role="status">Жетістіктер жүктелуде…</p>
+  <div class="ah-layout" id="ah-overview" aria-busy="true">
+    <header class="ah-hero">
+      <img class="ah-hero-art" src="/static/assets/achievements/reference/achievement-hall-banner.webp" alt="" width="2171" height="356" fetchpriority="high">
+      <div class="ah-hero-copy">
+        <p class="ah-eyebrow">CYBERQUEST · CYBER ACADEMY</p>
+        <h1 id="ah-title"><i data-icon="trophy"></i> Жетістіктер</h1>
+        <p class="ah-hero-description">Жетістіктерің — киберқауіпсіздік бойынша білімің мен дағдыларыңның айғағы.</p>
+      </div>
+    </header>
+    <div class="ah-panel ah-summary">
+      <section class="ah-rank" aria-labelledby="ah-rank-title">
+        <span class="ah-rank-art" id="ah-rank-art" aria-hidden="true"></span>
+        <div class="ah-rank-copy">
+          <h2 id="ah-rank-title">Сенің дәрежең <button type="button" id="ah-rank-info" aria-label="Дәреже туралы"><i data-icon="info"></i></button></h2>
+          <div class="ah-rank-identity"><strong id="ah-rank-name">—</strong><span id="ah-level">—</span></div>
+          <div class="ah-rank-progress">
+            <div class="ah-level-track" id="ah-level-track" role="progressbar" aria-label="Келесі деңгейге ілгерілеу" aria-valuemin="0" aria-valuemax="500" aria-valuenow="0"><span></span></div>
+            <p id="ah-level-note">—</p>
+          </div>
+        </div>
+      </section>
+      <section class="ah-statistics" aria-label="Академиядағы нәтижелер">
+        <dl id="ah-statistics"></dl>
+      </section>
+    </div>
+    <section class="ah-panel ah-gallery" id="ah-gallery" aria-labelledby="ah-gallery-title">
+      <h2 id="ah-gallery-title" class="cq-sr-only">Белгілер галереясы</h2>
+      <div class="ah-categories" id="ah-categories" role="group" aria-label="Жетістік санаты"></div>
+      <div class="ah-filters">
+        <div class="ah-gallery-tools">
+          <label class="ah-search"><i data-icon="search"></i><input id="ah-search" type="search" placeholder="Жетістікті іздеу…" aria-label="Жетістікті іздеу"></label>
+          <select id="ah-filter" aria-label="Ашылу күйі бойынша сүзу"><option value="all">Барлық белгі</option><option value="unlocked">Ашылған</option><option value="locked">Құлыпталған</option></select>
+          <select id="ah-subcategory" aria-label="Арнайы жетістіктер санаты" hidden><option value="all">Барлық арнайы белгі</option></select>
+        </div>
+        <p id="ah-result-count" role="status">Жүктелуде…</p>
+      </div>
+      <div class="ah-collectibles" id="ah-collectibles"></div>
+      <footer class="ah-gallery-footer">
+        <div class="ah-pages"><button type="button" id="ah-prev" aria-label="Алдыңғы белгілер"><i data-icon="arrow"></i></button><span id="ah-page-number">—</span><button type="button" id="ah-next" aria-label="Келесі белгілер"><i data-icon="arrow"></i></button></div>
+        <button type="button" id="ah-reward-info">Марапаттар туралы <i data-icon="info"></i></button>
+      </footer>
+    </section>
+    <aside class="ah-side" aria-label="Агенттің ілгерілеуі және NEXO кеңесі">
+      <section class="ah-panel ah-rank-path" aria-labelledby="ah-path-title">
+        <h2 id="ah-path-title"><i data-icon="ranking"></i> Агенттің даму жолы</h2>
+        <ol id="ah-wheel" aria-label="Агент дәрежелері"></ol>
+      </section>
+      <section class="ah-panel ah-recent" aria-labelledby="ah-recent-title">
+        <div class="ah-section-heading"><h2 id="ah-recent-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 5v7h5"/></svg> Соңғы ашылған жетістіктер</h2><button type="button" id="ah-show-earned">Барлығы <i data-icon="arrow"></i></button></div>
+        <div class="ah-recent-carousel">
+          <button type="button" id="ah-recent-prev" class="ah-recent-arrow" aria-label="Алдыңғы ашылған белгілер"><i data-icon="arrow"></i></button>
+          <div id="ah-recent-list" aria-live="polite"></div>
+          <button type="button" id="ah-recent-next" class="ah-recent-arrow" aria-label="Келесі ашылған белгілер"><i data-icon="arrow"></i></button>
+        </div>
+        <div class="ah-recent-dots" id="ah-recent-dots" aria-label="Ашылған белгілер беттері"></div>
+      </section>
+      <section class="ah-panel ah-coach" aria-labelledby="ah-coach-title">
+        <h2 id="ah-coach-title"><i data-icon="robot"></i> NEXO кеңесі</h2>
+        <div class="ah-coach-grid">
+          <img src="/static/assets/achievements/reference/coach.webp" alt="" width="330" height="435">
+          <div class="ah-coach-copy"><div class="ah-coach-bubble"><p>Оқу жоспарыңдағы келесі қадамдар:</p><ul id="ah-plan"></ul></div>
+          <button type="button" id="ah-show-plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v6m8-6v6m-8 6h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg> Жоспарды көру <i data-icon="arrow"></i></button></div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</section>

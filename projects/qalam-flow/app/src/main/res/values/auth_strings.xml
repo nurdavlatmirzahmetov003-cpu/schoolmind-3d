@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="auth_private_space">МЕНІҢ ТЫНЫШ КЕҢІСТІГІМ</string>
+    <string name="auth_login_heading">Қайта келгеніңе\nқуаныштымын ✨</string>
+    <string name="auth_login_subtitle">Ойларың өз орнында.\nСенің жеке кеңістігің сені күтіп тұр.</string>
+    <string name="auth_register_heading">Өз кеңістігіңді\nбастайық ✨</string>
+    <string name="auth_register_subtitle">Бірнеше қадам — ойларың үшін\nжаңа орын дайын.</string>
+    <string name="auth_login_form">Кеңістігіңе оралу</string>
+    <string name="auth_register_form">Танысайық</string>
+    <string name="auth_name">Атың</string>
+    <string name="auth_username">Қолданушы атың</string>
+    <string name="auth_confirmation">Құпиясөзді қайтала</string>
+    <string name="auth_password_hint">Кемінде 8 таңба — кеңістігіңе өз кілтің.</string>
+    <string name="auth_safe_caption">Ойларың осында, өзіңмен бірге.</string>
+    <string name="auth_visual_caption">әр ойың маңызды</string>
+    <string name="auth_login_success">Қайта қош келдің ✨</string>
+    <string name="auth_register_success">Кеңістігің дайын ✨</string>
+    <string name="auth_success_subtitle">Саған арналған тыныш әлемді ашып жатырмыз.</string>
+    <string name="welcome_title">Қош келдің,\n%1$s ✨</string>
+    <string name="welcome_eyebrow">ӨЗІҢЕ АРНАЛҒАН КІШКЕНТАЙ ӘЛЕМ</string>
+    <string name="welcome_description">Бұл — сенің жеке кеңістігің.\nОйларыңды, жоспарларыңды, қуанышыңды\nнемесе ішіңде жүрген сырыңды осында қалдыр.</string>
+    <string name="welcome_kind_words">Әр ойыңды сақтауға дайынбыз.</string>
+    <string name="welcome_continue">Менің кеңістігімді ашу ✨</string>
+    <string name="welcome_badge">алғашқы парағың дайын</string>
+    <string name="splash_tagline">Сенің ойларың — сенің әлемің</string>
+    <string name="splash_caption">ОЙЛАРҒА АРНАЛҒАН ТЫНЫШ МЕКЕН</string>
+</resources>

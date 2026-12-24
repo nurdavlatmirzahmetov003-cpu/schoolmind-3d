@@ -1,0 +1,6 @@
+<resources>
+    <item name="planner_recycler" type="id" />
+    <item name="planner_search" type="id" />
+    <item name="planner_add" type="id" />
+    <item name="planner_date" type="id" />
+</resources>

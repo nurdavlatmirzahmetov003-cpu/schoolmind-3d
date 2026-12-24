@@ -1,0 +1,292 @@
+
+/* The observatory shares one frame, with distinct surfaces for each virtual app. */
+.lab01-os {
+  --iv-line: #a8b7ec36;
+  --iv-glass: linear-gradient(145deg,#252640f5,#141b2ef4 62%,#191a31f4);
+  --iv-muted: #bbc3dc;
+}
+.lab01-room-scene::after {
+  background: linear-gradient(91deg,#0a0c1ac9,transparent 39%),
+    linear-gradient(0deg,#090c18e6,transparent 23%);
+}
+.lab01-room-info {max-width: min(380px, calc(100% - 32px));}
+.lab01-room-case {
+  border: 1px solid #b5bcf035;
+  border-radius: 22px;
+  background: linear-gradient(150deg,#161a31ea,#13192acb);
+  padding: clamp(16px,2cqw,29px);
+  box-shadow: 0 18px 55px #080a174d, inset 0 1px #dde8ff13;
+}
+.lab01-room-case > span {display:flex; gap:8px; align-items:center; color:#b9dfef; font-size:10px;}
+.lab01-room-case > span i {width:6px;height:6px;border-radius:50%;background:#7ce2cb;box-shadow:0 0 10px #7ce2cb65;}
+.lab01-os .lab01-room-case h1 {display:block;font-size:clamp(25px,2.36cqw,39px);line-height:1.13;white-space:normal;text-wrap:balance;}
+.lab01-room-case p {font-size:13px;color:#c4cce1;}
+.lab01-room-back {border-radius:10px;background:#151a2ad9;}
+.lab01-room-controls {gap:12px;}
+.lab01-room-controls .lab01-inspect-room {
+  display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:8px;font-size:12px;pointer-events:auto;
+}
+.lab01-inspect-room svg {width:16px;height:16px;}
+.lab01-room .lab01-enter {
+  border-color:#b6cfff; color:#f8faff;
+  background:linear-gradient(120deg,#343c74f0,#523780f2);
+  box-shadow:0 0 6px #b5d7fa55,0 7px 25px #0b0c2acc,inset 0 1px #ffffff4d;
+}
+.lab01-room .lab01-fallback-scene {
+  background:linear-gradient(#171a3180,#0c101ceb),url('/static/assets/labs/lab01-observatory/city-window.webp') center/cover;
+}
+.lab01-computer:is([data-reference=call],[data-reference=telegram]) {
+  background:radial-gradient(ellipse at 18% 18%,#233251bd,transparent 53%),
+    linear-gradient(125deg,#0e1426f5,#1b1631f5),
+    url('/static/assets/labs/reference-v8/aurora-background.webp') center/cover;
+}
+.lab01-computer:is([data-reference=call],[data-reference=telegram]) #lab01-scenario {padding-top:19px;}
+.iv-back {color:#a7a8c4;}
+.iv-heading-icon {
+  border-color:#b7b3ff52;
+  background:linear-gradient(145deg,#6962ae,#343966 56%,#1f2942);
+  box-shadow:0 5px 18px #070b1b77,inset 0 1px #f0dfff35;
+}
+.iv-heading-icon.is-telegram {
+  background:linear-gradient(143deg,#4f95c4,#27577d 63%,#243e58);
+  border-color:#84c6e260;
+}
+.iv-nexo {background:linear-gradient(125deg,#3d3767,#242c48);border-color:#b1a4e443;}
+.iv-steps li {border-color:#b7c1f22b;color:#b7bbd3;background:#1c20398c;}
+.iv-steps li[data-state=current] {background:linear-gradient(110deg,#62509175,#302d4e);border-color:#b6a5ef91;}
+.iv-task,.iv-proof,.iv-identity,.iv-dialogue {
+  border-color: var(--iv-line);
+  background: var(--iv-glass);
+  box-shadow:inset 0 1px #e2deff11,0 12px 25px #070b172d;
+}
+.iv-task>p,.iv-proof>p,.iv-proof li small {color:var(--iv-muted);}
+.iv-task .iv-eyebrow,.iv-identity .iv-eyebrow {color:#c0afe7;}
+.iv-call-console {grid-template-columns:minmax(0,1fr);}
+.iv-call-workspace {grid-template-columns:minmax(300px,.72fr) minmax(0,1fr);gap:clamp(20px,2.4cqw,38px);}
+.iv-phone-stage.case-call-stage {
+  position:relative;isolation:isolate;
+  padding-block:26px 17px;
+  border-color:#a8b2dc44;
+  background:
+    radial-gradient(ellipse at 52% 58%,#5056a25d,transparent 67%),
+    radial-gradient(ellipse at 61% 100%,#3c538a64,transparent 58%),#161d30;
+  box-shadow:inset 0 1px #e6e9ff20,0 20px 45px #0709123b;
+}
+.iv-phone-stage.case-call-stage::before {
+  display:block;position:absolute;inset:0;z-index:-1;content:'';pointer-events:none;
+  background:repeating-linear-gradient(90deg,#95a7e917 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg,#95a7e914 0 1px, transparent 1px 28px);
+  mask-image:radial-gradient(ellipse at 50% 62%,black 3%,transparent 74%);
+}
+.iv-device {
+  width:min(100%,302px);border-radius:41px;padding:6px;border:2px solid #a5a9ba;
+  background:linear-gradient(142deg,#9ea4b4,#282d42 22%,#656d82 54%,#222635 76%,#a4a7b9);
+  box-shadow:0 0 0 1px #121522,3px 7px 0 #0c0f1b,0 25px 37px #060915a8,inset 0 0 0 2px #dfe0f23c;
+}
+.iv-device-screen {
+  min-height:490px;
+  border:2px solid #0b0c19;
+  background:linear-gradient(165deg,#17132b1a,#0b1027d4 83%),
+    radial-gradient(ellipse at 15% 25%,#6b4c9ed9,transparent 68%),
+    radial-gradient(ellipse at 92% 73%,#305e84a0,transparent 67%),#202543;
+  box-shadow:inset 0 0 0 1px #b7bddc27;
+}
+.iv-device-screen::before {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(132deg,#e6e1fd19,transparent 34%,transparent 69%,#d2e0ff0d 76%,transparent 91%);
+  border-radius:inherit;
+}
+.iv-phone-status {min-height:34px;font-size:11px;}
+.iv-device-signal {display:flex;gap:2px;align-items:end;height:11px;}
+.iv-device-signal i {width:2px;border-radius:1px;background:#f2f3ff;height:3px;}
+.iv-device-signal i:nth-child(2) {height:5px;}
+.iv-device-signal i:nth-child(3) {height:7px;}
+.iv-device-signal i:nth-child(4) {height:9px;}
+.iv-device-signal b {width:14px;height:8px;border:1px solid #f2f3ffad;border-radius:2px;margin-left:5px;position:relative;}
+.iv-device-signal b::before {content:'';position:absolute;inset:1px 2px 1px 1px;background:#f2f3ff;border-radius:1px;}
+.iv-device-signal b::after {content:'';position:absolute;right:-3px;width:1px;height:4px;top:1px;background:#f2f3ffad;}
+.iv-caller {padding-top:23px;}
+.iv-caller-state {font-size:12px;color:#e0ddf4;}
+.iv-caller-avatar {
+  width:72px;height:72px;margin-top:17px;border-color:#d0c3fa59;
+  background: radial-gradient(circle at 30% 25%,#e0d3fa4d,#b5a5dc15 67%),#51476a9e;
+  box-shadow:0 0 0 7px #a39bcc16,0 8px 30px #0b0d2369,inset 0 1px #f3e6fb3d;
+}
+.iv-caller h2 {font-size:26px!important;font-weight:650;}
+.iv-call-control.is-red {background:linear-gradient(145deg,#ff6577,#c82955);}
+.iv-call-control.is-green {background:linear-gradient(143deg,#5ce5ad,#0e9869);}
+.iv-call-control {width:55px;height:55px;box-shadow:0 5px 16px #06091455,inset 0 1px #fff5;}
+.iv-call-control>span {top:62px;color:#eeeff9;font-size:11px;}
+.iv-device-caption {font-size:10px;color:#b8c4e2;}
+.iv-call-spacer {min-height:94px;}
+.iv-ringtone-control .iv-button {
+  background:#d1d8ff17;border:1px solid #ccd2ff44;border-radius:20px;color:#f2eaff;padding:5px 11px;
+}
+.iv-ringtone-control .iv-button:hover {background:#d1d8ff2d;}
+.iv-call-await {
+  border-style:solid;border-color:#9da8dc37;
+  background:radial-gradient(ellipse at 0 50%,#51549250,transparent 64%),#1a2135;
+}
+.iv-support {border-color:#a9b5dd81;box-shadow:0 12px 29px #090c1e63;}
+.iv-support>header {box-shadow:inset 0 2px #e6575555;}
+.iv-support>header small {color:#635e74;}
+.iv-support-in {background:#fff;border-color:#d9dfea;font-size:13px;}
+
+
+.iv-messenger {
+  border-color:#a9c2f285;
+  border-radius:19px;
+  box-shadow:0 23px 45px #05091870,inset 0 1px #fcfcff20;
+}
+.iv-app-title {
+  padding-block:10px;background:linear-gradient(110deg,#28364f,#232540 75%,#312b51);
+}
+.iv-app-title>span:first-child {font-size:14px;}
+.iv-app-title>span:nth-child(2) {font-size:10px;color:#c4d6ed;}
+.iv-tg-layout {grid-template-columns:minmax(170px,25%) minmax(0,1fr);min-height:433px;}
+.iv-chat-list {background:#f7f8fc;border-color:#d7dfeb;}
+.iv-chat-list>header {font-size:13px;color:#324862;}
+.iv-chat-list>header>span {color:#526e8b;}
+.iv-chat-row {min-height:78px;padding-inline:15px;}
+.iv-chat-row.is-selected {background:linear-gradient(110deg,#dce9fa,#e7eef9);border-left-color:#567eb6;}
+.iv-chat-row b {font-size:14px;}
+.iv-chat-row b>small,.iv-chat-row em,.iv-chat-row>span>small {color:#546f87;}
+.iv-chat-row em {font-size:12px;}
+.iv-chat-row>span>small {font-size:10px;}
+.iv-tg-avatar {
+  outline:1px solid #b3c3d74d;outline-offset:1px;
+  background:#7488b0;
+}
+.iv-tg-avatar img {width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.iv-tg-contact b {font-size:14px;}
+.iv-tg-contact small {font-size:11px;color:#4d7898;}
+.iv-chat-conversation>header {border-bottom-color:#d8e2ef;}
+.iv-chat-conversation .is-tg-profile {background:#e9eff9;color:#345e8a;font-size:11px;min-height:34px;}
+.iv-tg-messages {
+  min-height:285px;
+  background:
+    radial-gradient(ellipse at 5% 10%,#efeaf8ac,transparent 77%),
+    radial-gradient(ellipse at 100% 90%,#a9c8d957,transparent 68%),
+    radial-gradient(circle at center,#37557a12 1px,transparent 1.7px) 0 0/19px 19px,
+    linear-gradient(135deg,#dce7f5,#c6d9e5);
+}
+.iv-tg-date {background:#506f91d4;font-size:10px;}
+.iv-tg-service {color:#3d5e78;font-size:11px;}
+.iv-tg-message {
+  border:1px solid #9caec22f;box-shadow:0 2px 3px #243b5921;
+  border-radius:13px 13px 13px 4px;font-size:14px;
+}
+.iv-tg-message time {color:#556d86;font-size:10px;}
+.iv-tg-message.is-out {background:#def1d8;border-radius:13px 13px 4px 13px;}
+.iv-tg-message.is-out time {color:#456c48;}
+.iv-tg-composer,.iv-tg-bottom-note {min-height:56px;}
+.iv-tg-composer-placeholder,.iv-tg-composer .iv-button.is-text,.iv-tg-bottom-note {font-size:12px;color:#506b85;}
+.iv-tg-composer input {font-size:12px;}
+.iv-tg-profile {
+  border-color:#e0e6f4;
+  background:linear-gradient(#eaf0fa 0 151px,#fbfcfe 151px);
+  box-shadow:-12px 0 24px #1f355329;
+}
+.iv-tg-profile dl {padding:20px 20px 13px;}
+.iv-tg-profile dd {font-size:14px;color:#285788;}
+.iv-tg-profile dt,.iv-tg-profile>p {color:#4e677e;}
+.iv-identity b {color:#d6e5ff;}
+
+.lab01-computer[data-reference=bank] {
+  background:linear-gradient(120deg,#100e26ec,#1b1231da),
+    url('/static/assets/labs/reference-v8/aurora-background.webp') center/cover;
+}
+.lab01-computer[data-reference=bank] .lab01-os-head {filter:none;}
+.ref-bank-heading {min-height:clamp(104px,8.2cqw,135px);}
+.ref-title-gem {width:115px;height:115px;}
+.ref-bank .ref-nexo-card {margin-top:0;align-self:center;}
+.ref-bank-steps {margin-bottom:5px;}
+.ref-bank .ref-investigation-panel {
+  background:linear-gradient(135deg,#cdace2,#786f9b 20%,#514c76 52%,#7799bd);
+  filter:drop-shadow(0 10px 20px #09071067);
+}
+.ref-bank .ref-investigation-panel::before {
+  background:radial-gradient(ellipse at 13% 0%,#61446980,transparent 60%),
+    linear-gradient(145deg,#25233c,#151d32);
+}
+.ref-bank .ref-phone {
+  border-color:#6c768c;
+  box-shadow:0 0 0 1px #eef0ff,0 0 0 3px #717996,0 12px 20px #040819aa;
+}
+.ref-sms-app-head {background:linear-gradient(#fafbff,#e6e9f3);}
+.ref-sms-app-body {background:linear-gradient(135deg,#f2f4fc,#eaeaf4);}
+.ref-sms-bubble {background:#dadde8;border-radius:16px 16px 16px 5px;}
+.ref-sms-bubble button {color:#1848a0;}
+.ref-bank-phone {background:#fcfcff;}
+.ref-bank-app-head {border-bottom:1px solid #ececf4;margin-bottom:4px;}
+.ref-bank-app-head>span:last-child {color:#2c5289;}
+.ref-bank-tabs {background:#edf0f6;color:#495267;}
+.ref-bank-tabs>b {color:#242736;}
+.ref-bank-search {background:#eef0f5;}
+.ref-payment-row {padding-block:5px;}
+.ref-payment-row:hover {background:#eef2fa;}
+.ref-panel-foot {background:linear-gradient(130deg,#2f2c46,#2c3856);}
+.ref-bank .ref-btn.is-primary {background:linear-gradient(110deg,#b458d2,#6a56d0 78%,#7789f0);}
+.ref-bank .ref-btn.is-primary:disabled {opacity:.62;}
+@media (min-width:950px) and (max-height:880px) {
+  .iv-device-screen {min-height:445px;}
+  .iv-call-spacer {min-height:74px;}
+  .iv-caller {padding-top:18px;}
+  .iv-phone-stage.case-call-stage {padding-top:19px;}
+  .iv-tg-layout {min-height:370px;}
+  .iv-tg-messages {min-height:225px;}
+}
+@container lab01 (max-width:920px) {
+  .iv-call-workspace {grid-template-columns:minmax(242px,.76fr) minmax(0,1fr);}
+  .iv-call-console>.iv-heading {flex-wrap:wrap;}
+  .iv-call-console>.iv-heading>div:nth-child(2) {flex:1;min-width:0;}
+  .iv-call-console>.iv-heading>.iv-nexo {margin-left:auto;}
+  .iv-call-console>.iv-steps span {overflow-wrap:anywhere;}
+  .iv-chat-row {padding-inline:10px;}
+  .iv-chat-row em {font-size:11px;}
+  .iv-tg-message {font-size:13px;}
+}
+@container lab01 (max-width:640px) {
+  .lab01-room-info {max-width:min(310px,calc(100% - 30px));}
+  .lab01-room-case {padding:16px;}
+  .lab01-room-case p {display:block;font-size:12px;}
+  .lab01-room-scene::after {background:linear-gradient(#090b1ad9,transparent 46%,transparent 80%,#090c18d9);}
+  .lab01-room-controls .lab01-inspect-room {padding:7px;font-size:10px;}
+  .iv-phone-stage.case-call-stage {padding:19px 13px 14px;}
+  .iv-device-screen {min-height:395px;}
+  .iv-caller {padding-top:13px;}
+  .iv-caller h2 {font-size:24px!important;margin-top:14px!important;}
+  .iv-caller-avatar {width:62px;height:62px;margin-top:14px;}
+  .iv-call-spacer {min-height:69px;padding-block:8px;}
+  .iv-phone-controls {padding-bottom:37px;}
+  .iv-call-control {width:49px;height:49px;}
+  .iv-call-control>span {top:54px;}
+  .iv-tg-layout {grid-template-columns:minmax(0,1fr);}
+  .iv-chat-row {min-height:67px;}
+  .iv-chat-row.is-selected {border-bottom-color:#567eb6;}
+  .iv-chat-row>span>small,.iv-chat-row em {font-size:9px;}
+  .iv-tg-messages {min-height:235px;}
+  .iv-app-title>span:nth-child(2) {font-size:9px;}
+  .iv-tg-composer-placeholder,.iv-tg-composer .iv-button.is-text,.iv-tg-bottom-note {font-size:11px;}
+  .ref-title-gem {width:70px;height:78px;}
+  .ref-bank .ref-nexo-card {justify-self:end;width:min(100%,255px);}
+}
+
+
+.lab01-room:has([data-approaching]) #lab01-inspect-room {pointer-events:none;visibility:hidden;}
+
+.iv-call-control.iv-handset-mic {
+  background:linear-gradient(140deg,#5f577c,#343b5a);
+  border:1px solid #c5c3ff3f;
+}
+.iv-handset-mic[disabled] {opacity:.66;cursor:default;scale:1;}
+.iv-handset-mic[aria-pressed=true] {background:linear-gradient(140deg,#d35f83,#793b72);}
+.iv-handset-mic svg {fill:none;stroke-width:1.65;}
+
+@container lab01 (max-width:380px) {
+  .lab01-computer[data-reference=telegram] .iv-heading {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .lab01-computer[data-reference=telegram] .iv-heading-icon {display:none;}
+  .lab01-computer[data-reference=telegram] .iv-heading>div:nth-child(2) {grid-column:1;}
+}

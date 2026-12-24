@@ -1,0 +1,3 @@
+# Public source secret review
+
+The expanded collection was scanned with Gitleaks 8.30.1 using full redaction. Findings were reviewed by location and surrounding use. Browser storage names, a Figma document ID, emulator configuration, a test-only key and an upstream parser symbol are not live authentication credentials. Original classroom enrollment records were replaced by synthetic identities and newly generated example credentials before publication. Do not use these deliberately public fixtures for real accounts. Private environment files, databases and signing keys are not part of the public collection. Scanning is a point-in-time check and not a guarantee that all sensitive data can be detected.

@@ -1,0 +1,74 @@
+<section class="leaderboard-page" id="leaderboard-page" aria-labelledby="lb-title">
+  <div class="lb-layout">
+    <header class="lb-hero">
+      <div class="lb-hero-scene" aria-hidden="true">
+        <img class="lb-banner-top" src="/static/assets/leaderboard/reference/banner-top.webp" width="981" height="54" alt="" fetchpriority="high">
+        <img class="lb-banner-edge" src="/static/assets/leaderboard/reference/banner-edge.webp" width="31" height="92" alt="">
+        <img class="lb-banner-flag" src="/static/assets/leaderboard/reference/banner-flag.webp" width="86" height="70" alt="">
+        <img class="lb-banner-agent" src="/static/assets/leaderboard/reference/banner-agent.webp" width="455" height="92" alt="" fetchpriority="high">
+        <img class="lb-banner-stands" src="/static/assets/leaderboard/reference/banner-stands.webp" width="408" height="84" alt="">
+        <img class="lb-banner-rail" src="/static/assets/leaderboard/reference/banner-rail.webp" width="1389" height="62" alt="">
+      </div>
+      <div class="lb-hero-copy">
+        <span class="lb-hero-crown"><i data-icon="crown"></i></span>
+        <div><p class="lb-eyebrow">CYBERQUEST · CYBER ACADEMY</p><h1 id="lb-title">Көшбасшылар</h1><p class="lb-description">Академияның ең белсенді және үздік агенттері!</p></div>
+      </div>
+      <div class="lb-tabs" role="tablist" aria-label="Рейтинг түрі">
+        <button type="button" role="tab" id="lb-tab-overall" aria-selected="true" aria-controls="lb-results" data-lb-scope="overall"><i data-icon="trophy"></i><span>Жалпы рейтинг</span></button>
+        <button type="button" role="tab" id="lb-tab-weekly" aria-selected="false" aria-controls="lb-results" tabindex="-1" data-lb-scope="weekly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v6m8-6v6m-8 6h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg><span>Апталық рейтинг</span></button>
+        <button type="button" role="tab" id="lb-tab-monthly" aria-selected="false" aria-controls="lb-results" tabindex="-1" data-lb-scope="monthly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v6m8-6v6m-8 6h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></svg><span>Айлық рейтинг</span></button>
+        <button type="button" role="tab" id="lb-tab-friends" aria-selected="false" aria-controls="lb-results" tabindex="-1" data-lb-scope="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2H3m13-15a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v1h-3"/></svg><span>Достар</span></button>
+      </div>
+    </header>
+    <div class="lb-frame lb-summary">
+      <section class="lb-season" aria-labelledby="lb-season-heading">
+        <img src="/static/assets/leaderboard/reference/season.webp" alt="" width="290" height="255">
+        <div><h2 id="lb-season-heading">Ағымдағы маусым</h2><strong id="lb-season-title">—</strong><p id="lb-season-dates"></p></div>
+      </section>
+      <section class="lb-personal" aria-labelledby="lb-personal-title">
+        <div class="lb-rank-emblem"><strong id="lb-personal-rank">—</strong></div>
+        <div class="lb-personal-copy">
+          <h2 id="lb-personal-title">Рейтингтегі орның</h2>
+          <strong id="lb-personal-state">Деректер жүктелуде…</strong>
+          <p id="lb-personal-note"></p>
+          <div class="lb-level-progress" id="lb-level-progress" role="progressbar" aria-label="Ілгерілеу" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
+        </div>
+        <i data-icon="chart"></i>
+      </section>
+    </div>
+    <div class="lb-frame lb-main" id="lb-results" role="tabpanel" aria-labelledby="lb-tab-overall" tabindex="0" aria-busy="true">
+      <section class="lb-arena" aria-label="Үздік үш агенттің подиумы">
+        <img class="lb-arena-art" src="/static/assets/leaderboard/reference/podium.webp" width="1500" height="498" alt="" fetchpriority="high">
+        <div class="lb-podium" id="lb-podium"><p class="lb-loading">Рейтинг жүктелуде…</p></div>
+      </section>
+      <section class="lb-frame lb-table-panel" aria-label="Агенттер рейтингі">
+        <p id="lb-status" role="status" class="cq-sr-only">Нәтижелер жүктелуде…</p>
+        <div class="lb-table-scroll" role="region" aria-label="Көшбасшылар кестесі" tabindex="0">
+          <table class="lb-table">
+            <caption class="cq-sr-only">Үздік ондықтағы подиумнан кейінгі агенттер</caption>
+            <thead><tr>
+              <th scope="col" aria-sort="ascending"><button type="button" data-lb-sort="rank" title="Орын бойынша сұрыптау" aria-label="Орын бойынша сұрыптау">#</button></th>
+              <th scope="col"><button type="button" data-lb-sort="name">Агент</button></th>
+              <th scope="col"><button type="button" data-lb-sort="level">Деңгей</button></th>
+              <th scope="col"><button type="button" data-lb-sort="xp">XP</button></th>
+              <th scope="col"><button type="button" data-lb-sort="completed_lessons" title="Оқылған сабақтар бойынша сұрыптау">Орындалған</button></th>
+              <th scope="col"><button type="button" data-lb-sort="achievements">Жетістіктер</button></th>
+            </tr></thead>
+            <tbody id="lb-table-body"><tr><td colspan="6" class="lb-loading">Нәтижелер жүктелуде…</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer class="lb-controls"><span id="lb-participant-count">Қатысушылар тексерілуде</span><button type="button" id="lb-rules"><i data-icon="info"></i> Рейтинг ережелері</button><button type="button" id="lb-refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 3v5h-5M4 21v-5h5M20 8a8.5 8.5 0 0 0-14.5-2L4 8m16 8-1.5 2A8.5 8.5 0 0 1 4 16"/></svg> Жаңарту</button></footer>
+    </div>
+    <aside class="lb-aside" aria-label="Рейтинг марапаттары және NEXO кеңесі">
+      <section class="lb-frame lb-side-panel lb-rewards" aria-labelledby="lb-rewards-title">
+        <h2 id="lb-rewards-title"><i data-icon="shield"></i> Рейтинг марапаттары</h2>
+        <div class="lb-reward-grid" id="lb-reward-grid"></div>
+      </section>
+      <section class="lb-frame lb-side-panel lb-coach" aria-labelledby="lb-coach-title">
+        <h2 id="lb-coach-title"><button type="button" data-action="assistant" data-nexo-topic="analysis" data-nexo-draft="Рейтингте ілгерілеу үшін оқу нәтижелеріме сүйеніп кеңес бер."><i data-icon="robot"></i> NEXO кеңесі</button></h2>
+        <div class="lb-coach-content"><div class="lb-coach-bubble"><p>Рейтингте ілгерілеу үшін:</p><ul id="lb-advice"></ul></div><img src="/static/assets/nexo.webp" alt="" width="140" height="180"></div>
+      </section>
+    </aside>
+  </div>
+</section>

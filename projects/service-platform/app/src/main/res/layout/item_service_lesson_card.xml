@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="@color/stage2_surface"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/stage2_line"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/lesson_accent"
+            android:layout_width="6dp"
+            android:layout_height="match_parent"
+            tools:background="@color/stage2_teal" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/lesson_topic"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_badge"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:textColor="@color/stage2_teal"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="Service мақсаты" />
+
+            <TextView
+                android:id="@+id/lesson_question"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:includeFontPadding="false"
+                android:lineSpacingExtra="3dp"
+                android:textColor="@color/stage2_ink"
+                android:textSize="17sp"
+                android:textStyle="bold"
+                tools:text="Android жүйесіндегі Service компонентінің мақсаты мен ерекшеліктерін түсіндіріңіз." />
+
+            <TextView
+                android:id="@+id/lesson_answer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/stage2_muted"
+                android:textSize="15sp"
+                tools:text="Service фондық жұмысты Activity жабық болса да орындайды..." />
+
+            <TextView
+                android:id="@+id/lesson_methods"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textColor="@color/stage2_berry"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="Кілт сөздер: Started Service | Bound Service" />
+
+            <TextView
+                android:id="@+id/lesson_code"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_code_pill"
+                android:lineSpacingExtra="3dp"
+                android:padding="12dp"
+                android:textColor="@color/stage2_ink"
+                android:textSize="13sp"
+                tools:text="Код орны: BackgroundStartedService.java" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

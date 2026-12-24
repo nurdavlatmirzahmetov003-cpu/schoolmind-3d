@@ -1,0 +1,22 @@
+﻿<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="dark_bg">#FF0A0E17</color>
+    <color name="card_bg">#CC141C2E</color>
+    <color name="neon_cyan">#FF00E5FF</color>
+    <color name="neon_blue">#FF2979FF</color>
+    <color name="neon_orange">#FFFF9100</color>
+    <color name="neon_red">#FFFF1744</color>
+    <color name="neon_green">#FF00E676</color>
+    <color name="neon_yellow">#FFFFD600</color>
+    <color name="glass_dark">#B30D131F</color>
+    <color name="glass_border">#4D00E5FF</color>
+    <color name="pedal_gas">#CC00E676</color>
+    <color name="pedal_brake">#CCFF1744</color>
+    <color name="button_nitro">#CCFF6D00</color>
+    <color name="car_red">#FFE53935</color>
+    <color name="car_blue">#FF1E88E5</color>
+    <color name="car_gold">#FFFFB300</color>
+    <color name="car_black">#FF212121</color>
+    <color name="car_green">#FF43A047</color>
+</resources>

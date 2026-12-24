@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLARIS 3D — Күн Жүйесі және Ғаламшарлардың Ішкі Құрылысы</title>
+<!-- Google Fonts with full Kazakh Cyrillic Support -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap&subset=cyrillic,cyrillic-ext,latin" rel="stylesheet">
+<style>
+  :root {
+    --bg: #02050e;
+    --panel-bg: rgba(6, 12, 28, 0.85);
+    --panel-border: rgba(255, 255, 255, 0.16);
+    --accent-gold: #ffaa2b;
+    --accent-cyan: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.45);
+    --accent-orange: #ff5722;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --font-main: 'Montserrat', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 3D WebGL Canvas */
+  #canvas-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    outline: none;
+  }
+  canvas { width: 100%; height: 100%; display: block; }
+
+  /* Preloader */
+  #preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: radial-gradient(circle at center, #07112c 0%, #02050e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #preloader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .loader-orbit {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 2px dashed rgba(56, 189, 248, 0.4);
+    position: relative;
+    animation: loaderSpin 6s linear infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+  .loader-sun {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff5c0, #ff8c00 70%, #d84315);
+    box-shadow: 0 0 35px rgba(255, 140, 0, 0.9);
+  }
+  .loader-planet {
+    position: absolute;
+    top: -6px;
+    left: 40px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 12px #38bdf8;
+  }
+  @keyframes loaderSpin { to { transform: rotate(360deg); } }
+  .loader-text {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  .loader-sub {
+    font-size: 13px;
+    color: var(--text-secondary);
+    letter-spacing: 0.1em;
+  }
+  .loader-progress-bar {
+    width: 240px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 16px;
+  }
+  .loader-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #38bdf8, #ffaa2b);
+    transition: width 0.3s ease;
+  }
+
+  /* Main UI Overlay */
+  .ui-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 32px;
+  }
+  .interactive { pointer-events: auto; }
+
+  /* Top Navigation Bar */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+  }
+  .brand-logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffeaa7, #ff7675 60%, #d63031);
+    box-shadow: 0 0 25px rgba(255, 118, 117, 0.7);
+    position: relative;
+  }
+  .brand-logo::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 1.5px dashed rgba(255, 170, 43, 0.6);
+    border-radius: 50%;
+    animation: spin 16s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .brand-titles h1 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  }
+  .brand-titles span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Header controls */
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-glass {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: var(--text-primary);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-main);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .btn-glass:hover {
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--accent-glow);
+  }
+  .btn-glass.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.3), rgba(255, 170, 43, 0.3));
+    border-color: var(--accent-gold);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 170, 43, 0.4);
+  }
+
+  /* Audio visualizer bar */
+  .audio-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+  .audio-bar {
+    width: 2.5px;
+    height: 4px;
+    background: var(--accent-cyan);
+    border-radius: 1px;
+    transition: height 0.15s ease;
+  }
+  .audio-active .audio-bar:nth-child(1) { animation: barPlay 0.7s infinite alternate ease-in-out; }
+  .audio-active .audio-bar:nth-child(2) { animation: barPlay 0.5s 0.2s infinite alternate ease-in-out; }
+  .audio-active .audio-bar:nth-child(3) { animation: barPlay 0.9s 0.4s infinite alternate ease-in-out; }
+  @keyframes barPlay { from { height: 3px; } to { height: 12px; } }
+
+  /* Hero Banner */
+  #hero-banner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    max-width: 720px;
+    padding: 44px 40px;
+    border-radius: 36px;
+    background: radial-gradient(circle at 50% 0%, rgba(20, 38, 85, 0.75), rgba(6, 11, 25, 0.92) 80%);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.8), 0 0 80px rgba(56, 189, 248, 0.2);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  #hero-banner.hidden {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.95);
+    pointer-events: none;
+  }
+  .badge-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(255, 170, 43, 0.15);
+    border: 1px solid rgba(255, 170, 43, 0.45);
+    color: var(--accent-gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  #hero-banner h2 {
+    font-size: clamp(30px, 4.5vw, 46px);
+    font-weight: 800;
+    line-height: 1.18;
+    margin-bottom: 18px;
+    background: linear-gradient(180deg, #ffffff 30%, #b0c9f8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  #hero-banner p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #cbd5e1;
+    margin-bottom: 32px;
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-primary-glow {
+    background: linear-gradient(135deg, #ffaa2b, #ff5722);
+    color: #02050e;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    padding: 16px 32px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 35px rgba(255, 120, 43, 0.5);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-main);
+  }
+  .btn-primary-glow:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 16px 48px rgba(255, 120, 43, 0.75);
+  }
+  .btn-secondary-glow {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 16px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-main);
+  }
+  .btn-secondary-glow:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+  }
+
+  /* Left Side Telemetry HUD */
+  .hud-left {
+    position: absolute;
+    left: 32px;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: auto;
+  }
+  .hud-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 18px;
+    padding: 14px 18px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    min-width: 170px;
+  }
+  .hud-card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-cyan);
+  }
+  .hud-card-val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .hud-guide {
+    font-size: 11px;
+    line-height: 1.6;
+    color: #94a3b8;
+    background: rgba(6, 11, 25, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+
+  /* Right Side Planetary Inspection Panels */
+  #side-panel-container {
+    position: absolute;
+    right: 32px;
+    top: 90px;
+    bottom: 120px;
+    width: 450px;
+    max-width: calc(100vw - 48px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    pointer-events: none;
+    z-index: 20;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+  }
+  #side-panel-container.hidden {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  .glass-card {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 28px;
+    padding: 24px 22px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 25px 70px rgba(0,0,0,0.7), 0 0 40px rgba(56, 189, 248, 0.12);
+    color: var(--text-primary);
+    pointer-events: auto;
+    overflow-y: auto;
+    max-height: 100%;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+  }
+  .glass-card::-webkit-scrollbar { width: 5px; }
+  .glass-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 10px; }
+
+  /* Card Header */
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .card-header-interior {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    gap: 12px;
+  }
+  .planet-order-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent-gold);
+  }
+  .planet-title {
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-top: 4px;
+    color: #fff;
+    word-break: break-word;
+  }
+  .planet-title-interior {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #fff;
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  .planet-subtitle {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .btn-close-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    transition: all 0.2s;
+  }
+  .btn-close-card:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.08);
+  }
+
+  .planet-desc {
+    font-size: 14px;
+    line-height: 1.65;
+    color: #d1d5db;
+    margin-bottom: 22px;
+  }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .stat-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+  .stat-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    display: block;
+    font-weight: 600;
+  }
+  .stat-val {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    font-family: var(--font-mono);
+  }
+
+  /* Facts list */
+  .facts-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent-cyan);
+    margin-bottom: 10px;
+  }
+  .facts-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .facts-list li {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    padding-left: 20px;
+    position: relative;
+  }
+  .facts-list li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    top: 1px;
+    color: var(--accent-gold);
+    font-size: 11px;
+  }
+
+  /* Action Button: Enter Inside Planet */
+  .btn-enter-interior {
+    width: 100%;
+    padding: 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(255, 87, 34, 0.3), rgba(255, 170, 43, 0.45));
+    border: 1.5px solid rgba(255, 170, 43, 0.8);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 10px 30px rgba(255, 87, 34, 0.4);
+    font-family: var(--font-main);
+  }
+  .btn-enter-interior:hover {
+    background: linear-gradient(135deg, #ff7043, #ffaa2b);
+    color: #02050e;
+    border-color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 45px rgba(255, 87, 34, 0.7);
+  }
+
+  /* Interior View Specifics */
+  #interior-card { display: none; }
+  #interior-card.active { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+  .interior-badge {
+    background: rgba(255, 87, 34, 0.2);
+    border: 1px solid var(--accent-orange);
+    color: #ff8a65;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+
+  /* Interior Controls (Cut slider & exploded toggle) */
+  .interior-controls-bar {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .control-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--text-secondary);
+  }
+  .cut-slider {
+    flex: 1;
+    margin: 0 12px;
+    accent-color: var(--accent-gold);
+    cursor: pointer;
+  }
+  .cut-val-badge {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent-gold);
+    min-width: 40px;
+    text-align: right;
+  }
+  .btn-exploded {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: var(--accent-cyan);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-exploded:hover {
+    background: rgba(56, 189, 248, 0.3);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+  }
+  .btn-exploded.active {
+    background: linear-gradient(135deg, #38bdf8, #0284c7);
+    color: #02050e;
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+  }
+
+  /* Layers Accordion / Buttons */
+  .layers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .layer-item-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+    text-align: left;
+  }
+  .layer-item-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translateX(4px);
+  }
+  .layer-item-btn.active {
+    background: linear-gradient(90deg, rgba(255, 170, 43, 0.3), rgba(255, 87, 34, 0.2));
+    border-color: var(--accent-gold);
+    color: #fff;
+    box-shadow: 0 0 18px rgba(255, 170, 43, 0.35);
+  }
+  .layer-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+  }
+
+  /* Layer Detail Box */
+  .layer-detail-box {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  .layer-detail-box h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .layer-detail-box p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: #cbd5e1;
+    margin-bottom: 14px;
+  }
+  .layer-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .layer-meta-item {
+    background: rgba(0,0,0,0.35);
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .layer-meta-item span {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .layer-meta-item strong {
+    color: #fff;
+    font-family: var(--font-mono);
+  }
+
+  .btn-exit-interior {
+    width: 100%;
+    padding: 14px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: var(--font-main);
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-exit-interior:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+  }
+
+  /* Bottom Dock Planetary Carousel */
+  footer {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 15;
+  }
+  .dock-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: 999px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+    overflow-x: auto;
+    max-width: 95vw;
+    scrollbar-width: none;
+  }
+  .dock-container::-webkit-scrollbar { display: none; }
+
+  .dock-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+    font-family: var(--font-main);
+  }
+  .dock-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .dock-btn.active {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(255, 170, 43, 0.25));
+    border-color: var(--accent-gold);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 170, 43, 0.35);
+  }
+  .dock-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  }
+  .dock-btn span {
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  /* Tour Subtitles */
+  #tour-subtitle {
+    position: absolute;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(6, 11, 25, 0.88);
+    border: 1px solid var(--panel-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 14px 28px;
+    max-width: 600px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: 30;
+  }
+  #tour-subtitle.active { opacity: 1; }
+
+  /* Responsive Adjustments */
+  @media (max-width: 900px) {
+    .ui-overlay { padding: 16px; }
+    #side-panel-container { right: 16px; top: 75px; bottom: 95px; width: calc(100vw - 32px); }
+    .hud-left { display: none; }
+    #hero-banner { padding: 28px 20px; width: calc(100vw - 32px); }
+    #hero-banner h2 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Preloader Screen -->
+<div id="preloader">
+  <div class="loader-orbit">
+    <div class="loader-sun"></div>
+    <div class="loader-planet"></div>
+  </div>
+  <div class="loader-text">SOLARIS 3D АТЛАСЫ</div>
+  <div class="loader-sub">Ғарыш кеңістігі мен ғаламшарлар жүктелуде...</div>
+  <div class="loader-progress-bar">
+    <div class="loader-progress-fill" id="loader-fill"></div>
+  </div>
+</div>
+
+<!-- 3D WebGL Canvas -->
+<div id="canvas-container"></div>
+
+<!-- 2D UI Overlay -->
+<div class="ui-overlay">
+
+  <!-- Header -->
+  <header class="interactive">
+    <div class="brand-box" id="btn-home-logo" title="Басты бетке оралу">
+      <div class="brand-logo"></div>
+      <div class="brand-titles">
+        <h1>SOLARIS 3D</h1>
+        <span>Күн Жүйесінің Атласы</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <button class="btn-glass" id="btn-tour" title="Автоматты ғарыштық шеру">
+        <span>🚀 Ғаламшарлар шеруі</span>
+      </button>
+
+      <button class="btn-glass" id="btn-overview" title="Күн жүйесін тұтас қарау">
+        <span>🌌 Ғарыштық шолу</span>
+      </button>
+
+      <button class="btn-glass active" id="btn-orbits-toggle" title="Орбиталар сызығын қосу/өшіру">
+        <span>⭕ Орбиталар</span>
+      </button>
+
+      <button class="btn-glass" id="btn-speed" title="Орбиталық қозғалыс жылдамдығы">
+        <span>⚡ 1x Жылдамдық</span>
+      </button>
+
+      <button class="btn-glass" id="btn-audio" title="Ғарыштық дыбыс">
+        <span class="audio-bars">
+          <span class="audio-bar"></span>
+          <span class="audio-bar"></span>
+          <span class="audio-bar"></span>
+        </span>
+        <span id="audio-label">Дыбыс</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Banner (Initial Welcome) -->
+  <div id="hero-banner" class="interactive">
+    <div class="badge-tag">✦ 3D Ғылыми Интерактивті Планетарий ✦</div>
+    <h2>Күн Жүйесі және Ғалам Құпиялары</h2>
+    <p>
+      Шексіз ғарыш кеңістігіне саяхат жасаңыз, Күн айналасындағы барлық ғаламшарлардың қозғалысын 360° бақылаңыз және әрбір планетаның <b>ішіне кіріп</b>, оның ядросы мен қабаттарының 3D көлденең қимасын зерттеңіз!
+    </p>
+    <div class="hero-actions">
+      <button class="btn-primary-glow" id="btn-start-explore">
+        <span>🪐 Ғарышқа саяхатты бастау</span>
+      </button>
+      <button class="btn-secondary-glow" id="btn-start-tour">
+        <span>🚀 Ғаламшарлар шеруін көру</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Left HUD Telemetry -->
+  <div class="hud-left interactive">
+    <div class="hud-card">
+      <span class="hud-card-label">Нысан қашықтығы</span>
+      <span class="hud-card-val" id="hud-dist-val">0 млн км</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-card-label">Орбита жылдамдығы</span>
+      <span class="hud-card-val" id="hud-speed-val">29.8 км/с</span>
+    </div>
+    <div class="hud-guide">
+      <div>🖱 <b>Тінтуір:</b> 360° Айналдыру</div>
+      <div>🔍 <b>Дөңгелек:</b> Жақындату / Алыстату</div>
+      <div>🪐 <b>Нысан:</b> Планетаны басыңыз</div>
+    </div>
+  </div>
+
+  <!-- Right Inspection Side Panels -->
+  <div id="side-panel-container" class="hidden">
+    
+    <!-- Panel 1: Planet Overview & Stats -->
+    <div class="glass-card" id="planet-card">
+      <div class="card-header">
+        <div>
+          <span class="planet-order-tag" id="p-order">03 · Планета</span>
+          <h3 class="planet-title" id="p-name">Жер</h3>
+          <div class="planet-subtitle" id="p-latin">Earth (Terra)</div>
+        </div>
+        <button class="btn-close-card" id="btn-close-card" title="Жабу">✕</button>
+      </div>
+
+      <p class="planet-desc" id="p-desc">
+        Жер — Күн жүйесіндегі тіршілік бар жалғыз белгілі ғаламшар. Бетінің 71%-ын сұйық су мұхиттары алып жатыр.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Диаметрі</span>
+          <span class="stat-val" id="st-diam">12 742 км</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Күннен қашықтығы</span>
+          <span class="stat-val" id="st-dist">149.6 млн км</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Беткі температурасы</span>
+          <span class="stat-val" id="st-temp">+15 °C (орташа)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Жыл ұзақтығы</span>
+          <span class="stat-val" id="st-year">365.25 күн</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Тәулік ұзақтығы</span>
+          <span class="stat-val" id="st-day">23 сағ 56 мин</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Тартылыс күші (g)</span>
+          <span class="stat-val" id="st-gravity">9.81 м/с²</span>
+        </div>
+      </div>
+
+      <div class="facts-title">Ғажап деректер</div>
+      <ul class="facts-list" id="p-facts">
+        <li>Жер бетіндегі судың 97%-ы мұхиттарда орналасқан.</li>
+        <li>Жердің қуатты магнит өрісі бізді қауіпті күн радиациясынан қорғайды.</li>
+      </ul>
+
+      <!-- Primary Action: Enter Inside -->
+      <button class="btn-enter-interior" id="btn-enter-interior">
+        <span>🔥 ПЛАНЕТАНЫҢ ІШКІ ҚҰРЫЛЫСЫНА КІРУ (3D ҚИМА)</span>
+      </button>
+    </div>
+
+    <!-- Panel 2: Planet Interior Cross-Section Mode -->
+    <div class="glass-card" id="interior-card">
+      <div class="card-header-interior">
+        <div>
+          <span class="interior-badge">3D Геологиялық Қима</span>
+          <h3 class="planet-title-interior" id="int-title">Жер — Ішкі Құрылысы</h3>
+          <div class="planet-subtitle" id="int-subtitle">Қыртысынан орталық ядросына дейін</div>
+        </div>
+        <button class="btn-close-card" id="btn-close-interior" title="Жабу">✕</button>
+      </div>
+
+      <!-- Live 3D Cross-Section Controls -->
+      <div class="interior-controls-bar">
+        <div class="control-row">
+          <span>Қима бұрышы:</span>
+          <input type="range" class="cut-slider" id="slider-cut" min="45" max="180" value="90">
+          <span class="cut-val-badge" id="cut-angle-display">90°</span>
+        </div>
+        <button class="btn-exploded" id="btn-exploded-view">
+          <span>💥 Қабаттарды бөлшектеу (Exploded View)</span>
+        </button>
+      </div>
+
+      <div class="layers-container" id="layers-list"></div>
+
+      <!-- Dynamic Layer Details -->
+      <div class="layer-detail-box" id="layer-detail">
+        <h4 id="ld-name">Ішкі ядро</h4>
+        <p id="ld-desc">Аса жоғары қысымдағы қатты кристаллданған темір және никель шары.</p>
+        <div class="layer-meta-grid">
+          <div class="layer-meta-item">
+            <span>Тереңдігі:</span>
+            <strong id="ld-depth">5 150 – 6 371 км</strong>
+          </div>
+          <div class="layer-meta-item">
+            <span>Температурасы:</span>
+            <strong id="ld-temp">~6 000 °C</strong>
+          </div>
+          <div class="layer-meta-item">
+            <span>Химиялық құрамы:</span>
+            <strong id="ld-comp">Темір (80%), Никель (20%)</strong>
+          </div>
+          <div class="layer-meta-item">
+            <span>Физикалық күйі:</span>
+            <strong id="ld-state">Қатты металл шар</strong>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-exit-interior" id="btn-exit-interior">
+        <span>↩ Орбиталық көрініске оралу</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Tour Subtitles -->
+  <div id="tour-subtitle">Ғаламшар туралы ақпарат...</div>
+
+  <!-- Bottom Dock Planetary Selector Carousel -->
+  <footer class="interactive">
+    <div class="dock-container" id="dock-bar"></div>
+  </footer>
+
+</div>
+
+<!-- Three.js + Addons from CDN -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+
+/* -------------------------------------------------------------
+   1. ASTRONOMICAL & INTERNAL SCIENTIFIC DATA (KAZAKH)
+------------------------------------------------------------- */
+const PLANETS_DATA = [
+  {
+    id: 'sun',
+    order: '00 · Бас жұлдыз',
+    name: 'Күн',
+    latin: 'Sun (Sol)',
+    color: '#ffaa00',
+    radius: 14.0,
+    distance: 0,
+    orbitSpeed: 0,
+    rotationSpeed: 0.002,
+    tilt: 0.12,
+    diam: '1 392 700 км',
+    distKm: '0 км',
+    temp: '5 500 °C (беті)',
+    year: '230 млн жыл (Галактикалық)',
+    day: '25-35 күн (Дифференциалды)',
+    gravity: '274 м/с² (28g)',
+    desc: 'Күн — Күн жүйесінің қақ ортасында орналасқан G-класындағы сары ергежейлі жұлдыз. Оның массасы бүкіл жүйе салмағының 99.86%-ын құрайды. Орталығындағы термоядролық синтез нәтижесінде Жердегі бүкіл тіршілікке қажетті жарық пен жылу бөлінеді.',
+    facts: [
+      'Күннің ішіне 1.3 миллион Жер сыйып кетеді.',
+      'Әр секунд сайын 600 миллион тонна сутегі гелийге айналып, орасан зор энергия шығарады.',
+      'Күннің сәулесі Жерге 8 минут 20 секундта жетеді.'
+    ],
+    interior: {
+      title: 'Күннің Ішкі Құрылысы',
+      subtitle: 'Термоядролық реактор мен плазма қабаттары',
+      layers: [
+        { name: 'Күн тәжі мен Фотосфера', color: '#ffcc00', depth: '0 - 500 км', temp: '5 500 - 1 500 000 °C', comp: 'Сутегі (73%), Гелий (25%)', state: 'Жоғары иондалған плазма', desc: 'Күннің көзге көрінетін жарқыраған беті және оның сыртындағы миллиондаған градусқа дейін қызатын тәж аймағы.' },
+        { name: 'Конвективті аймақ', color: '#ff8800', depth: '500 - 200 000 км', temp: '2 000 000 °C', comp: 'Қайнаған плазма', state: 'Конвекциялық айналым', desc: 'Ыстық плазма алып көпіршіктер түрінде жоғары көтеріліп, суыған соң қайта төмен шөгеді.' },
+        { name: 'Сәулелік тасымалдау аймағы', color: '#ff3700', depth: '200 000 - 500 000 км', temp: '7 000 000 °C', comp: 'Аса тығыз плазма, фотондар', state: 'Радиациялық диффузия', desc: 'Ядрода туындаған гамма-фотондар осы тығыз аймақтан сыртқа өту үшін 100 000 жылдан астам уақыт бойы шашырап қозғалады.' },
+        { name: 'Термоядролық ядро', color: '#ffffff', depth: 'Орталық (Радиусы ~170 000 км)', temp: '15 000 000 °C', comp: 'Тығыз сутегі-гелий плазмасы', state: 'Супер-қысымды термоядролық реактор', desc: 'Күннің жүрегі. 250 миллиард атмосфералық қысым астында 4 сутегі атомы 1 гелий атомына бірігіп, ғаламдық энергия тудырады.' }
+      ]
+    }
+  },
+  {
+    id: 'mercury',
+    order: '01 · Планета',
+    name: 'Меркурий',
+    latin: 'Mercury',
+    color: '#a89f91',
+    radius: 2.4,
+    distance: 30,
+    orbitSpeed: 0.038,
+    rotationSpeed: 0.004,
+    tilt: 0.03,
+    diam: '4 879 км',
+    distKm: '57.9 млн км',
+    temp: '-180 °C-тан +430 °C-қа дейін',
+    year: '88 күн',
+    day: '58.6 күн',
+    gravity: '3.7 м/с² (0.38g)',
+    desc: 'Күнге ең жақын әрі ең кіші ғаламшар. Атмосферасы өте сирек (экзосфера), сондықтан Күн түскен беті қорғасын балқитындай ыстық (+430°C), ал түнгі жағы үскірік аяз (-180°C).',
+    facts: [
+      'Меркурийде атмосфера жоқ болғандықтан, аспан күндіз де тас қараңғы жұлдызды болып тұрады.',
+      'Оның массасының 70%-ын алып темір ядро құрайды.',
+      'Күнге ең жақын бола тұра, ең ыстық планета емес (ең ыстығы — Шолпан).'
+    ],
+    interior: {
+      title: 'Меркурийдің Ішкі Құрылысы',
+      subtitle: 'Алып металл ядросы бар ғаламшар',
+      layers: [
+        { name: 'Силикатты қыртыс', color: '#8c8275', depth: '0 - 35 км', temp: '150 °C', comp: 'Силикаттар, магний, алюминий', state: 'Қатты кратерлі тау-жынысы', desc: 'Миллиардтаған жылдар бойғы метеорит соққыларынан тесілген жұқа қыртыс.' },
+        { name: 'Тасты мантия', color: '#b56d3c', depth: '35 - 400 км', temp: '800 °C', comp: 'Силикатты минералдар', state: 'Қатты силикатты қабат', desc: 'Басқа жер тектес планеталарға қарағанда өте жұқа мантия.' },
+        { name: 'Алып темір ядросы', color: '#ffc83b', depth: 'Радиусы ~2 000 км', temp: '1 500 °C', comp: 'Темір, никель, күкірт', state: 'Сыртқы сұйық, ішкі қатты темір', desc: 'Планета радиусының 85%-ын алып жатыр және Меркурийдің ғаламшарлық магнит өрісін тудырады.' }
+      ]
+    }
+  },
+  {
+    id: 'venus',
+    order: '02 · Планета',
+    name: 'Шолпан',
+    latin: 'Venus',
+    color: '#e3bb76',
+    radius: 3.6,
+    distance: 44,
+    orbitSpeed: 0.026,
+    rotationSpeed: -0.002,
+    tilt: 3.1,
+    diam: '12 104 км',
+    distKm: '108.2 млн км',
+    temp: '+465 °C (Тұрақты тозақ)',
+    year: '224.7 күн',
+    day: '243 күн (Кері айналу)',
+    gravity: '8.87 м/с² (0.9g)',
+    desc: 'Жердің "сыңары" деп аталғанымен, бетіндегі жағдай нағыз тозаққа ұқсайды. 96% көмірқышқыл газынан тұратын аса тығыз атмосферасы алапат парниктік әсер тудырады.',
+    facts: [
+      'Шолпан өз осін басқа планеталарға қарсы бағытта (шығыстан батысқа) айналдырады.',
+      'Шолпандағы бір күн (243 жер күні) оның бір жылынан (225 күн) ұзағырақ!',
+      'Атмосфералық қысымы Жердегі 1 км мұхит түбінің қысымымен бірдей (92 атм).'
+    ],
+    interior: {
+      title: 'Шолпанның Ішкі Құрылысы',
+      subtitle: 'Вулкандарға бай балқыған жер серіктесі',
+      layers: [
+        { name: 'Тығыз атмосфера мен қыртыс', color: '#d9a74a', depth: '0 - 50 км', temp: '465 °C', comp: 'CO2, күкірт қышқылы, базальт', state: 'Қатты беткі қыртыс', desc: 'Мыңдаған жанартаулар мен лава өзендері қаптаған қатты қыртыс.' },
+        { name: 'Силикатты ыстық мантия', color: '#c95420', depth: '50 - 3 000 км', temp: '2 200 °C', comp: 'Оливин, пироксен, силикаттар', state: 'Тұтқыр балқыған магма', desc: 'Үнемі вулкандарды лавамен қоректендіріп отыратын қуатты конвекциялық мантия.' },
+        { name: 'Темір-никель ядросы', color: '#ffe066', depth: 'Радиусы ~3 200 км', temp: '3 800 °C', comp: 'Темір, никель қорытпасы', state: 'Жартылай сұйық металл', desc: 'Жердікіне ұқсас алып ядро, бірақ ғаламшар баяу айналатындықтан динамо-эффект әлсіз.' }
+      ]
+    }
+  },
+  {
+    id: 'earth',
+    order: '03 · Планета',
+    name: 'Жер',
+    latin: 'Earth (Terra)',
+    color: '#4fa1ff',
+    radius: 3.8,
+    distance: 60,
+    orbitSpeed: 0.020,
+    rotationSpeed: 0.008,
+    tilt: 0.41,
+    diam: '12 742 км',
+    distKm: '149.6 млн км',
+    temp: '+15 °C (орташа)',
+    year: '365.25 күн',
+    day: '23 сағ 56 мин',
+    gravity: '9.81 м/с² (1.0g)',
+    desc: 'Біздің ортақ үйіміз — Ғаламдағы тіршілікке толы жалғыз бесік. Қолайлы температура, сұйық мұхиттар және оттегіге бай атмосфера миллиардтаған тіршілік иелерін қорғап тұр.',
+    facts: [
+      'Жер бетінің 71%-ын мұхиттар мен теңіздер алып жатыр.',
+      'Жердің бір ғана табиғи серігі бар — Ай.',
+      'Жердің ішкі ядросы Күннің беті сияқты 6 000 °C ыстық!'
+    ],
+    interior: {
+      title: 'Жердің Ішкі Құрылысы',
+      subtitle: 'Тіршілікті қорғайтын геодинамо қабаттары',
+      layers: [
+        { name: 'Жер қыртысы (Crust)', color: '#8f7e68', depth: '0 – 70 км', temp: '0 – 700 °C', comp: 'Базальт, гранит, силикаттар', state: 'Қатты сыртқы қабық', desc: 'Біз өмір сүретін, құрлықтар мен мұхиттар орналасқан литосфера қабаты.' },
+        { name: 'Жоғарғы мантия (Астеносфера)', color: '#d9631e', depth: '70 – 660 км', temp: '1 000 – 1 500 °C', comp: 'Перидотит, магний, силикат', state: 'Тұтқыр пластикалық магма', desc: 'Тектоникалық плиталардың қозғалуына және жер сілкіністеріне себеп болатын аймақ.' },
+        { name: 'Төменгі мантия', color: '#bf360c', depth: '660 – 2 890 км', temp: '1 500 – 3 000 °C', comp: 'Силикатты минералдар, перовскит', state: 'Аса жоғары қысымды қатты жыныс', desc: 'Жер көлемінің 55%-ын құрайтын ең үлкен қабат.' },
+        { name: 'Сыртқы ядро (Сұйық)', color: '#ff9800', depth: '2 890 – 5 150 км', temp: '4 000 – 5 000 °C', comp: 'Сұйық темір (85%), никель, күкірт', state: 'Балқыған сұйық металл мұхиты', desc: 'Сұйық темірдің құйынды қозғалысы Жердің магнит өрісін тудырып, ғарыш радиациясынан қорғайды.' },
+        { name: 'Ішкі ядро (Қатты)', color: '#ffffff', depth: '5 150 – 6 371 км', temp: '5 500 – 6 000 °C', comp: 'Темір (80%), никель (20%)', state: 'Алып қысымдағы қатты кристалл', desc: '3.6 миллион атмосфера қысым салдарынан балқымай, қатты кристалл күйінде сақталған Жер жүрегі.' }
+      ]
+    }
+  },
+  {
+    id: 'mars',
+    order: '04 · Планета',
+    name: 'Марс',
+    latin: 'Mars',
+    color: '#d15338',
+    radius: 2.8,
+    distance: 78,
+    orbitSpeed: 0.015,
+    rotationSpeed: 0.007,
+    tilt: 0.44,
+    diam: '6 779 км',
+    distKm: '227.9 млн км',
+    temp: '-60 °C (орташа)',
+    year: '687 күн',
+    day: '24 сағ 37 мин',
+    gravity: '3.72 м/с² (0.38g)',
+    desc: 'Қызыл ғаламшар — топырағындағы темір оксиді (тат) салдарынан қызғылт-сары болып көрінеді. Мұнда Күн жүйесіндегі ең биік жанартау Олимп (22 км) және алып каньондар орналасқан.',
+    facts: [
+      'Марстағы Олимп жанартауының биіктігі Эвересттен 2.5 есе биік (22 000 метр).',
+      'Марстың екі шағын серігі бар: Фобос және Деймос.',
+      'Ғалымдар Марстың полярлық мұздықтарының астында ежелгі су іздерін тапты.'
+    ],
+    interior: {
+      title: 'Марстың Ішкі Құрылысы',
+      subtitle: 'Суыған тасты ғаламшар құрылымы',
+      layers: [
+        { name: 'Марс қыртысы', color: '#b23b23', depth: '0 – 80 км', temp: '-60 – 200 °C', comp: 'Базальт, темір оксиді, кремний', state: 'Қатты тасты қабық', desc: 'Қалыңдығы Жер қыртысынан 2 есе қалың, тектоникалық қозғалысы тоқтаған.' },
+        { name: 'Силикатты мантия', color: '#8d2d1b', depth: '80 – 1 700 км', temp: '1 500 °C', comp: 'Оливин, темір-магний силикаты', state: 'Қатты салқындаған мантия', desc: 'Ежелде алып жанартауларды қоректендірген, қазір тынышталған мантия.' },
+        { name: 'Темір-күкірт ядросы', color: '#ffb74d', depth: 'Радиусы ~1 800 км', temp: '2 200 °C', comp: 'Темір, никель, күкірт (15%)', state: 'Жартылай сұйық немесе қатты', desc: 'Күкірттің көптігі ядроның балқу температурасын төмендетеді.' }
+      ]
+    }
+  },
+  {
+    id: 'jupiter',
+    order: '05 · Планета',
+    name: 'Юпитер',
+    latin: 'Jupiter',
+    color: '#c9966b',
+    radius: 7.2,
+    distance: 105,
+    orbitSpeed: 0.009,
+    rotationSpeed: 0.016,
+    tilt: 0.05,
+    diam: '139 820 км',
+    distKm: '778.5 млн км',
+    temp: '-110 °C (бұлттары)',
+    year: '11.86 жыл',
+    day: '9 сағ 55 мин (Ең жылдам)',
+    gravity: '24.79 м/с² (2.53g)',
+    desc: 'Күн жүйесіндегі ең алып ғаламшар — газды алпауыт. Оның салмағы жүйедегі барлық басқа планеталардың қосындысынан 2.5 есе ауыр. Атақты Ұлы Қызыл Дақ — 350 жылдан бері толастамаған алапат антициклонды дауыл.',
+    facts: [
+      'Юпитердің ішіне 1 300 Жер оңай сыйып кетер еді.',
+      'Оның 95-тен астам ресми серігі бар (ең ірілері: Ганимед, Каллисто, Ио, Европа).',
+      'Ол өз осін 10 сағатқа жетпей айналып шығады — Күн жүйесіндегі ең қысқа тәулік!'
+    ],
+    interior: {
+      title: 'Юпитердің Ішкі Құрылысы',
+      subtitle: 'Газ алпауыты мен сұйық металл сутегі',
+      layers: [
+        { name: 'Газ атмосферасы', color: '#d7a16b', depth: '0 – 1 000 км', temp: '-110 – 1 000 °C', comp: 'Сутегі (90%), Гелий (10%), Аммиак', state: 'Қою газ қабаты', desc: 'Біз көретін түрлі-түсті белдеулер мен Ұлы Қызыл Дақ орналасқан сыртқы атмосфера.' },
+        { name: 'Сұйық сутегі мұхиты', color: '#b57c4c', depth: '1 000 – 20 000 км', temp: '2 000 – 10 000 °C', comp: 'Сұйық молекулалық сутегі', state: 'Сұйық суперкритикалық фаза', desc: 'Газ қалыңдай келе шекарасыз алып сұйық сутегі мұхитына ұласады.' },
+        { name: 'Металл сутегі қабаты', color: '#e65100', depth: '20 000 – 60 000 км', temp: '10 000 – 20 000 °C', comp: 'Иондалған металл сутегі', state: 'Электр өткізгіш сұйық металл', desc: 'Миллиондаған атмосфера қысымнан сутегі электрон бөліп, металл сияқты ток өткізеді және Юпитердің аса қуатты магнитосферасын түзеді.' },
+        { name: 'Тығыз тас-мұз ядросы', color: '#ffffff', depth: 'Радиусы ~10 000 км', temp: '24 000 °C', comp: 'Темір, силикаттар, мұз жыныстары', state: 'Аса тығыз қатты ядро', desc: 'Жерден 15-20 есе ауыр, орасан қысым мен температурадағы орталық ядро.' }
+      ]
+    }
+  },
+  {
+    id: 'saturn',
+    order: '06 · Планета',
+    name: 'Сатурн',
+    latin: 'Saturn',
+    color: '#e2bf7d',
+    radius: 6.0,
+    distance: 135,
+    orbitSpeed: 0.007,
+    rotationSpeed: 0.014,
+    tilt: 0.47,
+    diam: '116 460 км',
+    distKm: '1.43 млрд км',
+    temp: '-140 °C (бұлттары)',
+    year: '29.45 жыл',
+    day: '10 сағ 33 мин',
+    gravity: '10.44 м/с² (1.06g)',
+    desc: 'Күн жүйесінің ең көрікті асыл тасы — сақиналы алпауыт. Оның керемет сақиналары миллиардтаған мұз бен тас кесектерінен тұрады. Судан да жеңіл жалғыз планета: егер алып мұхит болса, Сатурн су бетінде қалқып жүрер еді.',
+    facts: [
+      'Сатурн сақиналарының ені 280 000 км болғанымен, қалыңдығы небары 10-100 метрдей ғана!',
+      'Сатурнның 146 белгілі серігі бар (ең үлкені — Титан, оның өз тығыз атмосферасы бар).',
+      'Сатурнның тығыздығы судың тығыздығынан 30% төмен (0.687 г/см³).'
+    ],
+    interior: {
+      title: 'Сатурнның Ішкі Құрылысы',
+      subtitle: 'Мұз сақиналары мен металл сутегі жүрегі',
+      layers: [
+        { name: 'Газ атмосферасы мен сақиналар', color: '#eedca5', depth: '0 – 1 000 км', temp: '-140 – 1 000 °C', comp: 'Сутегі (96%), Гелий (3%), Метан', state: 'Газ бұлттары', desc: 'Алтын түстес тыныш атмосфера және айналасындағы мұз кристалды сақиналар.' },
+        { name: 'Сұйық сутегі-гелий қабаты', color: '#c4a668', depth: '1 000 – 30 000 км', temp: '5 000 – 10 000 °C', comp: 'Сұйық молекулалық сутегі', state: 'Сұйық фаза (Гелий жаңбыры)', desc: 'Бұл қабатта гелий тамшылары сутегі ішінде "жаңбыр" болып ядроға қарай жауады.' },
+        { name: 'Металл сутегі қабаты', color: '#e67e22', depth: '30 000 – 50 000 км', temp: '10 000 – 15 000 °C', comp: 'Электр өткізгіш металл сутегі', state: 'Металл күйіндегі сутегі', desc: 'Сатурнның магнит өрісін қалыптастыратын өткізгіш қабат.' },
+        { name: 'Тасты-мұзды ядро', color: '#ffffff', depth: 'Радиусы ~12 000 км', temp: '12 000 °C', comp: 'Темір, никель, силикаттар, қатты мұз', state: 'Қатты тығыз орталық', desc: 'Жерден 9-20 есе үлкен массаға ие тығыз ядро.' }
+      ]
+    }
+  },
+  {
+    id: 'uranus',
+    order: '07 · Планета',
+    name: 'Уран',
+    latin: 'Uranus',
+    color: '#70c7cf',
+    radius: 4.6,
+    distance: 165,
+    orbitSpeed: 0.005,
+    rotationSpeed: -0.010,
+    tilt: 1.71,
+    diam: '50 724 км',
+    distKm: '2.87 млрд км',
+    temp: '-224 °C (Ең суық)',
+    year: '84 жыл',
+    day: '17 сағ 14 мин',
+    gravity: '8.69 м/с² (0.89g)',
+    desc: 'Мұзды алпауыт — Күн жүйесіндегі ең төменгі температура тіркелген (-224°C) ғаламшар. Ол өз орбитасында "бүйірімен жатып" айналатын жалғыз планета (еңкеюі 98°), бұл оған ерекше маусымдар сыйлайды.',
+    facts: [
+      'Уран өз орбитасы бойымен "домалап" қозғалады — оның полюстері Күнге тікелей қарайды.',
+      'Атмосферасындағы метан газы оған көгілдір-жасыл изумруд реңк береді.',
+      'Уранның 28 серігі бар және олардың барлығы Шекспир мен Александр Поуп кейіпкерлерінің есімімен аталған.'
+    ],
+    interior: {
+      title: 'Уранның Ішкі Құрылысы',
+      subtitle: 'Мұзды мантия және алмаз жаңбыры',
+      layers: [
+        { name: 'Метанды атмосфера', color: '#99e0e8', depth: '0 – 5 000 км', temp: '-220 – 0 °C', comp: 'Сутегі (83%), Гелий (15%), Метан (2%)', state: 'Газ қабаты', desc: 'Көгілдір-жасыл метан бұлттары мен сирек сақиналар.' },
+        { name: 'Ыстық мұз мантиясы', color: '#26a69a', depth: '5 000 – 20 000 км', temp: '2 000 – 5 000 °C', comp: 'Су, аммиак және метан "мұздары"', state: 'Супер-қысымды ыстық сұйықтық', desc: 'Аса жоғары қысымнан метан көміртегіге айналып, нағыз "алмаз жаңбыры" жауады.' },
+        { name: 'Тас-темір ядросы', color: '#ffffff', depth: 'Радиусы ~5 000 км', temp: '5 000 °C', comp: 'Силикатты тау жыныстары, темір', state: 'Қатты шағын ядро', desc: 'Жер көлеміндей тасты-темір орталық ядро.' }
+      ]
+    }
+  },
+  {
+    id: 'neptune',
+    order: '08 · Планета',
+    name: 'Нептун',
+    latin: 'Neptune',
+    color: '#3d6cb9',
+    radius: 4.4,
+    distance: 195,
+    orbitSpeed: 0.004,
+    rotationSpeed: 0.011,
+    tilt: 0.49,
+    diam: '49 244 км',
+    distKm: '4.50 млрд км',
+    temp: '-214 °C',
+    year: '164.8 жыл',
+    day: '16 сағ 06 мин',
+    gravity: '11.15 м/с² (1.14g)',
+    desc: 'Күн жүйесінің ең шеткі ресми ғаламшары — көк мұхиттай терең көгілдір алпауыт. Мұнда ғаламшарлық ең сұрапыл желдер соғады: олардың жылдамдығы сағатына 2 100 км-ден (дыбыс жылдамдығынан 1.5 есе жылдам!) асады.',
+    facts: [
+      'Нептундағы жел жылдамдығы реактивті жойғыш ұшақтан да жылдам соғады.',
+      'Нептун телескоппен көрінбей тұрып, таза математикалық есептеулер арқылы ашылған бірінші ғаламшар.',
+      'Оның ең үлкен серігі Тритон — Күн жүйесіндегі кері бағытта айналатын жалғыз алып серік.'
+    ],
+    interior: {
+      title: 'Нептунның Ішкі Құрылысы',
+      subtitle: 'Сұрапыл желдер мен аса қысымды мұхит',
+      layers: [
+        { name: 'Терең көгілдір атмосфера', color: '#4a80d4', depth: '0 – 4 000 км', temp: '-214 – 0 °C', comp: 'Сутегі (80%), Гелий (19%), Метан (1.5%)', state: 'Сұрапыл желді газ қабаты', desc: 'Ұлы Қараңғы Дақ және ақ циррус бұлттары зулаған динамикалық қабат.' },
+        { name: 'Су-аммиакты мұз мантиясы', color: '#1565c0', depth: '4 000 – 19 000 км', temp: '2 000 – 5 000 °C', comp: 'Су, аммиак, метан қоспасы', state: 'Жоғары иондалған сұйықтық', desc: 'Урандағыдай аса қысымды алмаз қалыптастырушы ыстық мұхит қабаты.' },
+        { name: 'Тасты-темір ядросы', color: '#ffffff', depth: 'Радиусы ~5 500 км', temp: '5 400 °C', comp: 'Темір, никель, минералдар', state: 'Қатты тығыз орталық', desc: 'Жер массасынан 1.2 есе ауыр қатты орталық.' }
+      ]
+    }
+  }
+];
+
+/* -------------------------------------------------------------
+   2. THREE.JS SCENE, CAMERAS & RENDERER SETUP
+------------------------------------------------------------- */
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.5, 6000);
+camera.position.set(0, 140, 320);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.30;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.maxDistance = 1200;
+controls.minDistance = 3;
+
+// Post-Processing Composer (UnrealBloom for Glowing Sun and Core Shaders)
+const renderScene = new RenderPass(scene, camera);
+const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.85, 0.45, 0.78);
+const composer = new EffectComposer(renderer);
+composer.addPass(renderScene);
+composer.addPass(bloomPass);
+
+// Lighting
+const sunLight = new THREE.PointLight(0xfffbf0, 3.6, 2500, 0.4);
+sunLight.position.set(0, 0, 0);
+scene.add(sunLight);
+
+const ambientLight = new THREE.AmbientLight(0x223355, 0.95);
+scene.add(ambientLight);
+
+// Dynamic Studio Spotlight that tracks camera to ALWAYS illuminate the cutaway in Interior Mode
+const cameraHeadlight = new THREE.DirectionalLight(0xffffff, 1.4);
+camera.add(cameraHeadlight);
+scene.add(camera);
+
+// Dedicated Studio Rig for Interior Inspection
+const interiorRig = new THREE.Group();
+const interiorKeyLight = new THREE.DirectionalLight(0xfff8ee, 2.5);
+interiorRig.add(interiorKeyLight);
+const interiorRimLight = new THREE.DirectionalLight(0x70c0ff, 1.5);
+interiorRimLight.position.set(-20, -10, -20);
+interiorRig.add(interiorRimLight);
+interiorRig.visible = false;
+scene.add(interiorRig);
+
+/* -------------------------------------------------------------
+   3. ASSET LOADING (LOCAL HIGH-RES TEXTURES)
+------------------------------------------------------------- */
+const texLoader = new THREE.TextureLoader();
+const textures = {};
+
+let loadedAssets = 0;
+const totalAssets = 18;
+function updateProgress() {
+  loadedAssets++;
+  const pct = Math.min(100, Math.round((loadedAssets / totalAssets) * 100));
+  const fill = document.getElementById('loader-fill');
+  if (fill) fill.style.width = pct + '%';
+  if (loadedAssets >= totalAssets) {
+    setTimeout(() => {
+      const pre = document.getElementById('preloader');
+      if (pre) pre.classList.add('fade-out');
+    }, 400);
+  }
+}
+
+function loadTex(key, path) {
+  return texLoader.load(
+    path,
+    () => { updateProgress(); },
+    undefined,
+    (err) => { console.warn(`Texture load failed: ${path}`, err); }
+  );
+}
+
+textures.stars = loadTex('stars', 'tex/stars.png');
+textures.sun = loadTex('sun', 'tex/sun.jpg');
+textures.mercury = loadTex('mercury', 'tex/mercury.jpg');
+textures.mercuryBump = loadTex('mercuryBump', 'tex/mercury_bump.jpg');
+textures.venus = loadTex('venus', 'tex/venus.jpg');
+textures.venusBump = loadTex('venusBump', 'tex/venus_bump.jpg');
+textures.earth = loadTex('earth', 'tex/earth.jpg');
+textures.earthNormal = loadTex('earthNormal', 'tex/earth_normal.jpg');
+textures.earthSpec = loadTex('earthSpec', 'tex/earth_spec.jpg');
+textures.earthClouds = loadTex('earthClouds', 'tex/earth_clouds.png');
+textures.moon = loadTex('moon', 'tex/moon.jpg');
+textures.mars = loadTex('mars', 'tex/mars.jpg');
+textures.marsBump = loadTex('marsBump', 'tex/mars_bump.jpg');
+textures.jupiter = loadTex('jupiter', 'tex/jupiter.jpg');
+textures.saturn = loadTex('saturn', 'tex/saturn.jpg');
+textures.saturnRing = loadTex('saturnRing', 'tex/saturn_ring.png');
+textures.uranus = loadTex('uranus', 'tex/uranus.jpg');
+textures.uranusRing = loadTex('uranusRing', 'tex/uranus_ring.png');
+textures.neptune = loadTex('neptune', 'tex/neptune.jpg');
+
+/* -------------------------------------------------------------
+   4. COSMIC STARFIELD, ASTEROIDS & COMET
+------------------------------------------------------------- */
+// 1. Starfield Skysphere
+const skyGeo = new THREE.SphereGeometry(2500, 32, 32);
+const skyMat = new THREE.MeshBasicMaterial({
+  map: textures.stars,
+  side: THREE.BackSide,
+  color: 0x99bbff
+});
+const skyMesh = new THREE.Mesh(skyGeo, skyMat);
+scene.add(skyMesh);
+
+// 2. High-Density Particle Stars
+const starCount = 9000;
+const starGeo = new THREE.BufferGeometry();
+const starPositions = new Float32Array(starCount * 3);
+const starColors = new Float32Array(starCount * 3);
+
+const spectralColors = [
+  new THREE.Color(0x9db4ff),
+  new THREE.Color(0xf8f9fa),
+  new THREE.Color(0xfff4e8),
+  new THREE.Color(0xffd2a1),
+  new THREE.Color(0xff9e79)
+];
+
+for (let i = 0; i < starCount; i++) {
+  const r = 500 + Math.random() * 2000;
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos((Math.random() * 2) - 1);
+
+  starPositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+  starPositions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+  starPositions[i * 3 + 2] = r * Math.cos(phi);
+
+  const col = spectralColors[Math.floor(Math.random() * spectralColors.length)];
+  starColors[i * 3] = col.r;
+  starColors[i * 3 + 1] = col.g;
+  starColors[i * 3 + 2] = col.b;
+}
+
+starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+starGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+
+const starMat = new THREE.PointsMaterial({
+  size: 1.5,
+  vertexColors: true,
+  transparent: true,
+  opacity: 0.9,
+  sizeAttenuation: true
+});
+const starParticles = new THREE.Points(starGeo, starMat);
+scene.add(starParticles);
+
+// 3. Main Asteroid Belt (Between Mars dist: 78 and Jupiter dist: 105)
+const asteroidCount = 1800;
+const rockGeo = new THREE.DodecahedronGeometry(0.35, 1);
+const rockMat = new THREE.MeshStandardMaterial({ color: 0x887766, roughness: 0.9 });
+const instancedAsteroids = new THREE.InstancedMesh(rockGeo, rockMat, asteroidCount);
+const dummy = new THREE.Object3D();
+const asteroidData = [];
+
+for (let i = 0; i < asteroidCount; i++) {
+  const dist = 88 + (Math.random() - 0.5) * 16;
+  const angle = Math.random() * Math.PI * 2;
+  const y = (Math.random() - 0.5) * 4.5;
+  const scale = 0.4 + Math.random() * 0.9;
+
+  dummy.position.set(Math.cos(angle) * dist, y, Math.sin(angle) * dist);
+  dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+  dummy.scale.set(scale, scale * (0.8 + Math.random() * 0.4), scale);
+  dummy.updateMatrix();
+
+  instancedAsteroids.setMatrixAt(i, dummy.matrix);
+  asteroidData.push({
+    dist,
+    angle,
+    y,
+    rotSpeedX: (Math.random() - 0.5) * 0.02,
+    rotSpeedY: (Math.random() - 0.5) * 0.02,
+    orbitSpeed: (0.012 / Math.sqrt(dist)) * (0.9 + Math.random() * 0.2),
+    scale
+  });
+}
+instancedAsteroids.instanceMatrix.needsUpdate = true;
+scene.add(instancedAsteroids);
+
+// 4. Halley Comet
+const cometGroup = new THREE.Group();
+const cometNucleus = new THREE.Mesh(
+  new THREE.DodecahedronGeometry(0.45),
+  new THREE.MeshStandardMaterial({ color: 0xaaccff, roughness: 0.8 })
+);
+cometGroup.add(cometNucleus);
+
+const tailCount = 200;
+const tailGeo = new THREE.BufferGeometry();
+const tailPos = new Float32Array(tailCount * 3);
+for (let i = 0; i < tailCount; i++) {
+  tailPos[i * 3] = 0; tailPos[i * 3 + 1] = 0; tailPos[i * 3 + 2] = -i * 0.15;
+}
+tailGeo.setAttribute('position', new THREE.BufferAttribute(tailPos, 3));
+const tailMat = new THREE.PointsMaterial({
+  color: 0x88ddff,
+  size: 1.2,
+  transparent: true,
+  opacity: 0.6,
+  blending: THREE.AdditiveBlending
+});
+const cometTail = new THREE.Points(tailGeo, tailMat);
+cometGroup.add(cometTail);
+scene.add(cometGroup);
+
+/* -------------------------------------------------------------
+   5. ADVANCED 3D PLANETARY & GEOLOGICAL CUTAWAY ENGINE
+------------------------------------------------------------- */
+const planetObjects = {};
+const orbitLinesGroup = new THREE.Group();
+scene.add(orbitLinesGroup);
+
+// Helper: build dynamic geological cutaway for a given planet with specific cut angle (degrees)
+function constructInteriorMeshes(pData, cutAngleDeg = 90) {
+  const group = new THREE.Group();
+  group.name = 'interior-model-' + pData.id;
+
+  const R = pData.radius;
+  const layers = pData.interior.layers;
+  const numLayers = layers.length;
+  const layerMeshes = [];
+
+  const cutAngleRad = (cutAngleDeg / 180) * Math.PI;
+  const phiLength = Math.PI * 2 - cutAngleRad;
+  const phiStart = 0;
+
+  // Mathematically calculated base rotation so the cut opening always directly faces the camera (+45° azimuth):
+  const baseRotationY = Math.PI + (Math.PI * 0.25 - (cutAngleRad * 0.5));
+
+  layers.forEach((layer, idx) => {
+    const layerGroup = new THREE.Group();
+    layerGroup.name = 'layer-group-' + idx;
+    layerGroup.userData = {
+      layerIndex: idx,
+      layerData: layer
+    };
+
+    // Radial sizing
+    const outerRatio = 1.0 - (idx * (0.65 / numLayers));
+    const innerRatio = 1.0 - ((idx + 1) * (0.65 / numLayers));
+    const outerR = R * outerRatio;
+    const innerR = R * innerRatio;
+    const isCore = (idx === numLayers - 1);
+
+    // 1. Cut Spherical Shell
+    const shellGeo = new THREE.SphereGeometry(outerR, 64, 48, phiStart, phiLength, 0, Math.PI);
+    let shellMat;
+
+    if (idx === 0) {
+      // Outer Crust retains authentic planet texture!
+      if (pData.id === 'sun') {
+        shellMat = new THREE.MeshBasicMaterial({ map: textures.sun, side: THREE.DoubleSide });
+      } else if (pData.id === 'earth') {
+        shellMat = new THREE.MeshStandardMaterial({
+          map: textures.earth,
+          normalMap: textures.earthNormal,
+          roughnessMap: textures.earthSpec,
+          roughness: 0.7,
+          metalness: 0.1,
+          side: THREE.DoubleSide
+        });
+      } else if (pData.id === 'mars') {
+        shellMat = new THREE.MeshStandardMaterial({
+          map: textures.mars,
+          bumpMap: textures.marsBump,
+          bumpScale: 0.08,
+          roughness: 0.8,
+          side: THREE.DoubleSide
+        });
+      } else if (pData.id === 'mercury') {
+        shellMat = new THREE.MeshStandardMaterial({
+          map: textures.mercury,
+          bumpMap: textures.mercuryBump,
+          bumpScale: 0.06,
+          roughness: 0.85,
+          side: THREE.DoubleSide
+        });
+      } else if (pData.id === 'venus') {
+        shellMat = new THREE.MeshStandardMaterial({
+          map: textures.venus,
+          bumpMap: textures.venusBump,
+          bumpScale: 0.04,
+          roughness: 0.6,
+          side: THREE.DoubleSide
+        });
+      } else {
+        shellMat = new THREE.MeshStandardMaterial({
+          map: textures[pData.id],
+          roughness: 0.75,
+          side: THREE.DoubleSide
+        });
+      }
+    } else if (isCore) {
+      // Blazing Core
+      shellMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(layer.color),
+        emissive: new THREE.Color(layer.color),
+        emissiveIntensity: pData.id === 'sun' ? 2.2 : 1.4,
+        roughness: 0.15,
+        metalness: 0.7,
+        side: THREE.DoubleSide
+      });
+    } else {
+      // Molten Mantle with radiant heat glow
+      shellMat = new THREE.MeshStandardMaterial({
+        color: new THREE.Color(layer.color),
+        emissive: new THREE.Color(layer.color),
+        emissiveIntensity: 0.55,
+        roughness: 0.55,
+        metalness: 0.2,
+        side: THREE.DoubleSide
+      });
+    }
+
+    const shellMesh = new THREE.Mesh(shellGeo, shellMat);
+    shellMesh.name = 'shell-mesh-' + idx;
+    layerGroup.add(shellMesh);
+
+    // 2. Flat Cross-Section Cut Face Plates (Annular slices matching Three.js sphere edge with 0.000000 deviation!)
+    const capShape = new THREE.Shape();
+    const capSteps = 32;
+
+    if (isCore) {
+      capShape.moveTo(0, outerR);
+      for (let s = 1; s <= capSteps; s++) {
+        const a = (s / capSteps) * Math.PI;
+        capShape.lineTo(-Math.sin(a) * outerR, Math.cos(a) * outerR);
+      }
+      capShape.lineTo(0, 0);
+      capShape.closePath();
+    } else {
+      capShape.moveTo(0, outerR);
+      for (let s = 1; s <= capSteps; s++) {
+        const a = (s / capSteps) * Math.PI;
+        capShape.lineTo(-Math.sin(a) * outerR, Math.cos(a) * outerR);
+      }
+      for (let s = capSteps; s >= 0; s--) {
+        const a = (s / capSteps) * Math.PI;
+        capShape.lineTo(-Math.sin(a) * innerR, Math.cos(a) * innerR);
+      }
+      capShape.closePath();
+    }
+
+    const capGeo = new THREE.ShapeGeometry(capShape);
+    const capMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(layer.color),
+      emissive: new THREE.Color(layer.color),
+      emissiveIntensity: isCore ? 1.2 : (idx === 0 ? 0.15 : 0.5),
+      roughness: 0.45,
+      metalness: isCore ? 0.6 : 0.2,
+      side: THREE.DoubleSide
+    });
+
+    // Face 1: at longitude phi = 0
+    const cap1 = new THREE.Mesh(capGeo, capMat);
+    cap1.rotation.y = 0;
+    layerGroup.add(cap1);
+
+    // Face 2: at longitude phi = phiLength
+    const cap2 = new THREE.Mesh(capGeo, capMat);
+    cap2.rotation.y = phiLength;
+    layerGroup.add(cap2);
+
+    group.add(layerGroup);
+    layerMeshes.push(layerGroup);
+  });
+
+  // 3. Central Glowing Core Light (Warm radiance shining from within)
+  const coreLight = new THREE.PointLight(
+    new THREE.Color(layers[numLayers - 1].color),
+    pData.id === 'sun' ? 5.5 : 4.2,
+    R * 6
+  );
+  coreLight.name = 'core-glow-light';
+  coreLight.position.set(0, 0, 0);
+  group.add(coreLight);
+
+  // Rotate entire interior group so the open cutaway faces forward (+45° in world space)
+  group.rotation.y = baseRotationY;
+
+  group.userData = {
+    layerMeshes,
+    isExploded: false,
+    cutAngleDeg,
+    baseRotationY
+  };
+
+  group.visible = false;
+  return group;
+}
+
+// Build all Celestial Bodies
+PLANETS_DATA.forEach((data) => {
+  const planetContainer = new THREE.Group();
+  planetContainer.name = 'planet-group-' + data.id;
+
+  // 1. Full Outer 3D Sphere (Orbital View)
+  const sphereGeo = new THREE.SphereGeometry(data.radius, 64, 48);
+  let sphereMat;
+
+  if (data.id === 'sun') {
+    sphereMat = new THREE.MeshBasicMaterial({
+      map: textures.sun,
+      color: 0xffffff
+    });
+  } else if (data.id === 'earth') {
+    sphereMat = new THREE.MeshStandardMaterial({
+      map: textures.earth,
+      normalMap: textures.earthNormal,
+      roughnessMap: textures.earthSpec,
+      roughness: 0.7,
+      metalness: 0.1
+    });
+  } else if (data.id === 'mercury') {
+    sphereMat = new THREE.MeshStandardMaterial({
+      map: textures.mercury,
+      bumpMap: textures.mercuryBump,
+      bumpScale: 0.06,
+      roughness: 0.85
+    });
+  } else if (data.id === 'venus') {
+    sphereMat = new THREE.MeshStandardMaterial({
+      map: textures.venus,
+      bumpMap: textures.venusBump,
+      bumpScale: 0.04,
+      roughness: 0.6
+    });
+  } else if (data.id === 'mars') {
+    sphereMat = new THREE.MeshStandardMaterial({
+      map: textures.mars,
+      bumpMap: textures.marsBump,
+      bumpScale: 0.08,
+      roughness: 0.8
+    });
+  } else {
+    sphereMat = new THREE.MeshStandardMaterial({
+      map: textures[data.id],
+      roughness: 0.75,
+      metalness: 0.05
+    });
+  }
+
+  const outerSphere = new THREE.Mesh(sphereGeo, sphereMat);
+  outerSphere.rotation.z = data.tilt;
+  outerSphere.name = 'outer-sphere';
+  planetContainer.add(outerSphere);
+
+  // Special Features
+  if (data.id === 'sun') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256; canvas.height = 256;
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createRadialGradient(128, 128, 20, 128, 128, 128);
+    grad.addColorStop(0, 'rgba(255, 230, 150, 1)');
+    grad.addColorStop(0.3, 'rgba(255, 120, 0, 0.7)');
+    grad.addColorStop(0.7, 'rgba(255, 60, 0, 0.2)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 256, 256);
+
+    const coronaTex = new THREE.CanvasTexture(canvas);
+    const coronaMat = new THREE.SpriteMaterial({
+      map: coronaTex,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const coronaSprite = new THREE.Sprite(coronaMat);
+    coronaSprite.scale.set(data.radius * 4.2, data.radius * 4.2, 1);
+    planetContainer.add(coronaSprite);
+  }
+
+  if (data.id === 'earth') {
+    // Dynamic Clouds
+    const cloudGeo = new THREE.SphereGeometry(data.radius * 1.018, 48, 36);
+    const cloudMat = new THREE.MeshStandardMaterial({
+      map: textures.earthClouds,
+      transparent: true,
+      opacity: 0.85,
+      blending: THREE.NormalBlending,
+      depthWrite: false
+    });
+    const cloudsMesh = new THREE.Mesh(cloudGeo, cloudMat);
+    cloudsMesh.name = 'earth-clouds';
+    planetContainer.add(cloudsMesh);
+
+    // Orbiting Moon
+    const moonGeo = new THREE.SphereGeometry(data.radius * 0.27, 32, 24);
+    const moonMat = new THREE.MeshStandardMaterial({ map: textures.moon, roughness: 0.9 });
+    const moon = new THREE.Mesh(moonGeo, moonMat);
+    moon.position.set(data.radius * 2.8, 0, 0);
+
+    const moonPivot = new THREE.Group();
+    moonPivot.name = 'moon-pivot';
+    moonPivot.add(moon);
+    planetContainer.add(moonPivot);
+  }
+
+  if (data.id === 'saturn') {
+    // Saturn Rings
+    const ringGeo = new THREE.RingGeometry(data.radius * 1.25, data.radius * 2.45, 64, 1);
+    const pos = ringGeo.attributes.position;
+    const uv = ringGeo.attributes.uv;
+    const inner = data.radius * 1.25;
+    const outer = data.radius * 2.45;
+    for (let i = 0; i < pos.count; i++) {
+      const d = Math.hypot(pos.getX(i), pos.getY(i));
+      uv.setXY(i, (d - inner) / (outer - inner), 0.5);
+    }
+    const ringMat = new THREE.MeshStandardMaterial({
+      map: textures.saturnRing,
+      side: THREE.DoubleSide,
+      transparent: true,
+      roughness: 0.75,
+      depthWrite: false
+    });
+    const saturnRings = new THREE.Mesh(ringGeo, ringMat);
+    saturnRings.rotation.x = Math.PI * 0.5;
+    saturnRings.rotation.y = data.tilt;
+    saturnRings.name = 'saturn-rings';
+    planetContainer.add(saturnRings);
+  }
+
+  if (data.id === 'uranus') {
+    // Uranus Rings
+    const ringGeo = new THREE.RingGeometry(data.radius * 1.3, data.radius * 1.9, 48, 1);
+    const ringMat = new THREE.MeshStandardMaterial({
+      map: textures.uranusRing,
+      side: THREE.DoubleSide,
+      transparent: true,
+      opacity: 0.6,
+      depthWrite: false
+    });
+    const uranusRings = new THREE.Mesh(ringGeo, ringMat);
+    uranusRings.rotation.x = Math.PI * 0.5;
+    uranusRings.rotation.y = data.tilt;
+    planetContainer.add(uranusRings);
+  }
+
+  // 2. High-Fidelity 3D Interior Geological Cutaway Model
+  const interiorGroup = constructInteriorMeshes(data, 90);
+  planetContainer.add(interiorGroup);
+
+  // Position on Orbital Path
+  planetContainer.position.set(data.distance, 0, 0);
+  scene.add(planetContainer);
+
+  planetObjects[data.id] = {
+    data,
+    container: planetContainer,
+    outerSphere,
+    interiorGroup,
+    orbitAngle: Math.random() * Math.PI * 2
+  };
+
+  // Orbital Path Line
+  if (data.distance > 0) {
+    const pts = [];
+    const segs = 128;
+    for (let i = 0; i <= segs; i++) {
+      const th = (i / segs) * Math.PI * 2;
+      pts.push(new THREE.Vector3(Math.cos(th) * data.distance, 0, Math.sin(th) * data.distance));
+    }
+    const orbitGeo = new THREE.BufferGeometry().setFromPoints(pts);
+    const orbitMat = new THREE.LineBasicMaterial({
+      color: 0x38bdf8,
+      transparent: true,
+      opacity: 0.28
+    });
+    const line = new THREE.Line(orbitGeo, orbitMat);
+    orbitLinesGroup.add(line);
+  }
+});
+
+/* -------------------------------------------------------------
+   6. CAMERA ANIMATION & INTERIOR STATE CHOREOGRAPHER
+------------------------------------------------------------- */
+let currentFocusedPlanet = null;
+let isInteriorActive = false;
+let isTourRunning = false;
+let tourStepIndex = 0;
+let tourTimerId = null;
+let timeMultiplier = 1.0;
+let orbitsVisible = true;
+
+const cameraFlight = {
+  active: false,
+  startPos: new THREE.Vector3(),
+  startTarget: new THREE.Vector3(),
+  endPos: new THREE.Vector3(),
+  endTarget: new THREE.Vector3(),
+  progress: 1,
+  duration: 1.8,
+  onComplete: null
+};
+
+function easeInOutCubic(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
+function glideCameraTo(targetCamPos, targetLookAt, duration = 1.8, onComplete = null) {
+  cameraFlight.startPos.copy(camera.position);
+  cameraFlight.startTarget.copy(controls.target);
+  cameraFlight.endPos.copy(targetCamPos);
+  cameraFlight.endTarget.copy(targetLookAt);
+  cameraFlight.progress = 0;
+  cameraFlight.duration = duration;
+  cameraFlight.active = true;
+  cameraFlight.onComplete = onComplete;
+  controls.enabled = false;
+}
+
+// Focus on a Planet in Orbital Space
+function focusOnPlanet(planetId) {
+  const p = planetObjects[planetId];
+  if (!p) return;
+
+  currentFocusedPlanet = planetId;
+  exitInteriorMode(false);
+
+  document.getElementById('hero-banner').classList.add('hidden');
+  document.getElementById('side-panel-container').classList.remove('hidden');
+
+  updatePlanetCard(p.data);
+  highlightDockButton(planetId);
+  playSynthSound('warp');
+
+  const pPos = p.container.position;
+  const dist = p.data.radius * 3.6;
+  const destPos = new THREE.Vector3(pPos.x + dist, pPos.y + dist * 0.45, pPos.z + dist);
+
+  glideCameraTo(destPos, pPos, 1.8, () => {
+    controls.enabled = true;
+    controls.target.copy(pPos);
+    controls.minDistance = p.data.radius * 1.3;
+    controls.maxDistance = p.data.radius * 12;
+  });
+}
+
+// Enter Inside Planet (3D Cross-Section Geological Inspection Mode)
+function enterInteriorMode() {
+  if (!currentFocusedPlanet) return;
+  const p = planetObjects[currentFocusedPlanet];
+  if (!p) return;
+
+  isInteriorActive = true;
+  playSynthSound('rumble');
+
+  // Hide outer sphere, reveal interior cutaway model
+  p.outerSphere.visible = false;
+  const clouds = p.container.getObjectByName('earth-clouds');
+  if (clouds) clouds.visible = false;
+  const saturnRings = p.container.getObjectByName('saturn-rings');
+  if (saturnRings) saturnRings.visible = false;
+
+  p.interiorGroup.visible = true;
+
+  // Position camera so it looks DIRECTLY into the illuminated cut opening!
+  const pPos = p.container.position;
+  const R = p.data.radius;
+  const camDist = R * 2.4;
+
+  // Camera placed at 45° azimuth, elevated by 30°:
+  const targetCamPos = new THREE.Vector3(
+    pPos.x + camDist * 0.707,
+    pPos.y + camDist * 0.45,
+    pPos.z + camDist * 0.707
+  );
+
+  // Turn on Dedicated Interior Studio Lighting & point directly into cut opening
+  interiorRig.visible = true;
+  interiorRig.position.copy(pPos);
+  interiorKeyLight.position.copy(targetCamPos).sub(pPos).add(new THREE.Vector3(5, 10, 5));
+
+  // Switch UI Card
+  document.getElementById('planet-card').style.display = 'none';
+  const intCard = document.getElementById('interior-card');
+  intCard.classList.add('active');
+
+  populateInteriorCard(p.data);
+
+  glideCameraTo(targetCamPos, pPos, 1.4, () => {
+    controls.enabled = true;
+    controls.target.copy(pPos);
+    controls.minDistance = R * 1.2;
+    controls.maxDistance = R * 8;
+  });
+}
+
+// Exit Interior Mode back to Orbit View
+function exitInteriorMode(animateCamera = true) {
+  if (!currentFocusedPlanet) return;
+  const p = planetObjects[currentFocusedPlanet];
+  if (!p) return;
+
+  isInteriorActive = false;
+  p.outerSphere.visible = true;
+  const clouds = p.container.getObjectByName('earth-clouds');
+  if (clouds) clouds.visible = true;
+  const saturnRings = p.container.getObjectByName('saturn-rings');
+  if (saturnRings) saturnRings.visible = true;
+
+  p.interiorGroup.visible = false;
+  interiorRig.visible = false;
+
+  // Reset exploded view
+  resetExplodedLayers(p.interiorGroup);
+
+  // Reset layer opacities
+  resetLayerOpacities(p.interiorGroup);
+
+  document.getElementById('planet-card').style.display = 'block';
+  document.getElementById('interior-card').classList.remove('active');
+
+  if (animateCamera) {
+    const pPos = p.container.position;
+    const dist = p.data.radius * 3.6;
+    const camPos = new THREE.Vector3(pPos.x + dist, pPos.y + dist * 0.45, pPos.z + dist);
+    glideCameraTo(camPos, pPos, 1.4, () => {
+      controls.enabled = true;
+      controls.target.copy(pPos);
+    });
+  }
+}
+
+// Dynamic Cut Angle Slider Handler (Rebuilds Cut in Real-Time!)
+function setInteriorCutAngle(angleDeg) {
+  if (!currentFocusedPlanet) return;
+  const p = planetObjects[currentFocusedPlanet];
+  if (!p || !p.interiorGroup) return;
+
+  const wasExploded = p.interiorGroup.userData.isExploded;
+  const wasVisible = p.interiorGroup.visible;
+
+  // Remove old interior model
+  p.container.remove(p.interiorGroup);
+
+  // Construct fresh model with new cut angle
+  const newInterior = constructInteriorMeshes(p.data, angleDeg);
+  p.container.add(newInterior);
+  p.interiorGroup = newInterior;
+  p.interiorGroup.visible = wasVisible;
+
+  if (wasExploded) {
+    applyExplodedOffsets(p.interiorGroup, true);
+  }
+}
+
+// Exploded View Animation Toggle
+function toggleExplodedView() {
+  if (!currentFocusedPlanet) return;
+  const p = planetObjects[currentFocusedPlanet];
+  if (!p) return;
+
+  const intGroup = p.interiorGroup;
+  intGroup.userData.isExploded = !intGroup.userData.isExploded;
+  const btn = document.getElementById('btn-exploded-view');
+  btn.classList.toggle('active', intGroup.userData.isExploded);
+
+  playSynthSound('servo');
+  applyExplodedOffsets(intGroup);
+}
+
+function applyExplodedOffsets(intGroup, instant = false) {
+  if (!intGroup || !intGroup.userData || !intGroup.userData.layerMeshes) return;
+  const p = planetObjects[currentFocusedPlanet];
+  const layers = intGroup.userData.layerMeshes;
+  const numLayers = layers.length;
+  const spacing = p.data.radius * 0.52;
+
+  // Direction vector pointing outward along the cut center line (45° azimuth):
+  const dir = new THREE.Vector3(0.707, 0.35, 0.707).normalize();
+
+  layers.forEach((lGroup, idx) => {
+    // Outermost crust (idx 0) moves farthest out; innermost core stays at center
+    const step = (numLayers - 1 - idx);
+    const targetOffset = intGroup.userData.isExploded ? step * spacing : 0;
+    const targetX = dir.x * targetOffset;
+    const targetY = dir.y * targetOffset;
+    const targetZ = dir.z * targetOffset;
+
+    if (instant) {
+      lGroup.position.set(targetX, targetY, targetZ);
+    } else {
+      let startX = lGroup.position.x;
+      let startY = lGroup.position.y;
+      let startZ = lGroup.position.z;
+      let t = 0;
+      const interval = setInterval(() => {
+        t += 0.08;
+        if (t >= 1) {
+          lGroup.position.set(targetX, targetY, targetZ);
+          clearInterval(interval);
+        } else {
+          const ease = easeInOutCubic(t);
+          lGroup.position.x = startX + (targetX - startX) * ease;
+          lGroup.position.y = startY + (targetY - startY) * ease;
+          lGroup.position.z = startZ + (targetZ - startZ) * ease;
+        }
+      }, 16);
+    }
+  });
+}
+
+function resetExplodedLayers(intGroup) {
+  if (!intGroup || !intGroup.userData) return;
+  intGroup.userData.isExploded = false;
+  const btn = document.getElementById('btn-exploded-view');
+  if (btn) btn.classList.remove('active');
+  const layers = intGroup.userData.layerMeshes;
+  if (layers) {
+    layers.forEach(lGroup => lGroup.position.set(0, 0, 0));
+  }
+}
+
+// Layer Isolation / Peeling on Selection (Holographic X-Ray)
+function highlightAndIsolateLayer(selectedIdx) {
+  if (!currentFocusedPlanet) return;
+  const p = planetObjects[currentFocusedPlanet];
+  if (!p || !p.interiorGroup) return;
+
+  const layers = p.interiorGroup.userData.layerMeshes;
+  layers.forEach((lGroup, idx) => {
+    lGroup.traverse((child) => {
+      if (child.isMesh && child.material) {
+        if (idx < selectedIdx) {
+          // Outer layers peel away / become 25% transparent glass
+          child.material.transparent = true;
+          child.material.opacity = 0.22;
+          child.material.depthWrite = false;
+        } else if (idx === selectedIdx) {
+          // Selected layer shines with maximum opacity & radiant bloom!
+          child.material.transparent = false;
+          child.material.opacity = 1.0;
+          child.material.depthWrite = true;
+          if (child.material.emissive) {
+            child.material.emissiveIntensity = 1.6;
+          }
+        } else {
+          // Inner layers remain solid
+          child.material.transparent = false;
+          child.material.opacity = 1.0;
+          child.material.depthWrite = true;
+          if (child.material.emissive) {
+            child.material.emissiveIntensity = 0.5;
+          }
+        }
+      }
+    });
+  });
+}
+
+function resetLayerOpacities(intGroup) {
+  if (!intGroup || !intGroup.userData || !intGroup.userData.layerMeshes) return;
+  intGroup.userData.layerMeshes.forEach(lGroup => {
+    lGroup.traverse((child) => {
+      if (child.isMesh && child.material) {
+        child.material.transparent = false;
+        child.material.opacity = 1.0;
+        child.material.depthWrite = true;
+        if (child.material.emissive) {
+          child.material.emissiveIntensity = 0.6;
+        }
+      }
+    });
+  });
+}
+
+// Grand Guided Tour
+function startGuidedTour() {
+  isTourRunning = true;
+  tourStepIndex = 0;
+  document.getElementById('btn-tour').classList.add('active');
+  document.getElementById('hero-banner').classList.add('hidden');
+  showTourStep();
+}
+
+function stopGuidedTour() {
+  isTourRunning = false;
+  clearTimeout(tourTimerId);
+  document.getElementById('btn-tour').classList.remove('active');
+  document.getElementById('tour-subtitle').classList.remove('active');
+}
+
+function showTourStep() {
+  if (!isTourRunning) return;
+  const pData = PLANETS_DATA[tourStepIndex];
+  focusOnPlanet(pData.id);
+
+  const subBox = document.getElementById('tour-subtitle');
+  subBox.textContent = `🚀 [${pData.order}] ${pData.name}: ${pData.desc.slice(0, 110)}...`;
+  subBox.classList.add('active');
+
+  tourTimerId = setTimeout(() => {
+    tourStepIndex = (tourStepIndex + 1) % PLANETS_DATA.length;
+    showTourStep();
+  }, 6500);
+}
+
+// Reset Camera to Grand Space Overview
+function showSpaceOverview() {
+  stopGuidedTour();
+  exitInteriorMode(false);
+  currentFocusedPlanet = null;
+
+  document.getElementById('side-panel-container').classList.add('hidden');
+  document.getElementById('hero-banner').classList.remove('hidden');
+  highlightDockButton(null);
+  playSynthSound('whoosh');
+
+  glideCameraTo(new THREE.Vector3(0, 220, 420), new THREE.Vector3(0, 0, 0), 2.2, () => {
+    controls.enabled = true;
+    controls.target.set(0, 0, 0);
+    controls.minDistance = 10;
+    controls.maxDistance = 2500;
+  });
+}
+
+/* -------------------------------------------------------------
+   7. SYNTHESIZED WEB AUDIO SOUND SYSTEM
+------------------------------------------------------------- */
+let audioCtx = null;
+let isAudioEnabled = false;
+let ambientOsc1 = null;
+let ambientOsc2 = null;
+let ambientGain = null;
+
+function initAudio() {
+  if (audioCtx) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  audioCtx = new AudioContext();
+
+  ambientOsc1 = audioCtx.createOscillator();
+  ambientOsc2 = audioCtx.createOscillator();
+  ambientGain = audioCtx.createGain();
+  const filter = audioCtx.createBiquadFilter();
+
+  ambientOsc1.type = 'sine';
+  ambientOsc1.frequency.setValueAtTime(55, audioCtx.currentTime);
+  ambientOsc2.type = 'sine';
+  ambientOsc2.frequency.setValueAtTime(110, audioCtx.currentTime);
+
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(180, audioCtx.currentTime);
+
+  ambientGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+
+  ambientOsc1.connect(filter);
+  ambientOsc2.connect(filter);
+  filter.connect(ambientGain);
+  ambientGain.connect(audioCtx.destination);
+
+  ambientOsc1.start();
+  ambientOsc2.start();
+}
+
+function toggleAudio() {
+  initAudio();
+  if (audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+  isAudioEnabled = !isAudioEnabled;
+
+  const btnAudio = document.getElementById('btn-audio');
+  btnAudio.classList.toggle('audio-active', isAudioEnabled);
+  document.getElementById('audio-label').textContent = isAudioEnabled ? 'Дыбыс: Қосулы' : 'Дыбыс';
+
+  if (isAudioEnabled) {
+    ambientGain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 1.5);
+  } else {
+    ambientGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.8);
+  }
+}
+
+function playSynthSound(type) {
+  if (!isAudioEnabled || !audioCtx) return;
+  const now = audioCtx.currentTime;
+
+  if (type === 'click') {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(800, now);
+    osc.frequency.exponentialRampToValueAtTime(400, now + 0.06);
+    g.gain.setValueAtTime(0.15, now);
+    g.gain.linearRampToValueAtTime(0.001, now + 0.06);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.06);
+  } else if (type === 'warp' || type === 'whoosh') {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(160, now);
+    osc.frequency.exponentialRampToValueAtTime(580, now + 0.3);
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.2, now + 0.15);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.45);
+  } else if (type === 'rumble') {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(75, now);
+    osc.frequency.linearRampToValueAtTime(35, now + 0.6);
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(120, now);
+    g.gain.setValueAtTime(0.25, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+    osc.connect(filter);
+    filter.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.6);
+  } else if (type === 'servo') {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.linearRampToValueAtTime(640, now + 0.25);
+    g.gain.setValueAtTime(0.15, now);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.25);
+  }
+}
+
+/* -------------------------------------------------------------
+   8. UI DATA BINDING & EVENT CONTROLS
+------------------------------------------------------------- */
+function updatePlanetCard(p) {
+  document.getElementById('p-order').textContent = p.order;
+  document.getElementById('p-name').textContent = p.name;
+  document.getElementById('p-latin').textContent = p.latin;
+  document.getElementById('p-desc').textContent = p.desc;
+
+  document.getElementById('st-diam').textContent = p.diam;
+  document.getElementById('st-dist').textContent = p.distKm;
+  document.getElementById('st-temp').textContent = p.temp;
+  document.getElementById('st-year').textContent = p.year;
+  document.getElementById('st-day').textContent = p.day;
+  document.getElementById('st-gravity').textContent = p.gravity;
+
+  const ul = document.getElementById('p-facts');
+  ul.innerHTML = '';
+  p.facts.forEach(f => {
+    const li = document.createElement('li');
+    li.textContent = f;
+    ul.appendChild(li);
+  });
+
+  document.getElementById('hud-dist-val').textContent = p.distKm;
+}
+
+function populateInteriorCard(p) {
+  document.getElementById('int-title').textContent = p.name + ' — Ішкі Құрылысы';
+  document.getElementById('int-subtitle').textContent = p.interior.subtitle;
+
+  const container = document.getElementById('layers-list');
+  container.innerHTML = '';
+
+  const layers = p.interior.layers;
+  layers.forEach((layer, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'layer-item-btn' + (idx === 0 ? ' active' : '');
+    btn.innerHTML = `
+      <div>
+        <span class="layer-dot" style="background:${layer.color}; box-shadow:0 0 10px ${layer.color}"></span>
+        <b>${layer.name}</b>
+      </div>
+      <span style="font-size:11px; color:var(--text-secondary)">${layer.depth}</span>
+    `;
+    btn.onclick = () => {
+      document.querySelectorAll('.layer-item-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectLayerDetail(layer);
+      highlightAndIsolateLayer(idx);
+      playSynthSound('click');
+    };
+    container.appendChild(btn);
+  });
+
+  // Select outer crust by default
+  selectLayerDetail(layers[0]);
+  highlightAndIsolateLayer(0);
+}
+
+function selectLayerDetail(layer) {
+  document.getElementById('ld-name').textContent = layer.name;
+  document.getElementById('ld-desc').textContent = layer.desc;
+  document.getElementById('ld-depth').textContent = layer.depth;
+  document.getElementById('ld-temp').textContent = layer.temp;
+  document.getElementById('ld-comp').textContent = layer.comp;
+  document.getElementById('ld-state').textContent = layer.state;
+}
+
+// Build Bottom Dock
+function buildBottomDock() {
+  const dock = document.getElementById('dock-bar');
+  dock.innerHTML = '';
+
+  PLANETS_DATA.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'dock-btn';
+    btn.id = 'dock-btn-' + p.id;
+    btn.innerHTML = `
+      <div class="dock-thumb" style="background: radial-gradient(circle at 35% 35%, #fff, ${p.color})"></div>
+      <span>${p.name}</span>
+    `;
+    btn.onclick = () => {
+      stopGuidedTour();
+      focusOnPlanet(p.id);
+    };
+    dock.appendChild(btn);
+  });
+}
+
+function highlightDockButton(planetId) {
+  document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+  if (planetId) {
+    const b = document.getElementById('dock-btn-' + planetId);
+    if (b) b.classList.add('active');
+  }
+}
+
+/* -------------------------------------------------------------
+   9. EVENT LISTENERS
+------------------------------------------------------------- */
+document.getElementById('btn-home-logo').onclick = showSpaceOverview;
+document.getElementById('btn-overview').onclick = showSpaceOverview;
+document.getElementById('btn-start-explore').onclick = () => { focusOnPlanet('earth'); };
+document.getElementById('btn-start-tour').onclick = startGuidedTour;
+document.getElementById('btn-tour').onclick = () => {
+  if (isTourRunning) stopGuidedTour(); else startGuidedTour();
+};
+document.getElementById('btn-enter-interior').onclick = enterInteriorMode;
+document.getElementById('btn-exit-interior').onclick = () => exitInteriorMode(true);
+document.getElementById('btn-close-card').onclick = showSpaceOverview;
+document.getElementById('btn-close-interior').onclick = () => exitInteriorMode(true);
+document.getElementById('btn-exploded-view').onclick = toggleExplodedView;
+document.getElementById('btn-audio').onclick = toggleAudio;
+
+// Cut Angle Slider live listener
+const cutSlider = document.getElementById('slider-cut');
+const cutAngleDisplay = document.getElementById('cut-angle-display');
+cutSlider.oninput = (e) => {
+  const val = parseInt(e.target.value);
+  cutAngleDisplay.textContent = val + '°';
+  setInteriorCutAngle(val);
+};
+
+// Orbits Toggle
+document.getElementById('btn-orbits-toggle').onclick = () => {
+  orbitsVisible = !orbitsVisible;
+  orbitLinesGroup.visible = orbitsVisible;
+  document.getElementById('btn-orbits-toggle').classList.toggle('active', orbitsVisible);
+};
+
+// Time Speed Cycle (1x -> 5x -> 25x -> 0x)
+const speeds = [
+  { val: 1.0, label: '⚡ 1x Жылдамдық' },
+  { val: 5.0, label: '⚡ 5x Жылдамдық' },
+  { val: 25.0, label: '⚡ 25x Жылдамдық' },
+  { val: 0.0, label: '⏸ Тоқтату (0x)' }
+];
+let speedIndex = 0;
+document.getElementById('btn-speed').onclick = () => {
+  speedIndex = (speedIndex + 1) % speeds.length;
+  timeMultiplier = speeds[speedIndex].val;
+  document.getElementById('btn-speed').innerHTML = `<span>${speeds[speedIndex].label}</span>`;
+  playSynthSound('click');
+};
+
+// Raycasting for clicking 3D Planets directly
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+
+window.addEventListener('pointerdown', (e) => {
+  if (e.target.closest('.interactive') || isInteriorActive) return;
+
+  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+
+  raycaster.setFromCamera(mouse, camera);
+  const meshesToCheck = [];
+  PLANETS_DATA.forEach(pData => {
+    const p = planetObjects[pData.id];
+    if (p && p.outerSphere && p.outerSphere.visible) {
+      meshesToCheck.push(p.outerSphere);
+    }
+  });
+
+  const intersects = raycaster.intersectObjects(meshesToCheck);
+  if (intersects.length > 0) {
+    const hitSphere = intersects[0].object;
+    const parentGroup = hitSphere.parent;
+    const hitId = parentGroup.name.replace('planet-group-', '');
+    stopGuidedTour();
+    focusOnPlanet(hitId);
+  }
+});
+
+// Resize handler
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  composer.setSize(window.innerWidth, window.innerHeight);
+});
+
+/* -------------------------------------------------------------
+   10. MAIN 60FPS ANIMATION LOOP
+------------------------------------------------------------- */
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const delta = clock.getDelta();
+  const elapsedTime = clock.getElapsedTime();
+
+  // 1. Camera Flight Smooth Interpolation
+  if (cameraFlight.active) {
+    cameraFlight.progress += delta / cameraFlight.duration;
+    if (cameraFlight.progress >= 1) {
+      cameraFlight.progress = 1;
+      cameraFlight.active = false;
+      camera.position.copy(cameraFlight.endPos);
+      controls.target.copy(cameraFlight.endTarget);
+      if (cameraFlight.onComplete) cameraFlight.onComplete();
+    } else {
+      const ease = easeInOutCubic(cameraFlight.progress);
+      camera.position.lerpVectors(cameraFlight.startPos, cameraFlight.endPos, ease);
+      controls.target.lerpVectors(cameraFlight.startTarget, cameraFlight.endTarget, ease);
+    }
+  }
+
+  controls.update();
+
+  // 2. Planets Orbital Revolution & Axial Rotation
+  PLANETS_DATA.forEach((pData) => {
+    const p = planetObjects[pData.id];
+    if (!p) return;
+
+    // Outer Sphere Rotation
+    if (p.outerSphere && p.outerSphere.visible) {
+      p.outerSphere.rotation.y += pData.rotationSpeed * (timeMultiplier > 0 ? 1 : 0.2);
+    }
+
+    // Dynamic Core Convection Pulse (Breathing Geodynamic Effect)
+    if (p.interiorGroup && p.interiorGroup.visible) {
+      const coreLight = p.interiorGroup.getObjectByName('core-glow-light');
+      if (coreLight) {
+        coreLight.intensity = (pData.id === 'sun' ? 5.5 : 4.0) + Math.sin(elapsedTime * 3.0) * 0.6;
+      }
+    }
+
+    // Earth Clouds
+    const clouds = p.container.getObjectByName('earth-clouds');
+    if (clouds && clouds.visible) {
+      clouds.rotation.y += 0.0012;
+    }
+
+    // Moon Orbit
+    const moonPivot = p.container.getObjectByName('moon-pivot');
+    if (moonPivot) {
+      moonPivot.rotation.y += 0.015 * timeMultiplier;
+    }
+
+    // Planetary Heliocentric Orbit
+    if (pData.distance > 0 && timeMultiplier > 0 && !isInteriorActive) {
+      p.orbitAngle += (pData.orbitSpeed * 0.4 * timeMultiplier * delta);
+      p.container.position.x = Math.cos(p.orbitAngle) * pData.distance;
+      p.container.position.z = Math.sin(p.orbitAngle) * pData.distance;
+
+      if (currentFocusedPlanet === pData.id && !cameraFlight.active) {
+        controls.target.copy(p.container.position);
+      }
+    }
+  });
+
+  // 3. Asteroid Belt Tumbling & Revolution
+  if (instancedAsteroids && timeMultiplier > 0) {
+    for (let i = 0; i < asteroidCount; i += 4) {
+      const ast = asteroidData[i];
+      ast.angle += ast.orbitSpeed * timeMultiplier * delta * 0.5;
+      dummy.position.set(Math.cos(ast.angle) * ast.dist, ast.y, Math.sin(ast.angle) * ast.dist);
+      dummy.rotation.x += ast.rotSpeedX;
+      dummy.rotation.y += ast.rotSpeedY;
+      dummy.scale.set(ast.scale, ast.scale, ast.scale);
+      dummy.updateMatrix();
+      instancedAsteroids.setMatrixAt(i, dummy.matrix);
+    }
+    instancedAsteroids.instanceMatrix.needsUpdate = true;
+  }
+
+  // 4. Comet Orbit
+  const cometTime = elapsedTime * 0.15;
+  const cDistX = Math.cos(cometTime) * 170;
+  const cDistZ = Math.sin(cometTime) * 90;
+  cometGroup.position.set(cDistX, Math.sin(cometTime * 2) * 15, cDistZ);
+  cometTail.rotation.y = Math.atan2(cDistZ, cDistX) + Math.PI;
+
+  // 5. Starfield Twinkle
+  skyMesh.rotation.y = elapsedTime * 0.0003;
+
+  // Render Scene
+  composer.render();
+}
+
+// Initial Build
+buildBottomDock();
+animate();
+
+</script>
+</body>
+</html>

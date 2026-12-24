@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView android:id="@+id/groupHeading" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="12dp" android:layout_marginTop="8dp" android:textColor="@color/muted" android:textSize="12sp" android:textStyle="bold" android:visibility="gone" />
+    <com.google.android.material.card.MaterialCardView android:id="@+id/card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="14dp" app:cardCornerRadius="28dp" app:cardElevation="0dp" app:strokeColor="#CFFFFFFF" app:strokeWidth="1dp" android:clickable="true" android:focusable="true">
+        <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <ImageView android:layout_width="32dp" android:layout_height="32dp" android:layout_gravity="bottom|end" android:src="@drawable/note_fold" android:importantForAccessibility="no" android:contentDescription="@null" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingTop="12dp" android:paddingBottom="20dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:id="@+id/category" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingHorizontal="10dp" android:paddingVertical="5dp" android:background="@drawable/bg_badge" android:textColor="@color/primary_dark" android:textSize="12sp" android:textStyle="bold" />
+                    <View android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp" />
+                    <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/pin" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_pin" android:contentDescription="@string/pin_add" android:background="?attr/selectableItemBackgroundBorderless" android:padding="14dp" app:tint="@color/muted" />
+                    <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/favorite" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_heart" android:contentDescription="@string/favorite_add" android:background="?attr/selectableItemBackgroundBorderless" android:padding="14dp" app:tint="@color/muted" />
+                    <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/more" android:layout_width="48dp" android:layout_height="48dp" android:src="@drawable/ic_more" android:contentDescription="@string/more" android:background="?attr/selectableItemBackgroundBorderless" android:padding="14dp" app:tint="@color/muted" />
+                </LinearLayout>
+                <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="20sp" android:textColor="@color/ink" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" android:layout_marginTop="4dp" />
+                <TextView android:id="@+id/preview" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="14sp" android:textColor="@color/muted" android:maxLines="3" android:ellipsize="end" android:lineSpacingExtra="5dp" android:layout_marginTop="9dp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#35FFFFFF" android:layout_marginTop="16dp" android:layout_marginBottom="12dp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:id="@+id/mood" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" />
+                    <TextView android:id="@+id/date" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:textColor="@color/muted" android:textSize="12sp" />
+                    <ImageView android:id="@+id/reminderIcon" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_bell" android:contentDescription="@string/reminder" app:tint="@color/primary_dark" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

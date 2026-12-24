@@ -1,0 +1,889 @@
+<body>
+<section id="auth"></section>
+<section id="main" hidden>
+  <header class="hud"><div class="hud-in">
+    <div class="me"><div class="ava" id="hudAva"></div><div><b id="hudName"></b><small id="hudTitle"></small></div></div>
+    <div class="lvl"><span class="lvb" id="hudLvl">1</span><div class="xpw"><div class="bar"><i id="hudXp"></i></div><small id="hudXpTxt"></small></div></div>
+    <div class="hstats">
+      <span class="stat" id="coinBox" title="Бит-тиын">🪙 <b id="hudCoins">0</b></span>
+      <span class="stat" title="Қатесіз серия">🔥 <b id="hudStreak">0</b></span>
+      <span class="stat" title="Жұлдыздар">⭐ <b id="hudStars">0</b>/21</span>
+      <span class="stat" title="Текше жүрісі">🎲 <b id="hudRolls">0</b></span>
+      <span class="stat demo-tag" id="demoTag" hidden>ДЕМО: бәрі ашық</span>
+      <button class="ibtn" id="bagBtn" title="Рюкзак">🎒 <b id="bagN">0</b></button>
+      <button class="ibtn teachBtn" hidden>👁 Жауаптар</button>
+      <button class="ibtn" id="btnSound" aria-label="Дыбыс">🔊</button>
+      <button class="ibtn" id="btnOut">⏏ Шығу</button>
+    </div>
+  </div></header>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-v="map">🗺️ Карта</button>
+    <button class="tab" data-v="shop">🛒 Дүкен</button>
+    <button class="tab" data-v="bag">🎒 Рюкзак</button>
+    <button class="tab" data-v="quests">📜 Квесттер<span class="dot" id="qdot" hidden></span></button>
+    <button class="tab" data-v="leaders">🏆 Лидерлер</button>
+    <button class="tab" data-v="ach">🏅 Жетістіктер</button>
+    <button class="tab" data-v="certs">🎓 Сертификаттар</button>
+    <button class="tab" data-v="garage">🤖 Робот-гараж</button>
+    <button class="tab" data-v="lab">🧪 Зертхана</button>
+  </nav>
+  <main id="view"></main>
+</section>
+<section id="play" hidden></section>
+<button class="helper-fab" id="helperFab" hidden><span class="hav" id="fabAva"></span><span class="t">Көмекші</span></button>
+<div id="modals"></div>
+<div class="toasts" id="toasts"></div>
+<div class="flash" id="flash"></div>
+<canvas id="fx"></canvas>
+
+<script>
+'use strict';
+/* =====================================================================
+   МҰҒАЛІМГЕ: БАПТАУЛАР
+   MODES – 7 ойын режимі (атауы, сипаттамасы, XP, сюжеттік тарау).
+   ROBOTS – роботтар және олардың артықшылықтары.  DAILY – күнделікті квесттер.
+   ACH – жетістіктер.  LEVELS / TITLES – деңгейлер.  Сұрақтар genQ() арқылы
+   автоматты түрде жасалады (шексіз), ал әр қате нұсқаға жеке түсіндірме беріледі.
+   ===================================================================== */
+const MODES = [
+  {id:'bits', n:'Бит-шамдар', ic:'💡', col:'#ffd84d', xp:120, pos:[14,82], h:.9,
+    d:'Салмағы 128…1 шамдарды жағып, екілік санды құрастыр.',
+    how:['Әр шамның салмағы бар: 128, 64, 32, 16, 8, 4, 2, 1.','Жанған шамдардың салмақтарын қоссаң, ондық сан шығады.','8 раунд: құрастыру және оқу.'],
+    chap:'1-тарау. Қараңғы көше', story:'ГЛИТЧ көшедегі шамдарды сөндірді! Шамдар тек екілік кодты түсінеді. Дұрыс шамдарды жағып, көшеге жарық қайтар.'},
+  {id:'speed', n:'Жылдам аудару', ic:'⚡', col:'#22c8ff', xp:140, pos:[40,72], h:1.3,
+    d:'60 секунд! Санды тез аудар, комбо жина.',
+    how:['Әр дұрыс жауап: +ұпай және +2 секунд.','Қатесіз серия комбоны ×2, ×3, ×4 етеді.','Қате: −3 секунд, комбо нөлге түседі.'],
+    chap:'2-тарау. Байланыс мұнарасы', story:'Мұнара хабарламаларды әртүрлі жүйелерде жібереді. Уақыт аз, тез аудар!'},
+  {id:'race', n:'Роботпен жарыс', ic:'🏁', col:'#35e08a', xp:150, pos:[70,84], h:1,
+    d:'Қарсылас роботты таңда да, мәреге бірінші жет!',
+    how:['Әр дұрыс жауап сенің роботыңды бір қадам алға жылжытады.','Қарсылас өз жылдамдығымен жүреді.','Қате жауап роботыңды 1,5 секундқа тоқтатады.'],
+    chap:'3-тарау. Жарыс жолы', story:'Вирустың жүйрік боттары жолды басып алды. Оларды жарыста жең!'},
+  {id:'meteor', n:'Метеор жаңбыры', ic:'☄️', col:'#ff8a3d', xp:150, pos:[86,54], h:1.5,
+    d:'Мақсатқа тең метеорларды ғана атып түсір!',
+    how:['Жоғарыда мақсатты сан жазылған.','Метеорлардағы сандар әртүрлі жүйеде: 2, 8, 10, 16.','Мәні тең метеорды бас. Қате метеор өмірді алады.'],
+    chap:'4-тарау. Жұлдызды аспан', story:'ГЛИТЧ қалаға сандық метеорлар жіберді! Тек дұрыс мәндегі метеорларды жарып, қаланы қорға.'},
+  {id:'memory', n:'Жады карталары', ic:'🃏', col:'#ff6bd6', xp:120, pos:[58,46], h:1.1,
+    d:'Мәні бірдей, бірақ жүйесі әртүрлі жұптарды тап.',
+    how:['Екі картаны аудар.','Мәндері тең болса, жұп табылады.','Аз жүріспен аяқтасаң, көп жұлдыз аласың.'],
+    chap:'5-тарау. Жады қоймасы', story:'Қаланың жады қоймасындағы карталар араласып кетті. Тең мәндерді жұптап, жадыны қалпына келтір.'},
+  {id:'vault', n:'Сейф-квест', ic:'🔐', col:'#c56bff', xp:180, pos:[26,40], h:1.7,
+    d:'5 құлыпты аш: сегіздік код, HEX түс, екілік пернетақта…',
+    how:['Әр құлып — жаңа жұмбақ.','Қате жауап бір өмірді алады, бірақ қайта көруге болады.','5 құлып ашылса — қазына сенікі!'],
+    chap:'6-тарау. Құпия сейф', story:'Вирус ядросының кілті сейфте жатыр. 5 құлыпты ашып, кілтті ал!'},
+  {id:'boss', n:'Вирус-бастық', ic:'☠️', col:'#ff4d6d', xp:250, pos:[56,16], h:1.5,
+    d:'Жауапты пернетақтамен тер де, вирусты лазермен ат!',
+    how:['3 фаза: екілік → сегіздік/он алтылық → аралас.','Тез жауап — күшті соққы (КРИТ).','Шабуыл таймері бітсе, вирус соққы береді.'],
+    chap:'7-тарау. Вирус ядросы', story:'Соңғы шайқас! ГЛИТЧ ядросы алдыңда. Барлық біліміңді жинап, оны біржола жой!'}
+];
+const ROBOTS = [
+  {id:'algo', n:'Алгобот', c1:'#22c8ff', c2:'#eef0ff', eye:'#7ef9ff', head:'round', lvl:1, price:0, perk:'+10% XP'},
+  {id:'nolbir', n:'Нөлбір', c1:'#35e08a', c2:'#e9fff3', eye:'#b8ff6b', head:'square', lvl:1, price:0, perk:'+1 өмір'},
+  {id:'baytik', n:'Байтик', c1:'#ffb020', c2:'#fff4dc', eye:'#ffd84d', head:'dome', lvl:1, price:0, perk:'+25% бит-тиын'},
+  {id:'turbo', n:'Турбо', c1:'#ff4d6d', c2:'#ffe6ea', eye:'#ffb3c1', head:'visor', lvl:3, price:250, perk:'Уақытқа +10 секунд'},
+  {id:'oktava', n:'Октава', c1:'#ff6bd6', c2:'#ffe8f8', eye:'#ffc2ef', head:'round', lvl:5, price:450, perk:'Комбо тезірек өседі'},
+  {id:'hexa', n:'Хекса', c1:'#c56bff', c2:'#f1e6ff', eye:'#e2b8ff', head:'hex', lvl:7, price:650, perk:'16-лық сұрақтар ×1,5 ұпай'},
+  {id:'gold', n:'Алтын Бит', c1:'#ffd84d', c2:'#fff7cc', eye:'#ffffff', head:'crown', lvl:99, price:0, secret:true, perk:'+25% XP, +25% тиын, +1 өмір'}
+];
+const HELPER = {id:'prof', n:'Профессор Байт', c1:'#7c5cff', c2:'#f3eeff', eye:'#7ef9ff', head:'round', glasses:true};
+const RIVALS = [
+  {id:'slow', n:'Шабан-бот', c1:'#8a83d6', c2:'#e8e6ff', eye:'#c9c2ff', head:'square', t:7.5, lvl:'Оңай', col:'#35e08a', q:1},
+  {id:'mid', n:'Жүйрік-бот', c1:'#ffb020', c2:'#fff4dc', eye:'#ffd84d', head:'dome', t:5.2, lvl:'Орташа', col:'#ffb020', q:2},
+  {id:'fast', n:'Турбо-бот', c1:'#ff4d6d', c2:'#ffe6ea', eye:'#ffb3c1', head:'visor', t:3.8, lvl:'Қиын', col:'#ff4d6d', q:3}
+];
+const BOTS = [
+  {n:'Турбо-бот', r:RIVALS[2], xp:3200, race:24, meteor:610, speed:580},
+  {n:'Хекс-Мастер', r:{c1:'#c56bff',c2:'#f1e6ff',eye:'#e2b8ff',head:'hex'}, xp:2450, race:31, meteor:520, speed:470},
+  {n:'Жүйрік-бот', r:RIVALS[1], xp:1700, race:38, meteor:390, speed:360},
+  {n:'Байт-бала', r:{c1:'#22c8ff',c2:'#eef0ff',eye:'#7ef9ff',head:'round'}, xp:980, race:52, meteor:280, speed:250},
+  {n:'Шабан-бот', r:RIVALS[0], xp:420, race:75, meteor:150, speed:130},
+  {n:'Нөл-Нөл', r:{c1:'#35e08a',c2:'#e9fff3',eye:'#b8ff6b',head:'square'}, xp:160, race:90, meteor:80, speed:70}
+];
+const LEVELS = [0,150,350,600,900,1300,1800,2400,3100,4000,5200];
+const TITLES = ['Бит-бала','Нөл-бір шәкірті','Байт-зерттеуші','Разряд шебері','Екілік ниндзя','Сегіздік сарапшы','Hex-хакер','Код-капитан','Кибер-инженер','Санау жүйелерінің шебері','Аңыз-инженер'];
+const ACH = [
+  {id:'first', ic:'👣', n:'Бірінші бит', d:'Алғашқы дұрыс жауап'},
+  {id:'streak5', ic:'🔥', n:'Серия ×5', d:'Қатарынан 5 дұрыс жауап'},
+  {id:'streak10', ic:'☄️', n:'Серия ×10', d:'Қатарынан 10 дұрыс жауап'},
+  {id:'lamp3', ic:'💡', n:'Шам шебері', d:'Бит-шамдарда 3 жұлдыз'},
+  {id:'speed300', ic:'⚡', n:'Найзағай', d:'Жылдам аударуда 300+ ұпай'},
+  {id:'racewin', ic:'🏁', n:'Жүйрік', d:'Роботты жарыста жеңу'},
+  {id:'racefast', ic:'🚀', n:'Турбо-жеңімпаз', d:'Турбо-ботты жеңу'},
+  {id:'meteor400', ic:'🎯', n:'Метеор аңшысы', d:'Метеор жаңбырында 400+ ұпай'},
+  {id:'memory9', ic:'🧠', n:'Темір жады', d:'Жады ойынын 9 жүрістен аз аяқтау'},
+  {id:'vault', ic:'🔓', n:'Сейф бұзушы', d:'Сейфтің 5 құлпын ашу'},
+  {id:'boss', ic:'☠️', n:'Вирус жойғыш', d:'Вирус-бастықты жеңу'},
+  {id:'allmodes', ic:'🗺️', n:'Барлық станция', d:'7 станцияның бәрін өту'},
+  {id:'allstars', ic:'🌟', n:'Жұлдызды шебер', d:'Барлық станцияда 3 жұлдыз'},
+  {id:'helper5', ic:'🦉', n:'Көмекшінің досы', d:'Көмекшіге 5 рет жүгіну'},
+  {id:'bits8', ic:'🔎', n:'Бит аңшысы', d:'8 жасырын битті табу'},
+  {id:'gold', ic:'👑', n:'Құпия байт', d:'Құпия байтты шешу'},
+  {id:'lvl5', ic:'🎖️', n:'5-деңгей', d:'5-деңгейге жету'},
+  {id:'daily3', ic:'📜', n:'Күн батыры', d:'3 күнделікті квест орындау'},
+  {id:'shop1', ic:'🛒', n:'Алғашқы сауда', d:'Дүкеннен бірінші зат сатып алу'},
+  {id:'island1', ic:'🏝️', n:'Арал иесі', d:'Бірінші аралды сатып алу'},
+  {id:'monopoly', ic:'🎩', n:'Монополист', d:'Бір түстегі екі аралға ие болу'},
+  {id:'hotel', ic:'🏨', n:'Қонақүй иесі', d:'Аралға қонақүй салу'},
+  {id:'sapper', ic:'💣', n:'Сапер', d:'3 бомбаны залалсыздандыру'},
+  {id:'chest10', ic:'🧰', n:'Қазына аңшысы', d:'10 сандық ашу'},
+  {id:'laps5', ic:'🔄', n:'Айналым шебері', d:'Картаны 5 рет айналу'},
+  {id:'world3', ic:'🌌', n:'Галактика саяхатшысы', d:'3-деңгей әлемін ашу'},
+  {id:'toys6', ic:'🧸', n:'Коллекционер', d:'6 ойыншық жинау'},
+  {id:'toys12', ic:'🐉', n:'Ұлы коллекционер', d:'Барлық 12 ойыншықты жинау'},
+  {id:'detective', ic:'🕵️', n:'Детектив', d:'8 айғақты жинап, ГЛИТЧ ісін жабу'},
+  {id:'rich', ic:'💰', n:'Бит-бай', d:'1000 бит-тиын жинау'}
+];
+const DAILY = [
+  {id:'c10', t:'10 дұрыс жауап бер', ev:'correct', n:10, xp:60, coins:40},
+  {id:'c25', t:'25 дұрыс жауап бер', ev:'correct', n:25, xp:120, coins:80},
+  {id:'s5', t:'Қатарынан 5 дұрыс жауап бер', ev:'streak5', n:1, xp:60, coins:40},
+  {id:'race', t:'Роботты жарыста жең', ev:'raceWin', n:1, xp:80, coins:50},
+  {id:'met', t:'15 метеорды жар', ev:'meteorHit', n:15, xp:70, coins:45},
+  {id:'lamp', t:'Бит-шамдарда 5 санды құрастыр', ev:'lampOk', n:5, xp:60, coins:40},
+  {id:'hex', t:'16-лық жүйеге 5 сұрақ шеш', ev:'hexOk', n:5, xp:70, coins:45},
+  {id:'mem', t:'Жады ойынында 6 жұп тап', ev:'pair', n:6, xp:60, coins:40},
+  {id:'bit', t:'Бір жасырын бит тап', ev:'hiddenBit', n:1, xp:50, coins:60},
+  {id:'nohelp', t:'Бір режимді көмекшісіз аяқта', ev:'noHelp', n:1, xp:70, coins:45},
+  {id:'lock', t:'Сейфтің 3 құлпын аш', ev:'lock', n:3, xp:70, coins:45},
+  {id:'roll', t:'Картада 5 рет текше лақтыр', ev:'roll', n:5, xp:50, coins:40},
+  {id:'chest', t:'2 сандық аш', ev:'chest', n:2, xp:50, coins:50},
+  {id:'buy', t:'Дүкеннен бір зат сатып ал', ev:'buy', n:1, xp:40, coins:30},
+  {id:'isl', t:'Аралды тазарт немесе сатып ал', ev:'island', n:1, xp:60, coins:40}
+];
+/* 8 жасырын бит. Бірге оқығанда: 10101011₂ = 171₁₀ */
+const HIDDEN = [
+  {id:'map', v:1, pos:'right:4%;top:6px'}, {id:'leaders', v:0, pos:'right:16px;bottom:30px'},
+  {id:'quests', v:1, pos:'left:50%;bottom:24px'}, {id:'ach', v:0, pos:'right:24px;top:60px'},
+  {id:'certs', v:1, pos:'left:12px;bottom:40px'}, {id:'garage', v:0, pos:'right:30%;top:8px'},
+  {id:'lab', v:1, pos:'right:12px;bottom:56px'}, {id:'results', v:1, pos:'right:14px;top:14px'}
+];
+const BYTE_VALUE = parseInt(HIDDEN.map(h => h.v).join(''), 2);
+const HIDDEN_WHERE = {map:'Карта', leaders:'Лидерлер', quests:'Квесттер', ach:'Жетістіктер', certs:'Сертификаттар', garage:'Робот-гараж', lab:'Зертхана', results:'Нәтиже экраны'};
+const BN = {2:'екілік', 8:'сегіздік', 10:'ондық', 16:'он алтылық'};
+const BS = {2:'2-лік', 8:'8-дік', 10:'10-дық', 16:'16-лық'};
+
+/* ====================== КӨМЕКШІ ФУНКЦИЯЛАР ====================== */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const rnd = (a,b) => a + Math.floor(Math.random()*(b - a + 1));
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a = [...a]; for(let i=a.length-1;i>0;i--){ const j = Math.random()*(i+1)|0; [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toB = (n,b) => n.toString(b).toUpperCase();
+const rev = s => s.split('').reverse().join('');
+const nb = (v, b) => `<span class="nb">${esc(v)}<sub>${b}</sub></span>`;
+const norm = s => { s = String(s).toUpperCase().replace(/\s+/g,''); s = s.replace(/^0+(?=.)/,''); return s; };
+function hashStr(s){ let h = 2166136261; for(const c of s){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function seeded(seed){ let t = seed; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ t >>> 15, 1 | t); r ^= r + Math.imul(r ^ r >>> 7, 61 | r); return ((r ^ r >>> 14) >>> 0) / 4294967296; }; }
+const KZM = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+function dateStr(t){ const d = new Date(t || Date.now()); return d.getDate() + ' ' + KZM[d.getMonth()] + ' ' + d.getFullYear() + ' ж.'; }
+function starsHTML(n){ return `<span class="stars">${[1,2,3].map(i => i <= n ? '★' : '<span class="off">★</span>').join('')}</span>`; }
+
+/* ====================== РОБОТ ПЕН ВИРУС SVG ====================== */
+function robotSVG(r, acc){
+  const R = typeof r === 'string' ? (ROBOTS.find(x => x.id === r) || ROBOTS[0]) : r;
+  const c1 = R.c1, c2 = R.c2, e = R.eye, k = '#2a2470';
+  let head;
+  if(R.head === 'square') head = `<rect x="16" y="24" width="68" height="44" rx="6" fill="${c2}" stroke="${k}" stroke-width="4"/>`;
+  else if(R.head === 'dome') head = `<path d="M16 68V52a34 30 0 0 1 68 0v16z" fill="${c2}" stroke="${k}" stroke-width="4"/>`;
+  else if(R.head === 'hex') head = `<path d="M31 22h38l17 23-17 23H31L14 45z" fill="${c2}" stroke="${k}" stroke-width="4"/>`;
+  else head = `<rect x="16" y="22" width="68" height="46" rx="16" fill="${c2}" stroke="${k}" stroke-width="4"/>`;
+  let top;
+  if(R.head === 'crown') top = `<path d="M26 24l6-16 10 10 8-14 8 14 10-10 6 16z" fill="#ffd84d" stroke="${k}" stroke-width="3"/><circle cx="50" cy="10" r="3" fill="#ff4d6d"/>`;
+  else if(R.head === 'visor') top = `<path d="M50 22V10" stroke="${c1}" stroke-width="4"/><path d="M38 9h24" stroke="${c1}" stroke-width="6" stroke-linecap="round"/>`;
+  else if(R.head === 'dome') top = `<line x1="50" y1="6" x2="50" y2="22" stroke="${c1}" stroke-width="4"/><circle cx="50" cy="6" r="6" fill="${c1}" stroke="${k}" stroke-width="2"/>`;
+  else top = `<line x1="38" y1="10" x2="42" y2="22" stroke="${c1}" stroke-width="4"/><line x1="62" y1="10" x2="58" y2="22" stroke="${c1}" stroke-width="4"/><circle cx="37" cy="8" r="5" fill="${c1}" stroke="${k}" stroke-width="2"/><circle cx="63" cy="8" r="5" fill="${c1}" stroke="${k}" stroke-width="2"/>`;
+  const face = R.head === 'visor'
+    ? `<rect x="22" y="36" width="56" height="18" rx="9" fill="#14113f"/><rect x="28" y="41" width="44" height="8" rx="4" fill="${e}"/>`
+    : `<rect x="25" y="32" width="50" height="27" rx="10" fill="#14113f"/><circle cx="39" cy="45" r="6" fill="${e}"/><circle cx="61" cy="45" r="6" fill="${e}"/><path d="M42 53q8 5 16 0" stroke="${e}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  const glasses = R.glasses ? `<circle cx="39" cy="45" r="9" fill="none" stroke="#ffd84d" stroke-width="3"/><circle cx="61" cy="45" r="9" fill="none" stroke="#ffd84d" stroke-width="3"/><path d="M48 45h4" stroke="#ffd84d" stroke-width="3"/><path d="M43 78l7 5 7-5-7-4z" fill="#ff4d6d"/>` : '';
+  return `<svg viewBox="0 0 100 122" aria-hidden="true">${top}${head}${face}${glasses}
+    <rect x="27" y="71" width="46" height="34" rx="10" fill="${c1}" stroke="${k}" stroke-width="4"/>
+    <circle cx="50" cy="${R.glasses ? 93 : 88}" r="6" fill="#ffd84d" stroke="${k}" stroke-width="2"/>
+    <rect x="6" y="74" width="15" height="25" rx="7" fill="${c2}" stroke="${k}" stroke-width="3"/>
+    <rect x="79" y="74" width="15" height="25" rx="7" fill="${c2}" stroke="${k}" stroke-width="3"/>
+    <rect x="31" y="105" width="13" height="13" rx="4" fill="${k}"/><rect x="56" y="105" width="13" height="13" rx="4" fill="${k}"/>${acc ? accSVG(acc) : ''}</svg>`;
+}
+function virusSVG(col){
+  const c = col || '#c2185b';
+  let sp = '';
+  for(let i=0;i<12;i++){
+    const a = i/12*Math.PI*2, co = Math.cos(a), si = Math.sin(a);
+    sp += `<line x1="${(50+co*30).toFixed(1)}" y1="${(50+si*30).toFixed(1)}" x2="${(50+co*44).toFixed(1)}" y2="${(50+si*44).toFixed(1)}" stroke="#ff4d6d" stroke-width="5" stroke-linecap="round"/><circle cx="${(50+co*45).toFixed(1)}" cy="${(50+si*45).toFixed(1)}" r="5" fill="#ffd84d"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${sp}<circle cx="50" cy="50" r="32" fill="${c}" stroke="#ff4d6d" stroke-width="4"/>
+    <text x="50" y="34" text-anchor="middle" font-family="Roboto Mono,monospace" font-size="8" fill="#ffffff88">1010</text>
+    <path d="M30 40l14 6M70 40l-14 6" stroke="#1a0010" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="40" cy="52" r="7" fill="#fff"/><circle cx="60" cy="52" r="7" fill="#fff"/><circle cx="41" cy="53" r="3.5" fill="#1a0010"/><circle cx="59" cy="53" r="3.5" fill="#1a0010"/>
+    <path d="M35 68l5-4 5 4 5-4 5 4 5-4 5 4" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>`;
+}
+function sealSVG(){ return `<svg class="seal" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ffd84d" stroke="#e5395a" stroke-width="4" stroke-dasharray="6 4"/><circle cx="50" cy="50" r="34" fill="#e5395a"/><text x="50" y="45" text-anchor="middle" fill="#fff" font-size="10" font-weight="900" font-family="Exo 2,sans-serif">БИТ-КВЕСТ</text><text x="50" y="58" text-anchor="middle" fill="#ffd84d" font-size="9" font-family="Roboto Mono,monospace">1010</text><text x="50" y="71" text-anchor="middle" fill="#ffd84d" font-size="11">★★★</text></svg>`; }
+
+/* ====================== ДЫБЫС (Web Audio API) ====================== */
+const SND = {on:true};
+let AC = null;
+function ac(){ try{ if(!AC){ const C = window.AudioContext || window.webkitAudioContext; if(!C) return null; AC = new C(); } if(AC.state === 'suspended') AC.resume(); }catch(e){ return null; } return AC; }
+function tone(f, d=.15, type='sine', v=.15, at=0, f2){
+  const a = ac(); if(!a || !SND.on) return;
+  const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05);
+}
+function noise(d=.3, v=.2, at=0, lp=1200){
+  const a = ac(); if(!a || !SND.on) return;
+  const t = a.currentTime + at, len = Math.floor(a.sampleRate*d), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+  for(let i=0;i<len;i++) ch[i] = (Math.random()*2 - 1)*(1 - i/len);
+  const s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = buf; fl.type = 'lowpass'; fl.frequency.value = lp; g.gain.value = v; s.connect(fl); fl.connect(g); g.connect(a.destination); s.start(t);
+}
+const sfx = {
+  click:()=>tone(660,.05,'square',.04),
+  good:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.17,'triangle',.13,i*.06)),
+  bad:()=>{ tone(220,.26,'sawtooth',.08,0,110); tone(150,.28,'square',.05,.08,80); },
+  laser:()=>tone(1500,.32,'sawtooth',.07,0,140),
+  boom:()=>{ noise(.6,.3,0,900); tone(90,.5,'sine',.22,0,35); },
+  pop:()=>{ noise(.18,.18,0,2400); tone(700,.1,'triangle',.08,0,1400); },
+  achieve:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,.24,'sine',.11,i*.09)),
+  coin:()=>{ tone(988,.08,'square',.06); tone(1319,.18,'square',.06,.08); },
+  step:()=>tone(520,.06,'triangle',.06),
+  whoosh:()=>noise(.45,.12,0,2600),
+  win:()=>[523,659,784,659,784,1047,1319].forEach((f,i)=>tone(f,.26,'triangle',.13,i*.12)),
+  lose:()=>[392,330,262,196].forEach((f,i)=>tone(f,.3,'sawtooth',.06,i*.18)),
+  lamp:(k)=>tone(300 + k*90, .09, 'triangle', .07),
+  tick:()=>tone(1200,.03,'square',.03),
+  flip:()=>{ noise(.1,.08,0,4000); tone(700,.06,'sine',.05); },
+  lvl:()=>[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>tone(f,.22,'triangle',.13,i*.1)),
+  unlock:()=>{ tone(400,.1,'square',.06); tone(800,.2,'square',.06,.1); }
+};
+
+/* ====================== БӨЛШЕКТЕР / САЛЮТ ====================== */
+const FX = {c:null, x:null, p:[], on:false};
+function fxInit(){
+  FX.c = $('#fx'); FX.x = FX.c.getContext('2d');
+  const rs = () => { const d = Math.min(2, window.devicePixelRatio || 1); FX.c.width = innerWidth*d; FX.c.height = innerHeight*d; FX.x.setTransform(d,0,0,d,0,0); };
+  rs(); addEventListener('resize', rs);
+}
+function burst(x, y, o={}){
+  let n = o.n || 40; if(RM) n = Math.ceil(n/5);
+  const colors = o.colors || ['#ffd84d','#35e08a','#22c8ff','#ff6bd6','#ffffff'], sp = o.speed || 7, life = o.life || 70;
+  for(let i=0;i<n;i++){
+    const a = Math.random()*Math.PI*2, s = sp*(.35 + Math.random());
+    FX.p.push({x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s - sp*.35, g:o.grav ?? .18, life, max:life, c:colors[i % colors.length], s:(o.size || 7)*(.5 + Math.random()), r:Math.random()*6, vr:(Math.random() - .5)*.4, sh:Math.random() < .5 ? 'r' : 'c'});
+  }
+  if(!FX.on){ FX.on = true; requestAnimationFrame(fxLoop); }
+}
+function fxLoop(){
+  const X = FX.x; X.clearRect(0,0,innerWidth,innerHeight);
+  FX.p = FX.p.filter(p => p.life > 0);
+  for(const p of FX.p){
+    p.life--; p.vy += p.g; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    X.globalAlpha = Math.max(0, p.life/p.max); X.fillStyle = p.c;
+    if(p.sh === 'c'){ X.beginPath(); X.arc(p.x, p.y, p.s/2, 0, 7); X.fill(); }
+    else { X.save(); X.translate(p.x, p.y); X.rotate(p.r); X.fillRect(-p.s/2, -p.s/4, p.s, p.s/2); X.restore(); }
+  }
+  X.globalAlpha = 1;
+  if(FX.p.length) requestAnimationFrame(fxLoop); else { FX.on = false; X.clearRect(0,0,innerWidth,innerHeight); }
+}
+function burstEl(el, o){ if(!el) return; const r = el.getBoundingClientRect(); burst(r.left + r.width/2, r.top + r.height/2, o); }
+function fireworks(ms){
+  const end = performance.now() + ms;
+  const tick = () => { burst(innerWidth*(.1 + Math.random()*.8), innerHeight*(.12 + Math.random()*.35), {n:60, speed:6, grav:.07, life:90}); if(Math.random() < .5) tone(200 + Math.random()*300, .3, 'sine', .03);
+    if(performance.now() < end) setTimeout(tick, RM ? 1200 : 380); };
+  tick();
+}
+function confettiRain(){ for(let i=0;i<8;i++) setTimeout(() => burst(innerWidth*Math.random(), -10, {n:40, speed:4, grav:.12, life:140}), i*120); }
+function shake(el){ if(!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+function flash(c){ const f = $('#flash'); f.style.setProperty('--fc', c || '#ff4d6d'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+function popPts(el, txt){ if(!el) return; const r = el.getBoundingClientRect(), d = document.createElement('div'); d.className = 'pop-pts'; d.textContent = txt; d.style.left = (r.left + r.width/2 - 20) + 'px'; d.style.top = (r.top - 10) + 'px'; document.body.appendChild(d); setTimeout(() => d.remove(), 1000); }
+function toast(ic, t, s, cls){ const el = document.createElement('div'); el.className = 'toast ' + (cls || ''); el.innerHTML = `<span class="ti">${ic}</span><span>${t}${s ? `<small>${s}</small>` : ''}</span>`; $('#toasts').appendChild(el); setTimeout(() => el.remove(), 3700); }
+
+/* ====================== СҰРАҚ ГЕНЕРАТОРЫ ====================== */
+function divSteps(n, b){
+  if(n === 0) return '<p>0 кез келген жүйеде 0.</p>';
+  const rows = []; let x = n;
+  while(x > 0){ const q = Math.floor(x/b), r = x % b; rows.push(`${x} : ${b} = ${q}, қалдық <b>${toB(r,16)}</b>${r >= 10 ? ` (${r} = ${toB(r,16)})` : ''}`); x = q; }
+  return `<ol class="steps">${rows.map(r => `<li>${r}</li>`).join('')}</ol><p>Қалдықтарды <b>төменнен жоғары</b> оқимыз → ${nb(toB(n,b), b)}</p>`;
+}
+function expSteps(s, b){
+  const d = s.split(''), L = d.length;
+  const terms = d.map((c,i) => `${c}·${b}<sup>${L-1-i}</sup>`).join(' + ');
+  const vals = d.map((c,i) => parseInt(c,16)*b**(L-1-i));
+  return `<ol class="steps"><li>Әр цифрды өз разрядының салмағына көбейтеміз: ${terms}</li><li>= ${vals.join(' + ')}</li><li>= <b>${vals.reduce((a,c) => a + c, 0)}</b></li></ol><p>Демек ${nb(s, b)} = ${nb(parseInt(s,b), 10)}</p>`;
+}
+function groupSteps(bin, g){
+  const pad = bin.padStart(Math.ceil(bin.length/g)*g, '0'), gr = pad.match(new RegExp(`.{${g}}`, 'g')), base = g === 4 ? 16 : 8;
+  return `<ol class="steps"><li>Оң жақтан бастап ${g} биттен топтаймыз (сол жағына 0 қосамыз): ${gr.join(' | ')}</li>${gr.map(x => `<li>${x}<sub>2</sub> = ${toB(parseInt(x,2),16)}</li>`).join('')}</ol><p>Жауап: ${nb(toB(parseInt(bin,2), base), base)}</p>`;
+}
+function ungroupSteps(s, base){
+  const g = base === 16 ? 4 : 3;
+  return `<ol class="steps">${s.split('').map(c => `<li>${c} → ${parseInt(c,16).toString(2).padStart(g,'0')}</li>`).join('')}<li>Әр цифр дәл ${g} битке айналады, сосын қатар жазамыз</li></ol><p>Жауап: ${nb(parseInt(s,base).toString(2), 2)}</p>`;
+}
+function addSteps(a, b){
+  const A = toB(a,2), B = toB(b,2), L = Math.max(A.length, B.length) + 1;
+  return `<pre class="steps" style="list-style:none;padding-left:0">  ${A.padStart(L,' ')}\n+ ${B.padStart(L,' ')}\n  ${'─'.repeat(L)}\n  ${toB(a+b,2).padStart(L,' ')}</pre><p>Ереже: 0+0=0, 0+1=1, 1+1=10 (0 жазып, 1-ді келесі разрядқа апарамыз), 1+1+1=11.</p>`;
+}
+function mkOpts(ans, list, ab){
+  const seen = new Set([ans]), out = [{v:ans, ok:true}];
+  for(const o of list){ if(o.v == null || o.v === '' || seen.has(o.v)) continue; seen.add(o.v); out.push(o); if(out.length === 4) break; }
+  let guard = 0;
+  while(out.length < 4 && guard++ < 50){
+    const n = parseInt(ans, ab) + rnd(-6, 6);
+    if(n < 0) continue;
+    const v = toB(n, ab); if(seen.has(v)) continue; seen.add(v);
+    out.push({v, why:`Бұл ${nb(v,ab)} = ${parseInt(v,ab)}₁₀, ал дұрыс жауап ${parseInt(ans,ab)}₁₀ мәніне тең болуы керек. Шешу жолын қайта тексер.`});
+  }
+  return shuffle(out);
+}
+function flipBit(n, k){ return n ^ (1 << k); }
+const GEN = {
+  d2b(lo, hi){
+    const n = rnd(lo, hi), ans = toB(n,2), L = ans.length, k = rnd(1, Math.max(1, L-2));
+    return {kind:'d2b', tag:'bin', ab:2, ans, html:`${nb(n,10)} санын <b>екілік</b> жүйеге аудар`, short:`${n}₁₀ → ?₂`,
+      opts:mkOpts(ans, [
+        {v:rev(ans), why:'Қалдықтарды жоғарыдан төмен оқыдың. Екілік сан соңғы қалдықтан бастап, яғни <b>төменнен жоғары</b> оқылады.'},
+        {v:toB(flipBit(n,0),2), why:`Соңғы бит қате. ${n} — ${n % 2 ? 'тақ' : 'жұп'} сан, сондықтан соңғы бит ${n % 2} болуы керек.`},
+        {v:toB(flipBit(n,k),2), why:`Салмағы ${2**k} разрядта қате бар. Тексер: барлық 1-лердің салмақтарын қоссаң, ${n} шығуы керек.`},
+        {v:ans + '0', why:'Соңына артық 0 жазылған. Бұл санды 2 есе үлкейтеді!'},
+        {v:/^[01]+$/.test(String(n)) ? null : String(n), why:'Бұл ондық жазу. Екілік санда тек 0 мен 1 цифрлары болады.'}
+      ], 2),
+      steps:divSteps(n,2), hint:`${n}-ді 2-ге бөле бер, әр қалдықты жазып отыр. Қалдықтарды төменнен жоғары оқы. Немесе 128, 64, 32, 16, 8, 4, 2, 1 салмақтарынан ${n} санын құрастыр.`};
+  },
+  b2d(lo, hi){
+    const n = rnd(lo, hi), bin = toB(n,2), ones = (bin.match(/1/g) || []).length, revv = parseInt(rev(bin),2), k = rnd(1, Math.max(1, bin.length - 2));
+    return {kind:'b2d', tag:'bin', ab:10, ans:String(n), html:`${nb(bin,2)} санын <b>ондық</b> жүйеге аудар`, short:`${bin}₂ → ?₁₀`,
+      opts:mkOpts(String(n), [
+        {v:String(revv), why:'Салмақтарды сол жақтан бастап санадың. Ең оң жақ разрядтың салмағы 1, солға қарай 2, 4, 8, 16… болып өседі.'},
+        {v:String(ones), why:'Сен бірліктерді жай санадың. Әр 1 цифры өз разрядының салмағына тең: 1, 2, 4, 8, 16…'},
+        {v:String(n + 2**k), why:`Бір разрядтың салмағы артық қосылды (${2**k}). Әр 1-дің салмағын жазып, қайта қос.`},
+        {v:bin.length <= 6 && bin !== String(n) ? bin : null, why:`Екілік жазуды ондық сан деп қабылдадың. ${bin}₂ — «бір мың…» емес, ол екілік код!`}
+      ], 10),
+      steps:expSteps(bin,2), hint:'Оң жақтан солға қарай салмақтарды жаз: 1, 2, 4, 8, 16… Тек 1 тұрған разрядтардың салмақтарын қос.'};
+  },
+  d2h(lo, hi){
+    const n = rnd(lo, hi), ans = toB(n,16), hi4 = n >> 4, lo4 = n & 15;
+    return {kind:'d2h', tag:'hex', ab:16, ans, html:`${nb(n,10)} санын <b>он алтылық</b> жүйеге аудар`, short:`${n}₁₀ → ?₁₆`,
+      opts:mkOpts(ans, [
+        {v:(hi4 >= 10 || lo4 >= 10) ? `${hi4 || ''}${lo4}` : null, why:`10–15 қалдықтары бір таңбамен жазылады: 10=A, 11=B, 12=C, 13=D, 14=E, 15=F. Мысалы, ${Math.max(hi4,lo4)} = ${toB(Math.max(hi4,lo4),16)}.`},
+        {v:rev(ans), why:'Цифрлардың реті ауысқан. Қалдықтар төменнен жоғары оқылады: алдымен 16-лар саны, сосын соңғы қалдық.'},
+        {v:toB(n+1,16), why:'16-ға бөлгенде арифметикалық қате кетті. Бүтін бөлігі мен қалдығын қайта есепте.'},
+        {v:String(n), why:'Бұл санның ондық жазуы. Оны 16-ға бөліп, 16-лық цифрларға айналдыру керек.'}
+      ], 16),
+      steps:divSteps(n,16), hint:`${n}-ді 16-ға бөл: бүтін бөлігі — бірінші цифр, қалдығы — екінші цифр. 10–15 → A–F.`};
+  },
+  h2d(lo, hi){
+    const n = rnd(lo, hi), h = toB(n,16), a = n >> 4, b = n & 15;
+    return {kind:'h2d', tag:'hex', ab:10, ans:String(n), html:`${nb(h,16)} санын <b>ондық</b> жүйеге аудар`, short:`${h}₁₆ → ?₁₀`,
+      opts:mkOpts(String(n), [
+        {v:String(a*10 + b), why:`Бірінші цифрдың салмағы 10 емес, <b>16</b>: ${a}·16 + ${b} = ${n}.`},
+        {v:String(a + b), why:'Цифрларды жай қостың. Позициялық жүйеде әр цифр өз салмағына көбейтіледі.'},
+        {v:String(b*16 + a), why:'Салмақтарды ауыстырдың: оң жақтағы цифрдың салмағы 1, сол жақтағысынікі 16.'},
+        {v:String(n + 16), why:'Бірінші цифрды бір бірлікке артық есептедің. Әріптерді тексер: A=10, B=11, C=12, D=13, E=14, F=15.'}
+      ], 10),
+      steps:expSteps(h,16), hint:'Сол жақ цифрды 16-ға көбейт те, оң жақ цифрды қос. Әріптер: A=10 … F=15.'};
+  },
+  d2o(lo, hi){
+    const n = rnd(lo, hi), ans = toB(n,8);
+    return {kind:'d2o', tag:'oct', ab:8, ans, html:`${nb(n,10)} санын <b>сегіздік</b> жүйеге аудар`, short:`${n}₁₀ → ?₈`,
+      opts:mkOpts(ans, [
+        {v:rev(ans), why:'Қалдықтарды керісінше оқыдың. Сегіздік сан соңғы қалдықтан бастап оқылады.'},
+        {v:toB(n+1,8), why:'8-ге бөлуде қате кетті. Әр қадамды қайта тексер.'},
+        {v:toB(n,16) !== ans ? toB(n,16) : null, why:'Бұл 16-лық жазу. Сегіздікке аудару үшін 8-ге бөлеміз.'},
+        {v:String(n), why:'Бұл ондық жазу ғой. 8-ге бөліп, қалдықтарды жаз.'}
+      ], 8),
+      steps:divSteps(n,8), hint:`${n}-ді 8-ге бөле бер, қалдықтарды төменнен жоғары оқы. Сегіздікте тек 0–7 цифрлары бар.`};
+  },
+  o2d(lo, hi){
+    const n = rnd(lo, hi), o = toB(n,8), dd = o.split('').map(Number);
+    return {kind:'o2d', tag:'oct', ab:10, ans:String(n), html:`${nb(o,8)} санын <b>ондық</b> жүйеге аудар`, short:`${o}₈ → ?₁₀`,
+      opts:mkOpts(String(n), [
+        {v:o, why:'Сегіздік жазуды ондық сан деп оқыдың. Сегіздікте разряд салмақтары 1, 8, 64…, ал 10, 100 емес.'},
+        {v:String(dd.reduce((a,c) => a + c, 0)), why:'Цифрларды жай қостың. Әр цифрды салмағына (1, 8, 64) көбейт.'},
+        {v:String(parseInt(rev(o),8)), why:'Салмақтарды сол жақтан бастадың. Ең оң жақ цифрдың салмағы 1.'},
+        {v:String(n + 8), why:'Бір разрядта 8-ге қате кетті. Қайта есепте.'}
+      ], 10),
+      steps:expSteps(o,8), hint:'Оң жақтан салмақтар: 1, 8, 64. Әр цифрды салмағына көбейтіп, қос.'};
+  },
+  b2h(lo, hi){
+    const n = rnd(lo, hi), bin = toB(n,2), ans = toB(n,16);
+    const leftGroup = bin.length % 4 ? (bin.match(/.{1,4}/g).map(x => toB(parseInt(x,2),16)).join('')) : null;
+    return {kind:'b2h', tag:'hex', ab:16, ans, html:`${nb(bin,2)} санын <b>он алтылық</b> жүйеге аудар`, short:`${bin}₂ → ?₁₆`,
+      opts:mkOpts(ans, [
+        {v:leftGroup, why:'Төрттікке <b>оң жақтан</b> бастап бөлу керек. Сол жақтан бөлсең, топтар ығысып кетеді.'},
+        {v:rev(ans), why:'Топтардың реті ауысқан. Цифрларды топтардың өз ретімен жаз.'},
+        {v:String(n), why:'Бұл — ондық мән. 16-лық жазу керек: әр 4 бит бір 16-лық цифрға тең.'},
+        {v:toB(n ^ 1,16), why:'Бір тетрада қате аударылды. 4 биттің салмақтары: 8, 4, 2, 1.'}
+      ], 16),
+      steps:groupSteps(bin,4), hint:'Биттерді оң жақтан бастап 4-тен топта. Әр топ — бір 16-лық цифр (8-4-2-1 салмақтары).'};
+  },
+  h2b(lo, hi){
+    const n = rnd(lo, hi), h = toB(n,16), ans = toB(n,2), lo4 = n & 15;
+    return {kind:'h2b', tag:'hex', ab:2, ans, html:`${nb(h,16)} санын <b>екілік</b> жүйеге аудар`, short:`${h}₁₆ → ?₂`,
+      opts:mkOpts(ans, [
+        {v:h.length > 1 && lo4 < 8 ? toB(n >> 4,2) + toB(lo4,2) : null, why:`Әр 16-лық цифр дәл 4 битке аударылады: ${toB(lo4,16)} = ${lo4.toString(2).padStart(4,'0')}, жай ғана ${lo4.toString(2)} емес.`},
+        {v:rev(ans), why:'Биттердің реті кері болып кетті.'},
+        {v:toB(n ^ 2,2), why:'Бір тетрада қате. Цифрды 8-4-2-1 салмақтарымен қайта тексер.'},
+        {v:String(n), why:'Бұл — ондық мән, ал екілік жазу керек.'}
+      ], 2),
+      steps:ungroupSteps(h,16), hint:'Әр 16-лық цифрды 4 битке айналдыр (мысалы, A = 1010, 3 = 0011), сосын қатар жаз.'};
+  },
+  b2o(lo, hi){
+    const n = rnd(lo, hi), bin = toB(n,2), ans = toB(n,8);
+    const leftGroup = bin.length % 3 ? bin.match(/.{1,3}/g).map(x => parseInt(x,2)).join('') : null;
+    return {kind:'b2o', tag:'oct', ab:8, ans, html:`${nb(bin,2)} санын <b>сегіздік</b> жүйеге аудар`, short:`${bin}₂ → ?₈`,
+      opts:mkOpts(ans, [
+        {v:leftGroup, why:'Үштікке <b>оң жақтан</b> бастап бөлу керек. Сол жақтан бастасаң, топтар ығысады.'},
+        {v:toB(n,16) !== ans ? toB(n,16) : null, why:'Бұл 16-лық жауап (4 биттен топтадың). Сегіздік үшін 3 биттен топтаймыз.'},
+        {v:rev(ans), why:'Топтардың реті ауысқан.'},
+        {v:String(n), why:'Бұл ондық мән. Сегіздік жазу керек.'}
+      ], 8),
+      steps:groupSteps(bin,3), hint:'Биттерді оң жақтан бастап 3-тен топта. Әр топ — бір сегіздік цифр (4-2-1 салмақтары).'};
+  },
+  add(lo, hi){
+    const a = rnd(lo, hi), b = rnd(lo, hi), ans = toB(a+b,2), A = toB(a,2), B = toB(b,2);
+    return {kind:'add', tag:'bin', ab:2, ans, html:`Екілік сандарды қос: ${nb(A,2)} + ${nb(B,2)} = ?`, short:`${A}₂ + ${B}₂`,
+      opts:mkOpts(ans, [
+        {v:toB(a | b,2), why:'Тасымалды ұмыттың: 1 + 1 = 10₂, яғни 0 жазып, 1-ді келесі разрядқа апарамыз.'},
+        {v:toB(a ^ b,2), why:'1 + 1 болған жерде тасымалданған бірлік жоғалып кетті.'},
+        {v:toB(a+b+1,2), why:'Артық тасымал қосылды. Әр бағанды қайта тексер.'},
+        {v:String(parseInt(A,10) + parseInt(B,10)), why:'Екілік сандарды ондық сандар сияқты қостың. Екілікте 2 цифры жоқ!'}
+      ], 2),
+      steps:addSteps(a,b), hint:'Оң жақтан бастап бағанмен қос: 1 + 1 = 10 → 0 жазып, 1-ді келесі бағанға апар.'};
+  },
+  cmp(lv){
+    const bases = shuffle([2,8,10,16]).slice(0,2), va = rnd(5, lv > 2 ? 200 : 60);
+    const vb = Math.random() < .3 ? va : Math.max(1, va + pick([-3,-2,-1,1,2,3,5]));
+    const A = toB(va, bases[0]), B = toB(vb, bases[1]);
+    const ans = va > vb ? 'Бірінші үлкен' : va < vb ? 'Екінші үлкен' : 'Тең';
+    const why = `${nb(A,bases[0])} = ${va}₁₀, ал ${nb(B,bases[1])} = ${vb}₁₀. Алдымен екеуін де ондыққа аудар, сосын салыстыр.`;
+    const opts = shuffle(['Бірінші үлкен','Екінші үлкен','Тең'].map(v => ({v, ok:v === ans, why})));
+    return {kind:'cmp', tag:bases.includes(16) ? 'hex' : 'bin', ab:null, ans, html:`Қайсысы үлкен: ${nb(A,bases[0])} немесе ${nb(B,bases[1])}?`, short:`${A}₍${bases[0]}₎ ? ${B}₍${bases[1]}₎`,
+      opts, steps:`<p>${why}</p>`, hint:'Екі санды да ондық жүйеге аударып, сосын салыстыр.'};
+  },
+  digit(){
+    const base = pick([2,8,16]), max = base - 1;
+    const dig = base === 2 ? '01' : base === 8 ? '01234567' : '0123456789ABCDEF';
+    const mk = () => { let s = dig[rnd(1, max)]; for(let i=0;i<rnd(2,3);i++) s += dig[rnd(0, max)]; return s; };
+    const bad = base === 2 ? pick(['2','3','5']) : base === 8 ? pick(['8','9']) : pick(['G','H','Z']);
+    let inv = mk(); const pos = rnd(0, inv.length - 1); inv = inv.slice(0,pos) + bad + inv.slice(pos+1);
+    const valid = new Set(); while(valid.size < 3) valid.add(mk());
+    const opts = shuffle([{v:inv, ok:true}, ...[...valid].map(v => ({v, why:`«${v}» дұрыс жазу: барлық цифр ${base === 16 ? '0–9 және A–F' : '0–' + max} аралығында.`}))]);
+    return {kind:'digit', tag:base === 16 ? 'hex' : 'bin', ab:null, ans:inv, html:`Қай жазу <b>${BS[base]}</b> жүйеде бола <b>АЛМАЙДЫ</b>?`, short:`${BS[base]} жүйеде жоқ сан`,
+      opts, steps:`<p>«${inv}» жазуында «${bad}» таңбасы бар, ал ${BS[base]} жүйеде тек ${base === 16 ? '0–9 және A–F' : '0–' + max} таңбалары қолданылады.</p>`,
+      hint:`${BS[base]} жүйеде ең үлкен цифр — ${toB(max,16)}. Одан үлкен таңбаны ізде.`};
+  }
+};
+const POOLS = {
+  1:[()=>GEN.d2b(3,15), ()=>GEN.b2d(3,15), ()=>GEN.digit(), ()=>GEN.cmp(1), ()=>GEN.d2b(8,31)],
+  2:[()=>GEN.d2b(16,63), ()=>GEN.b2d(16,63), ()=>GEN.d2h(26,120), ()=>GEN.h2d(26,120), ()=>GEN.d2o(9,63), ()=>GEN.b2o(9,63), ()=>GEN.add(2,7), ()=>GEN.cmp(2)],
+  3:[()=>GEN.d2b(64,255), ()=>GEN.b2d(64,255), ()=>GEN.b2h(40,255), ()=>GEN.h2b(26,255), ()=>GEN.o2d(64,255), ()=>GEN.h2d(100,255), ()=>GEN.add(5,15), ()=>GEN.cmp(3)]
+};
+const TYPED = {
+  1:[()=>GEN.d2b(5,31), ()=>GEN.b2d(5,31), ()=>GEN.d2b(16,63)],
+  2:[()=>GEN.d2o(9,63), ()=>GEN.o2d(9,63), ()=>GEN.d2h(26,200), ()=>GEN.h2d(26,200)],
+  3:[()=>GEN.b2h(40,255), ()=>GEN.h2b(26,255), ()=>GEN.add(3,15), ()=>GEN.d2b(64,255), ()=>GEN.b2d(64,255)]
+};
+let LASTQ = '';
+function genQ(level, typed){
+  const pool = (typed ? TYPED : POOLS)[level];
+  let q, g = 0;
+  do { q = pick(pool)(); } while(q.short === LASTQ && g++ < 10);
+  LASTQ = q.short; return q;
+}
+function optLabel(o, q){ return q.ab ? nb(o.v, q.ab) : esc(o.v); }
+
+/* ====================== ПРОФИЛЬ / САҚТАУ ====================== */
+const MEM = {};
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); if(v != null) return JSON.parse(v); }catch(e){} return k in MEM ? MEM[k] : d; },
+  set(k, v){ MEM[k] = v; try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let P = null;
+function newProfile(o){
+  return Object.assign({id:'p' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), name:'', cls:'', pin:'', robot:'algo', xp:0, coins:60,
+    stars:{}, best:{}, ach:{}, certs:{}, bits:[], owned:[], quests:{day:'', list:[], doneCount:0}, stats:{correct:0, wrong:0, helped:0, games:0},
+    streak:0, demo:false, gold:false, created:Date.now(),
+    rolls:6, board:{w:1, worlds:{}, laps:0, seen:{}}, inv:{}, cap:20, toys:[], accs:[], acc:null, ev:[], coupons:0, boost:{}, caseClosed:false}, o);
+}
+const profiles = () => store.get('bq_profiles', []);
+function saveP(){
+  if(!P) return;
+  if(P.demo){ store.set('bq_demo', P); return; }
+  const ps = profiles(), i = ps.findIndex(x => x.id === P.id);
+  if(i >= 0) ps[i] = P; else ps.push(P);
+  store.set('bq_profiles', ps);
+}
+const lvlOf = xp => { let l = 0; while(l + 1 < LEVELS.length && xp >= LEVELS[l+1]) l++; return l + 1; };
+const robotOf = () => ROBOTS.find(r => r.id === P.robot) || ROBOTS[0];
+function owns(r){ return P.demo || (r.secret ? P.gold : (r.lvl <= lvlOf(P.xp) || P.owned.includes(r.id))); }
+const xpMul = () => P.robot === 'algo' ? 1.1 : P.robot === 'gold' ? 1.25 : 1;
+const coinMul = () => (P.robot === 'baytik' || P.robot === 'gold') ? 1.25 : 1;
+const extraLife = () => (P.robot === 'nolbir' || P.robot === 'gold') ? 1 : 0;
+const extraTime = () => (P.robot === 'turbo' ? 10 : 0) + ((G && G.bonusTime) || 0);
+const comboStep = () => P.robot === 'oktava' ? 2 : 3;
+const hexMul = () => P.robot === 'hexa' ? 1.5 : 1;
+const totalStars = () => MODES.reduce((a,m) => a + (P.stars[m.id] || 0), 0);
+const unlocked = i => P.demo || i === 0 || (P.stars[MODES[i-1].id] || 0) >= 1;
+function today(){ const d = new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function ensureDaily(){
+  if(P.quests.day === today() && P.quests.list.length) return;
+  const r = seeded(hashStr(today() + P.id)), pool = [...DAILY].sort(() => r() - .5).slice(0,3);
+  if(P.quests.day) P.rolls = (P.rolls || 0) + 5;
+  P.quests = {day:today(), list:pool.map(q => ({id:q.id, p:0, claimed:false})), doneCount:P.quests.doneCount || 0};
+  saveP();
+}
+function track(ev, n=1){
+  if(!P) return; let ch = false;
+  for(const q of P.quests.list){
+    const d = DAILY.find(x => x.id === q.id);
+    if(d && d.ev === ev && q.p < d.n){ q.p = Math.min(d.n, q.p + n); ch = true; if(q.p >= d.n) toast('📜','Квест орындалды!', d.t + '. Сыйлықты «Квесттер» бөлімінен ал.', 'cy'); }
+  }
+  if(ch){ saveP(); qdot(); }
+}
+function qdot(){ const n = P.quests.list.filter(q => { const d = DAILY.find(x => x.id === q.id); return d && q.p >= d.n && !q.claimed; }).length; const el = $('#qdot'); if(el){ el.hidden = !n; el.textContent = n; } }
+function award(id){
+  if(!P || P.ach[id]) return; const a = ACH.find(x => x.id === id); if(!a) return;
+  P.ach[id] = Date.now(); saveP();
+  toast(a.ic, 'Жетістік ашылды!', a.n); setTimeout(sfx.achieve, 200);
+}
+let LVQUEUE = [];
+function addXP(n){
+  const before = lvlOf(P.xp); P.xp += n; const after = lvlOf(P.xp);
+  if(after > before){ LVQUEUE.push(after); if(after >= 5) award('lvl5'); }
+}
+function collectBit(id, el){
+  if(P.bits.includes(id)) return;
+  P.bits.push(id); saveP(); sfx.coin(); burstEl(el, {n:50, colors:['#7ef9ff','#22c8ff','#fff']});
+  const h = HIDDEN.find(x => x.id === id);
+  toast('🔎', `Жасырын бит табылды: ${h.v}`, `${P.bits.length}/8 бит жиналды`, 'cy');
+  el.remove(); track('hiddenBit');
+  if(P.bits.length >= 8) award('bits8');
+}
+function hbHTML(id){ if(!P || P.bits.includes(id)) return ''; const h = HIDDEN.find(x => x.id === id); return `<button class="hbit" data-hb="${id}" style="${h.pos}" aria-label="Жасырын бит">${h.v}</button>`; }
+document.addEventListener('click', e => { const b = e.target.closest('[data-hb]'); if(b){ e.stopPropagation(); collectBit(b.dataset.hb, b); } }, true);
+
+/* ====================== МОДАЛЬ ====================== */
+function openModal(id, html, o={}){
+  closeModal(id);
+  const closable = o.closable !== false;
+  const m = document.createElement('div'); m.className = 'modal ' + (o.cls || ''); m.id = 'm-' + id;
+  m.innerHTML = `<div class="sheet ${o.narrow ? 'narrow' : ''}" role="dialog" aria-modal="true">${closable ? '<button class="x" data-close aria-label="Жабу">✕</button>' : ''}${html}</div>`;
+  if(closable) m.addEventListener('click', e => { if(e.target === m || e.target.closest('[data-close]')){ sfx.click(); closeModal(id); if(o.onClose) o.onClose(); } });
+  $('#modals').appendChild(m);
+  return $('.sheet', m);
+}
+function closeModal(id){ const m = $('#m-' + id); if(m) m.remove(); }
+function confirmBox(text, yes, no){
+  const sh = openModal('confirm', `<h2 class="m-title">${text}</h2><div class="act" style="margin-top:14px"><button class="btn red" id="cfY">Иә</button><button class="btn ghost" id="cfN">Жоқ</button></div>`, {cls:'top2', narrow:true, onClose:no});
+  $('#cfY', sh).onclick = () => { closeModal('confirm'); yes(); };
+  $('#cfN', sh).onclick = () => { closeModal('confirm'); if(no) no(); };
+}
+addEventListener('keydown', e => { if(e.key !== 'Escape') return; const ms = $$('#modals .modal'), top = ms[ms.length-1]; if(top){ const x = $('[data-close]', top); if(x) x.click(); } });
+
+/* ====================== КІРУ / ТІРКЕЛУ ====================== */
+let AUTH = {tab:'login', robot:'algo', sel:null};
+function renderAuth(){
+  const ps = profiles();
+  if(!ps.length && AUTH.tab === 'login') AUTH.tab = 'reg';
+  const bin = Array.from({length:120}, () => Math.random() < .5 ? 0 : 1).join('');
+  $('#auth').innerHTML = `<div class="auth">
+    <div class="hero">
+      <div class="eyebrow">7-сынып · Информатика · Санау жүйелері</div>
+      <h1 class="logo">Бит-<span>Квест</span><small>Кибер-қаланы екілік вирустан құтқар!</small></h1>
+      <p class="lead">ГЛИТЧ вирусы қаладағы барлық сандарды шифрлап тастады. Роботыңды таңда, 7 станцияда санау жүйелерін меңгер: екілік, сегіздік, ондық, он алтылық. XP жина, деңгей көтер, лидер бол!</p>
+      <div class="binrain"><span>${bin}${bin}</span></div>
+      <div class="parade">${ROBOTS.slice(0,6).map(r => `<div title="${r.n}">${robotSVG(r)}</div>`).join('')}<div style="width:70px">${virusSVG()}</div></div>
+    </div>
+    <div class="card auth-card">
+      <div class="seg"><button class="${AUTH.tab === 'login' ? 'on' : ''}" data-t="login">Кіру</button><button class="${AUTH.tab === 'reg' ? 'on' : ''}" data-t="reg">Тіркелу</button></div>
+      <div id="authBody"></div>
+      <button class="btn demo-btn wide big" id="demoBtn">🎮 Демо режим: бәрі ашық</button>
+      <p class="note">Профильдер осы құрылғыдағы браузерде сақталады. PIN — профиліңді достарыңнан қорғайтын қарапайым 4 цифр.</p>
+    </div></div>`;
+  $$('.seg button').forEach(b => b.onclick = () => { sfx.click(); AUTH.tab = b.dataset.t; renderAuth(); });
+  $('#demoBtn').onclick = startDemo;
+  const body = $('#authBody');
+  if(AUTH.tab === 'reg'){
+    body.innerHTML = `<form id="regF" class="auth-card" novalidate>
+      <div class="field"><label for="rName">Атың</label><input class="inp" id="rName" maxlength="20" placeholder="Мысалы: Айару" autocomplete="off"></div>
+      <div class="row2c"><div class="field"><label for="rCls">Сынып</label><input class="inp" id="rCls" maxlength="6" placeholder="7А" autocomplete="off"></div>
+      <div class="field"><label for="rPin">PIN (4 цифр)</label><input class="inp" id="rPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="new-password"></div></div>
+      <div class="field"><label>Бастапқы роботың</label><div class="rpick">${ROBOTS.slice(0,3).map(r => `<button type="button" class="rp ${AUTH.robot === r.id ? 'on' : ''}" data-r="${r.id}">${robotSVG(r)}${r.n}<small class="muted">${r.perk}</small></button>`).join('')}</div></div>
+      <p class="err" id="rErr" hidden></p>
+      <button class="btn big wide" type="submit">🚀 Тіркелу және бастау</button></form>`;
+    $$('.rp', body).forEach(b => b.onclick = () => { sfx.click(); AUTH.robot = b.dataset.r; $$('.rp', body).forEach(x => x.classList.toggle('on', x === b)); });
+    $('#regF').onsubmit = e => {
+      e.preventDefault();
+      const name = $('#rName').value.trim(), cls = $('#rCls').value.trim(), pin = $('#rPin').value.trim(), err = $('#rErr');
+      const fail = t => { err.hidden = false; err.textContent = t; shake(err); sfx.bad(); };
+      if(name.length < 2) return fail('Атыңды жаз (кемінде 2 әріп).');
+      if(!/^\d{4}$/.test(pin)) return fail('PIN дәл 4 цифрдан тұруы керек.');
+      if(profiles().some(p => p.name.toLowerCase() === name.toLowerCase() && p.cls.toLowerCase() === cls.toLowerCase())) return fail('Бұл атпен профиль бар. «Кіру» қойындысын аш.');
+      P = newProfile({name, cls, pin, robot:AUTH.robot}); saveP(); store.set('bq_last', P.id);
+      enterMain(true);
+    };
+  } else {
+    body.innerHTML = `<div class="field"><label>Профиліңді таңда</label><div class="plist">${ps.map(p => `<button class="pitem ${AUTH.sel === p.id ? 'on' : ''}" data-p="${p.id}">${robotSVG(p.robot)}<span><b>${esc(p.name)}</b><small>${esc(p.cls || '—')} · ${lvlOf(p.xp)}-деңгей · ${p.xp} XP</small></span><span>${AUTH.sel === p.id ? '✓' : '›'}</span></button>`).join('')}</div></div>
+      <form id="logF" class="auth-card" novalidate ${AUTH.sel ? '' : 'hidden'}>
+        <div class="field"><label for="lPin">PIN</label><input class="inp" id="lPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="current-password"></div>
+        <p class="err" id="lErr" hidden></p><button class="btn big wide" type="submit">▶ Кіру</button></form>`;
+    $$('.pitem', body).forEach(b => b.onclick = () => { sfx.click(); AUTH.sel = b.dataset.p; renderAuth(); setTimeout(() => { const i = $('#lPin'); if(i) i.focus(); }, 50); });
+    const f = $('#logF');
+    if(f) f.onsubmit = e => {
+      e.preventDefault();
+      const p = profiles().find(x => x.id === AUTH.sel), pin = $('#lPin').value.trim();
+      if(!p || p.pin !== pin){ const er = $('#lErr'); er.hidden = false; er.textContent = 'PIN қате. Қайта көр.'; shake(er); sfx.bad(); return; }
+      P = newProfile(p); store.set('bq_last', P.id); enterMain(false);
+    };
+  }
+}
+function startDemo(){
+  ac(); sfx.unlock();
+  P = newProfile(Object.assign({}, store.get('bq_demo', {}), {id:'demo', name:'Демо ойыншы', cls:'Мұғалім', demo:true}));
+  if(!P.robot) P.robot = 'algo';
+  if(!P.demoInit){ P.coins = Math.max(P.coins, 5000); P.inv = {shield:2, key:1, gdice:2, tele:1, xp2:1, coin2:1, clock:1}; P.coupons = 2; P.accs = ['cap']; P.demoInit = true; }
+  saveP(); enterMain(true);
+}
+function logout(){ confirmBox('Профильден шығасың ба?', () => { P = null; $('#main').hidden = true; $('#helperFab').hidden = true; $('#auth').hidden = false; AUTH.sel = null; renderAuth(); window.scrollTo(0,0); }); }
+
+/* ====================== НЕГІЗГІ ЭКРАН ====================== */
+let VIEW = 'map';
+let shownXP = null;
+function updateHUD(){
+  if(!P) return;
+  const R = robotOf(), lv = lvlOf(P.xp), a = LEVELS[lv-1], b = LEVELS[lv] ?? (a + 1000);
+  $('#hudAva').innerHTML = myBot();
+  $('#hudName').textContent = P.name + (P.cls ? ' · ' + P.cls : '');
+  $('#hudTitle').textContent = TITLES[lv-1];
+  $('#hudLvl').textContent = lv;
+  $('#hudXp').style.width = clamp((P.xp - a)/(b - a)*100, 0, 100) + '%';
+  $('#hudXpTxt').textContent = lv >= LEVELS.length ? `${P.xp} XP · ең жоғары деңгей` : `${P.xp} / ${b} XP · келесі деңгей: ${TITLES[lv]}`;
+  $('#hudCoins').textContent = P.coins;
+  $('#hudStreak').textContent = P.streak;
+  $('#hudStars').textContent = totalStars();
+  $('#hudRolls').textContent = P.demo ? '∞' : P.rolls;
+  $('#bagN').textContent = invCount() + P.toys.length + P.ev.length;
+  if(P.coins >= 1000) award('rich');
+  updateTeach();
+  $('#demoTag').hidden = !P.demo;
+  $('#fabAva').innerHTML = robotSVG(HELPER);
+  qdot();
+}
+function enterMain(isNew){
+  ac();
+  $('#auth').hidden = true; $('#main').hidden = false; $('#play').hidden = true; $('#helperFab').hidden = false;
+  ensureDaily(); updateHUD(); showView('map');
+  window.scrollTo(0,0);
+  if(isNew){ sfx.win(); confettiRain(); setTimeout(() => openHelper('welcome'), 700); }
+  else toast('👋', `Қош келдің, ${P.name}!`, `${lvlOf(P.xp)}-деңгей · ${TITLES[lvlOf(P.xp)-1]}`, 'cy');
+}
+function showView(v){
+  VIEW = v; $$('#tabs .tab').forEach(t => t.classList.toggle('on', t.dataset.v === v));
+  const fn = {map:renderMap, shop:renderShop, bag:renderBag, quests:renderQuests, leaders:renderLeaders, ach:renderAch, certs:renderCerts, garage:renderGarage, lab:renderLab}[v];
+  fn(); updateHUD();
+}
+
+/* ---------- 3D карта ---------- */
+const VIEW3D = {tilt:50, rot:-12};
+const DECO = [[8,18],[22,10],[36,6],[80,8],[92,28],[74,30],[44,28],[8,58],[44,60],[90,86],[30,92],[52,94],[94,70],[6,38],[72,64],[34,56],[16,66],[82,40]];
+function bldHTML(cls, style){ return `<div class="bld ${cls}" style="${style}"><i class="fn"></i><i class="fw"></i><i class="fe"></i><i class="fs"></i><i class="roof"></i></div>`; }
+function storyNext(){ const i = MODES.findIndex((m, k) => unlocked(k) && !(P.stars[m.id] >= 1)); return i; }
+function applyView(){ const st = $('#stage'); if(!st) return; st.style.setProperty('--tilt', VIEW3D.tilt + 'deg'); st.style.setProperty('--rot', VIEW3D.rot + 'deg'); }
+let dragInit = false, DRAG = null;
+function initDrag(){
+  const st = $('#stage'); if(!st) return;
+  st.addEventListener('pointerdown', e => { DRAG = {x:e.clientX, y:e.clientY, rot:VIEW3D.rot, tilt:VIEW3D.tilt, mouse:e.pointerType === 'mouse', moved:false, st}; });
+  if(!dragInit){
+    dragInit = true;
+    addEventListener('pointermove', e => {
+      if(!DRAG) return; const dx = e.clientX - DRAG.x, dy = e.clientY - DRAG.y;
+      if(!DRAG.moved && Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if(!DRAG.moved){ DRAG.moved = true; DRAG.st.classList.add('dragging'); }
+      VIEW3D.rot = DRAG.rot + dx*.35; if(DRAG.mouse) VIEW3D.tilt = clamp(DRAG.tilt - dy*.25, 25, 65); applyView();
+    });
+    const end = () => { if(DRAG){ DRAG.st.classList.remove('dragging'); DRAG = null; } };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  }
+  $$('[data-view]').forEach(b => b.onclick = () => { const v = b.dataset.view;
+    if(v === 'left') VIEW3D.rot -= 45; if(v === 'right') VIEW3D.rot += 45;
+    if(v === 'up') VIEW3D.tilt = clamp(VIEW3D.tilt - 8, 25, 65); if(v === 'down') VIEW3D.tilt = clamp(VIEW3D.tilt + 8, 25, 65);
+    if(v === 'reset'){ VIEW3D.tilt = 50; VIEW3D.rot = -12; } applyView(); });
+}
+function openIntro(i){
+  const m = MODES[i], best = P.best[m.id];
+  const sh = openModal('intro', `<div class="hbub"><div class="hav2">${robotSVG(HELPER)}</div><div class="speech"><b>${m.chap}</b><br>${m.story}</div></div>
+    <h2 class="m-title" style="margin-top:14px">${m.ic} ${m.n}</h2>
+    <p class="m-sub">${m.d}</p>
+    <ul class="steps" style="font-family:var(--f-b)">${m.how.map(h => `<li>${h}</li>`).join('')}</ul>
+    <div class="rgrid" style="margin:12px 0"><div class="rbox"><small>Жұлдыз</small><b>${starsHTML(P.stars[m.id] || 0)}</b></div><div class="rbox"><small>Ең жақсы</small><b>${best != null ? best + (m.id === 'race' ? ' с' : '') : '—'}</b></div><div class="rbox"><small>Сыйлық</small><b>до ${m.xp} XP</b></div><div class="rbox"><small>Робот</small><b style="font-size:1rem">${robotOf().n}</b></div></div>
+    <p class="note">Роботыңның артықшылығы: ${robotOf().perk}. Қиналсаң, «Көмекші» батырмасын бас: Профессор Байт кеңес береді және шешу жолын көрсетеді.</p>
+    <div class="act" style="margin-top:14px"><button class="btn big" id="goPlay">▶ Бастау</button></div>`);
+  $('#goPlay', sh).onclick = () => { closeModal('intro'); startMode(m.id); };
+}
+
+/* ---------- Лидерлер ---------- */
+let LBTAB = 'xp';
+function renderLeaders(){
+  const meta = {xp:{n:'XP', f:x => x.xp, s:-1, u:' XP'}, race:{n:'Жарыс рекорды', f:x => x.race, s:1, u:' с'}, meteor:{n:'Метеор', f:x => x.meteor, s:-1, u:''}, speed:{n:'Жылдам аудару', f:x => x.speed, s:-1, u:''}}[LBTAB];
+  const rows = profiles().map(p => ({n:p.name, cls:p.cls, r:p.robot, xp:p.xp, lv:lvlOf(p.xp), race:p.best.race, meteor:p.best.meteor, speed:p.best.speed, me:P && !P.demo && p.id === P.id}));
+  if(P.demo) rows.push({n:P.name, cls:P.cls, r:P.robot, xp:P.xp, lv:lvlOf(P.xp), race:P.best.race, meteor:P.best.meteor, speed:P.best.speed, me:true});
+  BOTS.forEach(b => rows.push({n:b.n, cls:'', r:b.r, xp:b.xp, lv:lvlOf(b.xp), race:b.race, meteor:b.meteor, speed:b.speed, bot:true}));
+  const list = rows.filter(r => meta.f(r) != null).sort((a,b) => (meta.f(a) - meta.f(b))*meta.s);
+  const medal = i => ['🥇','🥈','🥉'][i] || (i + 1);
+  $('#view').innerHTML = `${hbHTML('leaders')}<div class="vh"><h2>🏆 Лидерлер кестесі</h2><span class="muted">Осы құрылғыдағы ойыншылар және роботтар</span></div>
+    <div class="subtabs">${['xp','race','meteor','speed'].map(k => `<button class="${LBTAB === k ? 'on' : ''}" data-lb="${k}">${{xp:'⭐ XP', race:'🏁 Жарыс', meteor:'☄️ Метеор', speed:'⚡ Жылдам'}[k]}</button>`).join('')}</div>
+    <div class="card tblw"><table class="lb"><tbody>${list.map((r,i) => `<tr class="${r.me ? 'me' : ''}"><td>${medal(i)}</td><td><div class="who">${robotSVG(r.r)}<span><b>${esc(r.n)}</b>${r.bot ? '<span class="bot">🤖 бот</span>' : ''}<small>${r.cls ? esc(r.cls) + ' · ' : ''}${r.lv}-деңгей</small></span></div></td><td>${meta.f(r)}${meta.u}</td></tr>`).join('')}</tbody></table></div>
+    <p class="note" style="margin-top:10px">Жарыс рекорды — жеңіске жеткен ең қысқа уақыт. Сенің нәтижең әр ойыннан кейін жаңарады.</p>`;
+  $$('[data-lb]').forEach(b => b.onclick = () => { sfx.click(); LBTAB = b.dataset.lb; renderLeaders(); });
+}
+
+/* ---------- Квесттер ---------- */
+function renderQuests(){
+  ensureDaily();
+  const ni = storyNext();
+  const daily = P.quests.list.map(q => { const d = DAILY.find(x => x.id === q.id); return {q, d}; }).filter(x => x.d);
+  $('#view').innerHTML = `${hbHTML('quests')}<div class="vh"><h2>📜 Квесттер</h2><span class="muted">Күнделікті квесттер әр күні жаңарады</span></div>
+    <div class="qgrid">${daily.map(({q,d}) => `<div class="card quest"><div class="qh"><b>${d.t}</b><span class="rw">+${d.xp} XP · 🪙${d.coins}</span></div>
+      <div class="bar"><i style="width:${q.p/d.n*100}%"></i></div><div class="qh"><small class="muted">${q.p} / ${d.n}</small>
+      ${q.claimed ? '<span class="chip" style="--c:#35e08a">✓ Алынды</span>' : q.p >= d.n ? `<button class="btn sm green" data-claim="${q.id}">🎁 Сыйлықты алу</button>` : '<span class="muted">орындалуда…</span>'}</div></div>`).join('')}</div>
+    <div class="vh" style="margin-top:20px"><h2>🗺️ Сюжеттік квест: Кибер-қаланы құтқару</h2></div>
+    <div class="chain">${MODES.map((m,i) => { const done = (P.stars[m.id] || 0) >= 1; return `<div class="chap ${done ? 'done' : i === ni ? 'cur' : ''}"><span class="cn">${done ? '✅' : unlocked(i) ? m.ic : '🔒'}</span><span><b>${m.chap}: ${m.n}</b><br><small class="muted">${m.story}</small></span>${unlocked(i) ? `<button class="btn sm ${done ? 'ghost' : ''}" data-go="${i}">${done ? '↻' : '▶'}</button>` : ''}</div>`; }).join('')}</div>
+    <div class="vh" style="margin-top:20px"><h2>🔎 Құпия квест: жасырын байт</h2></div>
+    <div class="card" style="display:grid;gap:12px">
+      <p style="margin:0">Қаланың әр жерінде жыпылықтаған <b>жасырын биттер</b> тұр. Барлық 8 битті тапсаң, құпия байт шығады. Оны ондыққа аударсаң, <b>Алтын Бит</b> роботы ашылады!</p>
+      <div class="byte">${HIDDEN.map(h => `<span class="${P.bits.includes(h.id) ? 'f' : ''}" title="${HIDDEN_WHERE[h.id]}">${P.bits.includes(h.id) ? h.v : '?'}</span>`).join('')}</div>
+      <p class="note">Іздейтін жерлер: ${HIDDEN.map(h => `${P.bits.includes(h.id) ? '✓' : '•'} ${HIDDEN_WHERE[h.id]}`).join(', ')}</p>
+      ${P.gold ? '<p style="margin:0;font-weight:900;color:var(--gold)">👑 Құпия байт шешілді! Алтын Бит роботы гаражда.</p>' : P.bits.length >= 8 ? `<div class="row2c"><input class="inp" id="byteIn" inputmode="numeric" placeholder="${HIDDEN.map(h => h.v).join('')}₂ = ?₁₀"><button class="btn" id="byteGo">🔓 Шешу</button></div><p class="err" id="byteErr" hidden></p>` : `<p class="muted" style="margin:0">Табылды: ${P.bits.length}/8</p>`}
+    </div>`;
+  $$('[data-go]').forEach(b => b.onclick = () => { showView('map'); setTimeout(() => selectStation(+b.dataset.go), 200); });
+  $$('[data-claim]').forEach(b => b.onclick = () => {
+    const q = P.quests.list.find(x => x.id === b.dataset.claim), d = DAILY.find(x => x.id === q.id);
+    q.claimed = true; P.coins += d.coins; addXP(d.xp); P.quests.doneCount = (P.quests.doneCount || 0) + 1;
+    if(P.quests.doneCount >= 3) award('daily3');
+    saveP(); sfx.coin(); burstEl(b, {n:60}); toast('🎁', `+${d.xp} XP, +${d.coins} тиын`, d.t);
+    renderQuests(); updateHUD(); showLevelUps();
+  });
+  const bg = $('#byteGo');
+  if(bg) bg.onclick = () => {
+    const v = parseInt($('#byteIn').value, 10);
+    if(v === BYTE_VALUE){ P.gold = true; award('gold'); addXP(200); saveP(); sfx.win(); fireworks(3500); toast('👑', 'Алтын Бит ашылды!', `${HIDDEN.map(h => h.v).join('')}₂ = ${BYTE_VALUE}₁₀`); renderQuests(); updateHUD(); showLevelUps(); }
+    else { const e = $('#byteErr'); e.hidden = false; e.textContent = 'Дұрыс емес. Әр 1-дің салмағын (128, 64, 32, 16, 8, 4, 2, 1) қосып көр.'; sfx.bad(); shake(e); }
+  };
+}
+
+/* ---------- Жетістіктер ---------- */
+function renderAch(){
+  const n = P.demo ? ACH.length : Object.keys(P.ach).length;
+  $('#view').innerHTML = `${hbHTML('ach')}<div class="vh"><h2>🏅 Жетістіктер</h2><span class="muted">${n} / ${ACH.length} ашылды</span></div>
+    <div class="bar" style="margin-bottom:14px"><i style="width:${n/ACH.length*100}%"></i></div>
+    <div class="achs">${ACH.map(a => `<div class="ach ${P.demo || P.ach[a.id] ? 'got' : ''}"><span class="ai">${a.ic}</span><b>${a.n}</b><small>${a.d}</small>${P.ach[a.id] ? `<small>📅 ${dateStr(P.ach[a.id])}</small>` : ''}</div>`).join('')}</div>
+    <div class="card" style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap"><span>✅ Дұрыс: <b>${P.stats.correct}</b></span><span>❌ Қате: <b>${P.stats.wrong}</b></span><span>🎯 Дәлдік: <b>${P.stats.correct + P.stats.wrong ? Math.round(P.stats.correct/(P.stats.correct + P.stats.wrong)*100) : 0}%</b></span><span>🦉 Көмекші: <b>${P.stats.helped}</b></span><span>🎮 Ойын: <b>${P.stats.games}</b></span></div>`;
+}
+
+/* ---------- Сертификаттар ---------- */
+function certHTML(kind){
+  const grand = kind === 'grand', m = MODES.find(x => x.id === kind);
+  const c = grand ? P.certs.grand : P.certs[kind];
+  const stars = grand ? 3 : (c ? c.stars : 3), robot = (c && c.robot) || P.robot, date = c ? c.date : Date.now();
+  return `<div class="cert ${grand ? 'grand' : ''}">${P.demo ? '<span class="c-demo">ДЕМО</span>' : ''}
+    <span class="c-rib">МАҚТАУ ҚАҒАЗЫ</span>
+    <div class="c-robot">${robotSVG(robot)}</div>
+    <p class="c-sub">Бит-Квест · Санау жүйелері · 7-сынып</p>
+    <div class="c-name">${esc(P.name)}</div>
+    <p>${grand ? 'Кибер-қаланың барлық 7 станциясын қалпына келтіріп, ГЛИТЧ вирусын жеңгені үшін <b>«Санау жүйелерінің шебері»</b> атағымен марапатталады!' : `<b>«${m.n}»</b> станциясын ${stars} жұлдызбен сәтті өтіп, санау жүйелерін меңгергені үшін марапатталады!`}</p>
+    <div class="c-stars">${'★'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+    <div class="c-foot"><span>📅 ${dateStr(date)}</span>${sealSVG()}<span>✍️ Профессор Байт</span></div></div>`;
+}
+function openCert(kind){
+  const sh = openModal('cert', `${certHTML(kind)}<div class="act" style="margin-top:12px"><button class="btn" data-close>Керемет! ✓</button></div>`, {cls:'top'});
+  sfx.win(); fireworks(4200); confettiRain();
+  return sh;
+}
+function renderCerts(){
+  const list = [...MODES.map(m => ({k:m.id, n:m.n, ic:m.ic})), {k:'grand', n:'Санау жүйелерінің шебері', ic:'👑'}];
+  $('#view').innerHTML = `${hbHTML('certs')}<div class="vh"><h2>🎓 Мақтау қағаздары</h2><span class="muted">${P.demo ? 'Демо режимде барлық сертификат ашық' : 'Станцияны өтсең, мақтау қағазын аласың'}</span></div>
+    <div class="certs">${list.map(c => { const has = P.demo || (c.k === 'grand' ? P.certs.grand : P.certs[c.k]); return `<button class="cthumb ${has ? '' : 'lock'} ${c.k === 'grand' ? 'grandt' : ''}" data-cert="${c.k}" ${has ? '' : 'disabled'}><span class="ci">${has ? c.ic : '🔒'}</span><b>${c.n}</b><small>${has ? (P.certs[c.k] ? starsHTML(P.certs[c.k].stars || 3) + ' · ' + dateStr(P.certs[c.k].date) : 'Үлгі · ашу үшін бас') : c.k === 'grand' ? '7 станцияны өт' : 'Станцияны өт'}</small></button>`; }).join('')}</div>`;
+  $$('[data-cert]').forEach(b => b.onclick = () => openCert(b.dataset.cert));
+}
+
+/* ---------- Гараж ---------- */
+function renderGarage(){
+  const lv = lvlOf(P.xp);
+  $('#view').innerHTML = `${hbHTML('garage')}<div class="vh"><h2>🤖 Робот-гараж</h2><span class="muted">🪙 ${P.coins} тиын · ${lv}-деңгей</span></div>
+    <div class="garage">${ROBOTS.map(r => { const own = owns(r), sel = P.robot === r.id; return `<div class="gcard ${sel ? 'sel' : ''} ${own ? '' : 'lock'}" style="--c:${r.c1}">${robotSVG(r)}<b>${own || !r.secret ? r.n : '???'}</b><small>${own || !r.secret ? r.perk : 'Құпия робот'}</small>
+      ${sel ? '<span class="chip" style="--c:#ffd84d">✓ Таңдалған</span>' : own ? `<button class="btn sm cyan" data-sel="${r.id}">Таңдау</button>` : r.secret ? '<small class="muted">🔎 8 жасырын битті тауып, құпия байтты шеш</small>' : `<small class="muted">🔒 ${r.lvl}-деңгей немесе</small><button class="btn sm" data-buy="${r.id}" ${P.coins >= r.price ? '' : 'disabled'}>🪙 ${r.price} сатып алу</button>`}</div>`; }).join('')}</div>`;
+  $$('[data-sel]').forEach(b => b.onclick = () => { P.robot = b.dataset.sel; saveP(); sfx.unlock(); burstEl(b, {n:40}); toast('🤖', `${robotOf().n} таңдалды!`, robotOf().perk); renderGarage(); updateHUD(); });
+  $$('[data-buy]').forEach(b => b.onclick = () => { const r = ROBOTS.find(x => x.id === b.dataset.buy); if(P.coins < r.price) return; P.coins -= r.price; P.owned.push(r.id); saveP(); sfx.coin(); fireworks(1500); toast('🎉', `${r.n} сатып алынды!`, r.perk); renderGarage(); updateHUD(); });
+}
+
+/* ---------- Зертхана ---------- */
+let LAB = {v:45};
+function renderLab(){
+  $('#view').innerHTML = `${hbHTML('lab')}<div class="vh"><h2>🧪 Сандар зертханасы</h2><span class="muted">Кез келген санды тексер және биттермен ойна</span></div>
+    <div class="lab"><div class="card conv">
+      <div class="row2c"><input class="inp" id="labIn" value="${toB(LAB.v,10)}" autocomplete="off" aria-label="Сан"><select class="inp" id="labB" aria-label="Жүйе"><option value="10">ондық (10)</option><option value="2">екілік (2)</option><option value="8">сегіздік (8)</option><option value="16">он алтылық (16)</option></select></div>
+      <p class="err" id="labErr" hidden></p>
+      <div class="convrow" id="labOut"></div>
+      <div class="lbl">8 бит ауыстырғыш (0–255)</div>
+      <div class="lamps miniL" style="--n:8" id="labLamps"></div>
+      <div id="labSteps"></div>
+    </div>
+    <div class="theory">
+      <details open><summary>🔢 Санау жүйесі деген не?</summary><p>Санау жүйесі — сандарды цифрлармен жазу тәсілі. Ондық жүйеде 10 цифр (0–9), екілікте 2 цифр (0, 1), сегіздікте 8 цифр (0–7), он алтылықта 16 таңба (0–9, A–F) бар.</p></details>
+      <details><summary>➗ Ондықтан басқа жүйеге</summary><p>Санды жүйенің негізіне (2, 8 немесе 16) бөле бер, қалдықтарды жаз. Қалдықтарды <b>төменнен жоғары</b> оқы. Мысал: 13 → 13:2=6 (1), 6:2=3 (0), 3:2=1 (1), 1:2=0 (1) → 1101₂.</p></details>
+      <details><summary>✖️ Басқа жүйеден ондыққа</summary><p>Әр цифрды өз разрядының салмағына көбейтіп, қос. Екілікте салмақтар: 1, 2, 4, 8, 16, 32, 64, 128 (оңнан солға). 1101₂ = 8 + 4 + 0 + 1 = 13.</p></details>
+      <details><summary>🔤 16-лық әріптер</summary><p>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Мысал: 2F₁₆ = 2·16 + 15 = 47. Түстер коды #FF0000 — қызыл: R = FF = 255.</p></details>
+      <details><summary>🧩 Топтау әдісі</summary><p>Екіліктен 16-лыққа: оң жақтан 4 биттен топта (1011 0110 → B6). Екіліктен 8-дікке: 3 биттен топта (101 110 → 56).</p></details>
+      <details><summary>➕ Екілік қосу</summary><p>0+0=0, 0+1=1, 1+1=10 (0 жазып, 1-ді келесі разрядқа апар), 1+1+1=11.</p></details>
+    </div></div>`;
+  const draw = () => {
+    const v = LAB.v;
+    $('#labOut').innerHTML = [2,8,10,16].map(b => `<div><small>${BN[b]}</small><b>${toB(v,b)}<sub>${b}</sub></b></div>`).join('');
+    $('#labLamps').innerHTML = toB(v & 255,2).padStart(8,'0').split('').map((c,k) => `<button class="lamp ${c === '1' ? 'on' : ''}" data-k="${k}"><span class="bulb"></span><span class="bv">${c}</span><span class="bw">${2**(7-k)}</span></button>`).join('');
+    $('#labSteps').innerHTML = v <= 255 ? `<div class="lbl" style="margin-top:6px">Ондықтан екілікке: шешу жолы</div>${divSteps(v,2)}` : '<p class="muted">Ауыстырғыштар 0–255 аралығын көрсетеді.</p>';
+    $$('#labLamps .lamp').forEach(l => l.onclick = () => { const k = +l.dataset.k; LAB.v = (LAB.v & 255) ^ (1 << (7-k)); sfx.lamp(k); $('#labIn').value = toB(LAB.v, +$('#labB').value); draw(); });
+  };
+  const parse = () => {
+    const b = +$('#labB').value, s = $('#labIn').value.trim().toUpperCase(), ok = s && [...s].every(c => { const d = parseInt(c,16); return !isNaN(d) && d < b; });
+    const e = $('#labErr');
+    if(!ok){ e.hidden = false; e.textContent = `Бұл ${BS[b]} сан емес: тек ${b === 16 ? '0–9, A–F' : '0–' + (b-1)} таңбалары рұқсат.`; return; }
+    e.hidden = true; LAB.v = Math.min(parseInt(s,b), 1e9); draw();
+  };
+  $('#labIn').oninput = parse;
+  $('#labB').onchange = () => { $('#labIn').value = toB(LAB.v, +$('#labB').value); parse(); };
+  draw();
+}
+
+/* ====================== КӨМЕКШІ (Профессор Байт) ====================== */
+let CTX = null;
+function setCtx(c){ CTX = c; updateTeach(); const f = $('#helperFab'); if(f && c){ f.classList.remove('wiggle'); void f.offsetWidth; f.classList.add('wiggle'); } }
+function openHelper(mode){
+  sfx.click();
+  if(G && !G.ended) G.paused = true;
+  let body;
+  if(mode === 'welcome'){
+    body = `<div class="speech">Сәлем, <b>${esc(P.name)}</b>! Мен — Профессор Байт. 👓<br>Сенің роботың: <b>${robotOf().n}</b> (${robotOf().perk}).<br><br>
+      🎲 Картада текше лақтырып жүр: аралдарды сатып ал, сандықтарды аш, бомбаларды залалсыздандыр! 🛒 Дүкеннен заттар ал, 🎒 рюкзагыңды толтыр. 📜 Квесттерді орында, 🔎 жасырын биттерді ізде, 🏆 лидер бол!<br>Қиналсаң, маған бас: кеңес беремін, шешу жолын да көрсетемін.</div>
+      <div class="hbtns"><button class="btn" data-close>Кеттік! 🚀</button><button class="btn ghost" id="hLab">🧪 Алдымен ережелерді оқу</button></div>`;
+  } else if(CTX){
+    body = `<div class="speech">Қиналып жатырсың ба? Ештеңе етпейді, бірге шешеміз! 🤓<br><small>Кеңесті тегін аласың. Жауапты көрсетсем, бұл сұрақ XP бермейді, бірақ өмір де кетпейді.</small></div>
+      <div class="hbtns"><button class="btn cyan" id="hHint">💡 Кеңес</button><button class="btn vi" id="hSteps">🧮 Шешу жолы</button>${CTX.reveal ? '<button class="btn green" id="hReveal">✅ Жауапты көрсет</button>' : ''}</div>
+      <div class="hout" id="hOut" hidden></div>`;
+  } else {
+    const ni = P ? storyNext() : -1;
+    body = `<div class="speech">${ni >= 0 ? `Келесі квест: <b>${MODES[ni].chap}</b> — «${MODES[ni].n}». ${MODES[ni].story}` : 'Сен барлық станцияны өттің! Енді 3 жұлдыз жина.'}<br><br>🔎 Кеңес: жыпылықтаған кішкентай <b>0</b> мен <b>1</b> батырмаларын ізде. Олар — жасырын биттер!</div>
+      <div class="hbtns"><button class="btn" id="hLab">🧪 Зертхана және ережелер</button><button class="btn ghost" id="hQ">📜 Квесттер</button></div>`;
+  }
+  const sh = openModal('help', `<div class="hbub"><div class="hav2">${robotSVG(HELPER)}</div><div><h2 class="m-title">Профессор Байт</h2>${body}</div></div>`, {cls:'top', onClose:() => { if(G) G.paused = false; }});
+  const close = () => { closeModal('help'); if(G) G.paused = false; };
+  const hl = $('#hLab', sh); if(hl) hl.onclick = () => { close(); if(!G || G.ended) showView('lab'); };
+  const hq = $('#hQ', sh); if(hq) hq.onclick = () => { close(); showView('quests'); };
+  const used = () => { P.stats.helped++; if(P.stats.helped >= 5) award('helper5'); if(G) G.helped = true; saveP(); };
+  const out = $('#hOut', sh);
+  const hh = $('#hHint', sh); if(hh) hh.onclick = () => { out.hidden = false; out.innerHTML = '💡 ' + CTX.hint; sfx.coin(); used(); };
+  const hs = $('#hSteps', sh); if(hs) hs.onclick = () => { out.hidden = false; out.innerHTML = '🧮 <b>Шешу жолы:</b>' + CTX.steps; sfx.coin(); used(); };
+  const hr = $('#hReveal', sh); if(hr) hr.onclick = () => { used(); const c = CTX; close(); if(c && c.reveal) c.reveal(); };
+}
+</script>

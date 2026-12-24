@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    match /users/{uid}/private/progress {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['payload', 'updatedAt'])
+        && request.resource.data.payload is string
+        && request.resource.data.payload.size() < 750000
+        && request.resource.data.updatedAt is timestamp;
+    }
+    match /leaderboards/{week}/scores/{uid} {
+      allow read: if signedIn();
+      allow write: if false; // only the verified server function awards league XP
+    }
+    match /verifiedLessons/{id} { allow read, write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

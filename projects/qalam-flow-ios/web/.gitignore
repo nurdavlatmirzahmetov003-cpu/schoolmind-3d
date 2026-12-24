@@ -1,0 +1,5 @@
+.DS_Store
+.sites/
+node_modules/
+verification/
+*.zip

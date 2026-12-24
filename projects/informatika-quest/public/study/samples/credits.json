@@ -1,0 +1,33 @@
+{
+  "created": "2026-10-29",
+  "images": "Original Pillow compositions; Manrope font from existing project",
+  "voice_provider": "Microsoft Edge read-aloud, generated using edge-tts; prerecorded illustrative lesson, not a bundled speech engine",
+  "voices": {
+    "kk": "kk-KZ-DauletNeural",
+    "ru": "ru-RU-SvetlanaNeural",
+    "en": "en-US-AriaNeural"
+  },
+  "script": {
+    "kk": [
+      "Алгоритм — мақсатқа жететін нақты қадамдар.",
+      "Шарт арқылы келесі әрекетті таңдаймыз.",
+      "Цикл қайталанатын жұмысты жеңілдетеді.",
+      "Нәтижені дұрыс, бос және қате дерекпен тексер."
+    ],
+    "ru": [
+      "Алгоритм — точные шаги к цели.",
+      "Условие помогает выбрать следующее действие.",
+      "Цикл упрощает повторяющуюся работу.",
+      "Проверь результат на правильных, пустых и ошибочных данных."
+    ],
+    "en": [
+      "An algorithm is a precise set of steps toward a goal.",
+      "A condition helps choose the next action.",
+      "A loop makes repeated work easier.",
+      "Test correct, empty, and invalid input."
+    ]
+  },
+  "video": "Original educational sequence; H.264/AAC, 28 seconds, matching manually authored captions in 3 languages",
+  "ocr_models": "https://github.com/tesseract-ocr/tessdata_fast (Apache-2.0)",
+  "ocr_engine": "Tesseract.js 7 (Apache-2.0)"
+}

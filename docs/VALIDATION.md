@@ -7,3 +7,6 @@
 - Secret scan of public source: two manually reviewed false positives: upstream Three.js Chevrotain (`ae.MismatchedTokenException`, line 84) and a SEZIM session/localStorage return-context key (classSession.js line 5). Neither is an authentication credential. No confirmed exposed secret in this collection. Pattern scanners do not prove absence of all sensitive data.
 - AYU Guide: the public vector-artwork edition successfully built with Gradle `assembleDebug`; a debug preview APK was produced. No device UI validation is claimed.
 - Other imported projects are source snapshots with individual limitations; no unsupported production-readiness or usage claims are made.
+
+- The synthetic Informatika Quest classroom fixtures passed the existing classroom integration suite: QR decoding, password and QR login, role checks, encrypted enrollment, update round-trip and tamper rejection. No cryptographic attack or hardness assessment was performed.
+- Live Render preview: eight HTTP checks passed; campus and SchoolMind rendered canvases with zero browser page errors.

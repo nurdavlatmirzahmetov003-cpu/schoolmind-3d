@@ -1,0 +1,32 @@
+
+Reaction game: release both buttons
+Wait for both LEDs and GO!
+GO!
+Waited: 4144 ms
+Winner: Player 1
+Reaction time: 55522 ms
+Restart: wait 3 seconds and release both buttons
+Wait for both LEDs and GO!
+GO!
+Waited: 3128 ms
+Winner: Player 2
+Reaction time: 77243 ms
+Restart: wait 3 seconds and release both buttons
+Wait for both LEDs and GO!
+GO!
+Waited: 3955 ms
+Reaction game: release both buttons
+Wait for both LEDs and GO!
+GO!
+Waited: 3912 ms
+Reaction game: release both buttons
+Wait for both LEDs and GO!
+Winner: Player 2
+Other player pressed before GO
+Restart: wait 3 seconds and release both buttons
+Wait for both LEDs and GO!
+GO!
+Waited: 2596 ms
+
+Send
+Clear

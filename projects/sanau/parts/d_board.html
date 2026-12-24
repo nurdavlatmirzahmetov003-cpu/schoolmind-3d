@@ -1,0 +1,683 @@
+<style>
+/* ===== МОНОПОЛИЯ-КАРТА ===== */
+.stage:has(.mono){height:calc(var(--bs) * .95)}
+.board.mono{--u:calc(var(--bs) / 8.9);display:grid;grid-template-columns:1.45fr repeat(6,1fr) 1.45fr;grid-template-rows:1.45fr repeat(6,1fr) 1.45fr;background:var(--bb);border-radius:16px;
+  box-shadow:0 0 0 calc(var(--u)*.08) #fff,0 0 0 calc(var(--u)*.18) #3a2f9a,0 0 50px #22c8ff44}
+.board.mono .slab{inset:calc(var(--u)*-.18);background:#241c78;transform:translateZ(calc(var(--u)*-.4));border-radius:22px}
+.tile{position:relative;background:var(--bt);color:#1d1846;border:1px solid #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;font-size:calc(var(--u)*.13);line-height:1.05;overflow:hidden;cursor:pointer;transition:background .3s,box-shadow .3s}
+.tile:hover{filter:brightness(1.06)}
+.tile .band{position:absolute;background:var(--c)}
+.tile[data-side=bottom]{padding-top:20%}.tile[data-side=bottom] .band{left:0;right:0;top:0;height:18%}
+.tile[data-side=left]{padding-right:18%}.tile[data-side=left] .band{top:0;bottom:0;right:0;width:16%}
+.tile[data-side=top]{padding-bottom:20%}.tile[data-side=top] .band{left:0;right:0;bottom:0;height:18%}
+.tile[data-side=right]{padding-left:18%}.tile[data-side=right] .band{top:0;bottom:0;left:0;width:16%}
+.tile .ic{font-size:calc(var(--u)*.28);line-height:1}
+.tile .nm{font-weight:900;max-width:94%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile .pr{font-family:var(--f-m);font-size:calc(var(--u)*.1);opacity:.75}
+.tile.corner{background:#fff3c4}.tile.corner .ic{font-size:calc(var(--u)*.5)}.tile.corner .nm{font-family:var(--f-d);font-size:calc(var(--u)*.14)}
+.tile.own{box-shadow:inset 0 0 0 3px var(--c),inset 0 0 16px var(--c)}
+.tile.virus{background:repeating-linear-gradient(45deg,#e6ffe6 0 6px,#cdf3cd 6px 12px)}
+.tile.cur{box-shadow:inset 0 0 0 3px #ff9f1a,inset 0 0 22px #ffd84d;animation:curp 1.4s infinite}
+@keyframes curp{50%{box-shadow:inset 0 0 0 3px #ffd84d,inset 0 0 6px #ffd84d}}
+.tile.pick{animation:pickp .8s infinite}
+@keyframes pickp{50%{background:#c56bff88}}
+.mono .center{grid-area:2/2/8/8;position:relative;transform-style:preserve-3d;background:radial-gradient(circle,#2c2578,#130f44 75%);border:2px solid #0003}
+.mono .center::before{content:'';position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:calc(var(--u)/2) calc(var(--u)/2)}
+.logo-mat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-30deg);background:#e5395a;color:#fff;font-family:var(--f-d);font-weight:900;font-size:calc(var(--u)*.2);padding:.3em .9em;border:2px solid #fff;letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 0 3px #e5395a;text-align:center;line-height:1.2}
+.logo-mat small{display:block;font-size:.6em;letter-spacing:.12em}
+.city{position:absolute;inset:12%;transform-style:preserve-3d}
+.vst{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.vb{position:absolute;width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);left:calc(var(--u)*-.75);top:calc(var(--u)*-1.5);transform-origin:50% 100%;transform:rotateZ(calc(var(--rot) * -1)) rotateX(-90deg) scale(var(--vs,1));transition:transform .6s}
+.vb .bob{width:100%;height:100%;animation:vbob 2.6s ease-in-out infinite}
+@keyframes vbob{0%,100%{transform:translateY(-30%)}50%{transform:translateY(-50%)}}
+.obj{position:absolute;width:0;height:0;transform-style:preserve-3d;pointer-events:none}
+.bb{position:absolute;--s:.7;width:calc(var(--u)*var(--s));height:calc(var(--u)*var(--s));left:calc(var(--u)*var(--s)*-.5);top:calc(var(--u)*var(--s)*-1);transform-origin:50% 100%;
+  transform:translateZ(var(--z,0px)) rotateZ(calc(var(--rot) * -1)) rotateX(-90deg);transition:transform .6s;display:grid;place-items:end center;font-size:calc(var(--u)*var(--s)*.82);line-height:1}
+.stage.dragging .bb,.stage.dragging .vb{transition:none}
+.bb span{display:block;animation:bbob 2.2s ease-in-out infinite;filter:drop-shadow(0 4px 4px #0006)}
+.bb.spin span{animation:bbspin 3s linear infinite}
+.bb.bomb span{animation:bshake .6s ease-in-out infinite}
+@keyframes bbob{50%{transform:translateY(-16%)}}
+@keyframes bbspin{to{transform:rotateY(360deg)}}
+@keyframes bshake{25%{transform:rotate(-8deg) translateY(-6%)}75%{transform:rotate(8deg)}}
+.ringp{position:absolute;width:calc(var(--u)*1.1);height:calc(var(--u)*1.1);left:calc(var(--u)*-.55);top:calc(var(--u)*-.55);border-radius:50%;border:4px dashed #c56bff;box-shadow:0 0 18px #c56bff,inset 0 0 18px #22c8ff;animation:vspin 4s linear infinite}
+.bld.chest>i{background:linear-gradient(180deg,#a0522d 0 42%,#ffd84d 42% 56%,#7a3b14 56%)!important;border:1px solid #3d1d07}
+.bld.chest>i.roof{background:linear-gradient(90deg,#c8781e,#ffe066,#c8781e)!important;box-shadow:0 0 16px #ffd84d}
+.token.flying{transition-duration:.9s}
+.token.flying .hop{animation:fly .9s}
+@keyframes fly{0%,100%{transform:translateY(0)}50%{transform:translateY(-180%) rotate(360deg)}}
+.worlds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.wbtn{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:#ffffff08;border-radius:14px;padding:8px 12px;font-weight:900;font-size:.9rem}
+.wbtn>span:first-child{font-size:1.6rem}
+.wbtn.on{border-color:var(--gold);background:#ffd84d22;box-shadow:0 0 16px #ffd84d44}
+.wbtn[disabled]{opacity:.55;cursor:not-allowed}
+.boardbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.boardbar .btn small{font-weight:800;opacity:.75}
+/* текше */
+.center-col{display:grid;justify-items:center;gap:12px;text-align:center}
+.dice-scene{perspective:700px;width:120px;height:120px;margin:10px auto}
+.dice{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.2,.9,.25,1)}
+.face{position:absolute;inset:0;background:linear-gradient(145deg,#fff,#e8e4ff);border-radius:18px;border:2px solid #c9c2ff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14px;box-shadow:inset 0 0 14px #0002}
+.face i{width:18px;height:18px;border-radius:50%;background:#e5395a;place-self:center;box-shadow:inset 0 -3px 0 #a3203a}
+.f1{transform:translateZ(60px)}.f6{transform:rotateY(180deg) translateZ(60px)}.f3{transform:rotateY(90deg) translateZ(60px)}
+.f4{transform:rotateY(-90deg) translateZ(60px)}.f2{transform:rotateX(90deg) translateZ(60px)}.f5{transform:rotateX(-90deg) translateZ(60px)}
+.bigres{font-family:var(--f-d);font-weight:900;font-size:1.6rem;color:var(--gold);min-height:1.4em}
+.gdice{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.gdice button{aspect-ratio:1;border-radius:14px;border:2px solid var(--gold);background:#ffd84d22;font-family:var(--f-d);font-weight:900;font-size:1.5rem}
+/* сандық */
+.chestM{width:170px;height:140px;position:relative;margin:24px auto 10px;cursor:pointer;perspective:600px}
+.chestM .cbox{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:12px;background:linear-gradient(180deg,#a0522d,#6d3812);border:5px solid #3d1d07;box-shadow:inset 0 -10px 0 #0003}
+.chestM .cbox::before{content:'';position:absolute;left:43%;top:6px;width:14%;height:34%;background:#ffd84d;border-radius:4px;border:3px solid #3d1d07}
+.chestM .lid{position:absolute;left:0;right:0;top:0;height:42%;border-radius:60px 60px 8px 8px;background:linear-gradient(180deg,#c06a32,#8b4a1c);border:5px solid #3d1d07;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.chestM.open .lid{transform:rotateX(115deg)}
+.chestM .glow{position:absolute;left:5%;right:5%;top:10%;height:55%;background:radial-gradient(#fff6a6,transparent 70%);opacity:0;transition:opacity .5s}
+.chestM.open .glow{opacity:1}
+.chestM.shake{animation:shake .8s infinite}
+.loot{font-size:1.2rem;font-weight:900;text-align:center;display:grid;gap:6px;margin:8px 0}
+/* бомба */
+.bombw{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center}
+.bombi{font-size:80px;text-align:center;animation:bshake .5s infinite}
+.btimer{font-family:var(--f-m);font-weight:700;font-size:2rem;color:#ff4d6d;text-align:center;text-shadow:0 0 12px #ff4d6d}
+.wires{display:grid;gap:14px}
+.wire{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border:0;background:none;padding:6px 0;text-align:left}
+.wire .wl{height:14px;border-radius:7px;background:var(--c);box-shadow:0 0 10px var(--c);transition:all .3s}
+.wire:hover:not([disabled]) .wl{transform:scaleY(1.4)}
+.wire.cut .wl{background:linear-gradient(90deg,var(--c) 44%,transparent 44% 56%,var(--c) 56%)}
+.wire .wv{font-size:1.15rem;background:#0b0930;border:2px solid var(--c);border-radius:10px;padding:4px 10px}
+/* дөңгелек */
+.wheelw{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:14px auto}
+.wheel{position:absolute;inset:0;border-radius:50%;border:6px solid #fff;box-shadow:0 0 30px #c56bff;transition:transform 4s cubic-bezier(.15,.85,.2,1)}
+.wheel span{position:absolute;left:50%;top:50%;width:47%;transform-origin:0 50%;font-weight:900;font-size:.76rem;color:#1a1440;text-align:right;padding-right:6px;white-space:nowrap}
+.wptr{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-size:2.2rem;z-index:2;color:#fff;text-shadow:0 2px 0 #000}
+.wheelw::after{content:'';position:absolute;left:50%;top:50%;width:16%;height:16%;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:0 0 0 4px #c56bff}
+/* арал куәлігі */
+.deed{background:#fffdf3;color:#1d1846;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 0 #0c0a2a;border:3px solid #1d1846}
+.deed-h{background:var(--c);padding:10px;text-align:center;border-bottom:3px solid #1d1846}
+.deed-h small{display:block;font-size:.62rem;font-weight:900;letter-spacing:.12em}
+.deed-h b{font-family:var(--f-d);font-size:1.1rem;line-height:1.2;display:block}
+.deed-b{padding:10px 12px;display:grid;gap:3px;font-size:.88rem}
+.deed-b .lbl{color:#6a6490}
+.dl{display:flex;justify-content:space-between;gap:6px;border-bottom:1px dotted #1d184640;padding:2px 0}
+.dl span:last-child{font-weight:900;text-align:right}
+.dl.cur{background:#ffd84d66;border-radius:4px;padding:2px 4px}
+.couponT{display:inline-flex;gap:8px;align-items:center;font-weight:900;background:#ffffff10;border-radius:12px;padding:8px 12px;border:1px dashed var(--gold)}
+/* дүкен / рюкзак */
+.deal{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(90deg,#ff4d6d33,#ffd84d22);border:1px solid #ff8a3d;border-radius:18px;padding:12px 16px;margin-bottom:12px}
+.deal .di{font-size:2.6rem;animation:bob 2s infinite}
+.deal>div{flex:1;min-width:180px}
+.shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.item{position:relative;display:grid;justify-items:center;gap:6px;text-align:center;padding:14px;border-radius:18px;background:linear-gradient(180deg,#2a2478,#1d1858);border:1px solid #4b43b0;align-content:start}
+.item .ii{font-size:2.6rem;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:#ffffff10;transition:transform .2s}
+.item:hover .ii{transform:scale(1.12) rotate(-6deg)}
+.item b{font-family:var(--f-d)}.item small{color:#dcd8ff;font-weight:700}
+.price{font-weight:900;color:var(--gold)}.price s{color:var(--muted);margin-right:4px;font-weight:700}
+.rar{position:absolute;top:8px;right:8px;font-size:.64rem;font-weight:900;padding:2px 6px;border-radius:6px;background:var(--rc);color:#1a1440}
+.item.owned .ii{box-shadow:0 0 0 3px var(--good)}
+.flyer{position:fixed;z-index:97;font-size:2rem;pointer-events:none;transition:transform .8s cubic-bezier(.5,-.4,.6,1),opacity .8s}
+.ibtn.wiggle{animation:wig 1s}
+.opt.teach{position:relative;outline:3px dashed var(--good);outline-offset:3px}
+.opt.teach::after{content:'✓ жауап';position:absolute;right:10px;top:-11px;background:var(--good);color:#05301a;font-size:.7rem;font-weight:900;border-radius:8px;padding:1px 8px}
+#teachBar{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:46;max-width:min(620px,calc(100vw - 150px));background:#0f5038;color:#d6ffe8;border:2px solid var(--good);border-radius:14px;padding:8px 12px;font-weight:800;box-shadow:0 8px 24px #0008;animation:popIn .3s}
+.teachBtn.on{border-color:var(--good);color:#8dffb8}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.islot{position:relative;display:grid;justify-items:center;gap:4px;padding:12px;border-radius:16px;background:#ffffff0a;border:1px solid var(--line);text-align:center;align-content:start}
+.islot .ii{font-size:2.2rem}
+.islot .cnt{position:absolute;top:6px;right:8px;font-family:var(--f-m);font-weight:700;background:var(--gold);color:#2a1700;border-radius:8px;padding:0 6px}
+.islot small{color:var(--muted);font-weight:700;font-size:.78rem}
+.sec{margin-top:18px}
+.shelf{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:14px;border-radius:18px;background:linear-gradient(180deg,#6a4423,#40280f);box-shadow:inset 0 -8px 0 #2a1a0a,0 8px 20px #0006}
+.toy{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-size:clamp(1.6rem,5vw,2.4rem);background:#00000033;border-bottom:4px solid #2a1a0a;position:relative}
+.toy.miss>span{filter:brightness(0) opacity(.35)}
+.toy small{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:.55rem;font-weight:900;color:#ffe9c4}
+.toy.got{animation:bob 3s ease-in-out infinite}
+.cork{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:18px;border-radius:18px;background:#b5835a;background-image:radial-gradient(#0002 1px,transparent 1px);background-size:6px 6px;box-shadow:inset 0 0 0 8px #7a4f2a}
+.evc{position:relative;background:#fffdf3;color:#1d1846;border-radius:6px;padding:14px 10px 10px;font-size:.8rem;box-shadow:0 6px 10px #0005;transform:rotate(var(--r));min-height:130px;font-weight:700}
+.evc::before{content:'📌';position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-size:1.1rem}
+.evc .ei{font-size:1.8rem;display:block;text-align:center}
+.evc b{display:block;text-align:center;font-family:var(--f-d)}
+.evc.miss{background:#e8dcc8;color:#8a7a60;display:grid;place-items:center;font-size:2rem}
+.case{border-radius:16px;padding:14px;background:linear-gradient(90deg,#ff4d6d33,#c56bff33);border:1px solid var(--gold);margin-top:12px;font-weight:800}
+@media (max-width:700px){ .tile .nm,.tile .pr{display:none} }
+@media (max-width:600px){ .shelf{grid-template-columns:repeat(4,minmax(0,1fr))} .cork{grid-template-columns:repeat(2,minmax(0,1fr))} .bombw{grid-template-columns:minmax(0,1fr)} .gdice{grid-template-columns:repeat(3,minmax(0,1fr))} }
+</style>
+<script>
+'use strict';
+/* =====================================================================
+   МҰҒАЛІМГЕ: МОНОПОЛИЯ-КАРТА, ДҮКЕН ЖӘНЕ РЮКЗАК БАПТАУЛАРЫ
+   WORLDS – 3 әлем (деңгей), LAYOUT – картадағы 28 тордың реті,
+   ITEMS / TOYS / ACCS – дүкен тауарлары, EVID – «ГЛИТЧ ісінің» айғақтары.
+   ===================================================================== */
+const WORLDS = [
+  {id:1, n:'Бит аралдары', ic:'🏝️', board:'#bfe8d2', tile:'#f9fcf7', mult:1, unlock:'Бастапқы әлем',
+    isl:['Нөл аралы','Бір аралы','Бит жағажайы','Байт шығанағы','Разряд тауы','Салмақ көлі','Қалдық бағы','Позиция мүйісі']},
+  {id:2, n:'Байт архипелагы', ic:'🌋', board:'#f3d9b8', tile:'#fffaf0', mult:2, unlock:'1-әлемде 4 арал немесе 4-деңгей',
+    isl:['Сегіздік жартасы','Октал маяғы','Үштік топ','Төрттік бұғаз','Тасымал жанартауы','Қосынды аралы','Тетрада шыңы','Нибл орманы']},
+  {id:3, n:'Hex галактикасы', ic:'🌌', board:'#cfc6ff', tile:'#f7f5ff', mult:3, unlock:'2-әлемде 4 арал немесе 7-деңгей',
+    isl:['A планетасы','B серігі','C тұмандығы','D астероиды','E жұлдызы','F кометасы','FF қара құрдымы','#00FF00 нұры']}
+];
+const GROUPS = ['#ff6bd6','#22c8ff','#ffb020','#35e08a'];
+const LAYOUT = ['start','isl','chest','st:bits','isl','quiz','bomb','jail','isl','st:speed','sale','isl','st:race','chest','wheel','isl','bomb','st:meteor','isl','quiz','st:memory','portal','isl','st:vault','shop','trap','isl','st:boss'];
+const ISL_TILES = LAYOUT.map((t,i) => t === 'isl' ? i : -1).filter(i => i >= 0);
+const ISL_BASE = [60,70,90,100,120,130,150,170];
+const RENT = [.12,.3,.55,.9,1.4];
+const TMETA = {
+  start:{ic:'🏁', nm:'СТАРТ', pr:'айналым бонусы', d:'Әр өткен сайын бонус пен аралдардан табыс аласың. Дәл түссең, бонус ×2!'},
+  jail:{ic:'🕸️', nm:'Вирус тұзағы', pr:'шығу керек', d:'Тұзақтан шығу үшін сұраққа жауап бер немесе 🔑 кілтті қолдан.'},
+  wheel:{ic:'🎡', nm:'Сыйлық дөңгелегі', pr:'айналдыр!', d:'Дөңгелекті айналдырып, сыйлық ұт: тиын, ойыншық, айғақ, бустер…'},
+  portal:{ic:'🌀', nm:'Портал', pr:'кездейсоқ тор', d:'Портал сені картаның кез келген торына лақтырады!'},
+  chest:{ic:'🧰', nm:'Сандық', pr:'қазына', d:'Сандықта тиын, зат, ойыншық немесе айғақ болуы мүмкін.'},
+  bomb:{ic:'💣', nm:'Бомба', pr:'сымды қи', d:'Дұрыс сымды қисаң, сыйлық аласың. Қате болса — БУМ! 🛡️ қалқан қорғайды.'},
+  quiz:{ic:'❓', nm:'Сұрақ', pr:'тиын ұт', d:'Санау жүйесі сұрағына жауап бер де, тиын ұт.'},
+  sale:{ic:'🏷️', nm:'Жеңілдік', pr:'−30% купон', d:'Дүкенде немесе арал сатып алғанда қолданылатын −30% купон береді.'},
+  shop:{ic:'🛒', nm:'Дүкен', pr:'−10% осы жерде', d:'Осы торға түссең, дүкендегі барлық тауар −10%.'},
+  trap:{ic:'⚠️', nm:'Тұзақ', pr:'сұраққа жауап', d:'Сұраққа қате жауап берсең, 2 жүрісіңді жоғалтасың.'}
+};
+const ITEMS = [
+  {id:'shield', ic:'🛡️', n:'Антивирус қалқаны', d:'Бомба жарылысынан бір рет қорғайды.', price:60, cat:'use'},
+  {id:'key', ic:'🔑', n:'Тұзақ кілті', d:'Вирус тұзағынан бірден шығарады.', price:45, cat:'use'},
+  {id:'gdice', ic:'🎯', n:'Алтын текше', d:'Келесі жүрісте санды өзің таңдайсың (1–6).', price:80, cat:'use'},
+  {id:'tele', ic:'🌀', n:'Телепорт', d:'Картадағы кез келген торға бірден ұш.', price:90, cat:'use'},
+  {id:'xp2', ic:'🧪', n:'XP сусыны', d:'Келесі ойында XP ×2.', price:100, cat:'boost'},
+  {id:'coin2', ic:'🧲', n:'Тиын магниті', d:'Келесі ойында бит-тиын ×2.', price:90, cat:'boost'},
+  {id:'clock', ic:'⏱️', n:'Уақыт сағаты', d:'Келесі уақытты ойында +15 секунд.', price:70, cat:'boost'},
+  {id:'rolls', ic:'🎲', n:'3 жүріс', d:'Картада 3 рет текше лақтыру.', price:40, cat:'boost', instant:true},
+  {id:'bag', ic:'🎒', n:'Рюкзакты үлкейту', d:'Рюкзакқа +10 орын қосады.', price:150, cat:'boost', instant:true}
+];
+const RARC = {'қарапайым':'#c9c2ff','сирек':'#22c8ff','эпикалық':'#c56bff','аңыз':'#ffd84d'};
+const TOYS = [
+  {id:'bear', ic:'🧸', n:'Бит-аю', r:'қарапайым', price:50}, {id:'duck', ic:'🦆', n:'Резеңке үйрек', r:'қарапайым', price:50},
+  {id:'ball', ic:'⚽', n:'Екілік доп', r:'қарапайым', price:60}, {id:'kite', ic:'🪁', n:'Байт-батпырауық', r:'қарапайым', price:60},
+  {id:'rocket', ic:'🚀', n:'Hex-зымыран', r:'сирек', price:120}, {id:'guitar', ic:'🎸', n:'Гитара-бот', r:'сирек', price:130},
+  {id:'ufo', ic:'🛸', n:'Сегіздік НЛО', r:'сирек', price:140}, {id:'dino', ic:'🦖', n:'Кибер-динозавр', r:'эпикалық', price:220},
+  {id:'unicorn', ic:'🦄', n:'Код-мүйізтұмсық', r:'эпикалық', price:240}, {id:'dragon', ic:'🐉', n:'FF-айдаһар', r:'аңыз', price:400},
+  {id:'trophy', ic:'🏆', n:'Алтын кубок', r:'аңыз', price:0, chestOnly:true}, {id:'gem', ic:'💎', n:'Бит-алмас', r:'аңыз', price:0, chestOnly:true}
+];
+const ACCS = [
+  {id:'cap', ic:'🧢', n:'Кепка', price:80}, {id:'bow', ic:'🎀', n:'Бантик', price:70}, {id:'shades', ic:'🕶️', n:'Көзілдірік', price:100, face:true},
+  {id:'tophat', ic:'🎩', n:'Цилиндр', price:120}, {id:'grad', ic:'🎓', n:'Шебер қалпағы', price:160}
+];
+const EVID = [
+  {id:'log', ic:'🧾', n:'Лог-файл', t:'Сервер журналында вирус тек 0 мен 1 таңбаларын қалдырған. Ол екілік жүйеде өмір сүреді!'},
+  {id:'disk', ic:'💾', n:'Дискет', t:'Дискетте «01000111» жазуы бар. Бұл 71₁₀ — латынның G әрпінің коды (GLITCH).'},
+  {id:'print', ic:'🔍', n:'Саусақ ізі', t:'Пернетақтада тек «0» және «1» пернелерінде із бар. Күдікті — екілік вирус!'},
+  {id:'tape', ic:'📼', n:'Бейнекассета', t:'Камера вирустың #FF0000 түске боялғанын түсірген: R = FF = 255, яғни ашық қызыл.'},
+  {id:'keyc', ic:'🗝️', n:'Код-кілт', t:'Кілтте 377₈ деп жазылған. Бұл 255₁₀ = FF₁₆ — бір байттың ең үлкен мәні.'},
+  {id:'signal', ic:'📡', n:'Радиосигнал', t:'Вирус сигналды 8 биттен топтап жібереді. 8 бит = 1 байт.'},
+  {id:'dna', ic:'🧬', n:'Вирус ДНҚ-сы', t:'ДНҚ: 1010 1011. Төрттікпен топтасақ, AB₁₆. Вирустың толық аты — ГЛИТЧ-AB!'},
+  {id:'photo', ic:'📷', n:'Фото', t:'Суретте вирустың жасырынған жері бар: 7-станция, ядро бөлмесі.'}
+];
+sfx.dice = () => { for(let i=0;i<10;i++) tone(300 + Math.random()*500, .04, 'square', .04, i*.12); };
+let TEACH = true;
+const teachOn = () => !!(P && P.demo && TEACH);
+const qAns = q => q.ab ? nb(q.ans, q.ab) : esc(q.ans);
+function updateTeach(){
+  let b = document.getElementById('teachBar');
+  if(!b){ b = document.createElement('div'); b.id = 'teachBar'; b.setAttribute('aria-live', 'polite'); document.body.appendChild(b); }
+  if(teachOn() && CTX && CTX.ans){ b.hidden = false; b.innerHTML = '👁 <b>Мұғалімге</b> · дұрыс жауап: ' + CTX.ans; } else b.hidden = true;
+  $$('.teachBtn').forEach(x => { x.hidden = !(P && P.demo); x.textContent = TEACH ? '👁 Жауаптар: қосулы' : '👁 Жауаптар: өшірулі'; x.classList.toggle('on', TEACH); });
+}
+document.addEventListener('click', e => { const t = e.target.closest('.teachBtn'); if(!t) return; TEACH = !TEACH; sfx.click(); updateTeach(); toast('👁', TEACH ? 'Жауаптар көрсетіледі' : 'Жауаптар жасырылды', 'Келесі сұрақтан бастап толық әсер етеді', 'cy'); });
+let LANDBONUS = 1, BUSY = false, TELE = false, SHOPDISC = 0, SHOPTAB = 'use', USECOUPON = false;
+
+/* ---------- көмекшілер ---------- */
+function ringRC(i){
+  if(i === 0) return [7,7]; if(i < 7) return [7, 7-i]; if(i === 7) return [7,0];
+  if(i < 14) return [7-(i-7), 0]; if(i === 14) return [0,0]; if(i < 21) return [0, i-14];
+  if(i === 21) return [0,7]; return [i-21, 7];
+}
+const SIDE = i => i % 7 === 0 ? 'corner' : ['bottom','left','top','right'][Math.floor(i/7)];
+function cc(k){ const w = (k === 0 || k === 7) ? 1.45 : 1, st = k === 0 ? 0 : 1.45 + (k-1); return (st + w/2)/8.9*100; }
+function accSVG(id){ const a = ACCS.find(x => x.id === id); if(!a) return ''; return a.face ? `<text x="50" y="55" text-anchor="middle" font-size="30">${a.ic}</text>` : `<text x="50" y="24" text-anchor="middle" font-size="34">${a.ic}</text>`; }
+const myBot = () => robotSVG(robotOf(), P && P.acc);
+function wstate(w){ w = w || P.board.w; if(!P.board.worlds[w]) P.board.worlds[w] = {pos:0, own:{}, clean:{}}; return P.board.worlds[w]; }
+const WM = () => WORLDS[P.board.w - 1].mult;
+const islK = i => ISL_TILES.indexOf(i);
+const islPrice = (w,k) => ISL_BASE[k]*WORLDS[w-1].mult;
+const islRent = (w,k,l) => Math.round(islPrice(w,k)*RENT[l]);
+function hasGroup(w, g){ const ws = wstate(w); return [g*2, g*2+1].every(k => ws.own[ISL_TILES[k]] != null); }
+function rentTotal(w){ const ws = wstate(w); let s = 0; for(const [i,l] of Object.entries(ws.own)){ const k = islK(+i); let r = islRent(w,k,l); if(l === 0 && hasGroup(w, Math.floor(k/2))) r *= 2; s += r; } return s; }
+const ownedCount = w => Object.keys(wstate(w).own).length;
+function worldOpen(id){ if(P.demo || id === 1) return true; const lv = lvlOf(P.xp); return id === 2 ? (ownedCount(1) >= 4 || lv >= 4) : (ownedCount(2) >= 4 || lv >= 7); }
+function checkWorlds(){ P.board.seen = P.board.seen || {}; [2,3].forEach(id => { if(worldOpen(id) && !P.board.seen[id]){ P.board.seen[id] = true; if(!P.demo) toast(WORLDS[id-1].ic, `${id}-әлем ашылды!`, WORLDS[id-1].n, 'cy'); if(id === 3) award('world3'); } }); }
+const invCount = () => Object.values(P.inv || {}).reduce((a,c) => a + c, 0);
+const qLevel = () => P.board.w === 1 ? pick([1,2]) : P.board.w === 2 ? 2 : 3;
+function tInfo(i, w){
+  w = w || P.board.w; const t = LAYOUT[i];
+  if(t.startsWith('st:')){ const m = MODES.find(x => x.id === t.slice(3)); return {type:'st', m, ic:m.ic, nm:m.n, pr:'станция', col:m.col}; }
+  if(t === 'isl'){
+    const k = islK(i), ws = wstate(w), own = ws.own[i];
+    return {type:'isl', k, ic:own == null ? (ws.clean[i] ? '🏝️' : '🦠') : '🏝️', nm:WORLDS[w-1].isl[k],
+      pr:own == null ? `${islPrice(w,k)} 🪙` : own >= 4 ? '🏨 қонақүй' : own ? `🏠×${own}` : '✓ сенікі', col:GROUPS[Math.floor(k/2)]};
+  }
+  return Object.assign({type:t}, TMETA[t]);
+}
+
+/* ---------- 3D карта ---------- */
+const CITY_SLOTS = [0,24,4,20,2,22,10,14,6,18,8,16,1,23,3,21,5,19,9,15];
+const CITY_COLORS = ['#ffd84d','#22c8ff','#c56bff','#35e08a','#ff6bd6'];
+function objHTML(i, inf, ws){
+  const [r,c] = ringRC(i), pos = `left:${cc(c)}%;top:${cc(r)}%`;
+  const bb = (e, s, cls, z) => `<div class="obj" style="${pos}"><div class="bb ${cls || ''}" style="--s:${s};${z ? `--z:calc(var(--u)*${z})` : ''}"><span>${e}</span></div></div>`;
+  const box = (cls, w, d, h, col, dx) => bldHTML(cls, `width:calc(var(--u)*${w});height:calc(var(--u)*${d});left:calc(var(--u)*${(dx || 0) - w/2});top:calc(var(--u)*${-d/2});--h:${h};--bc:${col}`);
+  switch(inf.type){
+    case 'st': { const h = .45 + MODES.indexOf(inf.m)*.1, lit = (P.stars[inf.m.id] || 0) > 0; return `<div class="obj" style="${pos}">${box('tower ' + (lit ? 'lit' : ''), .4, .4, h, inf.m.col)}</div>` + bb(inf.m.ic, .42, '', h + .02); }
+    case 'isl': {
+      const own = ws.own[i];
+      if(own == null) return ws.clean[i] ? bb('🚩', .45) : bb('🦠', .5, 'spin');
+      if(own >= 4) return `<div class="obj" style="${pos}">${box('lit', .34, .34, .9, '#ff4d6d')}</div>` + bb('🏨', .36, '', .92);
+      if(own === 0) return bb('🚩', .45);
+      const offs = own === 1 ? [0] : own === 2 ? [-.14, .14] : [-.24, 0, .24];
+      return `<div class="obj" style="${pos}">${offs.map(dx => box('lit', .18, .18, .24, '#35e08a', dx)).join('')}</div>`;
+    }
+    case 'chest': return `<div class="obj" style="${pos}">${box('chest', .4, .28, .24, '#ffd84d')}</div>` + bb('✨', .3, 'spin', .3);
+    case 'bomb': return bb('💣', .55, 'bomb');
+    case 'quiz': return bb('❓', .5, 'spin');
+    case 'sale': return bb('🏷️', .5);
+    case 'shop': return `<div class="obj" style="${pos}">${box('lit', .42, .34, .34, '#c56bff')}</div>` + bb('🛒', .36, '', .36);
+    case 'trap': return bb('⚠️', .5);
+    case 'jail': return bb('🕸️', .85);
+    case 'wheel': return bb('🎡', .95, 'spin');
+    case 'portal': return `<div class="obj" style="${pos}"><div class="ringp"></div></div>` + bb('🌀', .55, 'spin');
+    case 'start': return bb('🏁', .9);
+  }
+  return '';
+}
+function boardHTML(){
+  const w = P.board.w, ws = wstate(w), W = WORLDS[w-1];
+  let tiles = '', objs = '';
+  for(let i=0;i<28;i++){
+    const [r,c] = ringRC(i), inf = tInfo(i), side = SIDE(i);
+    const cls = ['tile', side === 'corner' ? 'corner' : '', inf.type === 'isl' && ws.own[i] != null ? 'own' : '', inf.type === 'isl' && ws.own[i] == null && !ws.clean[i] ? 'virus' : '', ws.pos === i ? 'cur' : '', TELE ? 'pick' : ''].join(' ');
+    tiles += `<div class="${cls}" data-tile="${i}" data-side="${side}" style="grid-row:${r+1};grid-column:${c+1};--c:${inf.col || 'transparent'}">${inf.col ? '<span class="band"></span>' : ''}<span class="ic">${inf.ic}</span><span class="nm">${esc(inf.nm)}</span><span class="pr">${inf.pr}</span></div>`;
+    objs += objHTML(i, inf, ws);
+  }
+  const ts = totalStars(), lit = Math.min(20, ts + ownedCount(w));
+  const city = CITY_SLOTS.map((s,k) => { const gx = s % 5, gy = Math.floor(s/5); return bldHTML(k < lit ? 'lit' : '', `left:${gx*20+5}%;top:${gy*20+5}%;width:10%;height:10%;--h:${(.4 + (k*37 % 9)/10).toFixed(2)};--bc:${CITY_COLORS[k % 5]}`); }).join('');
+  const [pr, pc] = ringRC(ws.pos);
+  return `<div class="slab"></div>${tiles}
+    <div class="center"><div class="logo-mat">КИБЕР-МОНОПОЛИЯ<small>${W.ic} ${W.n}</small></div><div class="city">${city}</div>
+      <div class="vst"><div class="vb" style="--vs:${Math.max(.4, 1 - ts*.028).toFixed(2)}"><div class="bob">${virusSVG()}</div></div></div></div>
+    ${objs}
+    <div class="token" id="token" style="left:${cc(pc)}%;top:${cc(pr)}%"><div class="tshadow"></div><div class="stand"><div class="hop">${myBot()}</div></div></div>`;
+}
+function renderMap(){
+  checkWorlds();
+  const w = P.board.w, W = WORLDS[w-1], ni = storyNext(), nm = MODES[ni];
+  $('#view').innerHTML = `${hbHTML('map')}
+    <div class="card story"><div class="ava">${robotSVG(HELPER)}</div>
+      <div><span class="lbl">📜 Сюжеттік квест ${ni >= 0 ? `· ${nm.chap}` : ''}</span><p>${ni >= 0 ? nm.story : 'Барлық 7 станция қалпына келді! Енді аралдарды сатып алып, Hex галактикасын бағындыр!'}</p></div>
+      ${ni >= 0 ? `<button class="btn" data-go="${ni}">${nm.ic} Ойнау ➜</button>` : '<button class="btn" data-v2="certs">🎓 Сертификаттар</button>'}</div>
+    <div class="worlds">${WORLDS.map(x => { const op = worldOpen(x.id); return `<button class="wbtn ${x.id === w ? 'on' : ''}" data-w="${x.id}" ${op ? '' : 'disabled'}><span>${op ? x.ic : '🔒'}</span><span>${x.id}-деңгей: ${x.n}<br><small class="muted">${op ? `🏝️ ${ownedCount(x.id)}/8 арал · тиын ×${x.mult}` : x.unlock}</small></span></button>`; }).join('')}</div>
+    <div class="boardbar">
+      <button class="btn big" id="rollBtn">🎲 Текше лақтыру <small>(${P.demo ? '∞' : P.rolls})</small></button>
+      ${(P.inv.gdice || 0) > 0 ? `<button class="btn vi" id="gdBtn">🎯 Алтын текше ×${P.inv.gdice}</button>` : ''}
+      ${(P.inv.tele || 0) > 0 ? `<button class="btn cyan" id="tpBtn">${TELE ? '✕ Телепортты болдырмау' : `🌀 Телепорт ×${P.inv.tele}`}</button>` : ''}
+      <span class="stat" title="СТАРТтан өткенде аласың">💰 Айналым табысы: <b>${rentTotal(w)}</b></span><span class="stat">🔄 <b>${P.board.laps}</b> айналым</span><span class="stat">🏝️ <b>${ownedCount(w)}/8</b></span>
+    </div>
+    ${TELE ? '<div class="strip ok">🌀 Телепорт: картадағы кез келген торды бас!</div>' : ''}
+    <div class="mapwrap"><div class="stage" id="stage"><div class="board mono" id="board" style="--bb:${W.board};--bt:${W.tile}">${boardHTML()}</div></div>
+      <div class="tools"><button class="ibtn" data-view="left" aria-label="Солға бұру">⟲</button><button class="ibtn" data-view="right" aria-label="Оңға бұру">⟳</button><button class="ibtn" data-view="up">Көлбеу −</button><button class="ibtn" data-view="down">Көлбеу +</button><button class="ibtn" data-view="reset">⌂</button><span>Тақтаны тартып бұр · торды басып ақпарат көр</span></div></div>
+    <div class="vh" style="margin-top:18px"><h2>🎮 7 ойын станциясы</h2><span class="muted">Жұлдыз: ${totalStars()}/21 · әр ойын +2…5 🎲 береді</span></div>
+    <div class="modes">${MODES.map((m,i) => `<div class="mcard ${unlocked(i) ? '' : 'locked'}" style="--c:${m.col}"><span class="num">${i+1}</span><div class="mi">${unlocked(i) ? m.ic : '🔒'}</div>
+      <div><h3>${m.n}</h3><p>${m.d}</p><div class="meta">${starsHTML(P.stars[m.id] || 0)}${P.certs[m.id] ? '<span class="chip" style="--c:#ffd84d">🎓 бар</span>' : ''}
+      ${unlocked(i) ? `<button class="btn sm" data-go="${i}">Ойнау ▶</button>` : '<span class="muted">🔒 Алдыңғы станцияны өт</span>'}</div></div></div>`).join('')}</div>`;
+  applyView(); initDrag();
+  $$('[data-go]').forEach(b => b.onclick = () => selectStation(+b.dataset.go));
+  $$('[data-v2]').forEach(b => b.onclick = () => showView(b.dataset.v2));
+  $$('[data-w]').forEach(b => b.onclick = () => { if(BUSY) return; sfx.whoosh(); P.board.w = +b.dataset.w; TELE = false; saveP(); renderMap(); });
+  $$('.tile').forEach(t => t.onclick = () => { if(BUSY) return; const i = +t.dataset.tile; if(TELE) teleportTo(i); else tileInfo2(i); });
+  $('#rollBtn').onclick = () => rollDice();
+  const gd = $('#gdBtn'); if(gd) gd.onclick = goldenDice;
+  const tp = $('#tpBtn'); if(tp) tp.onclick = () => { if(BUSY) return; TELE = !TELE; sfx.click(); renderMap(); };
+}
+function selectStation(i){ sfx.click(); if(!unlocked(i)){ toast('🔒', 'Станция жабық', `Алдымен «${MODES[i-1].n}» станциясын өт.`); return; } openIntro(i); }
+function hopTo(i, fly){
+  const t = $('#token'); if(!t) return; const [r,c] = ringRC(i);
+  t.classList.remove('hopping','flying'); void t.offsetWidth; t.classList.add(fly ? 'flying' : 'hopping');
+  t.style.left = cc(c) + '%'; t.style.top = cc(r) + '%';
+  $$('.tile.cur').forEach(x => x.classList.remove('cur')); const el = $(`.tile[data-tile="${i}"]`); if(el) el.classList.add('cur');
+}
+function diceFaces(){
+  const PIP = {1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+  return [1,2,3,4,5,6].map(v => `<div class="face f${v}">${[1,2,3,4,5,6,7,8,9].map(c => PIP[v].includes(c) ? `<i style="grid-area:${Math.ceil(c/3)}/${(c-1)%3+1}"></i>` : '').join('')}</div>`).join('');
+}
+async function rollDice(forced){
+  if(BUSY) return;
+  if(!P.demo && P.rolls <= 0){ sfx.bad(); toast('🎲', 'Жүріс қалмады!', 'Станцияда ойнап (+2…5 🎲) немесе дүкеннен сатып ал'); return; }
+  BUSY = true; SHOPDISC = 0; TELE = false; if(!P.demo) P.rolls--; track('roll'); updateHUD();
+  const sh = openModal('dice', `<div class="center-col"><h2 class="m-title" style="padding:0">🎲 Текше лақтырылды!</h2><div class="dice-scene"><div class="dice" id="dice">${diceFaces()}</div></div><div class="bigres" id="dres">…</div></div>`, {closable:false, narrow:true, cls:'top'});
+  const v = forced || rnd(1,6), rot = {1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]}[v];
+  sfx.dice();
+  requestAnimationFrame(() => requestAnimationFrame(() => { $('#dice', sh).style.transform = `rotateX(${720 + rot[0]}deg) rotateY(${720 + rot[1]}deg)`; }));
+  await sleep(RM ? 200 : 1600);
+  $('#dres', sh).textContent = `${v} қадам!`; burstEl($('#dice', sh), {n:30}); await sleep(RM ? 100 : 650);
+  closeModal('dice');
+  const ws = wstate();
+  for(let k=1;k<=v;k++){
+    ws.pos = (ws.pos + 1) % 28; hopTo(ws.pos); sfx.step(); await sleep(RM ? 60 : 360);
+    if(ws.pos === 0 && k < v) passStart(false);
+  }
+  saveP(); landOn(ws.pos);
+}
+function goldenDice(){
+  if(BUSY) return;
+  const sh = openModal('gd', `<h2 class="m-title">🎯 Алтын текше</h2><p class="m-sub">Қанша қадам жүргің келеді? (1 жүріс жұмсалады)</p><div class="gdice">${[1,2,3,4,5,6].map(n => `<button data-n="${n}">${n}</button>`).join('')}</div>`, {cls:'top', narrow:true});
+  $$('[data-n]', sh).forEach(b => b.onclick = () => { closeModal('gd'); P.inv.gdice--; rollDice(+b.dataset.n); });
+}
+async function teleportTo(i){
+  TELE = false; P.inv.tele--; BUSY = true; sfx.whoosh();
+  $$('.tile.pick').forEach(t => t.classList.remove('pick'));
+  wstate().pos = i; hopTo(i, true); await sleep(RM ? 100 : 950); saveP(); landOn(i);
+}
+function passStart(landed){
+  const w = P.board.w, base = 40*WM()*(landed ? 2 : 1), rent = rentTotal(w);
+  P.coins += base + rent; P.rolls = (P.rolls || 0) + 1; P.board.laps++;
+  if(P.board.laps >= 5) award('laps5');
+  sfx.coin(); toast('🏁', `СТАРТ: +${base + rent} 🪙`, `бонус ${base} + аралдардан ${rent} · +1 🎲`); updateHUD();
+  return {base, rent};
+}
+
+/* ---------- оқиғалар ---------- */
+function evModal(html){ return openModal('ev', html, {closable:false, cls:'top'}); }
+function endEvent(){ closeModal('ev'); setCtx(null); BUSY = false; saveP(); updateHUD(); if(VIEW === 'map' && !$('#main').hidden) renderMap(); showLevelUps(); }
+const okBtn = t => `<div class="act" style="margin-top:14px"><button class="btn" id="evOk">${t || 'Жалғастыру ➜'}</button></div>`;
+function bindOk(sh){ const b = $('#evOk', sh); if(b) b.onclick = () => { sfx.click(); endEvent(); }; }
+function qInline(box, q, done){
+  setCtx({ans:qAns(q), hint:q.hint, steps:q.steps});
+  box.innerHTML = `<div class="qcard"><h3>${q.html}</h3></div><div class="opts" style="margin-top:10px">${q.opts.map((o,i) => `<button class="opt ${teachOn() && o.ok ? 'teach' : ''}" data-i="${i}"><span class="L">${'ABCD'[i]}</span><span>${optLabel(o,q)}</span></button>`).join('')}</div><div class="qfb" style="margin-top:10px"></div>`;
+  $$('.opt', box).forEach(b => b.onclick = () => {
+    const o = q.opts[+b.dataset.i];
+    $$('.opt', box).forEach(x => { x.disabled = true; const oo = q.opts[+x.dataset.i]; if(oo.ok) x.classList.add('right'); else if(oo === o) x.classList.add('wrong'); });
+    const fb = $('.qfb', box);
+    if(o.ok){ P.stats.correct++; P.streak++; track('correct'); if(q.tag === 'hex') track('hexOk'); award('first'); sfx.good(); burstEl(b, {n:30}); fb.innerHTML = '<div class="fb ok"><h4>✅ Дұрыс!</h4></div>'; }
+    else { P.stats.wrong++; P.streak = 0; sfx.bad(); shake(b); fb.innerHTML = `<div class="fb bad"><h4>❌ Қате</h4><p><b>Неге:</b> ${o.why}</p><p><b>Дұрысы:</b> ${q.ab ? nb(q.ans, q.ab) : esc(q.ans)}</p>${q.steps}</div>`; }
+    setCtx(null); done(!!o.ok);
+  });
+}
+function landOn(i){
+  const inf = tInfo(i);
+  const h = {start:evStart, jail:evTrap, trap:evTrap, wheel:evWheel, portal:evPortal, chest:evChest, bomb:evBomb, quiz:evQuiz, sale:evSale, shop:evShop, st:evStation, isl:(k) => islandModal(k, 'land')}[inf.type];
+  h(i, inf);
+}
+function evStart(){
+  const r = passStart(true);
+  bindOk(evModal(`<h2 class="m-title">🏁 Дәл СТАРТқа түстің!</h2><p class="m-sub">Бонус екі есе!</p><div class="rgrid"><div class="rbox"><small>Бонус</small><b>+${r.base}</b></div><div class="rbox"><small>Аралдардан</small><b>+${r.rent}</b></div><div class="rbox"><small>Жүріс</small><b>+1 🎲</b></div><div class="rbox"><small>Айналым</small><b>${P.board.laps}</b></div></div>${okBtn()}`));
+  confettiRain();
+}
+function evTrap(i){
+  const jail = LAYOUT[i] === 'jail';
+  const sh = evModal(`<h2 class="m-title">${jail ? '🕸️ Вирус тұзағы!' : '⚠️ Тұзақ!'}</h2><p class="m-sub">ГЛИТЧ сені торға түсірді. Шығу үшін сұраққа дұрыс жауап бер${P.inv.key ? ' немесе 🔑 кілтті қолдан' : ''}. Қате болса, 2 жүріс жоғалады.</p>
+    ${P.inv.key ? '<div class="act"><button class="btn vi" id="useKey">🔑 Кілтпен шығу</button></div>' : ''}<div id="tq" style="margin-top:10px"></div><div id="tend"></div>`);
+  sfx.bad();
+  const uk = $('#useKey', sh);
+  if(uk) uk.onclick = () => { P.inv.key--; sfx.unlock(); toast('🔑', 'Кілт тұзақты ашты!', ''); endEvent(); };
+  qInline($('#tq', sh), genQ(qLevel()), ok => {
+    const k = $('#useKey', sh); if(k) k.remove();
+    if(ok){ const c = 15*WM(); P.coins += c; $('#tend', sh).innerHTML = `<p class="loot">🔓 Босадың! +${c} 🪙</p>` + okBtn(); }
+    else { const lost = P.demo ? 0 : Math.min(2, P.rolls); P.rolls -= lost; $('#tend', sh).innerHTML = `<p class="loot">😵 Тұзақтан шыға алмадың: −${lost} 🎲</p>` + okBtn(); }
+    bindOk(sh); updateHUD();
+  });
+}
+function evQuiz(){
+  const sh = evModal(`<h2 class="m-title">❓ Сұрақ торы</h2><p class="m-sub">Дұрыс жауап берсең, ${25*WM()} бит-тиын аласың!</p><div id="tq"></div><div id="tend"></div>`);
+  qInline($('#tq', sh), genQ(qLevel()), ok => {
+    let t = '';
+    if(ok){ const c = 25*WM(); P.coins += c; t = `<p class="loot">🪙 +${c} бит-тиын</p>`; if(Math.random() < .2) t += `<p class="loot">${giveEvidence()}</p>`; }
+    $('#tend', sh).innerHTML = t + okBtn(); bindOk(sh); updateHUD();
+  });
+}
+function evSale(){
+  P.coupons = (P.coupons || 0) + 1;
+  const sh = evModal(`<div class="center-col"><div style="font-size:5rem;animation:bob 1.5s infinite">🏷️</div><h2 class="m-title" style="padding:0">Жеңілдік купоны!</h2><p class="m-sub">Сенде енді ${P.coupons} купон бар. Әр купон дүкенде немесе арал сатып алғанда −30% береді.</p>
+    <div class="act"><button class="btn cyan" id="toShop">🛒 Дүкенге бару</button><button class="btn ghost" id="evOk">Кейін</button></div></div>`);
+  sfx.coin(); confettiRain(); bindOk(sh);
+  $('#toShop', sh).onclick = () => { USECOUPON = true; endEvent(); showView('shop'); };
+}
+function evShop(){
+  const sh = evModal(`<div class="center-col"><div style="font-size:5rem">🛒</div><h2 class="m-title" style="padding:0">Дүкен алаңы!</h2><p class="m-sub">Қазір кірсең, барлық тауар <b>−10%</b>. Келесі жүріске дейін жарамды.</p>
+    <div class="act"><button class="btn" id="toShop">🛍️ Дүкенге кіру</button><button class="btn ghost" id="evOk">Кейін</button></div></div>`);
+  bindOk(sh); $('#toShop', sh).onclick = () => { SHOPDISC = 10; endEvent(); showView('shop'); };
+}
+function evStation(i, inf){
+  const idx = MODES.indexOf(inf.m), open = unlocked(idx);
+  if(!open) P.coins += 10;
+  const sh = evModal(`<div class="center-col"><div style="font-size:4rem">${inf.m.ic}</div><h2 class="m-title" style="padding:0">«${inf.m.n}» станциясы!</h2>
+    <p class="m-sub">${open ? 'Дәл түсу бонусы: қазір ойнасаң, <b>XP ×1,5</b>!' : `🔒 Станция әлі жабық. Алдымен «${MODES[idx-1].n}» станциясын өт. Жұбаныш: +10 🪙`}</p>
+    <div class="act">${open ? '<button class="btn big" id="stGo">▶ Ойнау (XP ×1,5)</button>' : ''}<button class="btn ghost" id="evOk">${open ? 'Кейін' : 'Жарайды'}</button></div></div>`);
+  bindOk(sh);
+  const g = $('#stGo', sh); if(g) g.onclick = () => { closeModal('ev'); BUSY = false; setCtx(null); saveP(); LANDBONUS = 1.5; startMode(inf.m.id); };
+}
+function loot(m){
+  const r = Math.random();
+  if(r < .36){ const c = rnd(20,60)*m; P.coins += c; return `🪙 +${c} бит-тиын`; }
+  if(r < .5){ P.rolls = (P.rolls || 0) + 2; return '🎲 +2 жүріс'; }
+  if(r < .72){ const it = pick(ITEMS.filter(x => !x.instant)); return addItem(it.id) ? `${it.ic} ${it.n}` : '🎒 Рюкзак толы: зат тиынға айналды'; }
+  if(r < .86) return giveToy();
+  return giveEvidence();
+}
+function evChest(){
+  P.stats.chests = (P.stats.chests || 0) + 1; if(P.stats.chests >= 10) award('chest10'); track('chest');
+  const sh = evModal(`<h2 class="m-title">🧰 Сандық табылды!</h2><p class="m-sub">Ашу үшін сандықты бас!</p><div class="chestM shake" id="chM"><div class="glow"></div><div class="cbox"></div><div class="lid"></div></div><div id="chL"></div>`);
+  $('#chM', sh).onclick = () => {
+    const c = $('#chM', sh); if(c.classList.contains('open')) return;
+    c.classList.remove('shake'); c.classList.add('open'); sfx.unlock(); setTimeout(sfx.coin, 300);
+    burstEl(c, {n:90, colors:['#ffd84d','#fff6a6','#ffb020','#fff']});
+    const res = []; for(let k=0; k < (P.board.w === 3 ? 2 : 1); k++) res.push(loot(WM()));
+    $('#chL', sh).innerHTML = `<div class="loot">${res.map(r => `<div>${r}</div>`).join('')}</div>` + okBtn('Рюкзакқа салу 🎒');
+    bindOk(sh); updateHUD();
+  };
+}
+function evBomb(){
+  const m = WM(), w = P.board.w, target = rnd(5, w === 1 ? 31 : w === 2 ? 63 : 200);
+  const wires = [{v:target, b:pick([2,8,16])}], used = new Set([target]);
+  let g = 0; while(wires.length < 3 && g++ < 50){ const v = pick([target + rnd(1,4), target - rnd(1,4), target ^ (1 << rnd(0,3))]); if(v > 0 && !used.has(v)){ used.add(v); wires.push({v, b:pick([2,8,16])}); } }
+  const W = shuffle(wires), cols = ['#ff4d6d','#22c8ff','#ffd84d'];
+  let t = 15, done = false;
+  const sh = evModal(`<h2 class="m-title">💣 Бомба!</h2><p class="m-sub">Мәні <span class="nb" style="color:var(--gold)">${target}<sub>10</sub></span> болатын сымды қи! Қате сым — жарылыс.</p>
+    <div class="bombw"><div><div class="bombi" id="bi">💣</div><div class="btimer" id="bt">00:15</div></div><div class="wires">${W.map((x,k) => `<button class="wire" data-k="${k}" style="--c:${cols[k]};${teachOn() && x.v === target ? 'outline:3px dashed #35e08a;outline-offset:4px;border-radius:8px' : ''}"><span class="wl"></span><span class="wv">✂️ ${nb(toB(x.v,x.b), x.b)}</span></button>`).join('')}</div></div>
+    ${P.inv.shield ? '<div class="act" style="margin-top:10px"><button class="btn ghost" id="useSh">🛡️ Қалқанмен қорғану</button></div>' : ''}<div id="bres" style="margin-top:10px"></div>`);
+  const expl = W.map(x => `${nb(toB(x.v,x.b), x.b)} = ${x.v}₁₀`).join(' · ');
+  setCtx({ans:(() => { const x = W.find(y => y.v === target); return `${nb(toB(x.v,x.b), x.b)} сымы (= ${target}₁₀)`; })(), hint:'Әр сымдағы санды ондыққа аударып, мақсатпен салыстыр.', steps:`<p>${W.map(x => `${toB(x.v,x.b)}<sub>${x.b}</sub> = ${x.v}₁₀`).join('<br>')}</p>`});
+  const timer = setInterval(() => {
+    if(done){ clearInterval(timer); return; } if($('#m-help')) return;
+    t--; const e = $('#bt', sh); if(e) e.textContent = '00:' + String(Math.max(0,t)).padStart(2,'0'); sfx.tick();
+    if(t <= 0){ clearInterval(timer); finish(null); }
+  }, 1000);
+  function finish(k){
+    if(done) return; done = true; clearInterval(timer); setCtx(null);
+    $$('.wire', sh).forEach(x => x.disabled = true); const us = $('#useSh', sh); if(us) us.remove();
+    if(k != null) $$('.wire', sh)[k].classList.add('cut');
+    const ok = k != null && W[k].v === target;
+    if(ok){
+      const c = 30*m; P.coins += c; P.stats.bombs = (P.stats.bombs || 0) + 1; if(P.stats.bombs >= 3) award('sapper');
+      P.stats.correct++; P.streak++; track('correct'); sfx.unlock(); $('#bi', sh).textContent = '✅'; burstEl($('#bi', sh), {n:60, colors:['#35e08a','#fff']});
+      $('#bres', sh).innerHTML = `<div class="fb ok"><h4>✅ Бомба залалсыздандырылды! +${c} 🪙</h4><p>${expl}</p>${Math.random() < .3 ? `<p>${giveEvidence()}</p>` : ''}</div>` + okBtn();
+    } else {
+      P.stats.wrong++; P.streak = 0; let txt;
+      if(P.inv.shield){ P.inv.shield--; txt = '🛡️ Қалқан сені қорғады! Тиын жоғалмады.'; }
+      else { const lost = Math.min(P.coins, 25*m); P.coins -= lost; txt = `−${lost} 🪙`; }
+      sfx.boom(); flash('#ff8a3d'); shake($('#m-ev .sheet')); $('#bi', sh).textContent = '💥';
+      burstEl($('#bi', sh), {n:130, colors:['#ff8a3d','#ff4d6d','#ffd84d','#555'], speed:11});
+      $('#bres', sh).innerHTML = `<div class="fb bad"><h4>💥 БУМ! ${txt}</h4><p>${k == null ? 'Уақыт бітті. ' : ''}Сымдар: ${expl}. Керегі — ${target}₁₀.</p></div>` + okBtn();
+    }
+    bindOk(sh); updateHUD();
+  }
+  $$('.wire', sh).forEach(b => b.onclick = () => finish(+b.dataset.k));
+  const us = $('#useSh', sh);
+  if(us) us.onclick = () => { done = true; clearInterval(timer); setCtx(null); P.inv.shield--; $$('.wire', sh).forEach(x => x.disabled = true); us.remove(); $('#bi', sh).textContent = '🛡️'; $('#bres', sh).innerHTML = '<div class="fb ok"><h4>🛡️ Қалқан бомбаны оқшаулады. Ештеңе жоғалмады.</h4></div>' + okBtn(); bindOk(sh); };
+}
+function evWheel(){
+  const m = WM();
+  const segs = [
+    {t:`+${50*m} 🪙`, f:() => { P.coins += 50*m; return `🪙 +${50*m}`; }},
+    {t:'+3 🎲', f:() => { P.rolls += 3; return '🎲 +3 жүріс'; }},
+    {t:'🧸 Ойыншық', f:giveToy},
+    {t:'+100 XP', f:() => { addXP(100); return '⭐ +100 XP'; }},
+    {t:'🛡️ Қалқан', f:() => addItem('shield') ? '🛡️ Антивирус қалқаны' : '🎒 Рюкзак толы'},
+    {t:'🕵️ Айғақ', f:giveEvidence},
+    {t:`+${150*m} 🪙`, f:() => { P.coins += 150*m; return `🪙 +${150*m}`; }},
+    {t:'🧪 XP сусыны', f:() => addItem('xp2') ? '🧪 XP сусыны' : '🎒 Рюкзак толы'}
+  ];
+  const colors = ['#ffd84d','#22c8ff','#ff6bd6','#35e08a','#c56bff','#ff8a3d','#7ef9ff','#ffb3c1'];
+  const grad = segs.map((s,k) => `${colors[k]} ${k*45}deg ${(k+1)*45}deg`).join(',');
+  const sh = evModal(`<h2 class="m-title">🎡 Сыйлық дөңгелегі!</h2><div class="wheelw"><div class="wptr">▼</div><div class="wheel" id="wh" style="background:conic-gradient(${grad})">${segs.map((s,k) => `<span style="transform:rotate(${k*45 + 22.5 - 90}deg) translateY(-50%)">${s.t}</span>`).join('')}</div></div>
+    <div class="act"><button class="btn big" id="spin">🎡 Айналдыр!</button></div><div id="wres"></div>`);
+  $('#spin', sh).onclick = async () => {
+    $('#spin', sh).remove();
+    const k = rnd(0,7), R = 360*5 + (360 - (k*45 + 22.5));
+    $('#wh', sh).style.transform = `rotate(${R}deg)`;
+    for(let i=0;i<14;i++) setTimeout(sfx.tick, i*i*20);
+    await sleep(RM ? 300 : 4200);
+    const res = segs[k].f(); sfx.win(); burstEl($('#wh', sh), {n:80}); updateHUD();
+    $('#wres', sh).innerHTML = `<p class="loot">🎉 ${res}</p>` + okBtn(); bindOk(sh);
+  };
+}
+function evPortal(i){
+  const target = pick([...Array(28).keys()].filter(x => x !== i));
+  const sh = evModal(`<div class="center-col"><div style="font-size:5rem;animation:vspin 2s linear infinite">🌀</div><h2 class="m-title" style="padding:0">Портал іске қосылды!</h2><p class="m-sub">Портал сені «${esc(tInfo(target).nm)}» торына лақтырады!</p><div class="act"><button class="btn vi big" id="pGo">🚀 Ұшу!</button></div></div>`);
+  $('#pGo', sh).onclick = async () => { closeModal('ev'); sfx.whoosh(); wstate().pos = target; hopTo(target, true); await sleep(RM ? 100 : 950); saveP(); landOn(target); };
+}
+const couponPrice = p => USECOUPON && P.coupons > 0 ? Math.round(p*.7) : p;
+function islandModal(i, mode){
+  const w = P.board.w, ws = wstate(w), k = islK(i), g = Math.floor(k/2), price = islPrice(w,k), own = ws.own[i], clean = !!ws.clean[i], name = WORLDS[w-1].isl[k], hc = Math.round(price*.6);
+  const rows = ['Бос арал','1 үй','2 үй','3 үй','🏨 Қонақүй'].map((t,l) => `<div class="dl ${own === l ? 'cur' : ''}"><span>${t}</span><span>${islRent(w,k,l)} 🪙</span></div>`).join('');
+  let msg = '', acts = '';
+  if(own != null){
+    if(mode === 'land'){ const r = islRent(w,k,own); P.coins += r; msg = `<p class="loot">🏡 Өз аралыңа келдің: +${r} 🪙</p>`; sfx.coin(); }
+    if(mode !== 'info') acts = own < 4 ? `<button class="btn green" id="build" ${P.coins >= hc ? '' : 'disabled'}>🏗️ ${own < 3 ? 'Үй салу' : 'Қонақүй салу'} · ${hc} 🪙</button>` : '<span class="chip" style="--c:#ffd84d">🏨 Ең жоғары деңгей</span>';
+  } else if(!clean){
+    msg = '<p class="m-sub" style="text-align:center">🦠 Бұл аралды вирус басып алған! Алдымен сұраққа жауап беріп, аралды тазарт.</p>';
+    if(mode !== 'info') acts = '<button class="btn cyan" id="clean">🧪 Вирустан тазарту</button>';
+  } else if(mode !== 'info'){
+    const p = couponPrice(price);
+    acts = `<button class="btn" id="buy" ${P.coins >= p ? '' : 'disabled'}>🏝️ Сатып алу · ${p} 🪙</button>` + (P.coupons ? `<label class="couponT"><input type="checkbox" id="cpn" ${USECOUPON ? 'checked' : ''}> 🏷️ Купон −30% (${P.coupons})</label>` : '');
+  }
+  const sh = openModal('ev', `<div class="deed" style="--c:${GROUPS[g]};max-width:380px;margin:0 auto"><div class="deed-h"><small>АРАЛ КУӘЛІГІ · ${WORLDS[w-1].n.toUpperCase()}</small><b>🏝️ ${esc(name)}</b></div>
+    <div class="deed-b"><div class="dl"><span>Бағасы</span><span>${price} 🪙</span></div><div class="lbl" style="margin-top:6px">Айналым табысы (СТАРТтан өткенде)</div>${rows}
+    <div class="dl"><span>Үй бағасы</span><span>${hc} 🪙</span></div><div class="dl"><span>Күйі</span><span>${own != null ? '✅ Сенікі' : clean ? '🧼 Таза, сатылады' : '🦠 Вирусты'}</span></div></div></div>
+    ${msg}<p class="note" style="text-align:center;margin-top:8px">Бір түстегі 2 аралға ие болсаң, бос аралдардың табысы ×2! Бағаң: 🪙 ${P.coins}</p>
+    <div class="act" style="margin-top:10px">${acts}<button class="btn ghost" id="evOk">${mode === 'info' ? 'Жабу' : 'Жалғастыру ➜'}</button></div><div id="iq" style="margin-top:10px"></div>`, {closable:false, cls:'top'});
+  bindOk(sh);
+  const bd = $('#build', sh);
+  if(bd) bd.onclick = () => { P.coins -= hc; ws.own[i] = own + 1; if(ws.own[i] === 4) award('hotel'); sfx.unlock(); fireworks(1200); toast(ws.own[i] === 4 ? '🏨' : '🏠', ws.own[i] === 4 ? 'Қонақүй салынды!' : 'Үй салынды!', name); saveP(); updateHUD(); renderMapQuiet(); islandModal(i, 'act'); };
+  const cl = $('#clean', sh);
+  if(cl) cl.onclick = () => {
+    cl.remove();
+    qInline($('#iq', sh), genQ(qLevel()), ok => {
+      if(ok){ ws.clean[i] = true; const c = 10*WM(); P.coins += c; track('island'); toast('🧼', 'Арал тазартылды!', `+${c} 🪙`); saveP(); setTimeout(() => { renderMapQuiet(); islandModal(i, 'act'); }, 1100); }
+      updateHUD();
+    });
+  };
+  const by = $('#buy', sh);
+  if(by) by.onclick = () => {
+    const useC = USECOUPON && P.coupons > 0, p = useC ? Math.round(price*.7) : price;
+    if(P.coins < p) return;
+    P.coins -= p; if(useC){ P.coupons--; if(!P.coupons) USECOUPON = false; }
+    ws.own[i] = 0; award('island1'); track('island'); if(hasGroup(w,g)){ award('monopoly'); toast('🎩', 'Монополия!', 'Бір түстегі екі арал сенікі: табыс ×2'); }
+    sfx.win(); fireworks(1500); saveP(); updateHUD(); checkWorlds(); renderMapQuiet(); islandModal(i, 'act');
+  };
+  const cp = $('#cpn', sh); if(cp) cp.onchange = () => { USECOUPON = cp.checked; islandModal(i, 'act'); };
+}
+function renderMapQuiet(){ const b = $('#board'); if(b && VIEW === 'map') b.innerHTML = boardHTML(); }
+function tileInfo2(i){
+  sfx.click(); const inf = tInfo(i);
+  if(inf.type === 'isl') return islandModal(i, 'info');
+  const d = inf.type === 'st' ? `${inf.m.d} Дәл түссең — XP ×1,5!` : TMETA[inf.type].d;
+  openModal('info', `<div class="center-col"><div style="font-size:4rem">${inf.ic}</div><h2 class="m-title" style="padding:0">${esc(inf.nm)}</h2><p class="m-sub">${d}</p><button class="btn" data-close>Түсінікті</button></div>`, {cls:'top', narrow:true});
+}
+
+/* ---------- олжа ---------- */
+function addItem(id, n=1){
+  if(invCount() + n > P.cap){ const it = ITEMS.find(x => x.id === id), c = Math.round((it ? it.price : 40)*.5); P.coins += c; toast('🎒', 'Рюкзак толы!', `Зат ${c} тиынға сатылды. Рюкзакты үлкейт!`); return false; }
+  P.inv[id] = (P.inv[id] || 0) + n; bagBounce(); return true;
+}
+function giveToy(){
+  const miss = TOYS.filter(t => !P.toys.includes(t.id));
+  if(!miss.length){ P.coins += 100; return '🪙 +100 (барлық ойыншық бар!)'; }
+  const W = {'қарапайым':6,'сирек':3,'эпикалық':1.5,'аңыз':.7};
+  let r = Math.random()*miss.reduce((a,t) => a + W[t.r], 0), t = miss[0];
+  for(const x of miss){ r -= W[x.r]; if(r <= 0){ t = x; break; } }
+  P.toys.push(t.id); checkToys(); toast(t.ic, 'Жаңа ойыншық!', `${t.n} (${t.r})`, 'cy'); bagBounce();
+  return `${t.ic} ${t.n} <small>(${t.r})</small>`;
+}
+function checkToys(){ if(P.toys.length >= 6) award('toys6'); if(P.toys.length >= TOYS.length) award('toys12'); }
+function giveEvidence(){
+  const miss = EVID.filter(e => !P.ev.includes(e.id));
+  if(!miss.length){ P.coins += 80; return '🪙 +80'; }
+  const e = pick(miss); P.ev.push(e.id); toast(e.ic, 'Айғақ табылды!', e.n, 'vi'); bagBounce();
+  if(P.ev.length >= EVID.length) setTimeout(() => toast('🕵️', 'Барлық айғақ жиналды!', 'Рюкзактағы «ГЛИТЧ ісін» жап!'), 1500);
+  return `🕵️ Айғақ: ${e.ic} ${e.n}`;
+}
+function bagBounce(){ const b = $('#bagBtn'); if(!b) return; b.classList.remove('wiggle'); void b.offsetWidth; b.classList.add('wiggle'); }
+function flyToBag(from, ic){
+  const bag = $('#bagBtn'); if(!from || !bag) return;
+  const a = from.getBoundingClientRect(), b = bag.getBoundingClientRect(), f = document.createElement('div');
+  f.className = 'flyer'; f.textContent = ic; f.style.left = (a.left + a.width/2 - 16) + 'px'; f.style.top = (a.top - 10) + 'px';
+  document.body.appendChild(f);
+  requestAnimationFrame(() => requestAnimationFrame(() => { f.style.transform = `translate(${b.left - a.left - a.width/2 + 24}px,${b.top - a.top + 10}px) scale(.5)`; f.style.opacity = '.3'; }));
+  setTimeout(() => { f.remove(); bagBounce(); }, 850);
+}
+
+/* ---------- дүкен ---------- */
+const findAny = id => ITEMS.find(x => x.id === id) || TOYS.find(x => x.id === id) || ACCS.find(x => x.id === id);
+function dailyDeal(){ const all = [...ITEMS.map(x => x.id), ...TOYS.filter(t => t.price).map(t => t.id), ...ACCS.map(a => a.id)]; const r = seeded(hashStr(today() + 'deal')); return all[Math.floor(r()*all.length)]; }
+function priceOf(it){ let p = it.price; if(it.id === dailyDeal()) p *= .5; if(SHOPDISC) p *= 1 - SHOPDISC/100; if(USECOUPON && P.coupons > 0) p *= .7; return Math.max(1, Math.round(p)); }
+function owned(it){ return TOYS.includes(it) ? P.toys.includes(it.id) : ACCS.includes(it) ? P.accs.includes(it.id) : false; }
+function itemCard(it){
+  const p = priceOf(it), own = owned(it), toy = TOYS.includes(it);
+  const btn = own ? '<span class="chip" style="--c:#35e08a">✓ Бар</span>' : it.chestOnly ? '<small>🧰 Тек сандықтан</small>' : `<button class="btn sm" data-buy="${it.id}" ${P.coins >= p ? '' : 'disabled'}>🪙 ${p}</button>`;
+  return `<div class="item ${own ? 'owned' : ''}">${toy ? `<span class="rar" style="--rc:${RARC[it.r]}">${it.r}</span>` : ''}<span class="ii">${it.ic}</span><b>${it.n}</b>${it.d ? `<small>${it.d}</small>` : ''}
+    ${!own && !it.chestOnly ? `<span class="price">${p !== it.price ? `<s>${it.price}</s>` : ''}🪙 ${p}</span>` : ''}${it.cat && !it.instant ? `<small>Рюкзакта: ${P.inv[it.id] || 0}</small>` : ''}${btn}</div>`;
+}
+function renderShop(){
+  const deal = findAny(dailyDeal());
+  const tabs = {use:'🧰 Пайдалы заттар', boost:'🚀 Бустерлер', toys:'🧸 Ойыншықтар', accs:'🎩 Аксессуарлар'};
+  const list = SHOPTAB === 'use' || SHOPTAB === 'boost' ? ITEMS.filter(x => x.cat === SHOPTAB) : SHOPTAB === 'toys' ? TOYS : ACCS;
+  $('#view').innerHTML = `<div class="vh"><h2>🛒 Бит-дүкен</h2><span class="stat">🪙 <b>${P.coins}</b> · 🎒 ${invCount()}/${P.cap}</span></div>
+    ${SHOPDISC ? `<div class="strip ok" style="margin-bottom:10px">🛒 Дүкен торына түстің: барлық тауар −${SHOPDISC}%!</div>` : ''}
+    <div class="deal"><span class="di">${deal.ic}</span><div><span class="lbl">🔥 Күннің ұсынысы · −50%</span><br><b style="font-family:var(--f-d);font-size:1.15rem">${deal.n}</b><br><small class="muted">${deal.d || 'Коллекцияға тамаша зат!'}</small></div>
+      ${owned(deal) ? '<span class="chip" style="--c:#35e08a">✓ Бар</span>' : `<button class="btn" data-buy="${deal.id}" ${P.coins >= priceOf(deal) ? '' : 'disabled'}><s style="opacity:.6">${deal.price}</s> 🪙 ${priceOf(deal)}</button>`}</div>
+    ${P.coupons ? `<label class="couponT" style="margin-bottom:12px"><input type="checkbox" id="cpnS" ${USECOUPON ? 'checked' : ''}> 🏷️ Купонды қолдану: −30% (сенде ${P.coupons})</label>` : '<p class="note" style="margin-bottom:10px">🏷️ Купонды картадағы «Жеңілдік» торынан аласың.</p>'}
+    <div class="subtabs">${Object.entries(tabs).map(([k,v]) => `<button class="${SHOPTAB === k ? 'on' : ''}" data-st="${k}">${v}</button>`).join('')}</div>
+    <div class="shopg">${list.map(itemCard).join('')}</div>`;
+  $$('[data-st]').forEach(b => b.onclick = () => { sfx.click(); SHOPTAB = b.dataset.st; renderShop(); });
+  $$('[data-buy]').forEach(b => b.onclick = () => buy(b.dataset.buy, b));
+  const c = $('#cpnS'); if(c) c.onchange = () => { USECOUPON = c.checked; renderShop(); };
+}
+function buy(id, btn){
+  const it = findAny(id), p = priceOf(it);
+  if(P.coins < p){ sfx.bad(); toast('🪙', 'Тиын жетпейді', 'Станцияларда ойнап, тиын жина!'); return; }
+  if(ITEMS.includes(it) && !it.instant && invCount() >= P.cap){ sfx.bad(); toast('🎒', 'Рюкзак толы!', 'Алдымен рюкзакты үлкейт.'); return; }
+  P.coins -= p; if(USECOUPON && P.coupons > 0){ P.coupons--; if(!P.coupons) USECOUPON = false; }
+  if(id === 'rolls') P.rolls += 3;
+  else if(id === 'bag') P.cap += 10;
+  else if(ITEMS.includes(it)) P.inv[id] = (P.inv[id] || 0) + 1;
+  else if(TOYS.includes(it)){ P.toys.push(id); checkToys(); }
+  else P.accs.push(id);
+  award('shop1'); track('buy'); flyToBag(btn, it.ic); sfx.coin(); burstEl(btn, {n:30, colors:['#ffd84d','#fff']});
+  toast(it.ic, 'Сатып алынды!', it.n); saveP(); updateHUD(); renderShop();
+}
+
+/* ---------- рюкзак ---------- */
+function renderBag(){
+  const used = invCount(), items = ITEMS.filter(x => !x.instant && (P.inv[x.id] || 0) > 0), boosts = Object.keys(P.boost || {}).filter(k => P.boost[k]);
+  const showAll = P.demo;
+  $('#view').innerHTML = `<div class="vh"><h2>🎒 Рюкзак</h2><span class="muted">${P.demo ? 'Демо: коллекциялар толық көрсетілген' : 'Сандықтардан, дөңгелектен және дүкеннен жиналған олжа'}</span></div>
+    <div class="card capbar" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b>Орын: ${used}/${P.cap}</b><div class="bar" style="flex:1;min-width:140px"><i style="width:${used/P.cap*100}%"></i></div><span class="stat">🏷️ ${P.coupons || 0} купон</span><span class="stat">🎲 ${P.demo ? '∞' : P.rolls}</span><button class="btn sm" id="toShop">🛒 Дүкен</button></div>
+    ${boosts.length ? `<div class="strip ok" style="margin-top:10px">⚡ Белсенді бустерлер: ${boosts.map(b => { const it = ITEMS.find(x => x.id === b); return it ? `${it.ic} ${it.n}` : b; }).join(', ')} (келесі ойында)</div>` : ''}
+    <div class="sec"><h3>🧰 Заттар</h3><div class="inv" style="margin-top:8px">${items.length ? items.map(it => `<div class="islot"><span class="cnt">×${P.inv[it.id]}</span><span class="ii">${it.ic}</span><b>${it.n}</b><small>${it.d}</small>
+      ${it.cat === 'boost' ? (P.boost[it.id] ? '<span class="chip" style="--c:#35e08a">⚡ Белсенді</span>' : `<button class="btn sm cyan" data-use="${it.id}">⚡ Қолдану</button>`) : (it.id === 'gdice' || it.id === 'tele') ? '<button class="btn sm ghost" data-v3="map">🗺️ Картада қолдану</button>' : '<small>✓ Керек кезде өзі іске қосылады</small>'}</div>`).join('') : '<p class="muted">Әзірге бос. Сандық аш немесе дүкенге бар!</p>'}</div></div>
+    <div class="sec"><h3>🎩 Аксессуарлар</h3><div class="inv" style="margin-top:8px">${ACCS.map(a => { const has = P.accs.includes(a.id) || P.demo; return `<div class="islot"><span class="ii" style="${has ? '' : 'filter:grayscale(1);opacity:.4'}">${a.ic}</span><b>${a.n}</b>${has ? (P.acc === a.id ? '<button class="btn sm ghost" data-acc="">Шешу</button>' : `<button class="btn sm" data-acc="${a.id}">Кию</button>`) : `<small>🛒 ${a.price} 🪙</small>`}</div>`; }).join('')}
+      <div class="islot"><span class="ii" style="width:70px;height:84px">${myBot()}</span><b>Сенің роботың</b></div></div></div>
+    <div class="sec"><h3>🧸 Ойыншықтар сөресі · ${showAll ? TOYS.length : P.toys.length}/${TOYS.length}</h3><div class="shelf" style="margin-top:8px">${TOYS.map(t => { const has = P.toys.includes(t.id) || showAll; return `<div class="toy ${has ? 'got' : 'miss'}" title="${t.n} (${t.r})" style="${has ? `box-shadow:inset 0 0 0 2px ${RARC[t.r]}` : ''}"><span>${t.ic}</span><small>${has ? t.n : '?'}</small></div>`; }).join('')}</div></div>
+    <div class="sec"><h3>🕵️ «ГЛИТЧ ісі»: айғақтар тақтасы · ${showAll ? EVID.length : P.ev.length}/${EVID.length}</h3>
+      <div class="cork" style="margin-top:8px">${EVID.map((e,k) => { const has = P.ev.includes(e.id) || showAll; return has ? `<div class="evc" style="--r:${[-3,2,-1,3,-2,1,-3,2][k]}deg"><span class="ei">${e.ic}</span><b>${e.n}</b>${e.t}</div>` : `<div class="evc miss" style="--r:${[-3,2,-1,3,-2,1,-3,2][k]}deg">?</div>`; }).join('')}</div>
+      ${P.caseClosed ? '<div class="case">🕵️ Іс жабылды! ГЛИТЧ-AB вирусы екілік жүйеде өмір сүреді, ядросы 7-станцияда. Сен — нағыз кибер-детективсің!</div>' : (P.ev.length >= EVID.length || P.demo) ? '<div class="case">Барлық айғақ жиналды! <button class="btn sm" id="closeCase">🕵️ ГЛИТЧ ісін жабу (+500 🪙)</button></div>' : '<p class="note" style="margin-top:8px">Айғақтар сандықтардан, бомбаларды залалсыздандырғанда, сұрақ торларынан және 3★ нәтижелерден табылады.</p>'}</div>`;
+  $('#toShop').onclick = () => showView('shop');
+  $$('[data-v3]').forEach(b => b.onclick = () => showView('map'));
+  $$('[data-use]').forEach(b => b.onclick = () => { const id = b.dataset.use; P.inv[id]--; if(!P.inv[id]) delete P.inv[id]; P.boost[id] = true; sfx.unlock(); burstEl(b, {n:40}); toast('⚡', 'Бустер белсенді!', 'Келесі ойында әсер етеді'); saveP(); renderBag(); updateHUD(); });
+  $$('[data-acc]').forEach(b => b.onclick = () => { P.acc = b.dataset.acc || null; sfx.click(); saveP(); renderBag(); updateHUD(); });
+  const cc2 = $('#closeCase'); if(cc2) cc2.onclick = () => { P.caseClosed = true; P.coins += 500; award('detective'); sfx.win(); fireworks(3500); confettiRain(); saveP(); renderBag(); updateHUD(); };
+}
+document.addEventListener('DOMContentLoaded', () => { $('#bagBtn').onclick = () => { sfx.click(); showView('bag'); }; });
+</script>
