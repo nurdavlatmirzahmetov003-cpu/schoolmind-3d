@@ -8,3 +8,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - run: python3 -m unittest -v test_server
+      - name: Build recovered Grade 7 Worker source
+        working-directory: projects/computer-devices-grade7
+        run: node build.mjs

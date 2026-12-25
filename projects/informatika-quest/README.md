@@ -68,3 +68,8 @@ The source code is released under the [MIT License](LICENSE).
 ## Public classroom fixtures
 
 This collection edition uses ten synthetic `Demo Student` identities and newly generated demonstration credentials. Passwords follow `DemoStudent01!` through `DemoStudent10!`; these are deliberately public examples, not private service credentials. Create your own teacher/student accounts for real use. Original classroom identifiers and enrollment credentials are retained only in the owner's private backups.
+
+
+## Collection validation limits
+
+The collection source includes the original TypeScript curriculum data. Planner, focus, quest and Unity message-protocol assertions ran successfully. The full `npm test` command currently stops at the absent `public/unity/build/manifest.json`; this generated Unity WebGL export is also absent from the provided original project folder. The source edition does not claim a complete verified Unity runtime. Classroom integration is validated separately; see the collection validation record.

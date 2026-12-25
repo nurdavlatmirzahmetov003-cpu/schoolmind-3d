@@ -10,3 +10,10 @@
 
 - The synthetic Informatika Quest classroom fixtures passed the existing classroom integration suite: QR decoding, password and QR login, role checks, encrypted enrollment, update round-trip and tamper rejection. No cryptographic attack or hardness assessment was performed.
 - Live Render preview: eight HTTP checks passed; campus and SchoolMind rendered canvases with zero browser page errors.
+
+- Restored 14 Kotlin/TypeScript source files from data-layer packages that a broad runtime-data filter had wrongly omitted; each copy matched its source bytes.
+- Informatika Quest full npm test run: planner/focus/quest/protocol assertions passed, then stopped because the provided source snapshot lacks the generated Unity WebGL build manifest. Full Unity runtime validation is not claimed.
+- MAX public Git history scan: zero findings. Collection history scan: 27 reviewed fixture/storage/upstream findings at eight known paths; no confirmed live API secret.
+
+- Informatika Quest independent auth, classroom and Study Studio suites passed; Study Studio reported 13 checks including real DOCX/PDF/PPTX round-trips and Kazakh text preservation. Generated QA exports are ignored.
+- The recovered Grade 7 Worker bundle built locally; its build is included in portfolio CI.
