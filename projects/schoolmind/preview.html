@@ -1,0 +1,1462 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SchoolMind — Мектептің ақылды миы · 3D прототип</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f6fa6'/%3E%3Cpath d='M6 15l10-7 10 7v11h-6v-7h-8v7H6z' fill='%23fff'/%3E%3Ccircle cx='16' cy='14' r='2' fill='%23f3cf2f'/%3E%3C/svg%3E">
+  <meta name="description" content="SchoolMind — мектептің ақылды жүйелерін бір ортаға біріктіретін 3D жоба-прототип: кіреберіс, сынып, келуді тіркеу, асхана, аула және AYU роботы.">
+  <link rel="stylesheet" href="style.css?v=p10.3">
+<meta http-equiv="Content-Security-Policy" content="connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; frame-src 'none'; form-action 'self'">
+<style>
+#verify,#voice-control,#smart-class,#top-key-term-btn,#top-ayu-btn,#top-auth-btn,.nav-verify,.nav-smartclass,
+[class*="vd-"],[id^="vd-"],[id^="api-term"],[id^="auth-"],[id^="vc-"],.auth-modal,.api-terminal {display:none!important}
+.readonly-note{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:1000;padding:8px 15px;border-radius:10px;background:#e8fff5;color:#124a38;font:13px system-ui;box-shadow:0 2px 10px #0002;max-width:80vw;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="readonly-note">3D демонұсқа · Құрылғыларсыз танысу режимі</div>
+
+<header class="bar">
+  <a class="brand" href="#stage" aria-label="SchoolMind — басына">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+        <circle cx="12" cy="10" r="1.5" fill="#f3cf2f" stroke="none"/>
+      </svg>
+    </span>
+    <span><b>SchoolMind</b><small>Мектептің ақылды миы</small></span>
+  </a>
+  <nav class="nav" aria-label="Бет бөлімдері">
+    <a href="#stage">3D макет</a>
+    <a href="#verify" class="nav-verify">🔬 Тексеру · Live</a>
+    <a href="#voice-control" class="nav-verify">🎙 Дауыспен басқару</a>
+    <a href="#smart-class" class="nav-smartclass">🎓 Сынып · QR &amp; ЭЦҚ</a>
+    <a href="#dashboard">Панель</a>
+    <a href="#about">Жоба</a>
+    <a href="#algo">Алгоритм</a>
+    <a href="#devices">Құрылғылар</a>
+    <a href="#wiring">Схема</a>
+    <a href="#code">Кодтар</a>
+    <a href="#faq">Сұрақ-жауап</a>
+  </nav>
+  <div class="bar-actions">
+    <button id="top-key-term-btn" class="key-term-btn" type="button" title="GEMINI_API_KEY енгізетін терминал">&gt;_ API Кілт</button>
+    <button id="top-ayu-btn" class="ayu-top-btn" type="button">🤖 AYU AI</button>
+    <button id="top-auth-btn" class="auth-pill-btn" type="button">🔐 Кіру / Демо</button>
+    <button id="theme-toggle" class="theme-btn" type="button" aria-label="Тақырыпты ауыстыру">🌙 Күңгірт</button>
+  </div>
+</header>
+
+<section class="stage" id="stage" aria-label="SchoolMind 3D интерактивті сахнасы">
+  <div class="viewport" id="viewport">
+    <canvas id="c" aria-label="SchoolMind мектебінің тірі қала ортасындағы 360 градустық 3D моделі"></canvas>
+    <div class="tags" id="tags" aria-hidden="true"></div>
+    <div class="status-pill" id="status-pill" data-state="ok">SchoolMind · 5 аймақ симуляциясы</div>
+    <div class="bubble" id="bubble" hidden aria-live="polite">
+      <b id="bubble-who">AYU роботы</b>
+      <span id="bubble-text"></span>
+    </div>
+
+    <div class="hud-top">
+      <button class="chip enter-chip" id="t-enter-school" type="button" aria-pressed="false">🚪 Ішке кіру</button>
+      <button class="chip" id="t-night" type="button" aria-pressed="false">🌙 Түн</button>
+      <button class="chip" id="t-sound" type="button" aria-pressed="true">🔊 Дыбыс</button>
+      <button class="chip" id="t-labels" type="button" aria-pressed="false">🏷️ Белгілер</button>
+      <button class="chip quality-chip" id="t-quality" type="button" title="Ақылды сапа режимі: Авто / Жоғары / Орташа / Жеңіл">⚡ Авто · Жоғары</button>
+      <button class="chip" id="t-clean" type="button" aria-pressed="false">📷 Таза</button>
+      <a class="chip link-chip" href="#verify" style="border-color:rgba(52,211,153,.55);color:#6ee7b7">🔬 Тексеру</a>
+      <a class="chip link-chip" href="#dashboard">📊 Панель</a>
+    </div>
+
+    <div class="indoor-bar" id="indoor-bar" hidden role="toolbar" aria-label="Мектеп ішіндегі навигация">
+      <button class="ibtn" type="button" data-room="corridor" aria-pressed="true">🏛️ Дәліз</button>
+      <button class="ibtn" type="button" data-room="robotics" aria-pressed="false">🤖 101 · Робот</button>
+      <button class="ibtn" type="button" data-room="computing" aria-pressed="false">💻 102 · Python</button>
+      <button class="ibtn" type="button" data-room="science" aria-pressed="false">🔬 103 · Био</button>
+      <button class="ibtn demo" type="button" id="ib-demo">⚡ Демо</button>
+      <button class="ibtn exit" type="button" id="ib-exit">↩ Аулаға шығу</button>
+    </div>
+
+    <!-- Real Hardware Camera Focus Bar (Active ONLY in «Тексеру · Live» Mode) -->
+    <div class="verify-zone-bar" id="verify-zone-bar" role="toolbar" aria-label="Нақты плата аймақтарының камерасы">
+      <button type="button" class="vz-chip active" data-vzone="garage">🚗 1. USB Гараж (D3)</button>
+      <button type="button" class="vz-chip" data-vzone="rfid">🪪 2. RFID + LCD</button>
+      <button type="button" class="vz-chip" data-vzone="parking">🚧 3. Парковка (D2/D8)</button>
+      <button type="button" class="vz-chip" data-vzone="classroom">💡 4. Сынып (LDR+Шу)</button>
+      <button type="button" class="vz-chip" data-vzone="garden">🌱 5. Гүлзар (Реле+Сорғы)</button>
+      <button type="button" class="vz-chip" data-vzone="cafeteria">🍽️ 6. Асхана (Камера)</button>
+      <button type="button" class="vz-chip" data-vzone="overview">🌐 Жалпы көрініс</button>
+    </div>
+
+    <!-- Interactive Step-by-Step Hardware Presentation Guide («🧭 Қорғау Гиді: 1-ші USB Гараж -> 2-ші Type-C Мектеп») -->
+    <div class="verify-guide-card is-folded" id="verify-guide-card" hidden>
+      <div class="vg-top">
+        <span style="font-size:11.5px;font-weight:800;color:#e2e8f0">🧭 ҚОРҒАУ ГИДІ · <span id="vg-step-num" style="color:#34d399">01 / 10</span></span>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span class="vg-badge" id="vg-board-badge" data-board="usb">🔌 1-ПЛАТА · USB ПОРТ</span>
+          <button type="button" class="panel-fold-mini" id="vg-fold-btn" title="Гидті жинау/жаю" aria-expanded="false">▸</button>
+        </div>
+      </div>
+      <div class="vg-body">
+        <div class="vg-steps-dots" id="vg-steps-dots"></div>
+        <h3 class="vg-title" id="vg-title">1. Ақылды гараж</h3>
+        <div class="vg-pins" id="vg-pins">Пин: Arduino Uno (USB) · Pin D3 Серво + Ортақ Веб-Камера</div>
+        <p class="vg-desc" id="vg-desc">Бірінші болып кәдімгі USB портпен жалғанған Ақылды гараж платасын көрсетеміз. Ортақ веб-камера көлікті не тіркелген адамды танығанда D3 серво қақпаны 0° ашып, бос орынды ұсынады.</p>
+        <div class="vg-actions">
+          <button type="button" class="vd-btn" id="vg-prev-btn" style="padding:6px 9px">‹ Алдыңғы</button>
+          <button type="button" class="vd-btn" id="vg-speak-btn" style="padding:6px 9px" title="AYU дауысымен осы датчикті таныстыру">🔊 Таныстыру</button>
+          <button type="button" class="vd-btn emerald" id="vg-demo-btn" style="padding:6px 10px;flex:1">⚡ Қызметін көрсету</button>
+          <button type="button" class="vd-btn primary" id="vg-next-btn" style="padding:6px 11px">Келесі ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Shared Single-Webcam PiP Window (Serves BOTH USB Garage & Type-C School!) -->
+    <div class="v-shared-cam-pip" id="v-shared-cam-pip" hidden>
+      <div class="v-pip-head">
+        <span>📷 ОРТАҚ КАМЕРА (USB + Type-C)</span>
+        <button type="button" class="panel-fold-mini" id="v-pip-stop-btn" title="Камераны тоқтату">✕</button>
+      </div>
+      <div class="v-pip-stage">
+        <video id="v-pip-video" autoplay muted playsinline></video>
+        <canvas id="v-pip-overlay"></canvas>
+      </div>
+      <div class="v-pip-foot">
+        <span id="v-pip-target-lbl">Гараж D3 + Мектеп D2/Асхана</span>
+        <strong id="v-pip-ppl">0 адам</strong>
+        <strong id="v-pip-queue-clock" aria-label="Асхана кезегінің қалған уақыты" hidden>—:—</strong>
+      </div>
+    </div>
+
+    <div class="tour-card" id="tour-card">
+      <div class="tc-head">
+        <span id="tc-step">01 / 12</span>
+        <span class="tc-zone" id="tc-zone">Жалпы көрініс</span>
+      </div>
+      <h2 id="tc-title">Қала ортасындағы SchoolMind мектебі</h2>
+      <p id="tc-text">360° айналдырып қараңыз: тірі қала, көліктер, автобустар, ауладағы оқушылар мен 5 ақылды аймақ бір ортада жұмыс істейді.</p>
+      <div class="tc-progress"><i id="tc-bar"></i></div>
+      <div class="tc-nav">
+        <button id="tc-prev" class="btn" type="button" aria-label="Алдыңғы қадам">‹ Алдыңғы</button>
+        <button id="tc-play" class="btn primary" type="button" aria-pressed="false">▶ Авто-тур</button>
+        <button id="tc-next" class="btn" type="button" aria-label="Келесі қадам">Келесі ›</button>
+      </div>
+    </div>
+
+    <!-- Live Consequence, Moisture Drop, Noise Siren & Parent Alert Banner -->
+    <div class="v-live-alert-banner" id="v-live-alert-banner" data-level="ok" hidden role="alert">
+      <div>
+        <strong id="v-alert-title">SchoolMind Ақылды Ескерту</strong>
+        <span id="v-alert-detail">Барлық датчиктер қалыпты жұмыс істеп тұр.</span>
+      </div>
+      <button type="button" class="panel-fold-mini" id="v-alert-close" title="Жабу">✕</button>
+    </div>
+
+    <!-- Bottom-Left Dark Glass Live Cockpit Card (Replaces Tour Card in «Тексеру · Live» Mode!) -->
+    <div class="tour-card verify-cockpit" id="verify-cockpit-card" hidden>
+      <div class="tc-head" style="margin-bottom:6px;gap:8px">
+        <span>🔬 ТЕКСЕРУ · РЕАЛДЫ 1:1 ЖҮЙЕ</span>
+        <span style="display:inline-flex;align-items:center;gap:6px">
+          <span class="tc-zone" id="vc-comfort-badge" style="color:#34d399">★ Жайлылық: 98%</span>
+          <button type="button" class="panel-fold-mini" id="cockpit-fold-btn" title="Төменгі панельді жинау/жаю">▾</button>
+        </span>
+      </div>
+      <div class="vc-body-wrap">
+        <div class="vc-badges">
+          <span class="vc-pill" id="vcp-server" data-state="online"><i></i><span>Python ONLINE</span></span>
+          <span class="vc-pill" id="vcp-uno1"><i></i><span>Uno #1: Күтуде</span></span>
+          <span class="vc-pill" id="vcp-uno2"><i></i><span>Uno #2: Күтуде</span></span>
+          <span class="vc-pill clickable" id="vcp-ai" title="API Кілт Терминалын ашу"><i></i><span>AYU AI</span></span>
+        </div>
+        <!-- Live Cumulative School Occupancy Counter (Multi-Tap RFID!) -->
+        <div class="vc-occ-strip" title="Нақты уақыттағы мектептегі адам санағышы (RFID картаны қайталап басқан сайын өседі)">
+          <div class="vc-occ-item"><small>🎒 Оқушы</small><b id="vco-students">0</b></div>
+          <div class="vc-occ-item"><small>👨‍🏫 Мұғалім</small><b id="vco-teachers">0</b></div>
+          <div class="vc-occ-item"><small>👨‍👩‍👧 Ата-ана</small><b id="vco-parents">0</b></div>
+          <div class="vc-occ-item total"><small>🏫 Мектепте</small><b id="vco-total">0</b></div>
+          <button type="button" class="panel-fold-mini" id="vco-reset-btn" title="Санағышты нөлдеу (0)" style="padding:6px 7px">↺</button>
+        </div>
+        <div class="vc-hw-screens">
+          <div class="vc-lcd-box">
+            <small>I2C LCD 16×2 (0x27 · RFID)</small>
+            <div class="vc-lcd-green" id="vc-lcd-text">SMART SCHOOL
+System ready</div>
+          </div>
+          <div class="vc-gate-box">
+            <small>Ақылды гараж (Uno #2)</small>
+            <div class="vc-gate-state" id="vc-gate-state" data-open="false">ЖАБЫҚ (D3: 90°)</div>
+            <small id="vc-free-spots" style="color:#6ee7b7;margin:0">БОС ОРЫН: 8/8</small>
+          </div>
+        </div>
+        <div class="vc-ayu-quick">
+          <button type="button" class="vd-btn ayu-mic-trigger" title="Дауыспен сұрау">🎙️</button>
+          <input type="text" class="vc-dark-input" id="vc-ayu-quick-input" placeholder="AYU ИИ-ден сұраңыз (дауыспен жауап береді)...">
+          <button type="button" class="vd-btn primary" id="vc-ayu-quick-send">Сұрау</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="loading" id="loading">SchoolMind 3D сахнасы жүктелуде…</div>
+  </div>
+
+  <button type="button" class="dock-reopen-tab" id="dock-reopen-btn" hidden>◂ Панельді ашу</button>
+
+  <aside class="dock" id="dock" aria-label="5 аймақ симуляторы және Python консолі">
+    <div class="dock-collapse-bar">
+      <button type="button" class="dock-fold-btn" id="dock-fold-btn" title="Оң жақ панельді толық жинау (свернуть)">Свернуть панель ▸</button>
+    </div>
+    <div class="panel sim-panel" id="concept-sim-panel">
+      <h3>
+        <span>Симуляция · 5 аймақ</span>
+        <span style="display:inline-flex;align-items:center;gap:6px">
+          <span id="sim-zone-badge" style="color:#f3cf2f">1 КІРЕБЕРІС</span>
+          <button type="button" class="panel-fold-mini" data-fold-panel="#concept-sim-panel" title="Бөлімді жинау/жаю">▾</button>
+        </span>
+      </h3>
+      <div class="zone-tabs" role="tablist" aria-label="Аймақтарды таңдау">
+        <button class="ztab" type="button" role="tab" data-ztab="entrance" aria-selected="true"><b>1</b>Кіру</button>
+        <button class="ztab" type="button" role="tab" data-ztab="class" aria-selected="false"><b>2</b>Сынып</button>
+        <button class="ztab" type="button" role="tab" data-ztab="attendance" aria-selected="false"><b>3</b>Келу</button>
+        <button class="ztab" type="button" role="tab" data-ztab="canteen" aria-selected="false"><b>4</b>Асхана</button>
+        <button class="ztab" type="button" role="tab" data-ztab="yard" aria-selected="false"><b>5</b>Аула</button>
+        <button class="ztab" type="button" role="tab" data-ztab="interior" aria-selected="false"><b>6</b>Ішкі</button>
+      </div>
+
+      <!-- Zone 1: Entrance & Parking -->
+      <div class="zpane" id="pane-entrance">
+        <div class="zone-stats">
+          <div class="zstat" id="zs-free" data-level="ok"><span>Көлікжай</span><b id="sim-free-count">БОС: 2</b></div>
+          <div class="zstat" id="zs-p1" data-level="ok"><span>P1 орны</span><b id="sim-p1">Бос</b></div>
+          <div class="zstat" id="zs-p2" data-level="ok"><span>P2 орны</span><b id="sim-p2">Бос</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="car-ok" style="--c:#22c55e"><i></i><span>Тіркелген көлік <small>CLIP: Toyota 91% → шлагбаум ашылады</small></span></button>
+          <button class="sb wide" type="button" data-sim="car-no" style="--c:#ef4444"><i></i><span>Тіркелмеген көлік <small>Базада жоқ → шлагбаум жабық</small></span></button>
+          <button class="sb" type="button" data-sim="bus" style="--c:#f3cf2f"><i></i><span>Автобус <small>Мектеп автобусы</small></span></button>
+          <button class="sb" type="button" data-sim="bicycle" style="--c:#38bdf8"><i></i><span>Велосипед <small>Оқушы кіреді</small></span></button>
+          <button class="sb wide" type="button" data-sim="gate-toggle" style="--c:#f4c6d2"><i></i><span>Қақпаны ашу / жабу <small>«Қош келдіңіз!» роллет-қақпасы және вестибюль</small></span></button>
+          <button class="sb wide" type="button" data-sim="parking-reset" style="--c:#94a3b8"><i></i><span>Көлікжайды босату <small>P1, P2 → БОС: 2</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 2: Smart Classroom -->
+      <div class="zpane" id="pane-class" hidden>
+        <div class="zone-stats">
+          <div class="zstat" id="zs-temp" data-level="ok"><span>Темп.</span><b id="sim-temp">24°C</b></div>
+          <div class="zstat" id="zs-co2" data-level="ok"><span>CO₂</span><b id="sim-co2">460 ppm</b></div>
+          <div class="zstat" id="zs-noise" data-level="ok"><span>Шу</span><b id="sim-noise">42 дБ</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="class-co2" style="--c:#f59e0b"><i></i><span>CO₂ &amp; Температура ↑ <small>1180 ppm → серво терезені ашады, желдеткіш</small></span></button>
+          <button class="sb wide" type="button" data-sim="class-noise" style="--c:#ef4444"><i></i><span>Шу көбейді (Светофор) <small>82 дБ → қызыл шам + AYU ескертуі</small></span></button>
+          <button class="sb" type="button" data-sim="class-empty" style="--c:#38bdf8"><i></i><span>Сынып бос <small>PIR=0 → LED өшеді</small></span></button>
+          <button class="sb" type="button" data-sim="class-normal" style="--c:#22c55e"><i></i><span>Қалыпты күй <small>24°C · жарық қосулы</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 3: Attendance -->
+      <div class="zpane" id="pane-attendance" hidden>
+        <div class="zone-stats">
+          <div class="zstat" data-level="ok"><span>Соңғы тіркелу</span><b id="sim-last-attend">Аружан · 08:02</b></div>
+          <div class="zstat" data-level="ok"><span>Келгендер</span><b id="sim-attend-cnt">24 / 25</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="attend-aruzhan" style="--c:#22c55e"><i></i><span>Аружан · RFID карта <small>RC522 → турникет + «08:02, келді»</small></span></button>
+          <button class="sb" type="button" data-sim="attend-nurik" style="--c:#38bdf8"><i></i><span>Нұрик <small>Face ID · оқушы</small></span></button>
+          <button class="sb" type="button" data-sim="attend-teacher" style="--c:#f3cf2f"><i></i><span>Гүлнар апай <small>Face ID · мұғалім</small></span></button>
+          <button class="sb wide" type="button" data-sim="attend-stranger" style="--c:#ef4444"><i></i><span>Бейтаныс адам <small>Базада жоқ → турникет жабық</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 4: Smart Canteen -->
+      <div class="zpane" id="pane-canteen" hidden>
+        <div class="zone-stats">
+          <div class="zstat" id="zs-canteen-ppl" data-level="ok"><span>Адам саны</span><b id="sim-canteen-ppl">8 адам</b></div>
+          <div class="zstat" id="zs-canteen-wait" data-level="ok"><span>Кезек уақыты</span><b id="sim-canteen-wait">~4 минут</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="canteen-rush" style="--c:#f59e0b"><i></i><span>Үзіліс: адамдар кірді (+6) <small>ИҚ-есептегіш → табло жаңарады</small></span></button>
+          <button class="sb" type="button" data-sim="canteen-pay" style="--c:#22c55e"><i></i><span>RFID төлем <small>Картамен есептесу</small></span></button>
+          <button class="sb" type="button" data-sim="canteen-clear" style="--c:#38bdf8"><i></i><span>Кезек азайды <small>Оқушылар шықты</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 5: Smart Yard -->
+      <div class="zpane" id="pane-yard" hidden>
+        <div class="zone-stats">
+          <div class="zstat" id="zs-soil" data-level="ok"><span>Топырақ</span><b id="sim-soil">45%</b></div>
+          <div class="zstat" id="zs-yard-temp" data-level="ok"><span>Ауа темп.</span><b id="sim-yard-temp">22°C</b></div>
+          <div class="zstat" id="zs-solar" data-level="ok"><span>Күн</span><b id="sim-solar">1.8 Вт</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="yard-dry" style="--c:#38bdf8"><i></i><span>Топырақ құрғады (&lt;30%) <small>Сорғы қосылып гүлзарды суарады</small></span></button>
+          <button class="sb wide" type="button" data-sim="yard-rain" style="--c:#60a5fa"><i></i><span>Жаңбыр жауды (YL-83) <small>Жауын датчигі → суару тоқтайды</small></span></button>
+          <button class="sb wide" type="button" data-sim="yard-weather" style="--c:#f3cf2f"><i></i><span>Ауа райы <small>DHT22 + Күн панелі + AYU есебі</small></span></button>
+        </div>
+      </div>
+
+      <!-- Zone 6: Interior Corridor & 3 Classrooms (Phase 6) -->
+      <div class="zpane" id="pane-interior" hidden>
+        <div class="zone-stats">
+          <div class="zstat" id="zs-room" data-level="ok"><span>Орналасуы</span><b id="sim-room-name">Аула</b></div>
+          <div class="zstat" id="zs-robo" data-level="ok"><span>Робот-қол</span><b id="sim-robo-state">Дайын</b></div>
+          <div class="zstat" id="zs-phyto" data-level="ok"><span>Фитошам</span><b id="sim-phyto-state">Фито</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" data-sim="indoor-enter" style="--c:#f4c6d2"><i></i><span>Қақпадан дәлізге кіру <small>Көз деңгейіндегі маршрут: вестибюль → дәліз</small></span></button>
+          <button class="sb" type="button" data-sim="room-robotics" style="--c:#3b82f6"><i></i><span>101 · Робототехника <small>Кабинетке кіру</small></span></button>
+          <button class="sb" type="button" data-sim="robo-demo" style="--c:#f97316"><i></i><span>Робот-қол демо <small>HC-SR04 → ұстағыш</small></span></button>
+          <button class="sb" type="button" data-sim="room-computing" style="--c:#38bdf8"><i></i><span>102 · Информатика <small>Кабинетке кіру</small></span></button>
+          <button class="sb" type="button" data-sim="comp-demo" style="--c:#22c55e"><i></i><span>Python демо <small>YOLOv8 + мониторлар</small></span></button>
+          <button class="sb" type="button" data-sim="room-science" style="--c:#10b981"><i></i><span>103 · Жаратылыстану <small>Кабинетке кіру</small></span></button>
+          <button class="sb" type="button" data-sim="sci-demo" style="--c:#e879f9"><i></i><span>Фитошам демо <small>Спектрді ауыстыру</small></span></button>
+          <button class="sb wide" type="button" data-sim="indoor-exit" style="--c:#f3cf2f"><i></i><span>↩ Аулаға оралу <small>Мектептен шығып, жалпы көрініске қайту</small></span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== DARK GLASS «ТЕКСЕРУ · LIVE» DOCK PANEL (MATCHES .sim-panel 1:1!) ==================== -->
+    <div class="panel sim-panel" id="verify-dock-panel" hidden>
+      <h3>
+        <span>Тексеру · 2 Плата</span>
+        <span style="display:inline-flex;align-items:center;gap:6px">
+          <span id="v-active-tab-badge" style="color:#34d399">ДАТЧИКТЕР</span>
+          <button type="button" class="panel-fold-mini" data-fold-panel="#verify-dock-panel" title="Бөлімді жинау/жаю">▾</button>
+        </span>
+      </h3>
+
+      <!-- Simultaneous Dual Arduino Uno (Standard USB + USB Type-C) Smart Bar -->
+      <div class="vd-run-panel">
+        <div class="vd-run-actions">
+          <button type="button" class="vd-dual-auto-btn" id="v-run-system">Жұмысты бастау</button>
+          <button type="button" class="vd-btn primary ayu-mic-trigger" id="v-open-voice-control">🎙 Дауыспен басқару</button>
+        </div>
+        <p id="v-run-status" role="status">Тақшалар мен камераны қосыңыз.</p>
+      </div>
+      <details class="vd-fold">
+        <summary>Қосылымды қолмен басқару</summary>
+        <div class="vd-dual-bar" id="vd-dual-bar">
+        <div class="vd-dual-row">
+          <button type="button" class="vd-dual-auto-btn" id="v-dual-autoconnect-btn" title="USB және Type-C порттарын қатар тексеріп, екі платаны бір мезетте автоматты жалғау">⚡ Авто-Қосу (USB + Type-C)</button>
+          <button type="button" class="vd-dual-sub-btn" id="v-dual-cam-quick" title="Екі платаға ортақ 1 веб-камераны қосу/өшіру">📷 Камера</button>
+          <button type="button" class="vd-dual-sub-btn" id="v-dual-sync-btn" title="Екі платаның сервосын бір мезетте қозғалтып тексеру">🔄 Серво</button>
+        </div>
+        <div class="vd-dual-status-line">
+          <span id="v-dual-summary-text">1) USB Гараж + 2) Type-C Мектеп</span>
+          <button type="button" class="vd-dual-sub-btn" id="v-dual-hotplug-btn" data-on="false" style="padding:1px 6px;font-size:10px" title="Кабельді тыққан сәтте автоматты танып қосу">🔌 Авто: OFF</button>
+        </div>
+        </div>
+      </details>
+
+      <div class="zone-tabs" role="tablist" aria-label="Тексеру бөлімдері">
+        <button class="ztab" type="button" role="tab" data-vdtab="sensors" aria-controls="vdpane-sensors" aria-selected="true">Датчиктер</button>
+        <button class="ztab" type="button" role="tab" data-vdtab="uno2" aria-selected="false"><b>1</b>Гараж</button>
+        <button class="ztab" type="button" role="tab" data-vdtab="uno1" aria-selected="false"><b>2</b>Мектеп</button>
+        <button class="ztab" type="button" role="tab" data-vdtab="cam" aria-selected="false"><b>3</b>Камера</button>
+        <button class="ztab" type="button" role="tab" data-vdtab="ayu" aria-controls="vdpane-ayu" aria-selected="false"><b>4</b>Дауыспен басқару</button>
+        <button class="ztab" type="button" role="tab" data-vdtab="adm" aria-selected="false"><b>5</b>Админ</button>
+      </div>
+
+      <section class="vdpane" id="vdpane-sensors" aria-label="Датчиктердің тірі көрсеткіштері">
+        <div class="vd-sensor-sequence">
+          <p id="v-sensor-step" role="status">1 / 10 · Гараж · Адамды тану</p>
+          <button type="button" class="vd-btn" id="v-sensor-next" hidden>Келесіге өту</button>
+        </div>
+        <p class="v-presentation-voice">Кез келген сынақтың «Тексеру» батырмасын басыңыз. Жауаптарды Gemini дыбыстайды.</p>
+        <p id="v-presentation-line" class="v-presentation-line" role="status"></p>
+        <div id="v-sensor-grid" class="vd-sensor-grid"></div>
+      </section>
+
+      <!-- Tab 2: Board #2 (Type-C Port) — Smart School Sensors (Arduino Uno @ 9600 baud) -->
+      <div class="vdpane" id="vdpane-uno1" hidden>
+        <section class="ayu-control-readings" aria-labelledby="v-rfid-title">
+          <h4 id="v-rfid-title">RFID + LCD сынағы</h4>
+          <div class="ayu-control-buttons">
+            <button type="button" class="vd-btn primary" id="v-rfid-start">Карта оқырманын қосу</button>
+            <button type="button" class="vd-btn" id="v-rfid-camera">Камерамен оқу</button>
+            <a class="vd-btn" href="/camera-cards" target="_blank" rel="noopener">QR белгілерді шығару</a>
+            <button type="button" class="vd-btn" id="v-rfid-stop" disabled>Тоқтату</button>
+          </div>
+          <p id="v-rfid-link" role="status">RFID сынағы күту күйінде.</p>
+          <p id="v-rfid-last">Картаны оқырманға жақындатыңыз.</p>
+          <p id="v-rfid-camera-status" hidden>Демонстрация картасының QR белгісін камераға көрсетіңіз.</p>
+        </section>
+        <div class="vd-com-row">
+          <select id="v-school-port" class="vd-select" aria-label="Smart School COM порты">
+            <option value="">COM порт таңдаңыз</option>
+          </select>
+          <button type="button" class="vd-btn emerald" id="v-school-connect">Қосу</button>
+          <button type="button" class="vd-btn emerald" id="v-school-work" disabled>Жұмысты бастау</button>
+          <button type="button" class="vd-btn v-refresh-ports" title="Порттарды жаңарту">↻</button>
+        </div>
+        <div class="zone-stats" style="grid-template-columns:1fr 1fr">
+          <div class="zstat" id="vzs-dist" data-level="ok"><span>Парковка</span><b id="vs-dist">— см</b></div>
+          <div class="zstat" id="vzs-light" data-level="ok"><span>Жарық</span><b id="vs-light">—</b></div>
+          <div class="zstat" id="vzs-soil" data-level="ok"><span>Топырақ</span><b id="vs-soil">—%</b></div>
+          <div class="zstat" id="vzs-sound" data-level="ok"><span>Дыбыс</span><b id="vs-sound">—</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb" type="button" data-school-cmd="SERVO_OPEN" style="--c:#22c55e"><i></i><span>Шлагбаум 90° <small>D2 Серво ашу</small></span></button>
+          <button class="sb" type="button" data-school-cmd="SERVO_CLOSE" style="--c:#94a3b8"><i></i><span>Шлагбаум 0° <small>D2 Серво жабу</small></span></button>
+          <button class="sb" type="button" data-school-cmd="RELAY_ON" style="--c:#38bdf8"><i></i><span>Реле Қосу <small>D4 Сорғы ON</small></span></button>
+          <button class="sb" type="button" data-school-cmd="RELAY_OFF" style="--c:#94a3b8"><i></i><span>Реле Өшіру <small>D4 Сорғы OFF</small></span></button>
+          <button class="sb" type="button" data-school-sim="rfid_student" style="--c:#22c55e"><i></i><span>+1 Оқушы <small>Карта 44 12 4E 7B</small></span></button>
+          <button class="sb" type="button" data-school-sim="rfid_teacher" style="--c:#a855f7"><i></i><span>+1 Мұғалім <small>Карта 24 C5 4D 7B</small></span></button>
+          <button class="sb" type="button" data-school-sim="rfid_parent" style="--c:#f59e0b"><i></i><span>+1 Ата-ана <small>Карта 5B 40 AC 55</small></span></button>
+          <button class="sb" type="button" data-school-sim="rfid_unknown" style="--c:#ef4444"><i></i><span>Бөгде карта <small>Қауіпсіздік дабылы</small></span></button>
+        </div>
+        <details class="vd-fold">
+          <summary>⚡ ТОП-20 Ақылды Функциялар &amp; Датчиктер</summary>
+          <div class="sim-grid">
+            <button class="sb wide" type="button" id="v-btn-briefing" style="--c:#10b981"><i></i><span>🎙️ Таңғы Мектеп Брифингі <small>AYU барлық датчик пен санақты тірі баяндайды</small></span></button>
+            <button class="sb" type="button" data-school-sim="garden_dry" style="--c:#f59e0b"><i></i><span>🌱 Ылғал төмен (24%) <small>Ескерту + Сорғы ON</small></span></button>
+            <button class="sb" type="button" data-school-sim="class_noise" style="--c:#ef4444"><i></i><span>🚨 Сыныпта қатты шу <small>Сирена + Тынышталыңдар!</small></span></button>
+            <button class="sb" type="button" data-school-sim="class_dark" style="--c:#38bdf8"><i></i><span>🌙 Қараңғы (LDR) <small>A0&gt;500 → Көз қорғау LED</small></span></button>
+            <button class="sb" type="button" data-school-sim="class_bright" style="--c:#fde047"><i></i><span>☀️ Жарық (Эко-Вт) <small>Шам өшіп қуат үнемдейді</small></span></button>
+            <button class="sb" type="button" data-school-sim="parking_danger" style="--c:#ef4444"><i></i><span>⚠️ Парктроник 4 см <small>Соқтығысу дабылы!</small></span></button>
+            <button class="sb" type="button" id="v-btn-lockdown" style="--c:#dc2626"><i></i><span>🛑 Өтуге болмайды <small>Қауіпсіздік бұғаты</small></span></button>
+            <button class="sb" type="button" data-bell-mode="lesson" style="--c:#6366f1"><i></i><span>🔔 Сабақ басталды <small>Қоңырау + Тәртіп</small></span></button>
+            <button class="sb" type="button" data-bell-mode="break" style="--c:#34d399"><i></i><span>🎉 Үзіліс уақыты <small>Асхана &amp; Аула ашық</small></span></button>
+            <button class="sb wide" type="button" id="v-btn-jury-demo" style="--c:#ec4899"><i></i><span>🎬 Жюри Авто-Шоу Демо <small>Барлық функцияны кезекпен көрсету</small></span></button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Tab 1: Board #1 (USB Port) — Smart Garage (Arduino Uno · Pin D3 Servo) -->
+      <div class="vdpane" id="vdpane-uno2" hidden>
+        <div class="vd-com-row">
+          <select id="v-garage-proto" class="vd-select" aria-label="Гараж протоколы">
+            <option value="firmata">StandardFirmata (Pin D3 · 0°/90°)</option>
+            <option value="serial_v2">Serial v2.0 (9600 · Шлагбаум + 8 Орын)</option>
+          </select>
+        </div>
+        <div class="vd-com-row">
+          <select id="v-garage-port" class="vd-select" aria-label="Ақылды гараж COM порты">
+            <option value="">COM порт таңдаңыз</option>
+          </select>
+          <button type="button" class="vd-btn emerald" id="v-garage-connect">Қосу</button>
+          <button type="button" class="vd-btn v-refresh-ports">↻</button>
+        </div>
+        <div class="zone-stats">
+          <div class="zstat" id="vzs-gate" data-level="warn"><span>Қақпа D3</span><b id="vg-gate">ЖАБЫҚ 90°</b></div>
+          <div class="zstat" data-level="ok"><span>Тұрақ</span><b id="vg-free">8 / 8</b></div>
+          <div class="zstat" data-level="ok"><span>AI Нысан</span><b id="vg-det">Күтуде</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb" type="button" data-garage-gate="open" style="--c:#22c55e"><i></i><span>Қақпа Ашу <small>Pin D3 → 0°</small></span></button>
+          <button class="sb" type="button" data-garage-gate="close" style="--c:#94a3b8"><i></i><span>Қақпа Жабу <small>Pin D3 → 90°</small></span></button>
+        </div>
+        <details class="vd-fold">
+          <summary>🧪 8 тұрақ орны және Көлік сценарийлері</summary>
+          <div class="vd-spots-mini" id="v-garage-spots"></div>
+          <div class="sim-grid">
+            <button class="sb wide" type="button" data-garage-sim="car" style="--c:#22c55e"><i></i><span>🚗 Жеңіл көлік (#38 Спорткар) <small>VIP сәлемдесу + бос орын + қақпа 0°</small></span></button>
+            <button class="sb" type="button" data-garage-sim="police" style="--c:#3b82f6"><i></i><span>🚓 Полиция <small>Қос шлагбаум басымдығы</small></span></button>
+            <button class="sb" type="button" data-garage-sim="delivery" style="--c:#f97316"><i></i><span>🚚 Асхана фургоны <small>Азық-түлік жеткізу</small></span></button>
+            <button class="sb wide" type="button" data-garage-sim="face_ok" style="--c:#38bdf8"><i></i><span>😊 Face ID: Тіркелген адам <small>Көңіл-күй сұрау + жылы комплимент + қақпа 0°</small></span></button>
+            <button class="sb" type="button" data-garage-sim="bicycle" style="--c:#34d399"><i></i><span>🚲 Вело / Мото <small>Эко-мақтау + озвучка</small></span></button>
+            <button class="sb" type="button" data-garage-sim="bus" style="--c:#f3cf2f"><i></i><span>🚌 Автобус <small>Мектеп аялдамасы</small></span></button>
+            <button class="sb wide" type="button" data-garage-sim="face_unknown" style="--c:#ef4444"><i></i><span>🚫 Тіркелмеген нысан <small>Қауіпсіздік ескертуі + қақпа жабық 90°</small></span></button>
+          </div>
+        </details>
+      </div>
+
+      <!-- Tab 3: Shared Single AI Webcam (Serves BOTH USB Garage & Type-C School!) -->
+      <div class="vdpane" id="vdpane-cam" hidden>
+        <div class="vd-com-row">
+          <select id="v-cam-mode" class="vd-select">
+            <option value="both">📷 Ортақ Режим: USB Гараж (D3) + Type-C Мектеп (D2 &amp; Асхана)</option>
+            <option value="garage">🚗 Тек 1-Плата: USB Ақылды гараж (Көлік + Face ID)</option>
+            <option value="cafeteria">🍽️ Асхана · Камерамен кезекті басқару</option>
+          </select>
+        </div>
+        <div class="vd-cam-stage">
+          <video id="v-cam-video" autoplay muted playsinline></video>
+          <canvas id="v-cam-overlay"></canvas>
+          <div class="vd-cam-empty" id="v-cam-empty">«▶ Камераны қосу» басыңыз — көлік не адам көрінсе Uno #2 D3 серво мен 3D мектеп өзі әрекет етеді</div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb" type="button" id="v-cam-start" style="--c:#22c55e"><i></i><span>▶ Камера қосу <small>Тірі AI талдау</small></span></button>
+          <button class="sb" type="button" id="v-cam-stop" style="--c:#ef4444"><i></i><span>⏹ Тоқтату <small>Камераны өшіру</small></span></button>
+          <button class="sb wide" type="button" id="v-cam-enroll-face" style="--c:#38bdf8"><i></i><span>📸 Бетімді Face ID-ға тіркеу <small>Веб-камерадан 1 шертумен базаға сақтау</small></span></button>
+        </div>
+        <div style="font-size:12px;color:#9fb0c0;margin-top:7px;display:flex;justify-content:space-between">
+          <span>Камерадағы адам саны:</span>
+          <strong id="v-cam-people" style="color:#34d399">0 адам</strong>
+        </div>
+        <section class="v-cafe-queue" aria-labelledby="v-cafe-title">
+          <header><div><h3 id="v-cafe-title">Асхана кезегі</h3><p id="v-cafe-camera-status">Камера сөнулі</p></div><strong id="v-cafe-clock" aria-label="Қалған уақыт">—:—</strong></header>
+          <p>Әр оқушыға 1 минут</p>
+          <label for="v-cafe-direction">Бір уақытта бірнеше адам қосылса, кезектің басы</label>
+          <select id="v-cafe-direction" class="vd-select">
+            <option value="left">Сол жақта</option><option value="right">Оң жақта</option>
+            <option value="top">Үстіңгі жақта</option><option value="bottom">Астыңғы жақта</option>
+          </select>
+          <p>Кезекті бастаңыз. Алдымен бір адам камераға қарасын, сосын екінші адам қасына тұрсын. Экраннан ретін қараңыз. Бір адамға 1 минут беріледі.</p>
+          <p id="v-cafe-current">Кезекті бастауға болады</p>
+          <p id="v-cafe-waiting">Күтіп тұрғандар жоқ</p>
+          <div class="v-cafe-actions">
+            <button type="button" class="vd-btn emerald" id="v-cafe-start">Кезекті бастау</button>
+            <button type="button" class="vd-btn primary" id="v-cafe-next" disabled>Келесі адам</button>
+            <button type="button" class="vd-btn" id="v-cafe-stop" disabled>Тоқтату</button>
+          </div>
+          <p id="v-cafe-line" role="status"></p>
+        </section>
+      </div>
+
+      <!-- Tab 4: AYU Gemini AI Chatbot & Pleasant Voice TTS -->
+      <div class="vdpane" id="vdpane-ayu" hidden>
+        <section id="vdpane-voice-control" class="ayu-voice-advanced" aria-labelledby="ayu-control-title">
+        <div class="ayu-control">
+          <header class="ayu-control-head">
+            <div>
+              <h3 id="ayu-control-title">AYU · Дауыспен басқару</h3>
+              <p>«Бір рет жазу» батырмасын басып, «Аю, гаражды аш» деп айтыңыз. Аю сөзіңізді мәтінге айналдырады.</p>
+            </div>
+          </header>
+          <label class="ayu-control-mic" for="ayu-control-input">Микрофон
+            <select id="ayu-control-input" class="vd-select">
+              <option value="">Ноутбук микрофоны (авто)</option>
+            </select>
+          </label>
+          <div class="ayu-control-buttons">
+            <button type="button" class="vd-btn primary" id="ayu-control-listen" aria-pressed="false">Тыңдауды қосу</button>
+            <button type="button" class="vd-btn" id="ayu-control-once">Бір рет жазу</button>
+            <button type="button" class="vd-btn primary" id="ayu-control-rule">Жаңа пәрмен</button>
+            <button type="button" class="vd-btn" id="ayu-control-stop">Тоқтату</button>
+          </div>
+          <div class="ayu-control-readings" id="ayu-timed-card" hidden>
+            <p id="ayu-timed-status" role="status"></p>
+            <button type="button" class="vd-btn" id="ayu-timed-stop">Уақыттық пәрменді тоқтату</button>
+          </div>
+          <div class="ayu-control-readings">
+            <div class="ayu-mic-level"><label for="ayu-control-meter">Микрофон деңгейі</label><output id="ayu-control-level">0%</output></div>
+            <meter id="ayu-control-meter" min="0" max="1" value="0" aria-label="Микрофон дыбысының деңгейі"></meter>
+            <p id="ayu-control-status" role="status" aria-live="polite">Микрофон сөнулі.</p>
+            <div class="ayu-transcript-box">
+              <strong>Танылған сөзіңіз</strong>
+              <p id="ayu-control-transcript" aria-live="polite" tabindex="0">Жазу әлі басталған жоқ.</p>
+            </div>
+            <details id="ayu-control-replay" hidden><summary>Өз жазбаңызды тыңдау</summary>
+              <audio id="ayu-control-audio" controls preload="none"></audio>
+            </details>
+            <p id="ayu-control-device">Құрылғы күйі күтілуде.</p>
+            <p id="ayu-control-spoken" hidden></p>
+          </div>
+          <details class="ayu-control-examples" open>
+            <summary>Айтып көруге болатын пәрмендер</summary>
+            <ul>
+              <li>Аю, гаражды аш / жап.</li>
+              <li>Аю, веб-камераны қос / өшір.</li>
+              <li>Аю, LCD экранды қос / өшір.</li>
+              <li>Аю, ақ шамды жақ / өшір.</li>
+              <li>Аю, мектеп постын көтер / түсір.</li>
+              <li>Аю, посттың автоматты режимін қос / өшір.</li>
+              <li>Аю, шуды тексерейік.</li>
+              <li>Аю, шу қатты шықса, ескерту айт.</li>
+              <li>Аю, шу ескертуін өшір.</li>
+              <li>Аю, топырақ ылғалын тексерейік.</li>
+              <li>Аю, жарық датчигін тексерейік.</li>
+              <li>Аю, RFID картасын тексерейік.</li>
+              <li>Аю, қашықтықты тексерейік.</li>
+              <li>Аю, тексеруді тоқтат.</li>
+            </ul>
+          </details>
+          <p class="ayu-control-privacy">Тыңдау қосулы кезде қысқа айтылым Gemini-ге өңдеуге жіберіледі. Соңғы жазба осы бет жабылғанша тыңдауға қолжетімді.</p>
+        </div>
+        </section>
+        <section class="ayu-voice-chat" aria-labelledby="ayu-voice-chat-title">
+          <h3 id="ayu-voice-chat-title">Аюмен дауыстық чат</h3>
+          <p>Ноутбук микрофонымен сұрақ қойыңыз немесе бір пәрмен айтыңыз.</p>
+          <div class="ayu-control-buttons">
+            <button type="button" class="vd-btn primary" id="ayu-voice-chat-start">Бастау</button>
+            <button type="button" class="vd-btn" id="ayu-voice-chat-cancel" hidden>Болдырмау</button>
+          </div>
+          <p id="ayu-voice-chat-status" role="status" aria-live="polite">Сұрақ қоюға немесе бір пәрмен айтуға дайын.</p>
+        </section>
+        <div class="vd-com-row">
+          <select id="ayu-voice-select" class="vd-select" aria-label="AYU дауысы">
+            <option value="Leda">👩 Leda — Әйел дауысы (gemini-3.8-flash-tts)</option>
+            <option value="Puck">👨 Puck — Ер дауысы (gemini-3.8-flash-tts)</option>
+          </select>
+          <button type="button" class="vd-btn" id="ayu-autospeak-btn">🔇 Дыбыссыз</button>
+          <button type="button" class="vd-btn" id="ayu-video-btn" title="Видео дауысын тексеру">🎬</button>
+          <input type="file" id="ayu-video-file" accept="video/*,audio/*" hidden>
+        </div>
+        <div class="vd-chat-list" id="ayu-chat-messages">
+          <div class="ayu-msg bot">
+            <small>AYU · gemini-3.5-flash-lite</small>
+            <div>Сәлеметсіз бе! SchoolMind туралы сұрақ қойыңыз немесе «Аю, постты көтер» дегендей бір пәрмен айтыңыз.</div>
+          </div>
+        </div>
+        <div class="vd-com-row" style="margin-bottom:0">
+          <input type="text" id="ayu-chat-input" class="vc-dark-input" placeholder="Сұрағыңызды жазыңыз...">
+          <button type="button" class="vd-btn primary" id="ayu-chat-send">➤</button>
+        </div>
+      </div>
+
+      <!-- Tab 5: Admin Quick Launcher -->
+      <div class="vdpane" id="vdpane-adm" hidden>
+        <div class="zone-stats" style="grid-template-columns:1fr">
+          <div class="zstat" data-level="ok"><span>Белсенді аккаунт</span><b id="vd-user-summary">Жүйеге кірмеген</b></div>
+        </div>
+        <div class="sim-grid">
+          <button class="sb wide" type="button" id="vd-open-key-term" style="--c:#10b981"><i></i><span>&gt;_ API Кілт Терминалын ашу <small>GEMINI_API_KEY кілтін .env файлына сақтау</small></span></button>
+          <button class="sb wide" type="button" id="vd-open-admin" style="--c:#f59e0b"><i></i><span>👑 Бас Админ Панелін ашу <small>RFID UID, Face ID, Пайдаланушылар және дауыс</small></span></button>
+          <section class="vd-sensor-card" id="v-admin-attendance" hidden>
+            <h4>Сабаққа қатысу ескертулері</h4>
+            <ul id="v-admin-attendance-list"></ul>
+          </section>
+          <button class="sb wide" type="button" id="vd-back-showcase" style="--c:#38bdf8"><i></i><span>↩ Толық 3D Макетке оралу <small>Барлық 5 концепт аймағы мен 24 құрылғы режимі</small></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel console" id="python-console-panel">
+      <h3>
+        <span>Python консоль</span>
+        <span style="display:inline-flex;align-items:center;gap:5px">
+          <button type="button" id="log-clear" class="log-clear">Тазалау</button>
+          <button type="button" id="console-fold-btn" class="panel-fold-mini" title="Консольді жинау/жаю">▾</button>
+        </span>
+      </h3>
+      <div class="log" id="log" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <button id="exit-clean" class="exit-clean" type="button" hidden>✕ Интерфейсті қайтару</button>
+</section>
+
+<main>
+  <!-- ==================== DEDICATED BLOCK: SMART CLASSROOM QR & ЭЦҚ ATTENDANCE SYSTEM ==================== -->
+  <section class="sc-sec" id="smart-class" aria-label="Ақылды Сынып — QR-код және ЭЦҚ цифрлық қолтаңба арқылы қатысуды басқару">
+    <div class="sc-wrap">
+      <div class="sc-header">
+        <div>
+          <span class="sc-eyebrow">🎓 Ақылды Сыныпты Басқару · QR + ЭЦҚ Криптографиялық Жүйесі</span>
+          <h2>10 Оқушының QR-код және ЭЦҚ (.ecp) арқылы Сабаққа Қатысуы</h2>
+          <p>Мұғалім панелінде нақты телефоннан сканерленетін тірі QR-код тұрады. Әр оқушы өз смартфонымен QR-кодты басып немесе жеке <code>.ecp</code> ЭЦҚ цифрлық кілтін енгізіп сабақта бар екенін растаған сәтте, мұғалім экраны жаңарып, ата-ана мен әкімші панельдеріне жазбаша ескерту жазылады.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a href="/api/school/export-csv" class="vd-btn" style="text-decoration:none">📥 CSV Есеп жүктеу</a>
+          <button type="button" class="vd-btn primary" id="sc-open-demo-modal">✨ Барлық Рөлдер Демо-Режимі</button>
+        </div>
+      </div>
+
+      <!-- Quick Role Demo Switcher Bar -->
+      <div class="sc-role-bar">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <span style="font-size:12px;font-weight:800;color:#94a3b8;text-transform:uppercase;letter-spacing:.06em">Белсенді рөл (1-шертумен Демо ауысу):</span>
+          <div class="sc-role-pills">
+            <button type="button" class="sc-rpill" data-demo-login="teacher">👨‍🏫 Гүлнар Сейітқызы</button>
+            <button type="button" class="sc-rpill" data-demo-login="student1">🎒 Оқушы #1 (Әлихан)</button>
+            <button type="button" class="sc-rpill" data-demo-login="student2">🎒 Оқушы #2 (Аяулым)</button>
+            <button type="button" class="sc-rpill" data-demo-login="parent">👨‍👩‍👧 Болат Ермекұлы</button>
+            <button type="button" class="sc-rpill" data-demo-login="admin">👑 Нұрдәулет Мырзахметов</button>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:#a5b4fc;font-weight:700" id="sc-active-role-label">Қонақ · Демо шолу</div>
+      </div>
+
+      <!-- Smartphone QR Arrival Banner (Auto-appears when scanned from phone camera via ?qr_session=...) -->
+      <div class="sc-mobile-qr-card" id="sc-mobile-qr-card" hidden>
+        <div>
+          <strong style="font-size:16px;color:#ecfdf5;display:block;margin-bottom:4px">📱 Смартфон QR Сканері сәтті ашылды!</strong>
+          <span style="font-size:13.5px;color:#d1fae5" id="sc-mobile-qr-sub">Сабаққа қатысуды 1 батырмамен растау үшін аты-жөніңізді таңдап, «Сабақта бармын» басыңыз:</span>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select id="sc-mobile-student-sel" class="vd-select" style="min-width:200px"></select>
+          <button type="button" class="vd-btn emerald" id="sc-mobile-confirm-btn" style="padding:10px 16px;font-size:13.5px">✅ Сабақта бармын (QR растау)</button>
+        </div>
+      </div>
+
+      <div class="sc-bento">
+        <!-- COLUMN 1: Teacher Live QR Panel -->
+        <div class="sc-card">
+          <div class="sc-card-head">
+            <h3>👨‍🏫 Мұғалімнің QR Тақтасы</h3>
+            <span class="sc-tag" id="sc-live-subject-tag">Информатика</span>
+          </div>
+
+          <div class="v-form-group" style="margin-bottom:10px">
+            <label for="sc-subject-select">Белсенді сабақ пәні (Ата-анаға осы пән айтылады)</label>
+            <div class="vd-com-row" style="margin-bottom:0">
+              <select id="sc-subject-select" class="vd-select">
+                <option value="Информатика">💻 Информатика (102-кабинет)</option>
+                <option value="Робототехника және Arduino">🤖 Робототехника және Arduino (101-каб)</option>
+                <option value="Жасанды интеллект негіздері">🧠 Жасанды интеллект негіздері (102-каб)</option>
+                <option value="Физика зертханасы">⚡ Физика зертханасы (103-каб)</option>
+              </select>
+              <button type="button" class="vd-btn primary" id="sc-refresh-qr-btn" title="Жаңа сабақ QR-кодын шығару">🔄 Жаңа QR</button>
+            </div>
+          </div>
+
+          <div class="sc-qr-frame" title="Телефон камерасымен сканерлеңіз немесе оң жақтан басыңыз">
+          </div>
+
+          <div style="text-align:center;font-size:12px;color:#94a3b8;margin-bottom:8px">
+            Хост/домен немесе Wi-Fi арқылы телефоннан сканерленетін сілтеме:
+          </div>
+          <div class="sc-qr-url-box" id="sc-qr-url-text">http://127.0.0.1:5000/?qr_session=...#smart-class</div>
+
+          <div class="sc-progress-box">
+            <div class="sc-progress-top">
+              <span>Сабақта бар оқушылар:</span>
+              <strong id="sc-present-summary" style="color:#34d399">0 / 10 оқушы</strong>
+            </div>
+            <div class="sc-progress-bar"><i id="sc-present-bar"></i></div>
+          </div>
+
+          <div style="display:flex;gap:8px">
+            <button type="button" class="vd-btn" id="sc-copy-qr-link" style="flex:1">🔗 QR сілтемені көшіру</button>
+            <button type="button" class="vd-btn danger" id="sc-reset-class-btn" title="Барлық 10 оқушыны қайта тексеру үшін тазалау">🧹 Тізімді нөлдеу</button>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: 10 Fictional Students Live Attendance Matrix -->
+        <div class="sc-card">
+          <div class="sc-card-head">
+            <h3>📋 10-А Сыныбы · 10 Оқушының Тірі Экран Интерфейсі</h3>
+            <span style="font-size:12px;color:#94a3b8">Кіру деректері жеке парақта беріледі</span>
+          </div>
+          <div class="sc-students-grid" id="sc-students-grid">
+            <!-- Populated live by verification-app.js -->
+          </div>
+        </div>
+
+        <!-- COLUMN 3: Student QR / ЭЦҚ Key Terminal + Parent Voice Notification Feed -->
+        <div class="sc-col-right" style="display:flex;flex-direction:column;gap:18px">
+          <!-- Student Cabinet Card -->
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <h3>🎒 Оқушы Кабинеті (QR &amp; ЭЦҚ)</h3>
+              <span class="sc-tag" style="background:rgba(59,130,246,.2);border-color:rgba(96,165,250,.45);color:#93c5fd">Телефон / Ноутбук</span>
+            </div>
+
+            <div class="v-form-group">
+              <label for="sc-student-select">Оқушы аккаунты (10 оқушының бірі)</label>
+              <select id="sc-student-select" class="vd-select" style="width:100%"></select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px">
+              <button type="button" class="vd-btn emerald" id="sc-btn-scan-qr" style="padding:10px;font-size:13px">📱 1-Тәсіл: Мұғалім QR-кодын басу / Сканерлеу</button>
+              <button type="button" class="vd-btn" id="sc-btn-phone-cam" style="padding:8px;font-size:12px">📷 Телефон камерасын ашып QR оқу</button>
+            </div>
+
+            <div id="sc-cam-qr-wrap" hidden style="margin-bottom:10px">
+              <video id="sc-cam-qr-video" autoplay muted playsinline style="width:100%;border-radius:12px;border:1px solid rgba(52,211,153,.5)"></video>
+            </div>
+
+            <div class="sc-ecp-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px">
+                <strong style="font-size:12.5px;color:#c7d2fe">🔐 2-Тәсіл: Жеке ЭЦҚ Кілт Файлы (.ecp)</strong>
+                <button type="button" class="sc-mini-btn" id="sc-download-ecp-btn" style="border-color:#818cf8;color:#e0e7ff">⬇️ .ecp Кілт жүктеу</button>
+              </div>
+              <div class="v-form-group" style="margin-bottom:8px">
+                <input type="file" id="sc-ecp-file-input" accept=".ecp,.json" class="vc-dark-input" style="width:100%;font-size:11.5px;padding:6px">
+              </div>
+              <div class="vd-com-row" style="margin-bottom:0">
+                <input type="password" id="sc-ecp-pin-input" class="vc-dark-input" value="1234" placeholder="PIN (1234)" style="max-width:92px">
+                <button type="button" class="vd-btn primary" id="sc-submit-ecp-file" style="flex:1">🔐 Файлмен Растау</button>
+                <button type="button" class="vd-btn" id="sc-quick-ecp-btn" title="Таңдалған оқушының ЭЦҚ кілтімен 1 шертуде қол қою">⚡ ЭЦҚ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Parent Live Alert & Voiceover Card -->
+          <div class="sc-card">
+            <div class="sc-card-head">
+              <h3>👨‍👩‍👧 Ата-ана Ескерту Панелі</h3>
+              <span class="sc-tag">🔊 AYU Озвучкасымен</span>
+            </div>
+            <div class="sc-parent-feed" id="sc-parent-feed">
+              <div style="font-size:12.5px;color:#94a3b8">Оқушы QR-кодты сканерлеген немесе ЭЦҚ кілтін енгізген сәтте ата-анаға осы жерде хабарлама түсіп, AYU дауыстап баяндайды.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live SchoolMind Dashboard -->
+  <section class="doc dash-sec" id="dashboard">
+    <div class="wrap">
+      <span class="eyebrow">Нақты уақыт телеметриясы</span>
+      <h2>SchoolMind басқару панелі</h2>
+      <p class="lede">Барлық 5 аймақтың датчиктері мен 3D ноутбук экраны осы бірыңғай панельмен синхрондалған. Жоғарыдағы кез келген симуляцияны іске қосқанда көрсеткіштер, графиктер және оқиғалар журналы бірден жаңарады.</p>
+
+      <div class="perf-bar" id="perf-bar" role="region" aria-label="Компьютер мен ноутбукке ақылды бейімделу режимі">
+        <div class="perf-info">
+          <strong id="perf-mode-title">⚡ Ақылды бейімделу режимі: Авто</strong>
+          <span id="perf-hw-sub">Құрылғы сипаттамасы анықталуда…</span>
+        </div>
+        <div class="perf-modes" role="group" aria-label="Сапа режимдерін таңдау">
+          <button type="button" class="pm-btn" data-qmode="auto" aria-pressed="true">⚡ Авто</button>
+          <button type="button" class="pm-btn" data-qmode="ultra" aria-pressed="false">💎 Ультра</button>
+          <button type="button" class="pm-btn" data-qmode="high" aria-pressed="false">✨ Жоғары</button>
+          <button type="button" class="pm-btn" data-qmode="medium" aria-pressed="false">⚖️ Орташа</button>
+          <button type="button" class="pm-btn" data-qmode="low" aria-pressed="false">🚀 Жеңіл</button>
+          <button type="button" class="pm-btn" data-qmode="eco" aria-pressed="false">🔋 Эко</button>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <article class="dash-card" style="--card-accent:#2f6fa6">
+          <div class="dc-top"><span class="dc-title">1 · Көлікжай</span><span class="dc-badge" id="db-park-badge">Бос орын бар</span></div>
+          <div class="dc-val" id="db-park-val">2 бос</div>
+          <div class="dc-sub" id="db-park-sub">P1: бос · P2: бос · Шлагбаум жабық</div>
+          <svg class="spark" id="sp-parking" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#f59e0b">
+          <div class="dc-top"><span class="dc-title">2 · Сынып климаты</span><span class="dc-badge" id="db-class-badge">Қалыпты</span></div>
+          <div class="dc-val" id="db-class-val">24°C · 460 ppm</div>
+          <div class="dc-sub" id="db-class-sub">Шу: 42 дБ · Терезе жабық · LED қосулы</div>
+          <svg class="spark" id="sp-class" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#16a34a">
+          <div class="dc-top"><span class="dc-title">3 · Келуді тіркеу</span><span class="dc-badge" id="db-attend-badge">96% келді</span></div>
+          <div class="dc-val" id="db-attend-val">24 / 25 оқушы</div>
+          <div class="dc-sub" id="db-attend-sub">Аружан — 08:02, келді (RFID RC522)</div>
+          <svg class="spark" id="sp-attend" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#d4899e">
+          <div class="dc-top"><span class="dc-title">4 · Асхана кезегі</span><span class="dc-badge" id="db-canteen-badge">Қалыпты</span></div>
+          <div class="dc-val" id="db-canteen-val">~4 минут</div>
+          <div class="dc-sub" id="db-canteen-sub">Ішінде: 8 адам · ИҚ-датчик + RFID</div>
+          <svg class="spark" id="sp-canteen" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#0ea5e9">
+          <div class="dc-top"><span class="dc-title">5 · Ақылды аула</span><span class="dc-badge" id="db-yard-badge">Ылғал жеткілікті</span></div>
+          <div class="dc-val" id="db-yard-val">45% ылғал</div>
+          <div class="dc-sub" id="db-yard-sub">Жаңбыр: жоқ · Сорғы: өшірулі · 22°C</div>
+          <svg class="spark" id="sp-yard" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+
+        <article class="dash-card" style="--card-accent:#16934c">
+          <div class="dc-top"><span class="dc-title">⚡ Энергия үнемдеу</span><span class="dc-badge" id="db-energy-badge">ҚОСУЛЫ</span></div>
+          <div class="dc-val" id="db-energy-val">-34% қуат</div>
+          <div class="dc-sub" id="db-energy-sub">Күн батареясы: 1.8 Вт · PIR &amp; BH1750 белсенді</div>
+          <svg class="spark" id="sp-energy" viewBox="0 0 240 42" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </article>
+      </div>
+
+      <div class="journal-box">
+        <div class="journal-head">
+          <h3>Оқиғалар журналы</h3>
+          <div class="filter-row" id="journal-filters">
+            <button class="fbtn" type="button" data-jf="all" aria-pressed="true">Барлығы</button>
+            <button class="fbtn" type="button" data-jf="ENTRANCE" aria-pressed="false">1 Кіреберіс</button>
+            <button class="fbtn" type="button" data-jf="CLASS" aria-pressed="false">2 Сынып</button>
+            <button class="fbtn" type="button" data-jf="ATTEND" aria-pressed="false">3 Келу</button>
+            <button class="fbtn" type="button" data-jf="CANTEEN" aria-pressed="false">4 Асхана</button>
+            <button class="fbtn" type="button" data-jf="YARD" aria-pressed="false">5 Аула</button>
+          </div>
+        </div>
+        <ul class="journal-list" id="journal-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Project, 5 Services, Team & Photos -->
+  <section class="doc" id="about">
+    <div class="wrap">
+      <span class="eyebrow">Жоба туралы · Python тілінде роботты бағдарламалау</span>
+      <h2>SchoolMind — мектептің ақылды жүйелерін біріктіретін прототип</h2>
+      <p class="lede">Бұл сайт өз алдына бөлек өнім емес — біздің физикалық макетіміздің толық 360° 3D визуалды нұсқасы. SchoolMind көлік пен бет тану, сынып климаты мен тыныштығын бақылау, RFID келу тіркеуі, асхана кезегін санау және ауланы автоматты суару қызметтерін AYU қазақша роботы мен бір панель арқылы біріктіреді.</p>
+
+      <div class="services-grid">
+        <article class="svc-card">
+          <span class="svc-num">1</span>
+          <h3>Ақылды кіреберіс</h3>
+          <p>YOLOv8 + CLIP арқылы көлік маркасын, автобус пен велосипедті таниды, шлагбаумды ашып, бос P1/P2 орнын көрсетеді.</p>
+          <span class="svc-sensors">Камера · HC-SR04 · SG90 · LED</span>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">2</span>
+          <h3>Ақылды сынып</h3>
+          <p>CO₂ өссе терезені сервомен ашады, жарықты BH1750/PIR арқылы үнемдейді, шу көбейсе светофор қызарып AYU ескертеді.</p>
+          <span class="svc-sensors">DHT22 · MQ-135 · BH1750 · PIR · MIC</span>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">3</span>
+          <h3>Келуді тіркеу</h3>
+          <p>Оқушы RFID картасын тигізгенде немесе беті танылғанда турникет ашылып, уақыты электронды журналға түседі.</p>
+          <span class="svc-sensors">Камера · RFID RC522 · Турникет</span>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">4</span>
+          <h3>Ақылды асхана</h3>
+          <p>ИҚ-датчик кірген-шыққан адамдарды санап «Кезек ~4 минут» таблосын жаңартады; RFID картасымен жылдам төлем жасалады.</p>
+          <span class="svc-sensors">ИҚ-датчик · RFID · Табло</span>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">5</span>
+          <h3>Ақылды аула</h3>
+          <p>Топырақ ылғалы &lt;30% болса сорғы гүлзарды автоматты суарады, жаңбырда суды үнемдеп тоқтайды; күн панелі қуат береді.</p>
+          <span class="svc-sensors">Ылғал · Жаңбыр · DHT22 · Күн панелі</span>
+        </article>
+      </div>
+
+      <h3 style="font-family:var(--f-display);font-size:18px;margin-bottom:6px">Жоба тобы</h3>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar">МН</div>
+          <div><b>Мирзахметов Нурдавлат</b><span>Жоба жетекшісі, бағдарламашы</span></div>
+        </div>
+        <div class="team-card">
+          <div class="avatar">АМ</div>
+          <div><b>Айтмырза Марал</b><span>Дизайнер</span></div>
+        </div>
+        <div class="team-card">
+          <div class="avatar">ММ</div>
+          <div><b>Мәжит Меруерт</b><span>Құрылым және мазмұн</span></div>
+        </div>
+        <div class="team-card">
+          <div class="avatar">ӘА</div>
+          <div><b>Әбдуәлі Аружан</b><span>Бағдарламашы, тестілеуші</span></div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--f-display);font-size:18px;margin-bottom:14px">Макет эволюциясы: бірінші нұсқадан SchoolMind-қа дейін</h3>
+      <div class="photos">
+        <figure class="big">
+          <img src="assets/img/schoolmind-prototype.jpg" alt="SchoolMind болашақ прототип макеті: 5 аймақ, AYU роботы, Arduino Uno және басқару панелі" loading="lazy">
+          <figcaption><b>SchoolMind — болашақ прототип.</b> Осы макет 3D сахнада тірі қаланың ортасында 1-ге 1 қайталанды.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/proto6.jpg" alt="Қазіргі мектеп көлікжайы макеті" loading="lazy">
+          <figcaption><b>Қазіргі дайын макет.</b> Ашық көк ғимарат, AYU роботы және Python көлік тану жүйесі.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/proto4.jpg" alt="Бірінші нұсқа — серво қақпаны ашты" loading="lazy">
+          <figcaption><b>Бірінші прототип.</b> SG90 сервосы қақпаны көтеру тесті.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/proto5.jpg" alt="Arduino Uno макет астында" loading="lazy">
+          <figcaption><b>Arduino Uno.</b> Макет астындағы контроллер мен сымдар.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/proto2.jpg" alt="Алғашқы қызыл кірпіш үй прототипі" loading="lazy">
+          <figcaption><b>Бастапқы нұсқа v1.0.</b> Жоба осы қарапайым ақылды гараждан басталды.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Algorithm Flowchart -->
+  <section class="doc" id="algo">
+    <div class="wrap">
+      <span class="eyebrow">Жүйенің алгоритмі</span>
+      <h2>Деректер ағыны және шешім қабылдау</h2>
+      <p class="lede">Барлық 5 аймақтың датчиктері деректерді контроллер арқылы компьютердегі Python бағдарламасына жібереді. Python нейрожелілер (YOLOv8, CLIP, Face ID) мен ережелер бойынша шешім қабылдап, орындаушы тетіктерді, AYU дауысын және панельді бір мезетте басқарады.</p>
+
+      <div class="algo-board">
+        <svg viewBox="0 0 1080 230" role="img" aria-label="Блок-схема: Датчиктер → Arduino → Python → Шешім → Серво/LED/AYU → Панель">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 1L10 5L0 9Z" fill="#2f6fa6"/>
+            </marker>
+          </defs>
+          <!-- Stage 1 -->
+          <rect x="12" y="34" width="150" height="142" rx="14" fill="#d3e5f6" stroke="#2f6fa6" stroke-width="2"/>
+          <text x="87" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#152230">1. Датчиктер</text>
+          <text x="87" y="90" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#324a62">Камера · HC-SR04</text>
+          <text x="87" y="110" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#324a62">DHT22 · MQ-135</text>
+          <text x="87" y="130" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#324a62">BH1750 · PIR · MIC</text>
+          <text x="87" y="150" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#324a62">RC522 · IR · Ылғал</text>
+
+          <line x1="162" y1="105" x2="194" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 2 -->
+          <rect x="196" y="34" width="150" height="142" rx="14" fill="#e0f2f1" stroke="#00838f" stroke-width="2"/>
+          <text x="271" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#152230">2. Arduino</text>
+          <text x="271" y="92" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#234f52">Mega 2560 / ESP32</text>
+          <text x="271" y="114" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#00695c">Serial 115200</text>
+          <text x="271" y="136" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#234f52">Өлшеу + сүзу</text>
+          <text x="271" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#00695c">JSON телеметрия</text>
+
+          <line x1="346" y1="105" x2="378" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 3 -->
+          <rect x="380" y="34" width="154" height="142" rx="14" fill="#fff8dc" stroke="#d48b0c" stroke-width="2"/>
+          <text x="457" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#152230">3. Python миы</text>
+          <text x="457" y="92" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5c4308">YOLOv8 + CLIP</text>
+          <text x="457" y="112" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5c4308">Face ID · RFID база</text>
+          <text x="457" y="132" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5c4308">Шектік талдау</text>
+          <text x="457" y="154" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9a6700">Piper KazakhTTS</text>
+
+          <line x1="534" y1="105" x2="566" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 4 -->
+          <rect x="568" y="34" width="144" height="142" rx="14" fill="#fce8ef" stroke="#d4899e" stroke-width="2"/>
+          <text x="640" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#152230">4. Шешім</text>
+          <text x="640" y="92" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5b2839">Тіркелген бе?</text>
+          <text x="640" y="112" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5b2839">CO₂ &gt; 1000 ppm?</text>
+          <text x="640" y="132" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5b2839">Ылғал &lt; 30%?</text>
+          <text x="640" y="152" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#5b2839">Жаңбыр жоқ па?</text>
+
+          <line x1="712" y1="105" x2="744" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 5 -->
+          <rect x="746" y="34" width="154" height="142" rx="14" fill="#e6f7ed" stroke="#16934c" stroke-width="2"/>
+          <text x="823" y="62" text-anchor="middle" font-family="Unbounded, Arial" font-size="12.5" font-weight="700" fill="#152230">5. Әрекет</text>
+          <text x="823" y="88" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#14532d">Серво: шлагбаум,</text>
+          <text x="823" y="106" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#14532d">терезе, турникет</text>
+          <text x="823" y="128" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#14532d">LED · Сорғы · Фан</text>
+          <text x="823" y="150" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" font-weight="700" fill="#166534">AYU қазақша дауыс</text>
+
+          <line x1="900" y1="105" x2="932" y2="105" stroke="#2f6fa6" stroke-width="3" marker-end="url(#arr)"/>
+
+          <!-- Stage 6 -->
+          <rect x="934" y="34" width="134" height="142" rx="14" fill="#2f6fa6" stroke="#1f5380" stroke-width="2"/>
+          <text x="1001" y="64" text-anchor="middle" font-family="Unbounded, Arial" font-size="13" font-weight="700" fill="#ffffff">6. Панель</text>
+          <text x="1001" y="94" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#d3e5f6">SchoolMind UI</text>
+          <text x="1001" y="116" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#d3e5f6">Sparkline график</text>
+          <text x="1001" y="138" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#d3e5f6">Оқиға журналы</text>
+          <text x="1001" y="160" text-anchor="middle" font-family="Golos Text, Arial" font-size="12" fill="#f3cf2f">Мұғалім экраны</text>
+
+          <!-- Feedback loop -->
+          <path d="M1001 176 V208 H87 V180" fill="none" stroke="#5f7c92" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+          <text x="540" y="201" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#5f7c92">Кері байланыс циклі: әр 300–500 мс сайын датчиктерді қайта оқу</text>
+        </svg>
+      </div>
+
+      <div class="algo-steps">
+        <div class="algo-mini">
+          <h3>Кіреберіс &amp; Келу логикасы</h3>
+          <p><code>YOLOv8</code> көлікті тауып, <code>CLIP</code> маркасын 5 кадр дауыс берумен растайды. Адамдар <code>RFID RC522</code> немесе <code>Face ID</code> арқылы тексеріледі.</p>
+        </div>
+        <div class="algo-mini">
+          <h3>Сынып &amp; Асхана логикасы</h3>
+          <p><code>CO₂ &gt; 1000 ppm</code> болса <code>servo.write(0)</code> терезені ашады. <code>PIR == 0</code> кезінде жарық өшеді. Асханада қос ИҚ-датчик кезек минутын есептейді.</p>
+        </div>
+        <div class="algo-mini">
+          <h3>Аула &amp; Экология логикасы</h3>
+          <p><code>soil &lt; 30%</code> және <code>rain == 0</code> орындалса реле 5V су сорғысын қосады. Күн панелі мен жарық датчигі энергия үнемдеуді реттейді.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 Hardware Devices Gallery -->
+  <section class="doc" id="devices">
+    <div class="wrap">
+      <span class="eyebrow">Аппараттық база · 24 құрылғы</span>
+      <h2>Құрылғылар галереясы</h2>
+      <p class="lede">SchoolMind прототипінде және 3D макеттің 5 сыртқы аймағы мен 3 ішкі зертханасында (101–103) нақты пішінімен, порттарымен және сым арналарымен модельденген 24 негізгі электрондық модуль. Аймақ бойынша сүзгілеп қарауға болады.</p>
+
+      <div class="filter-row" id="dev-filters">
+        <button class="fbtn" type="button" data-df="all" aria-pressed="true">Барлығы (24)</button>
+        <button class="fbtn" type="button" data-df="core" aria-pressed="false">Басқару</button>
+        <button class="fbtn" type="button" data-df="entrance" aria-pressed="false">1 Кіреберіс</button>
+        <button class="fbtn" type="button" data-df="class" aria-pressed="false">2 Сынып</button>
+        <button class="fbtn" type="button" data-df="attendance" aria-pressed="false">3 Келу · 4 Асхана</button>
+        <button class="fbtn" type="button" data-df="yard" aria-pressed="false">5 Аула</button>
+      </div>
+
+      <div class="devices-grid" id="devices-grid"></div>
+    </div>
+  </section>
+
+  <!-- Wiring & Pinout (Arduino Uno vs Mega 2560 & ESP32) -->
+  <section class="doc" id="wiring">
+    <div class="wrap">
+      <span class="eyebrow">Қосылу схемасы</span>
+      <h2>Arduino Mega 2560 және ESP32 пиндері</h2>
+      <p class="lede">5 аймақтың барлық датчигі мен орындаушы тетігін бір жүйеге біріктіру схемасы.</p>
+
+      <div class="callout">
+        <h3>⚠️ Неліктен Arduino Uno пиндері толық SchoolMind жүйесіне жетпейді?</h3>
+        <p><strong>Arduino Uno</strong> тақтасында небәрі <strong>14 цифрлық</strong> (оның D0/D1 Serial-ға бос емес, тек 12-сі еркін) және <strong>6 аналогтық</strong> пин бар. Бұл тек 1-аймақтағы қазіргі прототипке (веб-камера + 1–2 серво) жеткілікті. Ал 5 аймақты бірге қосқанда <strong>30-дан астам I/O сымы</strong> (SPI-мен RC522, I2C-мен BH1750/LCD, 4 PWM серво, 3 HC-SR04, 2 DHT22, MQ-135, PIR, MIC, ИҚ-датчиктер, топырақ/жаңбыр, реле, светофор LED) қажет. Сондықтан болашақ толық макетте <strong>Arduino Mega 2560 (54 цифрлық, 16 аналогтық пин)</strong> немесе <strong>Wi-Fi бар ESP32 түйіндері</strong> қолданылады!</p>
+      </div>
+
+      <div class="wiring-box">
+        <svg viewBox="0 0 880 430" role="img" aria-label="Arduino Mega 2560 және ESP32-ге 5 аймақтың датчиктерін қосу схемасы">
+          <rect x="20" y="28" width="230" height="372" rx="14" fill="#00796b"/>
+          <text x="42" y="64" font-family="Unbounded, Arial" font-size="16" font-weight="700" fill="#fff">ARDUINO MEGA</text>
+          <text x="42" y="85" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#b2dfdb">54 Digital · 16 Analog · USB</text>
+          <g font-family="JetBrains Mono, monospace" font-size="12" fill="#fff" text-anchor="end">
+            <text x="236" y="120">D2, D3, D4 (PWM)</text>
+            <text x="236" y="156">D22–D29 (Ultrasonic)</text>
+            <text x="236" y="192">D30–D35 (DHT, PIR, IR)</text>
+            <text x="236" y="228">D36–D41 (LED, Relay)</text>
+            <text x="236" y="264">D50–D53 (SPI RC522)</text>
+            <text x="236" y="300">D20 SDA · D21 SCL</text>
+            <text x="236" y="336">A0–A3 (MQ, MIC, Soil)</text>
+            <text x="236" y="372">5V 3A · GND ортақ</text>
+          </g>
+          <g fill="none" stroke-width="3" stroke-linecap="round">
+            <path d="M250 116 H460" stroke="#f59e0b"/>
+            <path d="M250 152 H460" stroke="#3b82f6"/>
+            <path d="M250 188 H460" stroke="#06b6d4"/>
+            <path d="M250 224 H460" stroke="#22c55e"/>
+            <path d="M250 260 H460" stroke="#8b5cf6"/>
+            <path d="M250 296 H460" stroke="#eab308"/>
+            <path d="M250 332 H460" stroke="#f97316"/>
+            <path d="M250 368 H460" stroke="#ef4444"/>
+          </g>
+          <g font-family="Golos Text, Arial" font-size="13.5" fill="#152230">
+            <rect x="460" y="98" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="120">SG90 Серволар ×3: шлагбаум (D2), терезе (D3), турникет (D4)</text>
+            <rect x="460" y="135" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="157">HC-SR04 ×3: кіреберіс және P1, P2 тұрақ орындары</text>
+            <rect x="460" y="172" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="194">DHT22 ×2 (сынып/аула), PIR HC-SR501, ИҚ-датчик ×2 (асхана)</text>
+            <rect x="460" y="209" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="231">Тыныштық светофоры, WS2812B LED, желдеткіш, 5V сорғы релесі</text>
+            <rect x="460" y="246" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="268">RFID RC522 ×2 (3-аймақ келу және 4-аймақ асхана төлемі)</text>
+            <rect x="460" y="283" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="305">I2C шинасы: BH1750 жарық датчигі + «БОС: 2» / «Кезек» таблосы</text>
+            <rect x="460" y="320" width="396" height="34" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/><text x="476" y="342">Аналог: MQ-135 (A0), KY-037 MIC (A1), Топырақ (A2), Жаңбыр (A3)</text>
+            <rect x="460" y="357" width="396" height="34" rx="8" fill="#fee2e2" stroke="#fca5a5"/><text x="476" y="379">Сыртқы 5V 3A қуат блогы (серво + сорғы + LED; GND ортақ)</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="tablebox">
+        <table>
+          <thead>
+            <tr><th>Аймақ</th><th>Модуль / Датчик</th><th>Arduino Mega 2560</th><th>ESP32 (балама)</th><th>Қызметі</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 Кіреберіс</td><td>SG90 Шлагбаум</td><td class="pin">D2 (PWM)</td><td class="pin">GPIO 13</td><td>0° ашық / 90° жабық</td></tr>
+            <tr><td>1 Кіреберіс</td><td>HC-SR04 ×3 (Кіру, P1, P2)</td><td class="pin">D22–D27</td><td class="pin">GPIO 14, 27, 26, 25</td><td>Көлік және бос орынды анықтау</td></tr>
+            <tr><td>1 Кіреберіс</td><td>WS2812B LED + «БОС: 2»</td><td class="pin">D36 · I2C (D20/D21)</td><td class="pin">GPIO 12 · I2C 21/22</td><td>Жасыл/қызыл орын LED және табло</td></tr>
+            <tr><td>2 Сынып</td><td>DHT22 + MQ-135 + BH1750</td><td class="pin">D30 · A0 · I2C</td><td class="pin">GPIO 4 · GPIO 34 · I2C</td><td>Температура, CO₂ және жарықтық</td></tr>
+            <tr><td>2 Сынып</td><td>PIR + KY-037 MIC</td><td class="pin">D31 · A1</td><td class="pin">GPIO 16 · GPIO 35</td><td>Қатысуды және шу деңгейін өлшеу</td></tr>
+            <tr><td>2 Сынып</td><td>Терезе серво + Фан + Светофор</td><td class="pin">D3 · D37 · D38–D40</td><td class="pin">GPIO 15 · 17 · 2, 5, 18</td><td>Желдету, жарық үнемдеу, тыныштық</td></tr>
+            <tr><td>3 Келу</td><td>RFID RC522 + Турникет SG90</td><td class="pin">SPI D50–D53 · D4</td><td class="pin">VSPI 18–23 · GPIO 19</td><td>Оқушы картасын оқу және өткізу</td></tr>
+            <tr><td>4 Асхана</td><td>ИҚ-есептегіш ×2 + RFID + Табло</td><td class="pin">D32, D33 · D49 · I2C</td><td class="pin">GPIO 32, 33 · CS 5 · I2C</td><td>Кезек минутын есептеу және төлем</td></tr>
+            <tr><td>5 Аула</td><td>Топырақ + Жаңбыр + DHT22</td><td class="pin">A2 · A3 · D34</td><td class="pin">GPIO 36 · 39 · GPIO 27</td><td>Автоматты суару және ауа райы</td></tr>
+            <tr><td>5 Аула</td><td>5V Сорғы релесі + Күн панелі</td><td class="pin">D41 · A4</td><td class="pin">GPIO 23 · GPIO 34</td><td>Автоматты гүлзар суару сорғысы және эко-қуат</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Source Codes -->
+  <section class="doc" id="code">
+    <div class="wrap">
+      <span class="eyebrow">Бағдарламалық код</span>
+      <h2>Python және Arduino кодтары</h2>
+      <p class="lede">Төменде бірыңғай SchoolMind Python бағдарламасы, Arduino Mega 2560 скетчі, нақты жұмыс істеп тұрған <code>smart_garage.py</code> коды және қазақша дауыс конфигурациясы берілген.</p>
+
+      <div class="tabs" role="tablist" aria-label="Код файлдары" id="code-tabs"></div>
+      <div class="code-wrap">
+        <div class="note" id="code-note"></div>
+        <div class="codebox">
+          <button class="copy-btn" type="button" id="copy-code">Көшіру</button>
+          <pre id="code-pre" tabindex="0"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="doc" id="faq">
+    <div class="wrap">
+      <span class="eyebrow">Сұрақ-жауап</span>
+      <h2>Қорғау кезінде сұралуы мүмкін сұрақтар</h2>
+      <div class="faq">
+        <details open>
+          <summary>Бұл жоба не үшін керек және қандай мәселені шешеді?</summary>
+          <p>SchoolMind мектептің күнделікті жұмысын автоматтандырады: кіреберістегі кезекті азайтады, сыныптағы ауа сапасын (CO₂) бақылап терезені өзі ашады, бос бөлмелерде электр қуатын үнемдейді, мұғалімді келу журналын қолмен толтырудан босатады, асханадағы кезекті алдын ала көрсетеді және ауладағы суды үнемдейді.</p>
+        </details>
+        <details>
+          <summary>Қазіргі физикалық макет не істей алады, ал болашақта не қосылады?</summary>
+          <p>Қазіргі макет (Arduino Uno + Python <code>smart_garage.py</code>) веб-камера арқылы көлік маркасын (CLIP), 10 түрлі көлікті (YOLOv8), адамның бетін, жасы мен жынысын таниды, серво қақпаны ашады және AYU роботы қазақша сөйлейді. Келесі кезеңде сынып, келуді тіркеу, асхана және аула модульдері Arduino Mega/ESP32 арқылы бір SchoolMind панеліне қосылады.</p>
+        </details>
+        <details>
+          <summary>Неліктен Arduino Uno пиндері жеткіліксіз болды?</summary>
+          <p>Uno-да тек 14 цифрлық және 6 аналогтық пин бар. 5 аймақтың барлық датчигін (3× HC-SR04, 3× SG90, 2× DHT22, 2× RC522, MQ-135, BH1750, PIR, MIC, ИҚ, топырақ, жаңбыр, реле, LED) бір уақытта қосу үшін 30-дан астам пин керек. Сондықтан толық нұсқа Arduino Mega 2560 немесе сымсыз ESP32 негізінде құрылады.</p>
+        </details>
+        <details>
+          <summary>AYU роботы қалай таза қазақша сөйлейді?</summary>
+          <p>Стандартты браузер дауыстары қазақ әріптерін бұзып оқиды. Сондықтан біз дайын нейрондық қазақша MP3 файлдарын (<code>assets/voice/</code> + <code>phrases.json</code>) қолданамыз. Егер жаңа фразаның дыбыс файлы табылмаса, жүйе автоматты түрде браузердің Web Speech API синтезаторына өтеді.</p>
+        </details>
+        <details>
+          <summary>Скриншот режимін (#tour-1, #zone-class, #hardware, #clean) қалай қолданамыз?</summary>
+          <p>Сайт адресінің соңына <code>#tour-1</code>…<code>#tour-12</code>, <code>#zone-entrance</code>, <code>#zone-class</code>, <code>#zone-attendance</code>, <code>#zone-canteen</code>, <code>#zone-yard</code>, <code>#corridor</code>, <code>#robotics</code>, <code>#computing</code>, <code>#science</code>, <code>#hardware</code>, <code>#dashboard</code>, <code>#night</code> немесе <code>#clean</code> жалғасаңыз, 3D камера бірден сол ракурсқа ауысып, презентацияға таза скриншот түсіруге дайын болады.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div><strong>SchoolMind — Мектептің ақылды миы</strong> · Пән: «Python тілінде роботты бағдарламалау»</div>
+    <div>Three.js r128 · 100% процедуралық 3D қала және макет · <a href="#verify">🔬 Тексеру</a> · <a href="#stage">Жоғарыға ↑</a></div>
+  </div>
+</footer>
+
+<!-- ==================== AUTHENTICATION & ROLE DEMO SHOWCASE MODAL ==================== -->
+<div class="v-modal-backdrop" id="v-auth-modal" hidden>
+  <div class="v-modal auth-wide" role="dialog" aria-modal="true" aria-labelledby="v-auth-title">
+    <div class="v-modal-head">
+      <div>
+        <h3 id="v-auth-title">🔐 SchoolMind — Кіру, Тіркелу және Демо-Мүмкіндіктер</h3>
+        <small style="color:#94a3b8">Әр рөлдің мүмкіндігін көріп, 1 шертумен Демо-режимде тексеріңіз немесе өз логиніңізбен кіріңіз</small>
+      </div>
+      <button type="button" class="vd-btn" id="v-close-auth">✕</button>
+    </div>
+
+    <div class="v-admin-tabs" style="grid-template-columns:1.2fr 1fr 1fr">
+      <button type="button" class="v-admin-tab active" id="v-tab-demo">✨ Демо-Режим (Рөлдер)</button>
+      <button type="button" class="v-admin-tab" id="v-tab-login">🔐 Логинмен Кіру</button>
+      <button type="button" class="v-admin-tab" id="v-tab-register">📝 Жаңа Тіркелу</button>
+    </div>
+
+    <!-- Pane 1: Interactive Demo Showcase for All Visitors & Registrants -->
+    <div id="v-demo-showcase-pane">
+      <div class="demo-roles-grid">
+        <div class="demo-role-card">
+          <div>
+            <h4>👑 Бас Админ</h4>
+            <p>Екі Arduino платасын (Мектеп + Гараж), 3 рөлдік RFID базасын, Face ID суреттерін, барлық аккаунттарды және <code>.env</code> Gemini кілтін толық басқарады.</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="demo-role-meta">nurdaulet.myrzakhmetov</span>
+            <button type="button" class="vd-btn primary" data-demo-login="admin">Админ болып кіру</button>
+          </div>
+        </div>
+
+        <div class="demo-role-card">
+          <div>
+            <h4>👨‍🏫 Мұғалім Панелі</h4>
+            <p>Сабақ пәнін ашады (<i>Информатика</i>), экранға телефонмен сканерленетін тірі QR-код шығарады, 10 оқушының сабақта бар-жоғын нақты уақытта көреді.</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="demo-role-meta">gulnar.seitkyzy</span>
+            <button type="button" class="vd-btn emerald" data-demo-login="teacher">Мұғалім болып кіру</button>
+          </div>
+        </div>
+
+        <div class="demo-role-card">
+          <div>
+            <h4>🎒 10 Оқушы Кабинеті (QR + ЭЦҚ)</h4>
+            <p>Телефоннан Мұғалімнің QR-кодын басып немесе өзінің жеке <code>.ecp</code> ЭЦҚ цифрлық кілт файлын (PIN: <code>1234</code>) жүктеп, сабаққа қатысуын растайды.</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <select id="v-demo-student-pick" class="vd-select" style="padding:5px 8px;font-size:12px">
+              <option value="student1">alikhan.bolatuly · Әлихан</option>
+              <option value="student2">ayaulym.serikkyzy · Аяулым</option>
+              <option value="student3">erasyl.kairatuly · Ерасыл</option>
+              <option value="student4">kausar.nurlankyzy · Кәусар</option>
+              <option value="student5">sanzhar.talgatuly · Санжар</option>
+              <option value="student6">inkar.daurenkyzy · Іңкәр</option>
+              <option value="student7">nursultan.adiluly · Нұрсұлтан</option>
+              <option value="student8">madina.askarkyzy · Мәдина</option>
+              <option value="student9">dias.maratuly · Диас</option>
+              <option value="student10">aruzhan.bakytkyzy · Аружан</option>
+            </select>
+            <button type="button" class="vd-btn primary" id="v-demo-student-go">Оқушы болып кіру</button>
+          </div>
+        </div>
+
+        <div class="demo-role-card">
+          <div>
+            <h4>👨‍👩‍👧 Ата-ана Кабинеті</h4>
+            <p>Баласы QR немесе ЭЦҚ арқылы белгіленген сәтте <i>«Балаңыз мектепте, Информатика сабағында отыр!»</i> деген тірі хабарлама мен эмоциялы озвучка алады.</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span class="demo-role-meta">bolat.ermekuly</span>
+            <button type="button" class="vd-btn emerald" data-demo-login="parent">Ата-ана болып кіру</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form id="v-login-form" hidden>
+      <div class="v-form-group">
+        <label for="v-login-user">Атаулы логин</label>
+        <input type="text" id="v-login-user" class="vc-dark-input" style="width:100%" placeholder="Мысалы: student1" required>
+      </div>
+      <div class="v-form-group">
+        <label for="v-login-pass">Құпиясөз</label>
+        <input type="password" id="v-login-pass" class="vc-dark-input" style="width:100%" placeholder="••••••••" required>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+      </div>
+      <button type="submit" class="vd-btn primary" style="width:100%;padding:10px">Жүйеге кіру</button>
+    </form>
+
+    <form id="v-register-form" hidden>
+      <div class="v-form-group">
+        <label for="v-reg-name">Аты-жөніңіз</label>
+        <input type="text" id="v-reg-name" class="vc-dark-input" style="width:100%" placeholder="Мысалы: Айгерім Сәбитқызы" required>
+      </div>
+      <div class="v-form-group">
+        <label for="v-reg-user">Логин (латын әріптерімен)</label>
+        <input type="text" id="v-reg-user" class="vc-dark-input" style="width:100%" placeholder="aigerim" required>
+      </div>
+      <div class="v-form-group">
+        <label for="v-reg-pass">Құпиясөз</label>
+        <input type="password" id="v-reg-pass" class="vc-dark-input" style="width:100%" placeholder="Кемінде 4 таңба" required>
+      </div>
+      <button type="submit" class="vd-btn emerald" style="width:100%;padding:10px">Тіркелу және Демо-турды ашу</button>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== MASTER ADMIN CONTROL PANEL MODAL ==================== -->
+<div class="v-modal-backdrop" id="v-admin-modal" hidden>
+  <div class="v-modal" role="dialog" aria-modal="true" aria-labelledby="v-admin-title">
+    <div class="v-modal-head">
+      <div>
+        <h3 id="v-admin-title">👑 SchoolMind — Бас Админ Басқару Панелі</h3>
+        <small style="color:#94a3b8">Мектептің RFID базасын, Ақылды гараж Face ID тізімін, пайдаланушыларды және Gemini AI кілтін толық басқару</small>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="vd-btn danger" id="v-logout-btn">Шығу</button>
+        <button type="button" class="vd-btn" id="v-close-admin">✕ Жабу</button>
+      </div>
+    </div>
+
+    <div class="v-admin-tabs">
+      <button type="button" class="v-admin-tab active" data-admintab="rfid">🪪 RFID Карталар</button>
+      <button type="button" class="v-admin-tab" data-admintab="faces">😊 Face ID Базасы</button>
+      <button type="button" class="v-admin-tab" data-admintab="users">👥 Пайдаланушылар</button>
+      <button type="button" class="v-admin-tab" data-admintab="ai">🔑 Gemini AI &amp; Дауыс</button>
+    </div>
+
+    <!-- Admin Tab 1: RFID Cards -->
+    <div class="v-admin-pane" id="vapane-rfid">
+      <form id="va-rfid-form" style="display:grid;grid-template-columns:1.2fr 1.2fr 0.7fr 0.9fr auto;gap:8px;margin-bottom:12px;align-items:end">
+        <div>
+          <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:3px;color:#94a3b8">Карта UID коды</label>
+          <input type="text" id="va-rfid-uid" class="vc-dark-input" style="width:100%" placeholder="44 12 4E 7B" required>
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:3px;color:#94a3b8">Оқушы / Мұғалім аты</label>
+          <input type="text" id="va-rfid-name" class="vc-dark-input" style="width:100%" placeholder="Есімі" required>
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:3px;color:#94a3b8">Сынып</label>
+          <input type="text" id="va-rfid-grade" class="vc-dark-input" style="width:100%" value="11-А">
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:3px;color:#94a3b8">Рөлі</label>
+          <input type="text" id="va-rfid-role" class="vc-dark-input" style="width:100%" value="Оқушы">
+        </div>
+        <button type="submit" class="vd-btn emerald">+ Сақтау</button>
+      </form>
+      <button type="button" class="vd-btn" id="va-grab-last-uid" style="margin-bottom:12px;font-size:12px">📥 Uno #1-де соңғы оқылған картаның UID кодын автоматты толтыру</button>
+      <table class="v-table">
+        <thead><tr><th>UID</th><th>Есімі</th><th>Сыныбы / Рөлі</th><th>Күйі</th><th>Әрекет</th></tr></thead>
+        <tbody id="va-rfid-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Admin Tab 2: Face ID Profiles -->
+    <div class="v-admin-pane" id="vapane-faces" hidden>
+      <form id="va-face-form" style="display:grid;grid-template-columns:1.2fr 0.8fr 1.4fr auto;gap:8px;align-items:end;margin-bottom:12px">
+        <div>
+          <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:3px;color:#94a3b8">Адамның есімі</label>
+          <input type="text" id="va-face-name" class="vc-dark-input" style="width:100%" placeholder="Мысалы: Нұрдәулет" required>
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:3px;color:#94a3b8">Жынысы</label>
+          <select id="va-face-gender" class="vd-select" style="width:100%">
+            <option value="m">Ер</option>
+            <option value="f">Әйел</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:11.5px;font-weight:700;display:block;margin-bottom:3px;color:#94a3b8">Бет суреті (JPG/PNG)</label>
+          <input type="file" id="va-face-file" accept="image/*" class="vc-dark-input" style="width:100%" required>
+        </div>
+        <button type="submit" class="vd-btn emerald">+ Тіркеу</button>
+      </form>
+      <div class="v-face-grid" id="va-face-grid"></div>
+    </div>
+
+    <!-- Admin Tab 3: Users -->
+    <div class="v-admin-pane" id="vapane-users" hidden>
+      <table class="v-table">
+        <thead><tr><th>Пайдаланушы</th><th>Рөлі</th><th>Соңғы кіру</th><th>Әрекет</th></tr></thead>
+        <tbody id="va-users-tbody"></tbody>
+      </table>
+    </div>
+
+    <!-- Admin Tab 4: Gemini API Key & Voice Settings -->
+    <div class="v-admin-pane" id="vapane-ai" hidden>
+      <div id="va-key-status" style="padding:12px 14px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35);margin-bottom:14px;font-size:13.5px"></div>
+
+      <div class="v-form-group">
+        <label for="va-api-key-input">🔑 GEMINI_API_KEY (Тек өз ноутбугіңіздегі <code>.env</code> файлына жасырын сақталады, GitHub-қа шықпайды)</label>
+        <div class="vd-com-row">
+          <input type="password" id="va-api-key-input" class="vc-dark-input" placeholder="AIzaSy... (ақылы кілтіңізді осында қойып Сақтау басыңыз)">
+          <button type="button" class="vd-btn emerald" id="va-save-key-btn">💾 .env-ке сақтау</button>
+        </div>
+        <small style="display:block;margin-top:5px;color:#94a3b8">Немесе PowerShell терминалында <code>py setup_key.py</code> командасын іске қосып енгізе аласыз — сервер қосылған сайын автоматты қолданылады.</small>
+      </div>
+
+      <div class="v-form-group">
+        <label for="va-voice-select">🎙️ Негізгі озвучка дауысы (<code>gemini-3.8-flash-tts</code>)</label>
+        <div class="vd-com-row">
+          <select id="va-voice-select" class="vd-select">
+            <option value="Leda">Leda — Әйел дауысы (тынық, жұмсақ, жағымды)</option>
+            <option value="Puck">Puck — Ер дауысы (анық, жылы, сенімді)</option>
+          </select>
+          <button type="button" class="vd-btn primary" id="va-save-voice-btn">Сақтау</button>
+          <button type="button" class="vd-btn" id="va-test-voice-btn">🔊 Дауысты тексеру</button>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12.5px;color:#94a3b8">Жүйелік оқиғалар журналы (SQLite)</span>
+        <button type="button" class="vd-btn danger" id="va-clear-logs-btn">🗑 Журналды тазалау</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== DARK DEVELOPER GEMINI API KEY TERMINAL MODAL ==================== -->
+<div class="v-modal-backdrop" id="v-api-term-modal" hidden>
+  <div class="api-term-window" role="dialog" aria-modal="true" aria-labelledby="api-term-title">
+    <div class="api-term-titlebar">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="api-term-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></span>
+        <span id="api-term-title">&gt;_ SchoolMind · GEMINI_API_KEY Терминалы (.env)</span>
+      </div>
+      <button type="button" class="vd-btn" id="api-term-close" style="padding:3px 9px">✕</button>
+    </div>
+    <div class="api-term-body">
+      <div class="api-term-output" id="api-term-log">$ SchoolMind Secure .env Terminal
+• Чат / Дауысты тану (STT) / Видео: gemini-3.5-flash-lite
+• Эмоциялы таза озвучка (TTS):      gemini-3.8-flash-tts (Leda / Puck)
+• Сақталатын орын:                  S:\SchoolMind\.env (GitHub-қа жүктелмейді)
+• Күйі: тексерілуде...</div>
+
+      <label for="api-term-input" style="display:block;font-size:11.5px;color:#94a3b8;margin-bottom:5px">Ақылы Gemini API кілтіңізді төменгі жолға қойып (Ctrl+V), Enter немесе «Сақтау» басыңыз:</label>
+      <div class="api-term-prompt-row">
+        <span>GEMINI_API_KEY &gt;</span>
+        <input type="password" id="api-term-input" class="api-term-input" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
+        <button type="button" class="vd-btn" id="api-term-eye" style="padding:3px 8px;font-size:11px" title="Көрсету / жасыру">👁</button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="vd-btn emerald" id="api-term-save">⏎ Enter · .env-ке сақтау</button>
+          <button type="button" class="vd-btn primary" id="api-term-test">🔊 Дауысты тексеру (Leda)</button>
+        </div>
+        <span style="font-size:11px;color:#64748b">PowerShell баламасы: <code>py setup_key.py</code></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/vendor/three.min.js"></script>
+<script src="assets/vendor/OrbitControls.js"></script>
+<script src="render-core.js?v=p10.3"></script>
+<script src="hardware.js?v=p10.3"></script>
+<script src="architecture.js?v=p10.3"></script>
+<script src="landscape.js?v=p12.1"></script>
+<script src="characters.js?v=p10.3"></script>
+<script src="vehicles.js?v=p10.3"></script>
+<script src="interior.js?v=p10.3"></script>
+<script src="app.js?v=p13.3"></script>
+</body>
+</html>

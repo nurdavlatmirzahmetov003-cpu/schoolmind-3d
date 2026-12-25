@@ -56,6 +56,7 @@ class Handler(BaseHTTPRequestHandler):
         if '\\' in decoded or any(p in ['..','.'] or p.startswith('.') for p in parts):return self.send(404,head=head)
         root=DEMOS[parts[1]].resolve()
         rel='/'.join(parts[2:]) or 'index.html'
+        if parts[1]=='schoolmind' and rel=='index.html':rel='preview.html'
         p=(root/rel).resolve()
         if not p.is_relative_to(root) or p.suffix.lower() not in ALLOWED or not p.is_file():return self.send(404,head=head)
         if any(x in {'backend','instance','models','templates','mobile-site','.git'} for x in p.relative_to(root).parts):return self.send(404,head=head)

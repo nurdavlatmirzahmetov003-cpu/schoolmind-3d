@@ -21,7 +21,13 @@ class ServerTests(unittest.TestCase):
     def test_bad_auth(self):self.assertFalse(server.verify('Basic '+base64.b64encode(b'owner:wrong').decode()))
     def test_catalog(self):self.assertIn(b'Project',self.request('/')[1])
     def test_campus(self):self.assertEqual(self.request('/demos/campus/')[0].status,200)
-    def test_school(self):self.assertEqual(self.request('/demos/schoolmind/')[0].status,200)
+    def test_school(self):
+        r,b=self.request('/demos/schoolmind/')
+        self.assertEqual(r.status,200)
+        self.assertIn(b'Content-Security-Policy',b)
+        self.assertNotIn(b'<script src="verification-app',b)
+        self.assertNotIn(b'<script src="voice-control',b)
+        self.assertNotIn(b'src="/api/',b)
     def test_private_files(self):
         for path in ['/projects/schoolmind/app.py','/demos/schoolmind/.env','/demos/schoolmind/backend/schoolmind_data.py','/demos/campus/%2e%2e/%2e%2e/server.py','/demos/campus/%5c..%5cserver.py']:
             with self.subTest(path=path):self.assertEqual(self.request(path)[0].status,404)

@@ -80,3 +80,7 @@ These source snapshots were copied from the existing migration staging without m
 ## Recovered cloud Site
 
 [Computer Devices — Grade 7](projects/computer-devices-grade7) contains source recovered from the owner's connected ChatGPT Site. Its existing hosting and classroom data remain unchanged.
+
+## Hosted previews
+
+The password-protected library serves the campus and SchoolMind 3D views as read-only simulations. SchoolMind uses a separate `preview.html` without live verification or voice controllers; its original `index.html` remains the entry point for the full local application. The hosted preview does not connect to classroom devices or a private backend. The campus preview omits the unbundled reference photograph.
